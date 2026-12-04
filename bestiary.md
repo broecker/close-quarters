@@ -1,16 +1,22 @@
-# Close Quarters — Bestiary (draft v0.5)
+# <!-- slot:bestiary-title -->Close Quarters — Bestiary<!-- /slot --> (draft v0.5)
 
 These are companion rules to the [Close Quarters combat rules](rules.md): how to build an action block, and ready-made monsters in four groups: humanoids, animals, undead and mythical beasts.
+
+<!-- slot:core-only -->
+The monsters are written for the BX connector, and each connector says how to use them in its game. `python3 build.py` makes one bestiary per game in [build/](build/), next to that game's rulebook (see [BUILD.md](BUILD.md)).
+<!-- /slot -->
 
 ---
 
 ## Stat lines
 
-Every monster here is already in Close Quarters numbers (Threat, Armour, Guard, Wounds, Harm, action dice), with its BX source in brackets. Threat and Armour are on the 2d6 scale: each point is one snag on a PC's roll. To convert a monster from another game, use that game's connector: [BX](connectors/bx.md), [Four Against Darkness](connectors/four-against-darkness.md) or [Kal-Arath](connectors/kal-arath.md).
+Every monster here is already in Close Quarters numbers (Threat, Armour, Guard, Wounds, Harm, action dice)<!-- slot:only-bx -->, with its BX source in brackets<!-- /slot -->. Threat and Armour are on the 2d6 scale: each point is one snag on a PC's roll.<!-- slot:core-only --> To convert a monster from another game, use that game's connector: [BX](connectors/bx.md), [Four Against Darkness](connectors/four-against-darkness.md) or [Kal-Arath](connectors/kal-arath.md).<!-- /slot -->
 
 **Monsters don't resist death.** At 0 Wounds, or when an injury says "resist death", they're out of the fight.
 
-**Undead** are immune to Sleep and charm, don't bleed, and never check morale.
+**Undead** are immune to sleep and charm magic, don't bleed, and never check morale.
+
+<!-- slot:using-the-bestiary level=2 --><!-- /slot -->
 
 ---
 
@@ -36,7 +42,7 @@ Where an option has a condition (for example "only against a prone PC"), say wha
 |---|---|
 | **Gain Guard** | +1 Guard (up to 3). Often with "the PC is knocked out of position." |
 | **Roar** | The next defense roll against this monster's side this round takes 1 snag. |
-| **Shove** | The PC rolls STR. Failure: lose 1 Footing and get knocked out of position (prone if already at 0). Cost: lose 1 Footing. |
+| **Shove** | The PC <!-- slot:roll-str -->rolls STR<!-- /slot -->. Failure: lose 1 Footing and get knocked out of position (prone if already at 0). Cost: lose 1 Footing. |
 | **Slam** | As Shove, but a failure knocks the PC **prone**. Big monsters only. |
 | **Harry** | A feint. The PC defends with advantage; on a cost or failure they lose 1 Footing instead of taking harm. |
 | **Held** | On a failed defense, the PC is held: prone, at 0 Footing, and can't move until they spend an action breaking free. |
@@ -46,7 +52,7 @@ On 2d6, a single snag already moves a PC's chances by about one roll in seven, s
 
 **Blank template:**
 
-> **Name** *(BX: HD _, AC _, damage _, morale _)*
+> **Name**<!-- slot:only-bx --> *(BX: HD _, AC _, damage _, morale _)*<!-- /slot -->
 > Threat _ · Armour _ · Guard _ · Wounds _ · Harm _ (type) · Dice _ · Morale _ · *traits*
 >
 > | Act | Action |
@@ -68,6 +74,7 @@ Cut through keeps fights against hordes of 1-Wound monsters quick without changi
 
 ---
 
+<!-- slot:how-tough-is-it level=2 -->
 ## How tough is it?
 
 The simulator ran each monster against a **solo fighter** (sword, chain and shield, playing well). The "budget" is the biggest group the fighter beats at least 80% of the time. Use it to size encounters: halve it for a thief or magic-user without spells, and remember that a party of two or three can take much more.
@@ -88,6 +95,7 @@ The simulator ran each monster against a **solo fighter** (sword, chain and shie
 | Owlbear | 0 | 1 | 1 | 1 owlbear: 76%, 4.0 rounds |
 
 The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
+<!-- /slot -->
 
 ---
 
@@ -96,7 +104,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 ## Humanoids
 
 ### Goblin
-*(BX: HD 1−1, AC 6, weapon d6, morale 7)*
+<!-- slot:only-bx -->*(BX: HD 1−1, AC 6, weapon d6, morale 7)*<!-- /slot -->
 **Threat 0 · Armour 2 · Guard 1 · Wounds 1 · Harm 1** (slashing or piercing) · 1 die per squad · **Morale 7** (9 while their king stands) · In daylight, PCs gain 1 edge on defense rolls against goblins.
 
 | Act | Action |
@@ -111,13 +119,13 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 *Tactics:* fodder that breaks easily. Goblins are only dangerous in big numbers, or when a Trip lands and the Cheap Shots follow. Give them a boss (a hobgoblin, using the Orc Captain block) to hold them together.
 
 ### Bandit
-*(BX: HD 1, AC 6, short sword d6 or short bow d6, morale 8)*
+<!-- slot:only-bx -->*(BX: HD 1, AC 6, short sword d6 or short bow d6, morale 8)*<!-- /slot -->
 **Threat 1 · Armour 2** (leather + shield) **· Guard 1 · Wounds 1 · Harm 1** (slashing, or piercing at range) · 1 die · **Morale 8** · Smart.
 
 | Act | Action |
 |---|---|
 | **1** | **Your Purse or Your Life:** the bandit demands surrender. If a PC answers with an attack, the bandit gains +1 Guard. **Or Steady:** +1 Guard. |
-| **2** | **Flank:** the bandits spread out. The PC is knocked out of position, and for the rest of the round defends against every bandit with 1 snag. **Or Dirt in the Eyes:** the PC rolls DEX, and on a failure their next roll is one step worse. |
+| **2** | **Flank:** the bandits spread out. The PC is knocked out of position, and for the rest of the round defends against every bandit with 1 snag. **Or Dirt in the Eyes:** the PC <!-- slot:roll-dex -->rolls DEX<!-- /slot -->, and on a failure their next roll is one step worse. |
 | **3** | **Quick Cut:** light attack. |
 | **4** | **Strike:** standard attack. **Or Loose Arrow:** standard ranged attack. |
 | **5** | **Gang Up:** heavy attack if another bandit is next to the same PC. Otherwise a Strike. **Or Grab:** on a failed defense, the PC is held instead of taking harm. |
@@ -126,7 +134,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 *Tactics:* cowardly opportunists. They set up with Flank so the Gang Up lands, and run as soon as it goes wrong.
 
 ### Orc
-*(BX: HD 1, AC 6, weapon d6, morale 8)*
+<!-- slot:only-bx -->*(BX: HD 1, AC 6, weapon d6, morale 8)*<!-- /slot -->
 **Threat 1 · Armour 2** (crude armour + shield) **· Guard 0 · Wounds 1 · Harm 1** (slashing or piercing) · 1 die per squad · **Morale 8** · In daylight, PCs gain 1 edge on defense rolls against orcs.
 
 | Act | Action |
@@ -141,7 +149,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 *Tactics:* the opposite of wolves. Orcs have no Guard and hit hard, but leave themselves open. They're usually fielded in squads, and a PC with their back to a doorway faces one orc at a time.
 
 ### Orc Captain (leader)
-*(BX: orc leader, HD 2, AC 6, heavy blade d8, morale 8)*
+<!-- slot:only-bx -->*(BX: orc leader, HD 2, AC 6, heavy blade d8, morale 8)*<!-- /slot -->
 **Threat 1 · Armour 2 · Guard 1 · Wounds 4 · Harm 2** (slashing) · **2 dice** · **Morale 8** (the group uses it while he stands) · Smart · Command.
 
 | Act | Action |
@@ -157,7 +165,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 *Tactics:* he usually puts one die on a group action and the other on a Command, so that a squad attacks twice. That makes him the top target. PCs who hurt him before his Command acts can cancel it. When he falls, the orcs check morale at −2.
 
 ### Ogre
-*(BX: HD 4+1, AC 5, club d10, morale 10)*
+<!-- slot:only-bx -->*(BX: HD 4+1, AC 5, club d10, morale 10)*<!-- /slot -->
 **Threat 2 · Armour 2 · Guard 1 · Wounds 7 · Harm 3** (bludgeoning) · **2 dice** · Larger · **Morale 10**.
 
 | Act | Action |
@@ -176,7 +184,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 ## Animals
 
 ### Wolf
-*(BX: HD 2+2, AC 7, bite d6, morale 8)*
+<!-- slot:only-bx -->*(BX: HD 2+2, AC 7, bite d6, morale 8)*<!-- /slot -->
 **Threat 1 · Armour 1 · Guard 2 · Wounds 5 · Harm 1** (piercing) · 1 die each (squads of 2 in larger packs) · **Morale 8** (6 when alone).
 
 | Act | Action |
@@ -191,7 +199,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 *Tactics:* pack hunters. Random rolls already produce the right behaviour: circling to break the PC's position, harrying to wear down Footing, then dragging prey down.
 
 ### Black Bear
-*(BX: HD 4, AC 6, claw d3 / claw d3 / bite d6, morale 7)*
+<!-- slot:only-bx -->*(BX: HD 4, AC 6, claw d3 / claw d3 / bite d6, morale 7)*<!-- /slot -->
 **Threat 2 · Armour 2 · Guard 0 · Wounds 7 · Harm 2** (slashing; d6 bite, +1 for several attacks) · **2 dice** · Larger · **Morale 7**.
 
 | Act | Action |
@@ -205,19 +213,19 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 *Tactics:* no Guard, so a bear goes down fast once you hit it, usually in 2–3 rounds. Its two dice and the Hug make it dangerous at level 1. A wounded bear checks morale and often lumbers off.
 
-> *Grizzly:* BX HD 5 and a 2d8 hug become **Threat 3, Wounds 9, Harm 3**, morale 8. Not simulated; expect something close to an owlbear.
+> *Grizzly:* bigger, with a crushing hug<!-- slot:only-bx --> (BX HD 5, hug 2d8)<!-- /slot -->: **Threat 3, Wounds 9, Harm 3**, morale 8. Not simulated; expect something close to an owlbear.
 
 ### Giant Spider
-*(BX: crab spider, HD 2, AC 7, bite d8 + poison, morale 7)*
+<!-- slot:only-bx -->*(BX: crab spider, HD 2, AC 7, bite d8 + poison, morale 7)*<!-- /slot -->
 **Threat 1 · Armour 1 · Guard 1 · Wounds 3 · Harm 2** (piercing) · 1 die · **Morale 7** · Ambusher: it surprises on 1–4.
 
 | Act | Action |
 |---|---|
 | **1** | **Skitter:** +1 Guard. It scuttles up a wall or into the dark. |
-| **2** | **Web:** the PC rolls DEX. Failure: they're stuck, lose 2 Footing, are knocked out of position, and can't move or Dash until they spend an action breaking free. Cost: lose 1 Footing. |
+| **2** | **Web:** the PC <!-- slot:roll-dex -->rolls DEX<!-- /slot -->. Failure: they're stuck, lose 2 Footing, are knocked out of position, and can't move or Dash until they spend an action breaking free. Cost: lose 1 Footing. |
 | **3** | **Leg Rake:** light attack. |
 | **4** | **Bite:** standard attack. |
-| **5** | **Venom Bite:** heavy attack. **Poison:** if it costs a Wound, the PC rolls CON. Failure: poisoned; lose an action die until the poison is treated or you rest. |
+| **5** | **Venom Bite:** heavy attack. **Poison:** if it costs a Wound, the PC <!-- slot:roll-con -->rolls CON<!-- /slot -->. Failure: poisoned; lose an action die until the poison is treated or you rest. |
 | **6** | **Wrap Up:** a finisher. Otherwise a Venom Bite. |
 
 *Tactics:* the danger is the ambush and the poison, not the fight itself. A poisoned PC with one action die can't Recover and attack in the same fight.
@@ -227,7 +235,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 ## Ghosts and undead
 
 ### Skeleton
-*(BX: HD 1, AC 7, weapon d6, morale 12)*
+<!-- slot:only-bx -->*(BX: HD 1, AC 7, weapon d6, morale 12)*<!-- /slot -->
 **Threat 1 · Armour 1 · Guard 1 · Wounds 1 · Harm 1** (slashing) · 1 die per squad · **Morale never** · Undead. **Bones:** piercing weapons deal 1 less harm to skeletons.
 
 | Act | Action |
@@ -242,10 +250,10 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 *Tactics:* weak one at a time, but they never break, so a fight with them lasts until the last one falls. Maces and hammers stop them getting back up. *The Bones rule isn't simulated.*
 
 ### Ghoul
-*(BX: HD 2, AC 6, claw d3 / claw d3 / bite d3 + paralysis, morale 9)*
+<!-- slot:only-bx -->*(BX: HD 2, AC 6, claw d3 / claw d3 / bite d3 + paralysis, morale 9)*<!-- /slot -->
 **Threat 1 · Armour 2 · Guard 1 · Wounds 3 · Harm 2** (slashing; d3, +1 for several attacks) · 1 die · **Morale 9** · Undead.
 
-**Paralysis:** when a ghoul's claw or bite gets through (a failed defense), the PC rolls CON. Failure: **paralysed**. They're prone and at 0 Footing, and standing up again takes their free move. Elves are immune.
+**Paralysis:** when a ghoul's claw or bite gets through (a failed defense), the PC <!-- slot:roll-con -->rolls CON<!-- /slot -->. Failure: **paralysed**. They're prone and at 0 Footing, and standing up again takes their free move. Elves are immune, in games that have them.
 
 | Act | Action |
 |---|---|
@@ -259,7 +267,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 *Tactics:* the claws are weak, but paralysis sets up the Feast. Keep your Footing up and they're manageable; in packs of 4 or more they get deadly.
 
 ### Wraith
-*(BX: HD 4, AC 3, touch d6 + energy drain, morale 12, harmed only by silver or magic)*
+<!-- slot:only-bx -->*(BX: HD 4, AC 3, touch d6 + energy drain, morale 12, harmed only by silver or magic)*<!-- /slot -->
 **Threat 2 · Armour 3 · Guard 2 · Wounds 7 · Harm 1** · 1 die · **Morale never** · Smart · Undead · Flies.
 
 **Incorporeal:** ordinary weapons only take away its Guard, never its Wounds. They still disrupt its heavy attacks. Silver and magic weapons work normally.
@@ -269,7 +277,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 | Act | Action |
 |---|---|
 | **1** | **Through the Wall:** it sinks into stone and rises behind you. +1 Guard, and the PC is knocked out of position. |
-| **2** | **Dread:** the PC rolls CON. Failure: lose 2 Footing and get knocked out of position. Cost: lose 1 Footing. |
+| **2** | **Dread:** the PC <!-- slot:roll-con -->rolls CON<!-- /slot -->. Failure: lose 2 Footing and get knocked out of position. Cost: lose 1 Footing. |
 | **3** | **Cold Touch:** light attack, with Drain. |
 | **4** | **Grasp:** standard attack, with Drain. |
 | **5** | **Draining Embrace:** heavy attack, with Drain 2. |
@@ -282,7 +290,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 ## Mythical beasts
 
 ### Owlbear
-*(BX: HD 5, AC 5, claw d8 / claw d8 / hug 2d8, morale 9)*
+<!-- slot:only-bx -->*(BX: HD 5, AC 5, claw d8 / claw d8 / hug 2d8, morale 9)*<!-- /slot -->
 **Threat 3 · Armour 2 · Guard 0 · Wounds 9 · Harm 3** (slashing) · **2 dice** · Larger · **Morale 9**.
 
 | Act | Action |
@@ -297,13 +305,13 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 *Tactics:* the deadliest thing in this list for a level 1 character: a solo fighter wins only 76% against one. Two dice, Harm 3 and the Hug-and-Rend combination punish anyone who loses their Footing. Fight it from a wall or a doorway, and disrupt the Hug.
 
 ### Harpy
-*(BX: HD 3, AC 7, claw d4 / claw d4 / weapon d6 + charm song, morale 7)*
+<!-- slot:only-bx -->*(BX: HD 3, AC 7, claw d4 / claw d4 / weapon d6 + charm song, morale 7)*<!-- /slot -->
 **Threat 2 · Armour 1 · Guard 2 · Wounds 5 · Harm 2** (slashing; d6, +1 for several attacks) · 1 die · **Morale 7** · Smart · Flies.
 
 | Act | Action |
 |---|---|
 | **1** | **Take Wing:** +1 Guard. It circles out of melee reach until its next attack; only ranged attacks and reach weapons can hit it. |
-| **2** | **Song:** the PC rolls CON. Failure: **charmed**; they walk toward the harpies, are knocked out of position, and lose 2 Footing. Cost: lose 1 Footing. |
+| **2** | **Song:** the PC <!-- slot:roll-con -->rolls CON<!-- /slot -->. Failure: **charmed**; they walk toward the harpies, are knocked out of position, and lose 2 Footing. Cost: lose 1 Footing. |
 | **3** | **Talons:** light attack. |
 | **4** | **Dive:** standard attack. |
 | **5** | **Snatch:** heavy attack. On a failed defense, the PC is lifted and dropped, and falls **prone**. |
@@ -313,6 +321,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ---
 
+<!-- slot:bestiary-simulation-notes level=2 -->
 ## Simulation notes
 
 These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switch `--v05`, with `--bestiary` for the fight table and `--budget` for the budget table). The PC is a smart solo fighter: STR 13+, a sword, chain and shield. Each cell is 1,000 fights (400 for the budget table). Win rate, then average rounds:
@@ -336,13 +345,14 @@ These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quar
 - **Undead fights run long** because they never break: the wraith takes 5.3 rounds, and 4 skeletons 4.2. Everything else lands in the 3–5 round target, or under it for fodder.
 - **Goblins and bandits are very easy** for a solo fighter, partly because they break quickly. That suits fodder, but if you want them scarier, field more of them or give them a leader.
 - **Not modelled:** ambush, flight and reach, the Bones rule, a harpy's Song (it's simulated as a STR roll), and weapons that can't hurt a monster.
+<!-- /slot -->
 
 ---
 
 ## Open questions
 
 - Should goblins be tougher (Threat 1), or stay fodder?
-- Is the wraith's Drain harsh enough? BX energy drain costs whole levels; this only costs Footing until you rest.
+- Is the wraith's Drain harsh enough? In many old-school games energy drain costs whole levels; this only costs Footing until you rest.
 
 ---
 

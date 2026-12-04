@@ -127,6 +127,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the BX ru
 - **wounds:** Fighters and clerics have 3, thieves and magic-users 2; +1 for CON 13+, −1 for CON 8 or less (minimum 1), and +1 at levels 4, 7 and 10.
 - **death-bonus:** **CON** bonus
 - **retreat-bonus:** your DEX bonus
+- **bestiary-title:** Close Quarters for B/X — Bestiary
 - **examples:** keep
 
 ---

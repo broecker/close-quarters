@@ -11,5 +11,9 @@ echo "== BX: bestiary"
 $SIM --bestiary 1000 --seed 2 | tail -13
 echo "== Four Against Darkness, level 1"
 $SIM --fad 2000 --seed 3 | tail -10
+echo "== Bestiary, 4AD party"
+$SIM --bestiary 300 --bestiary-host fad --seed 5 | tail -13
+echo "== Bestiary, Kal-Arath warrior"
+$SIM --bestiary 300 --bestiary-host kal --seed 6 | tail -13
 echo "== Kal-Arath, max HP"
 $SIM --kal 2000 --seed 4 --kal-hp max | tail -6

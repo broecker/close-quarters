@@ -125,10 +125,69 @@ The simulator compares each encounter under plain 4AD combat and under this conn
 
 ---
 
+## Using the bestiary
+
+The monsters in the [bestiary](../bestiary.md) are written for one hero on their own. A 4AD party is four characters, so use them like this:
+
+- **Groups** (goblins, bandits, orcs, skeletons, wolves, ghouls, giant spiders, harpies) work as written: treat them as vermin or minions, in squads (rules, §8). A party handles about **twice as many** as a lone hero; the table below has the numbers.
+- **Monsters that fight alone** (the ogre, black bear, grizzly, owlbear and wraith) are **bosses** for a party: give them **4 × their Wounds** and **+2 action dice**. An ogre becomes Wounds 28 with 4 dice; an owlbear Wounds 36 with 4 dice. That puts them about level with a 4AD level 5 boss.
+- **Rolls:** where a monster makes the PC roll STR, DEX or CON, roll 2d6 + the attack, defense or death bonus.
+- **Morale:** use the morale scores with the core rule (2d6 over the score, they flee), or 4AD's own morale roll if you prefer. *Never* still means never.
+- **4AD's own monsters** convert with the tables in the rules' §0; borrow a bestiary action block for any of them.
+
+---
+
+## How tough is it?
+
+The simulator ran each bestiary monster against a **4AD party** (warrior, cleric, rogue and wizard, playing well, without spells or magic items). The "budget" is the biggest group the party beats at least 95% of the time **and** with no more than 0.1 PC deaths per fight, about the risk of a 4AD minion fight. For the five lone monsters it counts bosses (4 × Wounds, +2 dice); a 0 means even one boss is riskier than that.
+
+| Monster | Budget, level 1 | Level 3 | Level 5 | Typical fight (level 1): win, PC deaths, rounds |
+|---|---|---|---|---|
+| Bandit | 9 | 12+ | 12+ | 6 bandits: 100%, 0.04, 1.8 |
+| Goblin | 8 | 10 | 12+ | 8 goblins: 100%, 0.04, 2.0 |
+| Skeleton | 8 | 10 | 12+ | 6 skeletons: 100%, 0.04, 2.0 |
+| Giant spider | 7 | 10 | 12+ | 3 spiders: 100%, 0.02, 1.5 |
+| Orc | 6 (with a captain) | 11 | 12+ | 5 orcs + captain: 100%, 0.07, 1.6 |
+| Ghoul | 6 | 9 | 10 | 4 ghouls: 100%, 0.02, 2.2 |
+| Wolf | 6 | 8 | 9 | 4 wolves: 100%, 0.02, 2.3 |
+| Harpy | 6 | 8 | 10 | 3 harpies: 100%, 0.04, 2.1 |
+| Black bear (boss) | 1 | 1 | 1 | 1 bear: 100%, 0.09, 2.7 |
+| Ogre (boss) | 1 | 1 | 1 | 1 ogre: 100%, 0.08, 3.3 |
+| Wraith (boss, silver weapons) | 0 | 1 | 1 | 1 wraith: 100%, 0.09, 4.3 |
+| Owlbear (boss) | 0 | 1 | 1 | 1 owlbear: 97%, 0.22, 4.0 |
+
+---
+
+## Bestiary simulation notes
+
+These numbers come from [`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py) (switches `--v05 --bestiary-host fad`, with `--bestiary` for the fight table and `--budget` for the budget table; `--party-boss` sets the boss rule). The party is the one in this connector's simulation notes, at 4AD levels 1, 3 and 5. Each cell is 1,000 fights (300 for the budget table). Win rate / PC deaths per fight / rounds:
+
+| Encounter | Level 1 | Level 3 | Level 5 |
+|---|---|---|---|
+| 8 goblins | 100% / 0.04 / 2.0 | 100% / 0.04 / 1.8 | 100% / 0.01 / 1.8 |
+| 6 bandits | 100% / 0.04 / 1.8 | 100% / 0.01 / 1.6 | 100% / 0.01 / 1.6 |
+| 5 orcs + captain | 100% / 0.07 / 1.6 | 100% / 0.03 / 1.5 | 100% / 0.02 / 1.5 |
+| 1 ogre (boss) | 100% / 0.08 / 3.3 | 100% / 0.04 / 2.8 | 100% / 0.01 / 2.5 |
+| 4 wolves | 100% / 0.02 / 2.3 | 100% / 0.01 / 2.1 | 100% / 0.01 / 2.1 |
+| 1 black bear (boss) | 100% / 0.09 / 2.7 | 100% / 0.02 / 2.3 | 100% / 0.03 / 2.1 |
+| 3 giant spiders | 100% / 0.02 / 1.5 | 100% / 0.00 / 1.4 | 100% / 0.00 / 1.4 |
+| 6 skeletons | 100% / 0.04 / 2.0 | 100% / 0.02 / 1.8 | 100% / 0.01 / 1.8 |
+| 4 ghouls | 100% / 0.02 / 2.2 | 100% / 0.01 / 2.0 | 100% / 0.01 / 1.8 |
+| 1 wraith (boss, silver) | 100% / 0.09 / 4.3 | 100% / 0.03 / 3.3 | 100% / 0.02 / 3.1 |
+| 1 owlbear (boss) | 97% / 0.22 / 4.0 | 100% / 0.08 / 3.3 | 100% / 0.04 / 2.9 |
+| 3 harpies | 100% / 0.04 / 2.1 | 100% / 0.01 / 1.9 | 100% / 0.01 / 1.9 |
+
+- **Groups play like 4AD minions:** quick fights (1.5–2.3 rounds) with a small risk to one character.
+- **The boss rule.** Unscaled, a lone ogre or owlbear lasts barely more than a round against four characters, and kills almost nobody. With 4 × Wounds and +2 dice, the bosses here kill 0.08–0.22 PCs per fight at level 1 and last 3–4 rounds, close to the 4AD bosses in this connector's simulation notes (0.12–0.24 deaths, 3–4 rounds). Fewer Wounds or dice left them too easy: × 3 Wounds and +1 die gave 0.02–0.07 deaths per fight.
+- **Not modelled:** spells (Sleep would end most group fights at once), magic items, corridors, ambush, flight, and weapons that can't hurt a monster.
+
+---
+
 ## Open questions
 
 - Is 4 Wounds per life point too much to track for big bosses (24 Wounds for a 6-life boss)? Boxes of four on the record sheet help.
 - Should class bonuses count in full, to keep 4AD's safety at higher levels, or is the extra danger welcome?
+- Is ×4 Wounds and +2 dice the right boss rule for parties smaller than four?
 - How should the classes without a simple level bonus (barbarian, elf, dwarf, halfling) map in detail?
 
 ---
@@ -148,6 +207,10 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the 4AD r
 - **starting-footing:** —
 - **wounds:** You have half your 4AD life in Wounds, rounded up (§0).
 - **death-bonus:** **death bonus** of +1
+- **bestiary-title:** Close Quarters for Four Against Darkness — Bestiary
+- **roll-str:** rolls 2d6 + their attack bonus
+- **roll-dex:** rolls 2d6 + their defense bonus
+- **roll-con:** rolls 2d6 + their death bonus
 
 ---
 

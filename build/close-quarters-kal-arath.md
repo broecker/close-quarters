@@ -44,7 +44,7 @@ These rules replace combat in *Kal-Arath*. Keep everything else from Kal-Arath (
 | **Morale** | Unchanged: 2d6 over it, they flee. Check when they lose their leader, half their number, or half a monster's HP to one hit. **N/A** means it never checks. |
 | **Specials** (poison, grapple, pack tactics, swoop) | As written. A special that calls for an 8+ check is the same roll (2d6 + the stat − 1, read against 7); one that gives you −2 on a roll gives 2 snags. |
 
-**Action blocks:** use the block of the closest monster in the [bestiary](../bestiary.md) (wolf for pack hunters, skeleton for skeletons, ogre for big brutes), or the **Monster** template from the [Four Against Darkness connector](../connectors/four-against-darkness.md#action-blocks) (the simulator uses that one).
+**Action blocks:** use the block of the closest monster in the [bestiary](bestiary-kal-arath.md) (wolf for pack hunters, skeleton for skeletons, ogre for big brutes), or the **Monster** template from the [Four Against Darkness connector](../connectors/four-against-darkness.md#action-blocks) (the simulator uses that one).
 
 > *Example:* an enemy with 3d6 HP, leather and shield (armour 2), a sword and two attacks a round becomes **Threat 1, Armour 1, Guard 2, Wounds 10, Harm 1, 3 action dice**. A beast with 4d6 HP, armour 1 and one bite becomes **Threat 2, Armour 0, Guard 1, Wounds 12, Harm 1, 3 action dice**.
 

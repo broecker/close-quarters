@@ -1,15 +1,16 @@
 # Building Close Quarters
 
-This file explains how the pieces fit together: how to turn the core rules and a connector into one stand-alone rulebook for a game, how to add a connector, and how to keep the simulator in step when a rule changes.
+This file explains how the pieces fit together: how to turn the core rules, the bestiary and a connector into a stand-alone rulebook and bestiary for a game, how to add a connector, and how to keep the simulator in step when a rule changes.
 
 ## Where the truth lives
 
 | Piece | What it's the source of |
 |---|---|
 | [`rules.md`](rules.md) | **The rules**, in plain Markdown: every mechanic, in the words players read. |
+| [`bestiary.md`](bestiary.md) | **The monsters**: how to build an action block, and 12 ready-made monsters, written for BX. |
 | [`connectors/*.md`](connectors/README.md) | **One game's numbers and procedures**: how its characters and monsters become Close Quarters numbers, which dice it keeps, how healing works. |
 | [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) | **The evidence**: an implementation of the rules that checks the numbers quoted in the documents. It follows the Markdown, never the other way round. |
-| [`build/`](build/) | **Generated** rulebooks, one per connector. Never edit these by hand. |
+| [`build/`](build/) | **Generated** books, two per connector (`close-quarters-<game>.md` and `bestiary-<game>.md`). Never edit these by hand. |
 
 The rule of thumb: **change the Markdown first, then the simulator, then rerun the numbers, then rebuild.**
 
@@ -18,7 +19,7 @@ The rule of thumb: **change the Markdown first, then the simulator, then rerun t
 ## Building a rulebook
 
 ```sh
-python3 build.py                        # every connector -> build/close-quarters-<name>.md
+python3 build.py                        # every connector -> build/close-quarters-<name>.md and build/bestiary-<name>.md
 python3 build.py kal-arath              # just one
 python3 build.py --check                # exit with an error if any book in build/ is out of date
 ```
@@ -31,7 +32,7 @@ Python 3, no dependencies. For each connector the script reports:
 
 ## How the merge works
 
-### Slots in `rules.md`
+### Slots in `rules.md` and `bestiary.md`
 
 Any text a game might need to change is wrapped in a slot marker, an HTML comment that's invisible when the Markdown is rendered:
 
@@ -43,6 +44,7 @@ Read on GitHub, the core rules show the default text. In a built book, the slot 
 
 - A slot can be a few words inside a sentence, or whole paragraphs. Slots can contain other slots.
 - `<!-- slot:core-only -->…<!-- /slot -->` is **always left out** of built books. Use it for text that only makes sense in the stand-alone core ("your connector says…", the changelog).
+- `<!-- slot:only-bx -->…<!-- /slot -->` is **kept only in that connector's books** (here, BX's). The bestiary uses it for the BX source line of each monster.
 - Slots named `example-…` are **left out** of built books unless the connector's Fills say `- **examples:** keep` (the core's examples use BX numbers).
 - A block slot can set the heading level of what fills it: `<!-- slot:which-dice level=2 -->`. Without it, a filling section sits one level below the heading it's under.
 
@@ -63,6 +65,18 @@ Read on GitHub, the core rules show the default text. In a built book, the slot 
 | `simulation-notes` | before the design notes | The connector's own numbers |
 | `example-check`, `example-bonus`, `example-attack`, `example-defense`, `example-footing`, `example-of-play` | throughout | Worked examples |
 
+**Slots in `bestiary.md`:**
+
+| Slot | Where | What the connector puts there |
+|---|---|---|
+| `bestiary-title` | title | The bestiary's title |
+| `using-the-bestiary` | after the stat lines | How the monsters fit the game: scaling for a party, stat names, morale |
+| `roll-str`, `roll-dex`, `roll-con` | action blocks | What "rolls STR / DEX / CON" becomes in the game |
+| `how-tough-is-it` | before the monsters | Encounter budgets for the game's own PCs |
+| `bestiary-simulation-notes` | after the monsters | The fight table behind the budgets |
+
+The build fills both files from the same connector, and links between them point to the same game's books: in `bestiary-kal-arath.md`, a link to the rules goes to `close-quarters-kal-arath.md`.
+
 ### What a connector provides
 
 A connector is an ordinary, readable Markdown document. The build uses two kinds of content from it:
@@ -78,6 +92,9 @@ A connector is an ordinary, readable Markdown document. The build uses two kinds
 | `## The encounter` | `the-encounter` |
 | `## Between fights` | `between-fights` |
 | `## Simulation notes` | `simulation-notes` |
+| `## Using the bestiary` | `using-the-bestiary` (bestiary) |
+| `## How tough is it?` | `how-tough-is-it` (bestiary) |
+| `## Bestiary simulation notes` | `bestiary-simulation-notes` (bestiary) |
 
 Any other section (a summary of how the game's own combat works, open questions) stays in the connector only.
 
@@ -101,7 +118,7 @@ Write each fill so that it reads correctly in the core's sentence: build the boo
 2. Copy an existing connector (Kal-Arath is the shortest complete one) to `connectors/<game>.md`.
 3. Write the standard sections and the Fills. Every slot in the table above that the core wording doesn't already fit needs a fill.
 4. `python3 build.py <game>`, and read `build/close-quarters-<game>.md` from top to bottom. Look for sentences that don't read, doubled phrases, and stray mentions of other games.
-5. Add the game to the simulator (below) and fill in its Simulation notes.
+5. Add the game to the simulator (below) and fill in its Simulation notes. For the bestiary sections, add the game's PCs to `host_pcs` and run `--bestiary` and `--budget` with `--bestiary-host`.
 6. List it in `connectors/README.md` and the main `README.md`.
 
 ---
@@ -131,6 +148,7 @@ Edit `rules.md` (or a connector). If the change touches wording a game might nee
 | BX characters: ability bonuses, level bonuses | `WEAPONS`, `BUILDS`, `make_pc`, `Fight.nb`, `Fight.lvl2` |
 | Four Against Darkness | `FAD_*`, `fad_party`, `fad_convert`, `fad_native` (plain 4AD) |
 | Kal-Arath | `KAL_*`, `kal_party`, `kal_convert`, `kal_native` (plain Kal-Arath) |
+| The bestiary in each game: PCs, encounters, the party boss rule | `host_pcs`, `host_fight`, `HOST_ENCOUNTERS`, `HOST_LEVELS`, `LONE_MONSTERS` |
 | Halving d20-scale Armour, Threat and snags | `half` (monster stats are stored at d20 scale and halved where they're used) |
 | The current rules preset | `--v05` in `main()` switches on everything the documents describe (`--v04b --overflow` is the old d20 core) |
 

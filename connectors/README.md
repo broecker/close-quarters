@@ -12,7 +12,7 @@ The [core rules](../rules.md) only know about bonuses, Armour, Threat, Guard, Fo
 
 ## Rulebooks
 
-Each connector, combined with the core rules, builds into one stand-alone rulebook for its game: run `python3 build.py` from the top folder, and read the result in [build/](../build/). [BUILD.md](../BUILD.md) explains the standard sections and the Fills list a connector needs for that.
+Each connector, combined with the core rules and the [bestiary](../bestiary.md), builds into a stand-alone rulebook and bestiary for its game: run `python3 build.py` from the top folder, and read the results in [build/](../build/). [BUILD.md](../BUILD.md) explains the standard sections and the Fills list a connector needs for that.
 
 ---
 
@@ -53,9 +53,11 @@ Armour and Threat are on the same scale: each point is a snag, and a whole ±3 i
 
 **7. Specials, morale and checks.** Keep them as written. A check the host would roll ("8+ on 2d6", "save versus level 4") becomes a Close Quarters roll with the matching bonus, or stays on the host's dice if it's outside combat. Keep the host's morale procedure if it has one.
 
-**8. Action blocks.** Use the closest monster in the [bestiary](../bestiary.md), or the four templates (vermin, minion, monster, brute) in the [Four Against Darkness connector](four-against-darkness.md#action-blocks).
+**8. The bestiary.** The ready-made monsters are written for one BX hero. Say how they fit the host game in a "Using the bestiary" section: what "rolls STR" becomes, how morale works, and whether they need scaling. A party needs bigger groups, and its lone monsters need more Wounds and dice (the 4AD connector gives them 4 × Wounds and +2 dice); a host whose heroes are frailer than BX's (Kal-Arath) can use them as written and say how deadly they are. Back it up with budgets from the simulator (`--budget --bestiary-host`).
 
-**9. Calibrate with the simulator.** Add two things to [`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py): a function that plays a fight under the host's own combat rules (a plain baseline), and a function that converts the same encounter with your connector. Then compare win rates, deaths and rounds for a handful of typical encounters at low level. The 4AD (`--fad`) and Kal-Arath (`--kal`) studies are worked examples: each has knobs for every conversion number, so you can tune without editing code.
+**9. Action blocks.** Use the closest monster in the [bestiary](../bestiary.md), or the four templates (vermin, minion, monster, brute) in the [Four Against Darkness connector](four-against-darkness.md#action-blocks).
+
+**10. Calibrate with the simulator.** Add two things to [`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py): a function that plays a fight under the host's own combat rules (a plain baseline), and a function that converts the same encounter with your connector. Then compare win rates, deaths and rounds for a handful of typical encounters at low level. The 4AD (`--fad`) and Kal-Arath (`--kal`) studies are worked examples: each has knobs for every conversion number, so you can tune without editing code.
 
 **What "good" looks like:**
 - Win rates within about **10 points** of the host game at low level, and the **same ordering** of threats.

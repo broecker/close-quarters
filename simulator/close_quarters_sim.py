@@ -2185,6 +2185,41 @@ def run_fight(rng, keys, policy, a, enemy, count, spell=None, level=1):
     return {"outcome": outcome, "deaths": deaths, "rounds": f.round}
 
 
+def host_pcs(a, level, rng, policy="smart"):
+    """The PCs a bestiary study fights with: a BX solo fighter, a 4AD party of four, or a Kal-Arath warrior."""
+    if a.bestiary_host == "fad":
+        return fad_party(level, policy, a)
+    if a.bestiary_host == "kal":
+        return kal_party(a, level)
+    return [make_pc(rng, "fighter", policy, "fighter1", a.hp, None, level)]
+
+
+def host_fight(rng, a, enemy, count, level):
+    groups = make_enemies(rng, enemy, count)
+    if a.bestiary_host == "fad" and enemy in LONE_MONSTERS:
+        # A monster that fights alone, against a party: Wounds x M, +D action dice (the 4AD bestiary rule)
+        mult, plus = (int(x) for x in a.party_boss.split(":"))
+        for g in groups:
+            g.dice += plus
+            for u in g.units:
+                base = (2 * u.hd - 1 if a.big_monsters else u.hd) + (1 if g.kind == "captain" else 0)
+                u.fixed_wounds = max(1, base + a.mon_wounds) * mult
+    f = Fight(host_pcs(a, level, rng), groups, rng, a)
+    outcome, deaths = f.run()
+    return {"outcome": outcome, "deaths": deaths, "rounds": f.round}
+
+
+LONE_MONSTERS = {"ogres", "bear", "owlbear", "wraith"}
+HOST_LEVELS = {"bx": (1, 4, 7), "fad": (1, 3, 5), "kal": (1, 3, 5)}
+HOST_ENCOUNTERS = {
+    "bx": [("goblins", 4), ("bandits", 3), ("orcs", 3), ("ogres", 1), ("wolves", 2), ("bear", 1),
+           ("spiders", 2), ("skeletons", 4), ("ghouls", 2), ("wraith", 1), ("owlbear", 1), ("harpies", 2)],
+    "fad": [("goblins", 8), ("bandits", 6), ("orcs", 5), ("ogres", 1), ("wolves", 4), ("bear", 1),
+            ("spiders", 3), ("skeletons", 6), ("ghouls", 4), ("wraith", 1), ("owlbear", 1), ("harpies", 3)],
+}
+HOST_ENCOUNTERS["kal"] = HOST_ENCOUNTERS["bx"]
+
+
 def rates(res):
     n = len(res)
     return (sum(r["outcome"] == "win" for r in res) / n,
@@ -2445,6 +2480,9 @@ def main():
     ap.add_argument("--fad-major-guard", type=int, default=2)
     ap.add_argument("--fad-major-harm", type=int, default=2)
     ap.add_argument("--fad-life-mult", type=float, default=4.0, help="weird/boss Wounds = life x this")
+    ap.add_argument("--bestiary-host", choices=["bx", "fad", "kal"], default="bx",
+                    help="--bestiary / --budget: fight with a BX fighter, a 4AD party or a Kal-Arath warrior")
+    ap.add_argument("--party-boss", default="4:2", help="4AD bestiary: a lone monster gets Wounds x M and +D action dice (M:D)")
     ap.add_argument("--kal", type=int, default=0, help="Kal-Arath connector study, N fights per cell")
     ap.add_argument("--kal-level", type=int, default=1)
     ap.add_argument("--kal-hp", choices=["roll", "max"], default="roll")
@@ -2571,21 +2609,26 @@ def main():
             print()
 
     if a.budget:
-        print(f"\nEncounter budget: most monsters a smart solo fighter beats >=80% ({a.budget} fights per test)")
+        party = a.bestiary_host == "fad"
+        levels = HOST_LEVELS[a.bestiary_host]
+        top = 12 if party else 8
+        rule = "with at most 0.1 PC deaths per fight" if party else "at least 80% of the time"
+        print(f"\nEncounter budget ({a.bestiary_host}): most monsters the PCs beat {rule} ({a.budget} fights per test)")
         a.smart_off = "retreat"
         for enemy in ["goblins", "bandits", "orcs", "wolves", "spiders", "skeletons", "ghouls", "harpies",
                       "bear", "ogres", "owlbear", "wraith"]:
             row = []
-            for lvl in (1, 4, 7):
+            for lvl in levels:
                 best = 0
-                for n in range(1, 9):
-                    res = [run_fight(rng, ["fighter"], "smart", a, enemy, n, level=lvl) for _ in range(a.budget)]
-                    if rates(res)[0] >= 0.8:
+                for n in range(1, top + 1):
+                    res = [host_fight(rng, a, enemy, n, lvl) for _ in range(a.budget)]
+                    w, _, dth = rates(res)
+                    if (dth <= 0.1 and w >= 0.95) if party else w >= 0.8:
                         best = n
                     else:
                         break
-                row.append(f"{best}{'+' if best == 8 else ''}")
-            print(f"{enemy:12s} L1 {row[0]:>3s}  L4 {row[1]:>3s}  L7 {row[2]:>3s}")
+                row.append(f"{best}{'+' if best == top else ''}")
+            print(f"{enemy:12s} " + "  ".join(f"L{l} {r:>3s}" for l, r in zip(levels, row)))
         a.smart_off = ""
 
     if a.fad_show >= 0:
@@ -2629,15 +2672,16 @@ def main():
         a.smart_off = ""
 
     if a.bestiary:
-        encounters = [("goblins", 4), ("bandits", 3), ("orcs", 3), ("ogres", 1), ("wolves", 2), ("bear", 1),
-                      ("spiders", 2), ("skeletons", 4), ("ghouls", 2), ("wraith", 1), ("owlbear", 1), ("harpies", 2)]
-        print(f"\nBestiary check: smart solo fighter, {a.bestiary} fights per cell. win% / deaths / rounds")
-        print(f"{'encounter':22s} " + " ".join(f"{'L' + str(l):>18s}" for l in (1, 4, 7)))
+        encounters = HOST_ENCOUNTERS[a.bestiary_host]
+        levels = HOST_LEVELS[a.bestiary_host]
+        who = {"bx": "smart solo BX fighter", "fad": "4AD party of four", "kal": "Kal-Arath solo warrior"}[a.bestiary_host]
+        print(f"\nBestiary check: {who}, {a.bestiary} fights per cell. win% / deaths / rounds")
+        print(f"{'encounter':22s} " + " ".join(f"{'L' + str(l):>18s}" for l in levels))
         a.smart_off = "retreat"
         for enemy, n in encounters:
             cells = []
-            for lvl in (1, 4, 7):
-                res = [run_fight(rng, ["fighter"], "smart", a, enemy, n, level=lvl) for _ in range(a.bestiary)]
+            for lvl in levels:
+                res = [host_fight(rng, a, enemy, n, lvl) for _ in range(a.bestiary)]
                 w, e, dth = rates(res)
                 rd = statistics.mean(r["rounds"] for r in res)
                 cells.append(f"{w:4.0%} /{dth:5.2f} /{rd:4.1f}")

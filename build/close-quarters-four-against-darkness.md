@@ -50,7 +50,7 @@ In a fight, **every attack, defense and death roll is a Close Quarters 2d6 roll*
 
 #### Action blocks
 
-Use the block of the closest monster in the [bestiary](../bestiary.md) (wolf for pack animals, skeleton for skeletons, ogre for big brutes, and so on). For everything else, use one of these four templates. The tricks (Gain Guard, Harry, Shove, Slam, Roar, Held, Finisher) are defined in the bestiary's toolbox.
+Use the block of the closest monster in the [bestiary](bestiary-four-against-darkness.md) (wolf for pack animals, skeleton for skeletons, ogre for big brutes, and so on). For everything else, use one of these four templates. The tricks (Gain Guard, Harry, Shove, Slam, Roar, Held, Finisher) are defined in the bestiary's toolbox.
 
 | Act | Vermin | Minion | Monster | Brute (bigger than a human) |
 |---|---|---|---|---|

@@ -106,6 +106,65 @@ These numbers come from a first pass: the connector's numbers were tuned against
 
 ---
 
+## Using the bestiary
+
+The monsters in the [bestiary](../bestiary.md) work in Kal-Arath as written: their stat lines are already Close Quarters numbers, and like Kal-Arath's own enemies they fight a lone hero. Use them alongside the monsters you convert from Kal-Arath's own bestiary (rules, §0), and borrow their action blocks for those.
+
+- **Rolls:** where a monster makes the PC roll STR, DEX or CON, roll **STR**, **AGI** or **TOU** (each − 1, as usual).
+- **Morale** works as in Kal-Arath: 2d6 over the monster's morale score, it flees.
+- **Sleep and charm magic** means Kal-Arath's sorcery that puts minds to sleep or bends them; undead shrug it off.
+- **They're as deadly as Kal-Arath's own enemies.** A level 1 hero wins about two fights in three against a pair of wolves or four skeletons, and fewer than half against an orc war band or an owlbear. Pick fights, use the terrain, and run.
+
+---
+
+## How tough is it?
+
+The simulator ran each bestiary monster against a **Kal-Arath warrior** (STR +2, TOU +1, AGI +1, medium armour, sword, playing well). The "budget" is the biggest group the warrior beats at least 80% of the time; a 0 means even one is a worse bet than that, so check its win rate.
+
+| Monster | Budget, level 1 | Level 3 | Level 5 | Typical fight (level 1) |
+|---|---|---|---|---|
+| Goblin | 2 | 5 | 6 | 4 goblins: 80%, 2.6 rounds |
+| Bandit | 2 | 4 | 5 | 3 bandits: 62%, 3.0 rounds |
+| Skeleton | 2 | 4 | 4 | 4 skeletons: 66%, 3.8 rounds |
+| Giant spider | 2 | 2 | 4 | 2 spiders: 80%, 2.3 rounds |
+| Ghoul | 1 | 2 | 4 | 2 ghouls: 79%, 3.4 rounds |
+| Wolf | 1 | 2 | 2 | 2 wolves: 62%, 4.0 rounds |
+| Harpy | 1 | 1 | 2 | 2 harpies: 49%, 3.5 rounds |
+| Orc | 0 (with a captain) | 0 | 1 | 3 orcs + captain: 44%, 2.3 rounds |
+| Black bear | 0 | 1 | 1 | 1 bear: 66%, 2.8 rounds |
+| Ogre | 0 | 0 | 1 | 1 ogre: 53%, 3.2 rounds |
+| Wraith (silver weapon) | 0 | 0 | 1 | 1 wraith: 63%, 4.9 rounds |
+| Owlbear | 0 | 0 | 0 | 1 owlbear: 39%, 3.5 rounds |
+
+The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
+
+---
+
+## Bestiary simulation notes
+
+These numbers come from [`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py) (switches `--v05 --bestiary-host kal`, with `--bestiary` for the fight table and `--budget` for the budget table). The PC is the same warrior as in this connector's simulation notes, with average HP, at Kal-Arath levels 1, 3 and 5. Each cell is 1,000 fights (400 for the budget table). Win rate, then average rounds:
+
+| Encounter | Level 1 | Level 3 | Level 5 |
+|---|---|---|---|
+| 4 goblins | 80%, 2.6 rounds | 94%, 3.0 | 96%, 2.8 |
+| 3 bandits | 62%, 3.0 | 85%, 3.9 | 94%, 3.8 |
+| 3 orcs + captain | 44%, 2.3 | 55%, 3.3 | 69%, 3.8 |
+| 1 ogre | 53%, 3.2 | 74%, 4.4 | 88%, 4.5 |
+| 2 wolves | 62%, 4.0 | 90%, 4.8 | 96%, 4.9 |
+| 1 black bear | 66%, 2.8 | 84%, 3.5 | 90%, 3.6 |
+| 2 giant spiders | 80%, 2.3 | 95%, 2.7 | 98%, 2.6 |
+| 4 skeletons | 66%, 3.8 | 88%, 4.7 | 93%, 4.6 |
+| 2 ghouls | 79%, 3.4 | 93%, 4.2 | 98%, 3.9 |
+| 1 wraith (silver) | 63%, 4.9 | 74%, 6.1 | 82%, 5.8 |
+| 1 owlbear | 39%, 3.5 | 52%, 4.9 | 67%, 5.6 |
+| 2 harpies | 49%, 3.5 | 71%, 4.8 | 86%, 5.4 |
+
+- **Level 1 is lethal**, as in Kal-Arath: these are the same encounters a BX fighter in chain and shield wins 76–97% of the time. The Kal-Arath warrior has no shield, fewer Wounds and no Armour (their armour adds to Footing instead).
+- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain, the owlbear and the wraith stay dangerous.
+- **Not modelled:** skills, fate points, spells, shields, ambush, flight, and weapons that can't hurt a monster.
+
+---
+
 ## Open questions
 
 - Should armour also count toward Armour (to be hit less), not just Footing? Kal-Arath armour never stops a hit, only shrinks it, so this connector says no.
@@ -130,6 +189,10 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-A
 - **wounds:** You have half your Kal-Arath HP in Wounds, rounded up (§0).
 - **death-bonus:** **TOU** − 1
 - **retreat-bonus:** AGI − 1
+- **bestiary-title:** Close Quarters for Kal-Arath — Bestiary
+- **roll-str:** rolls STR
+- **roll-dex:** rolls AGI
+- **roll-con:** rolls TOU
 
 ---
 
