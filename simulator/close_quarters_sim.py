@@ -110,6 +110,7 @@ class PC:
     struck: bool = False
     attacked: bool = False
     hurt: bool = False
+    harmed: bool = False   # took any harm this round, even if Footing soaked it
     setup_pending: bool = False
     withdraw: bool = False
     cleave: int = 0
@@ -205,6 +206,9 @@ class Fight:
         self.morale_checked = set()
         self.hold_the_line = False
         self.terrain = self.roll_terrain()
+        if getattr(opts, "cast", "any") == "none":
+            for pc in self.pcs:
+                pc.spell, pc.spell_queue = "", []
         self.reinforcements = []                  # rounds at which called guards arrive
         self.calls_left = getattr(opts, "reinforce_calls", 2)
         self.aid_dice = []
@@ -407,6 +411,8 @@ class Fight:
     def harm_pc(self, pc, harm, why):
         """Footing soaks harm first; the rest becomes Wounds."""
         soak = min(self.total_f(pc), harm)
+        if harm > 0:
+            pc.harmed = True
         self.lose_f(pc, soak)
         rest = harm - soak
         self.log(f"      {pc.name} harm {harm} ({why}): Footing soaks {soak}, wounds {rest}")
@@ -722,7 +728,12 @@ class Fight:
     def cast(self, pc):
         if not pc.spell:
             return
-        if pc.hurt:
+        if self.o.cast == "heavy":
+            # Cast like a Heavy Strike: costs 1 Footing, and any harm earlier in the round spoils it
+            if self.total_f(pc) == 0:
+                return
+            pc.footing -= 1
+        if pc.hurt or (self.o.cast in ("heavy", "late") and pc.harmed):
             self.log(f"    {pc.name}'s {pc.spell} is DISRUPTED")
             pc.spells_lost += 1
             pc.spell = pc.spell_queue.pop(0) if pc.spell_queue else ""
@@ -1633,9 +1644,10 @@ class Fight:
     def gw_plan(self, pc):
         f, m = pc.footing, self.fmode(pc)
         heavy_ok = pc.weapon.wclass != "light"
-        if pc.spell:
+        if pc.spell and not (self.o.cast == "heavy" and self.total_f(pc) == 0):
             pc.plan_press = 0
-            return [(2, "cast"), (4, "strike_standard")][:pc.dice]
+            act = {"any": 2, "light": 3, "heavy": 5, "late": 5}[self.o.cast]
+            return [(act, "cast"), (4, "strike_standard")][:pc.dice]
         if m.startswith("fix_tempo_"):
             m = "smart"
         if m.startswith("fix_gw_"):
@@ -2028,7 +2040,7 @@ class Fight:
         self.war_cry = 0
         self.aid_dice = []
         for pc in self.pcs:
-            pc.struck = pc.attacked = pc.setup_pending = pc.hurt = pc.withdraw = False
+            pc.struck = pc.attacked = pc.setup_pending = pc.hurt = pc.withdraw = pc.harmed = False
             pc.flank_target, pc.cleave = None, 0
         for g in self.groups:
             g.temp_guard = 0
@@ -2594,6 +2606,9 @@ def main():
     ap.add_argument("--bestiary-host", choices=["bx", "fad", "kal"], default="bx",
                     help="--bestiary / --budget: fight with a BX fighter, a 4AD party or a Kal-Arath warrior")
     ap.add_argument("--warden-armour", type=int, default=4, help="guard captain's Armour (d20 scale; halved on 2d6)")
+    ap.add_argument("--cast", choices=["any", "light", "heavy", "late", "none"], default="any",
+                    help="spell timing: any act (Act 2), like a Light Strike (Act 3), or like a Heavy Strike "
+                         "(Act 5, 1 Footing, spoiled by any harm earlier in the round)")
     ap.add_argument("--reinforce-calls", type=int, default=2, help="guard captain: calls for reinforcements per fight")
     ap.add_argument("--reinforce-delay", type=int, default=2, help="guard captain: reinforcements arrive this many rounds later")
     ap.add_argument("--reinforce-size", type=int, default=2, help="guard captain: guards per call")
