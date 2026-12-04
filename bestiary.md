@@ -1,4 +1,4 @@
-# <!-- slot:bestiary-title -->Close Quarters — Bestiary<!-- /slot --> (draft v0.6)
+# <!-- slot:bestiary-title -->Close Quarters — Bestiary<!-- /slot --> (draft v0.61)
 
 These are companion rules to the [Close Quarters combat rules](rules.md): how to build an action block, and ready-made monsters in four groups: humanoids, animals, undead and mythical beasts.
 

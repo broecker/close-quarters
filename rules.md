@@ -1,14 +1,18 @@
-# <!-- slot:title -->Close Quarters — Core Rules<!-- /slot --> (draft v0.6)
+# <!-- slot:title -->Close Quarters — Core Rules<!-- /slot --> (draft v0.61)
 
 **Close Quarters** is a fast combat system for old-school fantasy games, built on stances, positioning and quick fights. It puts **action-die initiative**, **the Wager** and **Footing** on a **2d6** core: roll two dice, add a bonus, and read the total against 7. The rules are **player-facing**: the players make every roll, and monsters never roll. Initiative is ordered through action selection, and enemies can select their actions randomly; this makes the system solo-friendly.
 
 <!-- slot:core-only -->
+**What's new in v0.61:**
+- **After the fight** (§11) says what a fight leaves behind, and that experience and treasure come from your game.
+- **Taken alive** (§10) is an optional rule for monsters that take prisoners instead of killing.
+- **The bestiary's Tactics lines** are left out of the printed books; `build.py --tactics` makes a GM copy with them.
+
 **What's new in v0.6:**
 - **A 2d6 core.** The d20 roll-under is gone. Every roll is now **2d6 + a bonus**, read against 7 (§1), so results bunch up in the middle and each edge or snag counts for more. Armour, Threat and most edges and snags are about half their old size, and the limit on them is ±3.
 - **Connectors.** These core rules no longer assume BX. A connector turns a game's characters and monsters into Close Quarters numbers, and each game gets its own rulebook, bestiary and play aid: B/X, Four Against Darkness and Kal-Arath so far.
 - **Mobs, squads and Cut through** are all in §8, and **casting rolls** come from your game (§9).
 - **The bestiary** has 21 monsters, and the design notes and open questions moved out of the rules into their own documents.
-- **After the fight** (§11) says what a fight leaves behind and where experience and treasure come from, and **taken alive** (§10) is an optional rule for monsters that take prisoners.
 
 Everything else works as in v0.4: Footing soaking harm, Wounds, monsters winning ties, disruption, extra dice for big monsters, the locked Wager and Cut through.
 <!-- /slot -->

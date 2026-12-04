@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Close Quarters combat simulator (rules v0.6).
+Close Quarters combat simulator (rules v0.61).
 
 Runs thousands of fights under the Close Quarters rules (see ../rules.md) to check
 balance, for the core rules with BX characters, for the bestiary, and for the Four
@@ -1780,7 +1780,7 @@ def kal_convert(o, n, hd, armour, dmg, attacks, morale):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Close Quarters combat simulator (rules v0.6)")
+    ap = argparse.ArgumentParser(description="Close Quarters combat simulator (rules v0.61)")
     ap.add_argument("--seed", type=int, default=1)
     # one fight, or a party
     ap.add_argument("--log", action="store_true", help="narrate one fight (--build vs --enemy)")
