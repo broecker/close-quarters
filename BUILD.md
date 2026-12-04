@@ -144,7 +144,7 @@ Edit `rules.md` (or a connector). If the change touches wording a game might nee
 
 | Rule | Where it lives in `close_quarters_sim.py` |
 |---|---|
-| Rolling: the 2d6 result ladder, advantage, criticals, harm margins | `Fight.roll2d6` (and `classify`, `Fight.check`, `Fight.check2` for the old d20 core) |
+| Rolling: the 2d6 result ladder, advantage, criticals, harm margins | `Fight.roll2d6` (`classify_d20` and the d20 branches of `Fight.check` and `Fight.check2` serve only the old d20 presets) |
 | The Wager and In Debt | `Fight.coin`, `Fight.may_flip` |
 | The round, action dice, acts, ties, disruption | `Fight.begin_round`, `Fight.play_round`, `Fight.enemy_dice`, `Fight.mark_hit`, `Fight.hurt_unit` |
 | PC actions: strikes, Press, Recover, Reposition, spells | `Fight.pc_act`, `Fight.pc_strike`, `Fight.damage_roll`, `Fight.reposition`, `Fight.cast` |

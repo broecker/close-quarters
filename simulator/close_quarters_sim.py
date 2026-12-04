@@ -3,21 +3,29 @@
 Close Quarters combat simulator.
 
 Runs thousands of fights under the Close Quarters rules (see ../rules.md) to check
-balance. Older experiments are kept behind switches; `--v04b --overflow` is the
-current rules (v0.4 with Cut through).
+balance. **Always pass `--v06` for the current rules** (the 2d6 core, v0.6). Without a
+preset the simulator falls back to its oldest baseline (the original d20 roll-under rules), and
+`--v04b --overflow` gives the d20 v0.4 rules; both are kept only for comparison.
 
 Usage (current rules):
-    python3 close_quarters_sim.py --v04b --overflow --log --enemy ogres --count 1 --party fighter --fights 1
-    python3 close_quarters_sim.py --v04b --overflow --levels 1000 --fighter-only   # level-spread matrix
-    python3 close_quarters_sim.py --v04b --overflow --bestiary 1000               # bestiary fight table
-    python3 close_quarters_sim.py --v04b --overflow --budget 400                  # solo encounter budget
-    python3 close_quarters_sim.py --v04b --overflow --wager-study 2000             # Wager variants
-    python3 close_quarters_sim.py --v04b --overflow --fad 2000 --fad-level 1        # Four Against Darkness connector
-    python3 close_quarters_sim.py --v04b --overflow --kal 2000 --kal-hp max        # Kal-Arath connector
-    python3 close_quarters_sim.py --v04b --overflow --dice 2d6 --levels 1000 --fighter-only   # experimental 2d6 core
+    python3 close_quarters_sim.py --v06 --log --enemy ogres --count 1 --party fighter --fights 1
+    python3 close_quarters_sim.py --v06 --levels 1000 --fighter-only   # level-spread matrix
+    python3 close_quarters_sim.py --v06 --bestiary 1000                # bestiary fight table
+    python3 close_quarters_sim.py --v06 --budget 400                   # solo encounter budget
+    python3 close_quarters_sim.py --v06 --bestiary 1000 --bestiary-host fad   # ... for a 4AD party (or kal)
+    python3 close_quarters_sim.py --v06 --wager-study 2000             # Wager variants
+    python3 close_quarters_sim.py --v06 --fad 2000 --fad-level 1       # Four Against Darkness connector
+    python3 close_quarters_sim.py --v06 --kal 2000 --kal-hp max        # Kal-Arath connector
+    python3 close_quarters_sim.py --v06 --levels 800 --cast light      # spell timing (any/light/heavy/late/none)
 
-Monsters (--enemy): wolves, orcs (+ captain), ogres, goblins, bandits, bear, spiders,
-skeletons, ghouls, wraith, owlbear, harpies.
+How rolls work: with --v06, every check goes through Fight.roll2d6 (2d6 + bonus against 7,
+doubles critical). The d20 roll-under (classify_d20, and the d20 branches of Fight.check and
+Fight.check2) only runs for the old presets. Variables named `tn` hold the d20 target number
+in those presets and the 2d6 bonus under --v06.
+
+Monsters (--enemy): wolves, orcs (+ captain), ogres, goblins, bandits, bear, grizzly, boars,
+rats, bats, spiders, scorpions, skeletons, archers (skeleton archers), ghouls, wraith,
+owlbear, harpies, guards (+ captain).
 
 PC policies (--policy):
   random  Random acts, options, targets, Footing spending and coin flips.
@@ -36,7 +44,10 @@ BX_MOD = {3: -3, 4: -2, 5: -2, 6: -1, 7: -1, 8: -1, 9: 0, 10: 0, 11: 0, 12: 0,
           13: 1, 14: 1, 15: 1, 16: 2, 17: 2, 18: 3}
 
 
-def classify(roll, tn):
+def classify_d20(roll, tn):
+    """The old d20 roll-under (v0.4 and earlier): exactly the TN is a critical, under it a
+    success, up to 3 over it a success at a cost. Not used by --v06, which rolls 2d6
+    (Fight.roll2d6)."""
     if roll == tn:
         return CRIT
     if roll < tn:
@@ -263,11 +274,14 @@ class Fight:
         return {"none": set(), "wall": {"wall"}, "high": {"high"}, "both": {"high", "wall"}}[t]
 
     def roll2d6(self, tn, step):
-        """2d6 core (experimental): bonus = (TN - d6_base) / 2, odd halves rounded at random.
-        Double 6 = critical, double 1 = critical failure, 8+ success, exactly 7 at a cost.
-        Advantage: 3d6 keep the best two; disadvantage: keep the worst two.
+        """The 2d6 core (the current rules, --v06): roll 2d6 + bonus.
+        Double 6 = critical, double 1 = critical failure, 7+ success, exactly 6 at a cost
+        (--d6-target and --d6-cost move these). Advantage: 3d6 keep the best two;
+        disadvantage: keep the worst two. With --dice 2d6, `tn` is the bonus itself; the old
+        --dice 2d6conv experiment converts a d20 TN instead.
         Returns (result, text, margin) with the margin scaled to the d20 code paths:
-        a success's margin // 3 = +1 per 2 over 8; a failure's (margin - 4) // 3 = +1 per 2 under 6."""
+        a success's margin // 3 = +1 harm per point over 7 (--d6-margin);
+        a failure's (margin - 4) // 3 = +1 harm per 2 points under 5."""
         step = clamp(step, -1, 1)
         if self.o.dice == "2d6":
             bonus = tn                       # the 2d6 core: the caller already worked out the bonus
@@ -297,15 +311,16 @@ class Fight:
         return res, txt, margin
 
     def check(self, tn, step):
+        """Roll a check: 2d6 + bonus under --v06 (`tn` is then the bonus), else the old d20 roll-under."""
         if self.o.dice in ("2d6", "2d6conv"):
             res, txt, _ = self.roll2d6(tn, step)
             return res, txt
         step = clamp(step, -1, 1)
         if step == 0:
             r = self.d(20)
-            return classify(r, tn), f"d20={r}"
+            return classify_d20(r, tn), f"d20={r}"
         a, b = self.d(20), self.d(20)
-        ra, rb = classify(a, tn), classify(b, tn)
+        ra, rb = classify_d20(a, tn), classify_d20(b, tn)
         return (max(ra, rb) if step > 0 else min(ra, rb)), f"{'adv' if step > 0 else 'dis'} {a},{b}"
 
     @property
@@ -349,12 +364,13 @@ class Fight:
                 pc.press_c -= 1
 
     def check2(self, tn, step):
-        """Like check(), but also returns the margin: TN-roll on a success, roll-TN on a miss."""
+        """Like check(), but also returns the margin (see roll2d6 for the 2d6 scale;
+        on the old d20 core, TN-roll on a success and roll-TN on a miss)."""
         if self.o.dice in ("2d6", "2d6conv"):
             return self.roll2d6(tn, step)
         step = clamp(step, -1, 1)
         dice = [self.d(20)] if step == 0 else [self.d(20), self.d(20)]
-        scored = [(classify(r, tn), r) for r in dice]
+        scored = [(classify_d20(r, tn), r) for r in dice]
         if step > 0:
             res, roll = max(scored, key=lambda x: (x[0], -x[1] if x[0] == SUCC else 0))
         elif step < 0:
@@ -859,7 +875,7 @@ class Fight:
         dice = [self.d(20)] if step == 0 else [self.d(20), self.d(20)]
 
         def result(k):
-            rs = [classify(r, tn + k * self.o.post) for r in dice]
+            rs = [classify_d20(r, tn + k * self.o.post) for r in dice]
             return max(rs) if step > 0 else min(rs) if step < 0 else rs[0]
 
         base = result(0)
@@ -2575,7 +2591,7 @@ def main():
     ap.add_argument("--build", default="fighter-leather")
     ap.add_argument("--policy", choices=["random", "simple", "smart"], default="smart")
     ap.add_argument("--d6-base", type=int, default=9, help="2d6: bonus = (TN - this) / 2")
-    ap.add_argument("--d6-margin", type=int, default=1, help="2d6: +1 harm per this many points over 8")
+    ap.add_argument("--d6-margin", type=int, default=1, help="2d6: +1 harm per this many points over the target")
     ap.add_argument("--d6-mod", choices=["bx", "half"], default="half", help="2d6: ability bonus = BX table or (score-10)/2")
     ap.add_argument("--d6-round", choices=["up", "down"], default="up", help="2d6: halving Armour/Threat/snags rounds up or down")
     ap.add_argument("--d6-lvl", type=int, default=4, help="2d6: fighters +1 per this many levels (others slower)")
@@ -2586,7 +2602,7 @@ def main():
     ap.add_argument("--d6-kal-shift", type=int, default=-1, help="2d6: Kal-Arath bonus = stat + this")
     ap.add_argument("--d6-target", type=int, default=7, help="2d6: total for a success")
     ap.add_argument("--d6-cost", type=int, default=1, help="2d6: how many totals below the target are 'at a cost'")
-    ap.add_argument("--dice", choices=["d20", "2d6", "2d6conv"], default="d20", help="core resolution (2d6 is experimental)")
+    ap.add_argument("--dice", choices=["d20", "2d6", "2d6conv"], default="d20", help="core resolution: 2d6 is the current core (--v06 sets it); d20 is the old one")
     ap.add_argument("--smart-off", default="", help="comma list: terrain,target,footing,retreat,timing,coin")
     ap.add_argument("--bold", action="store_true", help="smart flips the coin for Deathblows")
     ap.add_argument("--compare", type=int, default=0)
