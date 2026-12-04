@@ -163,6 +163,25 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the 4AD r
 - **roll-dex:** rolls 2d6 + their defense bonus
 - **roll-con:** rolls 2d6 + their death bonus
 
+**For the play aid:**
+
+- **aid-game:** 4AD play aid
+- **aid-attack:** +1
+- **aid-defend:** +1
+- **aid-bonuses:** **Every bonus starts at +1.** **Level bonus:** half (rounded up) of whatever your 4AD class adds to that roll, usually your level. Any other 4AD +1 is 1 edge.
+
+  **Armour:** light 1, heavy 2, shield +1. **Monsters:** Armour = level ÷ 2; Threat = level ÷ 2 (weird monsters, bosses) or (level − 3) ÷ 2 (vermin, minions); all rounded up.
+- **aid-footing:** | Level | 1–2 | 3–4 | 5 |
+  |---|---|---|---|
+  | Max Footing | 3 | 4 | 5 |
+
+  +1 light/no armour · no solo bonus (you're a party) · surprised 0
+- **aid-wounds:** **Wounds = half your 4AD life**, rounded up. Healing: 2 life = 1 Wound. Bosses have 4 Wounds per life point.
+- **aid-death:** 1
+- **aid-abilities-title:** Spells & surprise
+- **aid-abilities:** | Spells | Keep their 4AD effects. Casting is an action; lost if you lose a Wound earlier in the round. Against weird monsters and bosses, 1 life = 4 harm |
+  | Casting rolls | Where 4AD rolls for a spell: 2d6 + 1 + half your level, with the target's Armour as snags |
+
 ---
 
 *Four Against Darkness is a game by Andrea Sfiligoi, published by Ganesha Games. This connector is unofficial and contains no text or tables from it.*

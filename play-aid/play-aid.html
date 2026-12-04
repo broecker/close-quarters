@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Close Quarters Play Aid</title>
+<title>Close Quarters <!-- slot:aid-game -->Play Aid<!-- /slot --></title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&amp;family=IBM+Plex+Sans+Condensed:wght@400;600&amp;display=swap" rel="stylesheet">
 <style>
@@ -63,15 +63,13 @@ li{margin:0 0 1px}
 </section>
 <section>
 <h2 class="h">Your bonus</h2>
-<p><b>Attack:</b> STR / DEX (ranged) bonus + level − Armour ± edges. <b>Press:</b> +1 per Footing.</p>
-<p><b>Defend:</b> DEX / STR bonus + level + your Armour − Threat ± edges.</p>
+<p><b>Attack:</b> <!-- slot:aid-attack -->attack bonus<!-- /slot --> + level − Armour ± edges. <b>Press:</b> +1 per Footing.</p>
+<p><b>Defend:</b> <!-- slot:aid-defend -->defense bonus<!-- /slot --> + level + your Armour − Threat ± edges.</p>
 <p><b>Defense step:</b> vs light adv. · vs heavy disadv. · off balance one lower.</p>
-<p><b>Edges/snags</b> ±1 each (max ±3; level and Press on top) · <b>Armour:</b> leather 1, chain 2, plate 3, shield +1</p>
-<table class="t">
-<tr><th>Score</th><th>3</th><th>4–5</th><th>6–7</th><th>8–9</th><th>10–11</th><th>12–13</th><th>14–15</th><th>16–17</th><th>18</th></tr>
-<tr><td>Bonus</td><td>−4</td><td>−3</td><td>−2</td><td>−1</td><td>0</td><td>+1</td><td>+2</td><td>+3</td><td>+4</td></tr>
-</table>
-<p><b>Level bonus:</b> +1 per 4 levels above 1st (fighter), 5 (cleric, thief), 6 (magic-user).</p>
+<p><b>Edges/snags</b> ±1 each (max ±3; level and Press on top)</p>
+<!-- slot:aid-bonuses -->
+<p><b>Bonuses, Armour and level bonuses</b> come from your game's connector.</p>
+<!-- /slot -->
 </section>
 <section>
 <h2 class="h">Harm you deal</h2>
@@ -92,7 +90,7 @@ li{margin:0 0 1px}
 <div style="display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 3px solid #1C1B18; padding-bottom: 3px; margin-bottom: 2px">
 <div style="font-family: Oswald, 'Liberation Sans Narrow', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: .04em; text-transform: uppercase">The round</div>
-<div style="font-family: Oswald, 'Liberation Sans Narrow', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8E3417">Play aid · v0.5</div>
+<div style="font-family: Oswald, 'Liberation Sans Narrow', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8E3417"><!-- slot:aid-game -->Play aid<!-- /slot --> · v0.5</div>
 </div>
 <section>
 <h2 class="h">Phases</h2>
@@ -100,7 +98,7 @@ li{margin:0 0 1px}
 <tr><td>1 Begin</td><td>Dice: PC 2 · monster 1 · leader 2 · big monster 1 per 3 HD</td></tr>
 <tr><td>2 Set</td><td>Monster dice + footwork, then PCs set theirs</td></tr>
 <tr><td>3 Acts 1–6</td><td>Count up. <b>Monsters first on ties.</b> Free short move per die</td></tr>
-<tr><td>4 Retreat</td><td>Monster morale, then PC retreat (DEX bonus)</td></tr>
+<tr><td>4 Retreat</td><td>Monster morale, then PC retreat (<!-- slot:aid-retreat -->defense bonus<!-- /slot -->)</td></tr>
 <tr><td>5 End</td><td>Bleeding, timers; Footing over max drops back</td></tr>
 </table>
 </section>
@@ -133,11 +131,9 @@ li{margin:0 0 1px}
 </section>
 <section>
 <h2 class="h">Footing</h2>
-<table class="t">
-<tr><th>Level</th><th>1–3</th><th>4–6</th><th>7–9</th><th>10+</th></tr>
-<tr><td>Max Footing</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
-</table>
-<p>+1 solo · +1 light/no armour · −1 plate · <b>start</b> DEX ≤8 −1, 13+ +1 · surprised 0</p>
+<!-- slot:aid-footing -->
+<p>Max Footing 3 at low levels, more as you level · +1 solo · surprised 0</p>
+<!-- /slot -->
 <p>Soaks harm before Wounds. <b>At 0: off balance.</b></p>
 </section>
 </div>
@@ -156,14 +152,13 @@ li{margin:0 0 1px}
 </div>
 <section>
 <h2 class="h">Wounds</h2>
-<table class="t">
-<tr><th>Class</th><th>Fighter</th><th>Cleric</th><th>Thief</th><th>Magic-user</th></tr>
-<tr><td>Wounds</td><td>3</td><td>3</td><td>2</td><td>2</td></tr>
-</table>
-<p>CON 13+ +1, ≤8 −1 · +1 at levels 4, 7, 10 · <b>bind</b> (Recover): +1 Wound, stop Bleeding</p>
+<!-- slot:aid-wounds -->
+<p>Wounds come from your game's connector.</p>
+<!-- /slot -->
+<p><b>Bind</b> (Recover): +1 Wound, stop Bleeding</p>
 </section>
 <section>
-<h2 class="h">Down: out of Wounds, 2d6 + CON bonus</h2>
+<h2 class="h">Down: out of Wounds, 2d6 + <!-- slot:aid-death -->death bonus<!-- /slot --></h2>
 <table class="t">
 <tr><td>Critical</td><td><b>Second wind:</b> back up with 1 Wound and 0 Footing</td></tr>
 <tr><td>Success</td><td>Unconscious but stable</td></tr>
@@ -172,7 +167,7 @@ li{margin:0 0 1px}
 </table>
 </section>
 <section>
-<h2 class="h">Resist death: from an injury, 2d6 + CON bonus</h2>
+<h2 class="h">Resist death: from an injury, 2d6 + <!-- slot:aid-death -->death bonus<!-- /slot --></h2>
 <table class="t">
 <tr><td>Critical</td><td><b>Second wind:</b> regain a lost action die</td></tr>
 <tr><td>Success</td><td><b>Not today:</b> lose an action die until you rest</td></tr>
@@ -197,14 +192,14 @@ li{margin:0 0 1px}
 <section>
 <h2 class="h">Morale &amp; retreat</h2>
 <p><b>Monsters:</b> 2d6 over morale = flee or surrender. Check at first death, half down (lone: half Wounds), leader falls (−2). <i>Never</i>: no check.</p>
-<p><b>PCs</b> roll 2d6 + DEX bonus (adv. with Withdraw). Success: escape. Cost: escape, but drop something or take a graze. Failure: caught.</p>
+<p><b>PCs</b> roll 2d6 + <!-- slot:aid-retreat -->defense bonus<!-- /slot --> (adv. with Withdraw). Success: escape. Cost: escape, but drop something or take a graze. Failure: caught.</p>
 </section>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 3px solid #1C1B18; padding-bottom: 3px; margin-bottom: 2px">
 <div style="font-family: Oswald, 'Liberation Sans Narrow', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: .04em; text-transform: uppercase">Injuries</div>
-<div style="font-family: Oswald, 'Liberation Sans Narrow', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8E3417">Play aid · v0.5</div>
+<div style="font-family: Oswald, 'Liberation Sans Narrow', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8E3417"><!-- slot:aid-game -->Play aid<!-- /slot --> · v0.5</div>
 </div>
 <section>
 <h2 class="h">Injury table: d3, or d6</h2>
@@ -233,10 +228,11 @@ li{margin:0 0 1px}
 </ol>
 </section>
 <section>
-<h2 class="h">Class abilities &amp; surprise</h2>
+<h2 class="h"><!-- slot:aid-abilities-title -->Spells &amp; surprise<!-- /slot --></h2>
 <table class="t">
-<tr><td>Thief</td><td><b>Backstab:</b> double harm against a flanked or unaware enemy</td></tr>
-<tr><td>Magic-user</td><td>Casting is an action; lost if you lose a Wound earlier in the round. <b>Sleep</b> 2d8 HD, lowest first. <b>Magic Missile</b> 2 harm each, always hits; +1 missile per 5 levels</td></tr>
+<!-- slot:aid-abilities -->
+<tr><td>Spells</td><td>Casting is an action; lost if you lose a Wound earlier in the round</td></tr>
+<!-- /slot -->
 <tr><td>Surprise</td><td>d6 each side, 1–2 surprised. Surprised PC starts at 0 Footing; surprised monsters give each PC a free action</td></tr>
 </table>
 </section>

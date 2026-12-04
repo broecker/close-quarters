@@ -14,7 +14,7 @@ A fast, player-facing combat system for old-school fantasy games, built around s
 | File | What it is |
 |---|---|
 | [rules.md](rules.md) | The core combat rules (draft v0.5, 2d6), independent of any one game |
-| [build/](build/) | **Ready-to-play books** for each game, a rulebook and a bestiary: B/X ([rules](build/close-quarters-bx.md), [bestiary](build/bestiary-bx.md)), Four Against Darkness ([rules](build/close-quarters-four-against-darkness.md), [bestiary](build/bestiary-four-against-darkness.md)), Kal-Arath ([rules](build/close-quarters-kal-arath.md), [bestiary](build/bestiary-kal-arath.md)). Generated; don't edit |
+| [build/](build/) | **Ready-to-play books** for each game, a rulebook, a bestiary and a play aid: B/X ([rules](build/close-quarters-bx.md), [bestiary](build/bestiary-bx.md)), Four Against Darkness ([rules](build/close-quarters-four-against-darkness.md), [bestiary](build/bestiary-four-against-darkness.md)), Kal-Arath ([rules](build/close-quarters-kal-arath.md), [bestiary](build/bestiary-kal-arath.md)). Generated; don't edit |
 | [BUILD.md](BUILD.md) | How the core and a connector combine into a rulebook, and how to keep the simulator in step when a rule changes |
 | [connectors/](connectors/README.md) | How to use Close Quarters with a particular game, and how to write a new connector |
 | [connectors/bx.md](connectors/bx.md) | B/X D&D and its descendants (the reference connector) |
@@ -23,7 +23,7 @@ A fast, player-facing combat system for old-school fantasy games, built around s
 | [bestiary.md](bestiary.md) | How to build an action block, plus 21 ready-made monsters (written for BX; each connector says how to use them in its game) |
 | [simulation-notes.md](simulation-notes.md) | Design notes and every simulated result: core rules, bestiary, each connector |
 | [open-questions.md](open-questions.md) | What's still undecided |
-| [play-aid/](play-aid/) | A two-sided, foldable play aid using the BX connector (US Letter, landscape): [PDF](play-aid/close-quarters-play-aid.pdf) and [HTML source](play-aid/play-aid.html) |
+| [play-aid/](play-aid/play-aid.html) | The template for the two-sided, foldable play aid (US Letter, landscape). Each game's play aid is built from it: B/X ([PDF](build/play-aid-bx.pdf)), Four Against Darkness ([PDF](build/play-aid-four-against-darkness.pdf)), Kal-Arath ([PDF](build/play-aid-kal-arath.pdf)) |
 | [simulator/](simulator/) | The Python simulator used to balance the rules and the connectors |
 
 ## The simulator

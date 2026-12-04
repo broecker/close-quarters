@@ -115,6 +115,34 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the BX ru
 - **bestiary-title:** Close Quarters for B/X — Bestiary
 - **examples:** keep
 
+**For the play aid:**
+
+- **aid-game:** B/X play aid
+- **aid-attack:** STR / DEX (ranged) bonus
+- **aid-defend:** DEX / STR bonus
+- **aid-bonuses:** **Armour:** leather 1, chain 2, plate 3, shield +1
+
+  | Score | 3 | 4–5 | 6–7 | 8–9 | 10–11 | 12–13 | 14–15 | 16–17 | 18 |
+  |---|---|---|---|---|---|---|---|---|---|
+  | Bonus | −4 | −3 | −2 | −1 | 0 | +1 | +2 | +3 | +4 |
+
+  **Level bonus:** +1 per 4 levels above 1st (fighter), 5 (cleric, thief), 6 (magic-user).
+- **aid-retreat:** DEX bonus
+- **aid-footing:** | Level | 1–3 | 4–6 | 7–9 | 10+ |
+  |---|---|---|---|---|
+  | Max Footing | 3 | 4 | 5 | 6 |
+
+  +1 solo · +1 light/no armour · −1 plate · **start** DEX ≤8 −1, 13+ +1 · surprised 0
+- **aid-wounds:** | Class | Fighter | Cleric | Thief | Magic-user |
+  |---|---|---|---|---|
+  | Wounds | 3 | 3 | 2 | 2 |
+
+  CON 13+ +1, ≤8 −1 · +1 at levels 4, 7, 10
+- **aid-death:** CON bonus
+- **aid-abilities-title:** Class abilities & surprise
+- **aid-abilities:** | Thief | **Backstab:** double harm against a flanked or unaware enemy |
+  | Magic-user | Casting is an action, with no roll; lost if you lose a Wound earlier in the round. **Sleep** 2d8 HD, lowest first. **Magic Missile** 2 harm each, always hits; +1 missile per 5 levels |
+
 ---
 
 *Close Quarters © 2026 Markus Broecker, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*

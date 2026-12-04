@@ -147,6 +147,26 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-A
 - **roll-dex:** rolls AGI
 - **roll-con:** rolls TOU
 
+**For the play aid:**
+
+- **aid-game:** Kal-Arath play aid
+- **aid-attack:** STR − 1 (AGI − 1 for missiles)
+- **aid-defend:** AGI − 1 (dodge only)
+- **aid-bonuses:** **Bonus = your stat − 1:** the same odds as Kal-Arath's 2d6 + stat, 8+. Skills and other +1s add 1; optional level modifier ±1 per level above or below the enemy.
+
+  **Armour 0:** your armour adds to max Footing instead. **Shield:** sacrifice it to turn one failed defense into a success.
+- **aid-retreat:** AGI − 1
+- **aid-footing:** | Level | 1–3 | 4–6 | 7–9 |
+  |---|---|---|---|
+  | Max Footing | 3 | 4 | 5 |
+
+  + armour (light 1, medium 2, heavy 3) · +1 solo · surprised 0
+- **aid-wounds:** **Wounds = half your HP**, rounded up.
+- **aid-death:** TOU − 1
+- **aid-abilities-title:** Sorcery, fate & surprise
+- **aid-abilities:** | Spells | Casting is an action: 2d6 + INT − 1. A 6 works but costs 1 Footing; a failure has Kal-Arath's own consequence. Lost if you lose a Wound earlier in the round |
+  | Fate point | Reroll any one roll, once per session |
+
 ---
 
 *Kal-Arath is a game by Castle Grief. This connector is unofficial and contains no text or tables from it.*

@@ -12,7 +12,8 @@ This file explains how the pieces fit together: how to turn the core rules, the 
 | [`simulation-notes.md`](simulation-notes.md) | **The results**: design notes and every simulated table, for the core rules, the bestiary and each connector. |
 | [`open-questions.md`](open-questions.md) | **What's still undecided**, from the rules, the bestiary and the connectors. |
 | [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) | **The evidence**: an implementation of the rules that checks the numbers quoted in the documents. It follows the Markdown, never the other way round. |
-| [`build/`](build/) | **Generated** books, two per connector (`close-quarters-<game>.md` and `bestiary-<game>.md`). Never edit these by hand. |
+| [`play-aid/play-aid.html`](play-aid/play-aid.html) | **The play aid template**: the two-sided cheat sheet, with slots for each game's numbers. |
+| [`build/`](build/) | **Generated** books, three per connector (`close-quarters-<game>.md`, `bestiary-<game>.md` and `play-aid-<game>.html`, plus `play-aid-<game>.pdf` with `--pdf`). Never edit these by hand. |
 
 The rule of thumb: **change the Markdown first, then the simulator, then rerun the numbers, then rebuild.**
 
@@ -21,7 +22,8 @@ The rule of thumb: **change the Markdown first, then the simulator, then rerun t
 ## Building a rulebook
 
 ```sh
-python3 build.py                        # every connector -> build/close-quarters-<name>.md and build/bestiary-<name>.md
+python3 build.py                        # every connector -> build/close-quarters-<name>.md, bestiary-<name>.md, play-aid-<name>.html
+python3 build.py --pdf                  # the same, and print each play aid to PDF (needs Chrome or Chromium)
 python3 build.py kal-arath              # just one
 python3 build.py --check                # exit with an error if any book in build/ is out of date
 ```
@@ -76,6 +78,17 @@ Read on GitHub, the core rules show the default text. In a built book, the slot 
 | `how-tough-is-it` | before the monsters | Encounter budgets for the game's own PCs |
 
 The build fills both files from the same connector, and links between them point to the same game's books: in `bestiary-kal-arath.md`, a link to the rules goes to `close-quarters-kal-arath.md`.
+
+**Slots in `play-aid/play-aid.html`:** the play aid is HTML, so its fills are written in a little Markdown (bold, italics, paragraphs and pipe tables) and converted. A fill can run over several lines: indent the lines after the first by two spaces. Table rows without a header line become bare rows, for slots that sit inside a table.
+
+| Slot | What the connector puts there |
+|---|---|
+| `aid-game` | The play aid's label ("B/X play aid") |
+| `aid-attack`, `aid-defend` | Where the attack and defense bonuses come from, in a few words |
+| `aid-bonuses` | Armour values, how stats become bonuses, and level bonuses |
+| `aid-retreat`, `aid-death` | The bonus for retreating and for Down and death rolls |
+| `aid-footing`, `aid-wounds` | Max Footing by level, and how many Wounds a character has |
+| `aid-abilities-title`, `aid-abilities` | The heading and table rows for spells and class abilities |
 
 ### What a connector provides
 
@@ -173,7 +186,7 @@ sh regression.sh > baseline.txt       # the new reference
 python3 ../build.py                   # rebuild the books
 ```
 
-Update every number the change moved: [`simulation-notes.md`](simulation-notes.md), the budget tables in `bestiary.md` and the connectors, and the play aid if it quotes the rule. Commit the Markdown, the simulator, `baseline.txt` and `build/` together.
+Update every number the change moved: [`simulation-notes.md`](simulation-notes.md), the budget tables in `bestiary.md` and the connectors, and the play aid template (or a connector's play aid fills) if it quotes the rule. Commit the Markdown, the simulator, `baseline.txt` and `build/` together.
 
 ### What the simulator doesn't cover
 
