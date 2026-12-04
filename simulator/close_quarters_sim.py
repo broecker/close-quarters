@@ -14,6 +14,7 @@ Usage (current rules):
     python3 close_quarters_sim.py --v04b --overflow --wager-study 2000             # Wager variants
     python3 close_quarters_sim.py --v04b --overflow --fad 2000 --fad-level 1        # Four Against Darkness connector
     python3 close_quarters_sim.py --v04b --overflow --kal 2000 --kal-hp max        # Kal-Arath connector
+    python3 close_quarters_sim.py --v04b --overflow --dice 2d6 --levels 1000 --fighter-only   # experimental 2d6 core
 
 Monsters (--enemy): wolves, orcs (+ captain), ogres, goblins, bandits, bear, spiders,
 skeletons, ghouls, wraith, owlbear, harpies.
@@ -246,7 +247,41 @@ class Fight:
             return {"high", "wall"}
         return {"none": set(), "wall": {"wall"}, "high": {"high"}, "both": {"high", "wall"}}[t]
 
+    def roll2d6(self, tn, step):
+        """2d6 core (experimental): bonus = (TN - d6_base) / 2, odd halves rounded at random.
+        Double 6 = critical, double 1 = critical failure, 8+ success, exactly 7 at a cost.
+        Advantage: 3d6 keep the best two; disadvantage: keep the worst two.
+        Returns (result, text, margin) with the margin scaled to the d20 code paths:
+        a success's margin // 3 = +1 per 2 over 8; a failure's (margin - 4) // 3 = +1 per 2 under 6."""
+        step = clamp(step, -1, 1)
+        q, odd = divmod(tn - self.o.d6_base, 2)
+        bonus = q + (1 if odd and self.rng.random() < 0.5 else 0)
+        dice = [self.d(6) for _ in range(2 if step == 0 else 3)]
+        keep = sorted(dice)[-2:] if step > 0 else sorted(dice)[:2]
+        total = sum(keep) + bonus
+        if keep == [6, 6]:
+            res = CRIT
+        elif keep == [1, 1]:
+            res = CF
+        elif total >= 8:
+            res = SUCC
+        elif total == 7:
+            res = COST
+        else:
+            res = FAIL
+        if res in (CRIT, SUCC):
+            margin = 3 * max(0, (total - 8) // self.o.d6_margin)
+        elif res == COST:
+            margin = 1
+        else:
+            margin = 4 + 3 * max(0, (6 - total) // 2)
+        txt = f"2d6{'+' if step > 0 else '-' if step < 0 else ''}={','.join(map(str, dice))}{bonus:+d}"
+        return res, txt, margin
+
     def check(self, tn, step):
+        if self.o.dice == "2d6":
+            res, txt, _ = self.roll2d6(tn, step)
+            return res, txt
         step = clamp(step, -1, 1)
         if step == 0:
             r = self.d(20)
@@ -277,6 +312,8 @@ class Fight:
 
     def check2(self, tn, step):
         """Like check(), but also returns the margin: TN-roll on a success, roll-TN on a miss."""
+        if self.o.dice == "2d6":
+            return self.roll2d6(tn, step)
         step = clamp(step, -1, 1)
         dice = [self.d(20)] if step == 0 else [self.d(20), self.d(20)]
         scored = [(classify(r, tn), r) for r in dice]
@@ -2320,6 +2357,9 @@ def main():
     ap.add_argument("--log", action="store_true")
     ap.add_argument("--build", default="fighter-leather")
     ap.add_argument("--policy", choices=["random", "simple", "smart"], default="smart")
+    ap.add_argument("--d6-base", type=int, default=9, help="2d6: bonus = (TN - this) / 2")
+    ap.add_argument("--d6-margin", type=int, default=1, help="2d6: +1 harm per this many points over 8")
+    ap.add_argument("--dice", choices=["d20", "2d6"], default="d20", help="core resolution (2d6 is experimental)")
     ap.add_argument("--smart-off", default="", help="comma list: terrain,target,footing,retreat,timing,coin")
     ap.add_argument("--bold", action="store_true", help="smart flips the coin for Deathblows")
     ap.add_argument("--compare", type=int, default=0)
