@@ -22,47 +22,38 @@ How these numbers were tuned, and how fights come out with them: [simulation not
 | **Defense bonus** | Your **DEX** bonus to dodge, or your **STR** bonus to block or parry, whichever is better for the situation. |
 | **Death bonus** | Your **CON** bonus. |
 | **Other checks** | The bonus of the ability score that fits. |
-| **Armour** | Leather 1, chain 2, plate 3, a shield +1. In AC terms: (9 − AC) ÷ 2, rounded up. |
+| **Armour** | Worn armour: {{armour-values}}. In AC terms: (9 − AC) ÷ 2, rounded up. |
 | **Weapon** | Dagger, club, hand axe, sling: **light** (1 harm). Sword, mace, spear, bow: **standard** (2). Two-handed weapons: **heavy** (3). |
 
 **Ability bonus** = (score − 10) ÷ 2, rounded down:
 
-| Score | 3 | 4–5 | 6–7 | 8–9 | 10–11 | 12–13 | 14–15 | 16–17 | 18 |
-|---|---|---|---|---|---|---|---|---|---|
-| **Bonus** | −4 | −3 | −2 | −1 | 0 | +1 | +2 | +3 | +4 |
+{{ability-table}}
 
-**Level bonus** (added to attack and defense rolls, outside the ±3 limit):
-- **Fighters:** +1 per 4 levels above 1st (+1 at level 5, +2 at 9).
-- **Clerics and thieves:** +1 per 5 levels above 1st (+1 at level 6, +2 at 11).
-- **Magic-users:** +1 per 6 levels above 1st (+1 at level 7, +2 at 13).
+**Level bonus** (added to attack and defense rolls, outside the ±3 limit): {{level-steps}}. A fighter has +1 at level 5 and +2 at level 9.
 
 **Maximum Footing:**
 
-| Level | 1–3 | 4–6 | 7–9 | 10+ |
-|---|---|---|---|---|
-| **Max Footing** | 3 | 4 | 5 | 6 |
+{{footing-table}}
 
-Then **+1 in light armour or none** and **−1 in plate** (plus the core +1 for a solo hero).
+Then {{footing-mods}} (plus the core +1 for a solo hero).
 
 > *Optional, by class:* fighters reach each tier one level earlier. Magic-users reach each tier one level later.
 
-**Starting Footing:** your maximum, **−1 if DEX is 8 or less**, **+1 if DEX is 13 or more** (the extra point lasts only for the first round).
+**Starting Footing:** your maximum, {{start-mods}} (the extra point lasts only for the first round).
 
 **Wounds:**
 
-| Class | Fighter | Cleric | Thief | Magic-user |
-|---|---|---|---|---|
-| **Wounds** | 3 | 3 | 2 | 2 |
+{{wounds-table}}
 
-**+1 for CON 13+**, **−1 for CON 8 or less** (minimum 1), and **+1 at levels 4, 7 and 10.**
+Then {{wounds-mods}}.
 
 ---
 
 ## Abilities
 
 These were modelled in the simulator:
-- **Thief, backstab:** against an enemy you're flanking, or one that's unaware of you, deal **double harm**.
-- **Magic-user, spells:** casting is an action on any act. Cast early (Act 2) and nothing can stop it; if you lose a Wound earlier in the round, the spell is lost. *Sleep* puts 2d8 HD of creatures to sleep, lowest HD first. *Magic Missile* deals 2 harm per missile, with 1 more missile every 5 levels; missiles always hit.
+- **Thief, backstab:** {{backstab}}.
+- **Magic-user, spells:** casting is an action on any act. Cast early (Act 2) and nothing can stop it; if you lose a Wound earlier in the round, the spell is lost. {{spell-notes}}
 
 ---
 
@@ -102,46 +93,55 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the BX ru
 - **title:** Close Quarters for B/X
 - **intro:** These rules replace combat in B/X D&D and its descendants (Old-School Essentials, Black Sword Hack, White Hack). Keep your game's character creation, equipment, spells and adventure procedures, and fight with these rules. The [bestiary](../bestiary.md) has 21 ready-made monsters with action blocks.
 - **base-bonus:** Your bonus usually comes from one of your ability scores (§0)
-- **armour-threat:** **Armour** comes from what you wear (leather 1, chain 2, plate 3, a shield +1), and a monster's **Threat** is half its HD, rounded up (§0).
+- **armour-threat:** **Armour** comes from what you wear ({{armour-values}}), and a monster's **Threat** is half its HD, rounded up (§0).
 - **level-bonus:** **Level bonus.** Add your class's level bonus (§0) to your attack and defense rolls, on top of edges and snags. It doesn't count toward the ±3 limit.
 - **attack-bonus:** your **STR** bonus for melee or your **DEX** bonus for missile attacks
 - **defense-bonus:** your **DEX** bonus to dodge, or your **STR** bonus to block or parry
-- **max-footing:** is 3 at levels 1–3, 4 at 4–6, 5 at 7–9 and 6 at 10+; +1 in light armour or none, −1 in plate
-- **starting-footing:** , −1 if your DEX is 8 or less, +1 if it's 13 or more
-- **wounds:** Fighters and clerics have 3, thieves and magic-users 2; +1 for CON 13+, −1 for CON 8 or less (minimum 1), and +1 at levels 4, 7 and 10.
+- **max-footing:** comes from your level (§0); {{footing-mods}}
+- **starting-footing:** , {{start-mods}}
+- **wounds:** Your class gives you 2 or 3 (§0); {{wounds-mods}}.
 - **death-bonus:** **CON** bonus
 - **retreat-bonus:** your DEX bonus
 - **casting:** B/X has **no casting roll**: a memorized spell simply works, and INT doesn't affect it. Targets still make their B/X saving throws where the spell allows one. If your game adds a casting roll (some B/X descendants do), make it as a Close Quarters roll with the bonus of the ability it names, usually INT
 - **bestiary-title:** Close Quarters for B/X — Bestiary
 - **examples:** keep
 
+**Numbers used in several places** (the build puts them in wherever `{{name}}` appears above):
+
+- **armour-values:** leather 1, chain 2, plate 3, a shield +1
+- **ability-table:** | Score | 3 | 4–5 | 6–7 | 8–9 | 10–11 | 12–13 | 14–15 | 16–17 | 18 |
+  |---|---|---|---|---|---|---|---|---|---|
+  | **Bonus** | −4 | −3 | −2 | −1 | 0 | +1 | +2 | +3 | +4 |
+- **level-steps:** +1 per 4 levels above 1st for fighters, per 5 for clerics and thieves, per 6 for magic-users
+- **footing-table:** | Level | 1–3 | 4–6 | 7–9 | 10+ |
+  |---|---|---|---|---|
+  | **Max Footing** | 3 | 4 | 5 | 6 |
+- **footing-mods:** +1 in light armour or none, −1 in plate
+- **start-mods:** −1 if your DEX is 8 or less, +1 if it's 13 or more
+- **wounds-table:** | Class | Fighter | Cleric | Thief | Magic-user |
+  |---|---|---|---|---|
+  | **Wounds** | 3 | 3 | 2 | 2 |
+- **wounds-mods:** +1 for CON 13+, −1 for CON 8 or less (minimum 1), and +1 at levels 4, 7 and 10
+- **spell-notes:** *Sleep* puts 2d8 HD of creatures to sleep, lowest HD first. *Magic Missile* deals 2 harm per missile, with 1 more missile every 5 levels; missiles always hit.
+- **backstab:** against an enemy you're flanking, or one that's unaware of you, deal **double harm**
+
 **For the play aid:**
 
 - **aid-game:** B/X play aid
-- **aid-attack:** STR / DEX (ranged) bonus
-- **aid-defend:** DEX / STR bonus
-- **aid-bonuses:** **Armour:** leather 1, chain 2, plate 3, shield +1
+- **aid-bonuses:** **Armour:** {{armour-values}}
 
-  | Score | 3 | 4–5 | 6–7 | 8–9 | 10–11 | 12–13 | 14–15 | 16–17 | 18 |
-  |---|---|---|---|---|---|---|---|---|---|
-  | Bonus | −4 | −3 | −2 | −1 | 0 | +1 | +2 | +3 | +4 |
+  {{ability-table}}
 
-  **Level bonus:** +1 per 4 levels above 1st (fighter), 5 (cleric, thief), 6 (magic-user).
-- **aid-retreat:** DEX bonus
-- **aid-footing:** | Level | 1–3 | 4–6 | 7–9 | 10+ |
-  |---|---|---|---|---|
-  | Max Footing | 3 | 4 | 5 | 6 |
+  **Level bonus:** {{level-steps}}.
+- **aid-footing:** {{footing-table}}
 
-  +1 solo · +1 light/no armour · −1 plate · **start** DEX ≤8 −1, 13+ +1 · surprised 0
-- **aid-wounds:** | Class | Fighter | Cleric | Thief | Magic-user |
-  |---|---|---|---|---|
-  | Wounds | 3 | 3 | 2 | 2 |
+  +1 solo · {{footing-mods}} · **start:** {{start-mods}} · surprised 0
+- **aid-wounds:** {{wounds-table}}
 
-  CON 13+ +1, ≤8 −1 · +1 at levels 4, 7, 10
-- **aid-death:** CON bonus
+  {{wounds-mods}}
 - **aid-abilities-title:** Class abilities & surprise
-- **aid-abilities:** | Thief | **Backstab:** double harm against a flanked or unaware enemy |
-  | Magic-user | Casting is an action, with no roll; lost if you lose a Wound earlier in the round. **Sleep** 2d8 HD, lowest first. **Magic Missile** 2 harm each, always hits; +1 missile per 5 levels |
+- **aid-abilities:** | Thief | **Backstab:** {{backstab}} |
+  | Magic-user | Casting is an action, with no roll; lost if you lose a Wound earlier in the round. {{spell-notes}} |
 
 ---
 

@@ -20,15 +20,15 @@ How this connector compares with plain 4AD, encounter by encounter: [simulation 
 
 | 4AD | Close Quarters |
 |---|---|
-| No attributes | **Every bonus starts at +1**: attacks, defenses, death rolls and any other check. Roll 2d6 + 1. |
+| No attributes | **Every bonus starts at +1**: attacks, defenses, death rolls and any other check: roll 2d6 and add +1. |
 | Class bonus to a roll (usually the character's level) | **Add half of it, rounded up**, to that roll's bonus. A level 1 warrior attacks at +2; a level 3 rogue defends at +3; and so on, for every roll 4AD gives a class bonus. This replaces the Close Quarters level bonus. |
 | Any other +1 on a 4AD roll (an item, a racial bonus against certain foes) | **+1 edge** on the 2d6 roll. |
 | Roll several dice and keep the best, or a reroll | **Advantage** (roll 3d6, keep the best two), or reroll the 2d6. |
-| Life points | **Wounds = half the character's life, rounded up.** A level 1 warrior with 7 life has 4 Wounds. Recalculate when life goes up. |
+| Life points | You have half your 4AD life in Wounds, rounded up. A level 1 warrior with 7 life has 4 Wounds. Recalculate when life goes up. |
 | One action per character each turn | **2 action dice**, as for every Close Quarters PC (rules, §2). That isn't two attacks: each weapon attacks once a round, so the second die goes on moving, Aid, Recover, Set Up or Withdraw. |
-| Level 1–2 / 3–4 / 5 | **Max Footing 3 / 4 / 5.** +1 in light armour or none. No solo bonus: you're running a party. |
+| Level | **Max Footing** is 3 at 4AD levels 1–2, 4 at 3–4 and 5 at level 5; +1 in light armour or none. No solo bonus: you're running a party. |
 | Light weapon / hand weapon / two-handed weapon | **Light (1) / standard (2) / heavy (3)** harm. Bows and slings: standard. |
-| Light armour / heavy armour / shield | **Armour 1 / 2 / +1.** |
+| Light armour / heavy armour / shield | **Armour:** light 1, heavy 2, a shield +1. |
 
 > *Example:* a level 1 4AD warrior with light armour, a shield, a hand weapon and 7 life becomes **attack bonus +2, every other bonus +1, Armour 2, Footing 4, Wounds 4, standard weapon (2 harm)**. A level 1 wizard with 3 life and a light weapon becomes **every bonus +1, Armour 0, Footing 4, Wounds 2, light weapon (1 harm)**.
 
@@ -243,7 +243,7 @@ The monster's timing sets your starting step: against a **light** attack you rol
 - **Regain:** Recover, which takes your whole round and restores your Footing to its maximum (unless you choose to bind a wound instead). After the fight, Footing refills to its maximum.
 - **At 0 Footing:** you are **off balance**. Harm goes straight to Wounds, your defense rolls start one step lower, and you can't make heavy strikes.
 
-**Wounds** replace hit points. You have half your 4AD life in Wounds, rounded up (§0).
+**Wounds** replace hit points. You have half your 4AD life in Wounds, rounded up.
 
 ---
 
@@ -328,7 +328,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 
 - **Class bonuses** add half their value (rounded up) to the rolls 4AD names (§0).
 - **Spells** keep their 4AD effects; casting is an action. Against weird monsters and bosses, 1 life = 4 harm, so a spell that takes 2 life deals 8 harm. A spell that kills minions takes out that many squad members.
-- **Healing magic** on characters: 2 life = 1 Wound (round up).
+- **Healing magic** on characters: 2 life heal 1 Wound (round up).
 
 ---
 

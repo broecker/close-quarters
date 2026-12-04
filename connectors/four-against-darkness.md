@@ -31,15 +31,15 @@ How this connector compares with plain 4AD, encounter by encounter: [simulation 
 
 | 4AD | Close Quarters |
 |---|---|
-| No attributes | **Every bonus starts at +1**: attacks, defenses, death rolls and any other check. Roll 2d6 + 1. |
+| No attributes | **Every bonus starts at {{base}}**: attacks, defenses, death rolls and any other check: roll 2d6 and add {{base}}. |
 | Class bonus to a roll (usually the character's level) | **Add half of it, rounded up**, to that roll's bonus. A level 1 warrior attacks at +2; a level 3 rogue defends at +3; and so on, for every roll 4AD gives a class bonus. This replaces the Close Quarters level bonus. |
 | Any other +1 on a 4AD roll (an item, a racial bonus against certain foes) | **+1 edge** on the 2d6 roll. |
 | Roll several dice and keep the best, or a reroll | **Advantage** (roll 3d6, keep the best two), or reroll the 2d6. |
-| Life points | **Wounds = half the character's life, rounded up.** A level 1 warrior with 7 life has 4 Wounds. Recalculate when life goes up. |
+| Life points | {{wounds}} A level 1 warrior with 7 life has 4 Wounds. Recalculate when life goes up. |
 | One action per character each turn | **2 action dice**, as for every Close Quarters PC (rules, §2). That isn't two attacks: each weapon attacks once a round, so the second die goes on moving, Aid, Recover, Set Up or Withdraw. |
-| Level 1–2 / 3–4 / 5 | **Max Footing 3 / 4 / 5.** +1 in light armour or none. No solo bonus: you're running a party. |
+| Level | **Max Footing** {{max-footing}}. No solo bonus: you're running a party. |
 | Light weapon / hand weapon / two-handed weapon | **Light (1) / standard (2) / heavy (3)** harm. Bows and slings: standard. |
-| Light armour / heavy armour / shield | **Armour 1 / 2 / +1.** |
+| Light armour / heavy armour / shield | **Armour:** {{armour-values}}. |
 
 > *Example:* a level 1 4AD warrior with light armour, a shield, a hand weapon and 7 life becomes **attack bonus +2, every other bonus +1, Armour 2, Footing 4, Wounds 4, standard weapon (2 harm)**. A level 1 wizard with 3 life and a light weapon becomes **every bonus +1, Armour 0, Footing 4, Wounds 2, light weapon (1 harm)**.
 
@@ -91,8 +91,8 @@ Use the block of the closest monster in the [bestiary](../bestiary.md) (wolf for
 ## Abilities
 
 - **Class bonuses** add half their value (rounded up) to the rolls 4AD names (§0).
-- **Spells** keep their 4AD effects; casting is an action. Against weird monsters and bosses, 1 life = 4 harm, so a spell that takes 2 life deals 8 harm. A spell that kills minions takes out that many squad members.
-- **Healing magic** on characters: 2 life = 1 Wound (round up).
+- **Spells** keep their 4AD effects; casting is an action. Against weird monsters and bosses, {{boss-life}}, so a spell that takes 2 life deals 8 harm. A spell that kills minions takes out that many squad members.
+- **Healing magic** on characters: {{healing}}.
 
 ---
 
@@ -148,39 +148,39 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the 4AD r
 
 - **title:** Close Quarters for Four Against Darkness
 - **intro:** These rules replace combat in *Four Against Darkness*. Keep everything else from 4AD (dungeon generation, room contents, reactions, treasure, traps, quests, spells and levelling) and fight with these rules whenever 4AD says *fight*. You need your own copy of 4AD for its tables and monster stats.
-- **base-bonus:** Every bonus starts at +1, plus half your class's 4AD bonus for that roll (§0)
-- **armour-threat:** Your **Armour** comes from what you wear (light 1, heavy 2, a shield +1). A monster's **Armour** is half its level, rounded up; its **Threat** is half its level for weird monsters and bosses, and half of its level − 3 for vermin and minions, both rounded up (§0).
+- **base-bonus:** Every bonus starts at {{base}}, plus half your class's 4AD bonus for that roll (§0)
+- **armour-threat:** Your **Armour** comes from what you wear ({{armour-values}}). A monster's **Armour** is half its level, rounded up; its **Threat** is half its level for weird monsters and bosses, and half of its level − 3 for vermin and minions, both rounded up (§0).
 - **level-bonus:** **Level bonus.** In 4AD terms, your level bonus for a roll is half (rounded up) of whatever your class adds to it, usually your level: a warrior's goes on attacks, a rogue's on defense, and so on. Add it to that roll; it doesn't count toward the ±3 limit. Any other +1 that 4AD gives counts as 1 edge.
-- **attack-bonus:** your **attack bonus** of +1
-- **defense-bonus:** your **defense bonus** of +1
+- **attack-bonus:** your **attack bonus** of {{base}}
+- **defense-bonus:** your **defense bonus** of {{base}}
 - **max-footing:** is 3 at 4AD levels 1–2, 4 at 3–4 and 5 at level 5; +1 in light armour or none
 - **starting-footing:** —
-- **wounds:** You have half your 4AD life in Wounds, rounded up (§0).
-- **death-bonus:** **death bonus** of +1
-- **casting:** where 4AD has a spellcaster roll for a spell, make it a Close Quarters roll at +1 plus half the caster's level (rounded up); against a monster, its Armour counts as snags. A spell that simply works in 4AD works here too
+- **wounds:** You have half your 4AD life in Wounds, rounded up.
+- **death-bonus:** **death bonus** of {{base}}
+- **casting:** where 4AD has a spellcaster roll for a spell, make it a Close Quarters roll at {{base}} plus half the caster's level (rounded up); against a monster, its Armour counts as snags. A spell that simply works in 4AD works here too
 - **bestiary-title:** Close Quarters for Four Against Darkness — Bestiary
 - **roll-str:** rolls 2d6 + their attack bonus
 - **roll-dex:** rolls 2d6 + their defense bonus
 - **roll-con:** rolls 2d6 + their death bonus
 
+**Numbers used in several places** (the build puts them in wherever `{{name}}` appears above):
+
+- **base:** +1
+- **armour-values:** light 1, heavy 2, a shield +1
+- **boss-life:** 1 life = 4 harm
+- **healing:** 2 life heal 1 Wound (round up)
+
 **For the play aid:**
 
 - **aid-game:** 4AD play aid
-- **aid-attack:** +1
-- **aid-defend:** +1
-- **aid-bonuses:** **Every bonus starts at +1.** **Level bonus:** half (rounded up) of whatever your 4AD class adds to that roll, usually your level. Any other 4AD +1 is 1 edge.
+- **aid-bonuses:** **Every bonus starts at {{base}}.** **Level bonus:** half (rounded up) of whatever your 4AD class adds to that roll, usually your level. Any other 4AD +1 is 1 edge.
 
-  **Armour:** light 1, heavy 2, shield +1. **Monsters:** Armour = level ÷ 2; Threat = level ÷ 2 (weird monsters, bosses) or (level − 3) ÷ 2 (vermin, minions); all rounded up.
-- **aid-footing:** | Level | 1–2 | 3–4 | 5 |
-  |---|---|---|---|
-  | Max Footing | 3 | 4 | 5 |
-
-  +1 light/no armour · no solo bonus (you're a party) · surprised 0
-- **aid-wounds:** **Wounds = half your 4AD life**, rounded up. Healing: 2 life = 1 Wound. Bosses have 4 Wounds per life point.
-- **aid-death:** 1
+  {{armour-threat}}
+- **aid-footing:** **Max Footing** {{max-footing}} · no solo bonus (you're a party) · surprised 0
+- **aid-wounds:** {{wounds}} Healing: {{healing}}. Against weird monsters and bosses, {{boss-life}}.
 - **aid-abilities-title:** Spells & surprise
-- **aid-abilities:** | Spells | Keep their 4AD effects. Casting is an action; lost if you lose a Wound earlier in the round. Against weird monsters and bosses, 1 life = 4 harm |
-  | Casting rolls | Where 4AD rolls for a spell: 2d6 + 1 + half your level, with the target's Armour as snags |
+- **aid-abilities:** | Spells | Keep their 4AD effects. Casting is an action; lost if you lose a Wound earlier in the round. Against weird monsters and bosses, {{boss-life}} |
+  | Casting rolls | {{casting}} |
 
 ---
 

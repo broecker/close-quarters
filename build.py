@@ -4,7 +4,7 @@
     python3 build.py            # build every connector into build/
     python3 build.py bx         # build one (connectors/bx.md)
     python3 build.py --check    # fail if any book in build/ is out of date
-    python3 build.py --pdf      # also print each play aid to PDF (needs Chrome or Chromium)
+    python3 build.py --pdf      # also print every book to PDF (see print_book.py)
 
 How it works (BUILD.md has the full conventions):
 - rules.md marks replaceable text with <!-- slot:NAME -->default<!-- /slot -->.
@@ -111,6 +111,23 @@ def md_html(text):
     return "\n".join(out)
 
 
+REF = re.compile(r"\{\{([a-z0-9-]+)\}\}")
+
+
+def expand(text, ctx, depth=0):
+    """Replace {{name}} with the connector's fill of that name, so a number lives in one place.
+    A fill used this way needn't match any slot (a "snippet"); it counts as used."""
+    def sub(m):
+        name = m.group(1)
+        if name not in ctx["fills"]:
+            raise SystemExit(f"connectors/{ctx['stem']}.md: {{{{{name}}}}} names no fill")
+        if depth > 8:
+            raise SystemExit(f"connectors/{ctx['stem']}.md: {{{{{name}}}}} refers to itself")
+        ctx["used"].add(name)
+        return expand(ctx["fills"][name], ctx, depth + 1)
+    return REF.sub(sub, text)
+
+
 def relevel(markdown, level):
     """Shift headings so the section's own heading lands at `level`."""
     return HEADING.sub(lambda m: "#" * min(6, len(m.group(1)) - 2 + level) + " ", markdown)
@@ -150,13 +167,15 @@ def render(nodes, ctx, out):
             continue
         if name in ctx["sections"]:
             ctx["used"].add(name)
-            md = relevel(ctx["sections"][name][2], level or ctx["level"] + 1)
+            md = relevel(expand(ctx["sections"][name][2], ctx), level or ctx["level"] + 1)
             out.append(relink(md, CONNECTORS, ctx["stem"]).rstrip("\n"))
             continue
         if name in ctx["fills"]:
             ctx["used"].add(name)
-            value = ctx["fills"][name]
+            value = expand(ctx["fills"][name], ctx)
             if value not in DROP:
+                if ctx["html"]:
+                    value = re.sub(r" ?\((?:rules, )?§\d+\)", "", value)    # the play aid has no sections to point to
                 out.append(md_html(value) if ctx["html"] else relink(value, CONNECTORS, ctx["stem"]))
             continue
         if name.startswith("example") and ctx["fills"].get("examples") != "keep":
@@ -229,6 +248,10 @@ def main(argv):
                 print(f"built build/{name}")
                 if pdf and name.endswith(".html"):
                     print_pdf(target)
+                elif pdf:
+                    from print_book import print_book
+                    if print_book(target):
+                        print(f"printed build/{name[:-3]}.pdf")
             if defaults:
                 print(f"  kept the core text for: {', '.join(defaults)}")
         unused = unused_fills(stem, used)

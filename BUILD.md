@@ -13,7 +13,8 @@ This file explains how the pieces fit together: how to turn the core rules, the 
 | [`open-questions.md`](open-questions.md) | **What's still undecided**, from the rules, the bestiary and the connectors. |
 | [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) | **The evidence**: an implementation of the rules that checks the numbers quoted in the documents. It follows the Markdown, never the other way round. |
 | [`play-aid/play-aid.html`](play-aid/play-aid.html) | **The play aid template**: the two-sided cheat sheet, with slots for each game's numbers. |
-| [`build/`](build/) | **Generated** books, three per connector (`close-quarters-<game>.md`, `bestiary-<game>.md` and `play-aid-<game>.html`, plus `play-aid-<game>.pdf` with `--pdf`). Never edit these by hand. |
+| [`build/`](build/) | **Generated** books, three per connector (`close-quarters-<game>.md`, `bestiary-<game>.md` and `play-aid-<game>.html`), and with `--pdf` a PDF of each. Never edit these by hand. |
+| [`print_book.py`](print_book.py) | Prints a built rulebook or bestiary to a Letter PDF with page numbers (`build.py --pdf` calls it). |
 
 The rule of thumb: **change the Markdown first, then the simulator, then rerun the numbers, then rebuild.**
 
@@ -23,7 +24,7 @@ The rule of thumb: **change the Markdown first, then the simulator, then rerun t
 
 ```sh
 python3 build.py                        # every connector -> build/close-quarters-<name>.md, bestiary-<name>.md, play-aid-<name>.html
-python3 build.py --pdf                  # the same, and print each play aid to PDF (needs Chrome or Chromium)
+python3 build.py --pdf                  # the same, and print every book to PDF (print_book.py: needs Chrome or Chromium, and the Python package markdown)
 python3 build.py kal-arath              # just one
 python3 build.py --check                # exit with an error if any book in build/ is out of date
 ```
@@ -79,14 +80,12 @@ Read on GitHub, the core rules show the default text. In a built book, the slot 
 
 The build fills both files from the same connector, and links between them point to the same game's books: in `bestiary-kal-arath.md`, a link to the rules goes to `close-quarters-kal-arath.md`.
 
-**Slots in `play-aid/play-aid.html`:** the play aid is HTML, so its fills are written in a little Markdown (bold, italics, paragraphs and pipe tables) and converted. A fill can run over several lines: indent the lines after the first by two spaces. Table rows without a header line become bare rows, for slots that sit inside a table.
+**Slots in `play-aid/play-aid.html`:** the play aid reuses the rulebook's `attack-bonus`, `defense-bonus`, `death-bonus` and `retreat-bonus` fills, so those are written once. Its own slots are below. The play aid is HTML, so its fills are written in a little Markdown (bold, italics, paragraphs and pipe tables) and converted. A fill can run over several lines: indent the lines after the first by two spaces. Table rows without a header line become bare rows, for slots that sit inside a table.
 
 | Slot | What the connector puts there |
 |---|---|
 | `aid-game` | The play aid's label ("B/X play aid") |
-| `aid-attack`, `aid-defend` | Where the attack and defense bonuses come from, in a few words |
 | `aid-bonuses` | Armour values, how stats become bonuses, and level bonuses |
-| `aid-retreat`, `aid-death` | The bonus for retreating and for Down and death rolls |
 | `aid-footing`, `aid-wounds` | Max Footing by level, and how many Wounds a character has |
 | `aid-abilities-title`, `aid-abilities` | The heading and table rows for spells and class abilities |
 
@@ -119,7 +118,14 @@ Any other section (a summary of how the game's own combat works) stays in the co
 - **starting-footing:** —
 ```
 
-Write each fill so that it reads correctly in the core's sentence: build the book and read the result. A fill of `—` removes the slot's text. Relative links in fills and sections are rewritten so they still work from `build/`.
+Write each fill so that it reads correctly in the core's sentence: build the book and read the result. A fill of `—` removes the slot's text. Relative links in fills and sections are rewritten so they still work from `build/`. On the play aid, references to a rules section (`(§0)`) are dropped, since the play aid has no sections.
+
+**One number, one place.** Anywhere in a connector's sections or fills, `{{name}}` stands for the fill called `name`. Use it whenever the same number or table would otherwise appear twice, in the Characters section, a rulebook fill and a play aid fill, say. The connectors keep these shared fills in a list headed **Numbers used in several places**; they needn't match any slot. A fix there reaches the rulebook, the bestiary and the play aid at once, and the build stops with an error if a `{{name}}` has no fill.
+
+```markdown
+- **armour-values:** light 1, medium 2, heavy 3
+- **max-footing:** is 3 at levels 1–3, 4 at 4–6 and 5 at 7–9, plus your armour value ({{armour-values}})
+```
 
 ---
 

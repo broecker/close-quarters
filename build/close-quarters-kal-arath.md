@@ -26,12 +26,12 @@ How this connector compares with plain Kal-Arath, encounter by encounter: [simul
 | TOU for death and endurance | **Death bonus** = TOU − 1. |
 | Any other +1 or −1 on a 2d6 roll (a skill, the optional level modifier, outnumbered) | **±1 on the roll**, as in Kal-Arath. |
 | Advantage / disadvantage | Advantage / disadvantage (3d6, keep the best or worst two). |
-| HP | **Wounds = half the character's HP, rounded up.** |
+| HP | You have half your Kal-Arath HP in Wounds, rounded up. |
 | Armour: light 1, medium 2, heavy 3 | **Adds to max Footing**, not to Armour: it soaks hits the way Kal-Arath armour does. Your Armour (for defense) is 0. |
 | Shield | As in Kal-Arath: sacrifice it to turn one failed defense into a success. |
 | Light weapon (d6, roll twice and take the worse) / normal weapon / heavy weapon (roll twice and take the better) / missile | **Light (1) / standard (2) / heavy (3)** harm. Missile weapons are standard. |
 
-**Max Footing:** 3 at levels 1–3, 4 at 4–6, 5 at 7–9, **plus your armour value**, plus the core +1 for a solo hero. Start each fight at your maximum.
+**Max Footing** is 3 at levels 1–3, 4 at 4–6 and 5 at 7–9, plus your armour value (light 1, medium 2, heavy 3), plus the core +1 for a solo hero. Start each fight at your maximum.
 
 > *Example:* a level 1 warrior with STR +2, TOU +1, AGI +1, medium armour, a sword and 7 HP becomes **attack bonus +1, defense bonus 0, death bonus 0, Armour 0, max Footing 3 + 2 + 1 (solo) = 6, Wounds 4, standard weapon (2 harm)**.
 
@@ -229,7 +229,7 @@ The monster's timing sets your starting step: against a **light** attack you rol
 - **Regain:** Recover, which takes your whole round and restores your Footing to its maximum (unless you choose to bind a wound instead). After the fight, Footing refills to its maximum.
 - **At 0 Footing:** you are **off balance**. Harm goes straight to Wounds, your defense rolls start one step lower, and you can't make heavy strikes.
 
-**Wounds** replace hit points. You have half your Kal-Arath HP in Wounds, rounded up (§0).
+**Wounds** replace hit points. You have half your Kal-Arath HP in Wounds, rounded up.
 
 ---
 

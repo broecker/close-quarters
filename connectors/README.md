@@ -57,6 +57,8 @@ Armour and Threat are on the same scale: each point is a snag, and a whole ±3 i
 
 **9. Action blocks.** Use the closest monster in the [bestiary](../bestiary.md), or the four templates (vermin, minion, monster, brute) in the [Four Against Darkness connector](four-against-darkness.md#action-blocks).
 
+**One number, one place.** When the same number or table appears in more than one place (the Characters section, a rulebook fill, the play aid), write it once as a fill and use `{{name}}` everywhere else; see [BUILD.md](../BUILD.md#what-a-connector-provides).
+
 **10. Calibrate with the simulator.** Add two things to [`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py): a function that plays a fight under the host's own combat rules (a plain baseline), and a function that converts the same encounter with your connector. Then compare win rates, deaths and rounds for a handful of typical encounters at low level. The 4AD (`--fad`) and Kal-Arath (`--kal`) studies are worked examples: each has knobs for every conversion number, so you can tune without editing code.
 
 **What "good" looks like:**

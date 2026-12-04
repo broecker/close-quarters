@@ -24,7 +24,7 @@ How these numbers were tuned, and how fights come out with them: [simulation not
 | **Defense bonus** | Your **DEX** bonus to dodge, or your **STR** bonus to block or parry, whichever is better for the situation. |
 | **Death bonus** | Your **CON** bonus. |
 | **Other checks** | The bonus of the ability score that fits. |
-| **Armour** | Leather 1, chain 2, plate 3, a shield +1. In AC terms: (9 − AC) ÷ 2, rounded up. |
+| **Armour** | Worn armour: leather 1, chain 2, plate 3, a shield +1. In AC terms: (9 − AC) ÷ 2, rounded up. |
 | **Weapon** | Dagger, club, hand axe, sling: **light** (1 harm). Sword, mace, spear, bow: **standard** (2). Two-handed weapons: **heavy** (3). |
 
 **Ability bonus** = (score − 10) ÷ 2, rounded down:
@@ -33,10 +33,7 @@ How these numbers were tuned, and how fights come out with them: [simulation not
 |---|---|---|---|---|---|---|---|---|---|
 | **Bonus** | −4 | −3 | −2 | −1 | 0 | +1 | +2 | +3 | +4 |
 
-**Level bonus** (added to attack and defense rolls, outside the ±3 limit):
-- **Fighters:** +1 per 4 levels above 1st (+1 at level 5, +2 at 9).
-- **Clerics and thieves:** +1 per 5 levels above 1st (+1 at level 6, +2 at 11).
-- **Magic-users:** +1 per 6 levels above 1st (+1 at level 7, +2 at 13).
+**Level bonus** (added to attack and defense rolls, outside the ±3 limit): +1 per 4 levels above 1st for fighters, per 5 for clerics and thieves, per 6 for magic-users. A fighter has +1 at level 5 and +2 at level 9.
 
 **Maximum Footing:**
 
@@ -44,11 +41,11 @@ How these numbers were tuned, and how fights come out with them: [simulation not
 |---|---|---|---|---|
 | **Max Footing** | 3 | 4 | 5 | 6 |
 
-Then **+1 in light armour or none** and **−1 in plate** (plus the core +1 for a solo hero).
+Then +1 in light armour or none, −1 in plate (plus the core +1 for a solo hero).
 
 > *Optional, by class:* fighters reach each tier one level earlier. Magic-users reach each tier one level later.
 
-**Starting Footing:** your maximum, **−1 if DEX is 8 or less**, **+1 if DEX is 13 or more** (the extra point lasts only for the first round).
+**Starting Footing:** your maximum, −1 if your DEX is 8 or less, +1 if it's 13 or more (the extra point lasts only for the first round).
 
 **Wounds:**
 
@@ -56,7 +53,7 @@ Then **+1 in light armour or none** and **−1 in plate** (plus the core +1 for 
 |---|---|---|---|---|
 | **Wounds** | 3 | 3 | 2 | 2 |
 
-**+1 for CON 13+**, **−1 for CON 8 or less** (minimum 1), and **+1 at levels 4, 7 and 10.**
+Then +1 for CON 13+, −1 for CON 8 or less (minimum 1), and +1 at levels 4, 7 and 10.
 
 ### Monsters
 
@@ -252,7 +249,7 @@ The monster's timing sets your starting step: against a **light** attack you rol
 
 **Footing** is your balance and your guard. **It soaks harm first:** every point of harm you take removes 1 Footing, and only what's left over becomes Wounds.
 
-**Maximum Footing** is 3 at levels 1–3, 4 at 4–6, 5 at 7–9 and 6 at 10+; +1 in light armour or none, −1 in plate. Add **+1 in solo play** (one hero on their own, not a solo player running a party).
+**Maximum Footing** comes from your level (§0); +1 in light armour or none, −1 in plate. Add **+1 in solo play** (one hero on their own, not a solo player running a party).
 
 **Starting Footing:** start each fight at your maximum, −1 if your DEX is 8 or less, +1 if it's 13 or more. Anything above the maximum lasts only for the first round. If you're **surprised**, you start at **0**. If you join a fight already under way, you arrive at your starting Footing.
 
@@ -264,7 +261,7 @@ The monster's timing sets your starting step: against a **light** attack you rol
 - **Regain:** Recover, which takes your whole round and restores your Footing to its maximum (unless you choose to bind a wound instead). After the fight, Footing refills to its maximum.
 - **At 0 Footing:** you are **off balance**. Harm goes straight to Wounds, your defense rolls start one step lower, and you can't make heavy strikes.
 
-**Wounds** replace hit points. Fighters and clerics have 3, thieves and magic-users 2; +1 for CON 13+, −1 for CON 8 or less (minimum 1), and +1 at levels 4, 7 and 10.
+**Wounds** replace hit points. Your class gives you 2 or 3 (§0); +1 for CON 13+, −1 for CON 8 or less (minimum 1), and +1 at levels 4, 7 and 10.
 
 > *Example:* Wren is a level 1 fighter in leather with DEX 12 and CON 13, playing solo. Her maximum Footing is 3 + 1 + 1 = 5, and she has 4 Wounds. A wolf bite that gets through takes 1 Footing; she doesn't lose a Wound until her Footing is gone.
 

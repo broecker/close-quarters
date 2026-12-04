@@ -34,12 +34,12 @@ How this connector compares with plain Kal-Arath, encounter by encounter: [simul
 | TOU for death and endurance | **Death bonus** = TOU − 1. |
 | Any other +1 or −1 on a 2d6 roll (a skill, the optional level modifier, outnumbered) | **±1 on the roll**, as in Kal-Arath. |
 | Advantage / disadvantage | Advantage / disadvantage (3d6, keep the best or worst two). |
-| HP | **Wounds = half the character's HP, rounded up.** |
-| Armour: light 1, medium 2, heavy 3 | **Adds to max Footing**, not to Armour: it soaks hits the way Kal-Arath armour does. Your Armour (for defense) is 0. |
-| Shield | As in Kal-Arath: sacrifice it to turn one failed defense into a success. |
+| HP | {{wounds}} |
+| Armour: {{armour-values}} | **Adds to max Footing**, not to Armour: it soaks hits the way Kal-Arath armour does. Your Armour (for defense) is 0. |
+| Shield | As in Kal-Arath: {{shield}}. |
 | Light weapon (d6, roll twice and take the worse) / normal weapon / heavy weapon (roll twice and take the better) / missile | **Light (1) / standard (2) / heavy (3)** harm. Missile weapons are standard. |
 
-**Max Footing:** 3 at levels 1–3, 4 at 4–6, 5 at 7–9, **plus your armour value**, plus the core +1 for a solo hero. Start each fight at your maximum.
+**Max Footing** {{max-footing}}, plus the core +1 for a solo hero. Start each fight at your maximum.
 
 > *Example:* a level 1 warrior with STR +2, TOU +1, AGI +1, medium armour, a sword and 7 HP becomes **attack bonus +1, defense bonus 0, death bonus 0, Armour 0, max Footing 3 + 2 + 1 (solo) = 6, Wounds 4, standard weapon (2 harm)**.
 
@@ -136,9 +136,9 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-A
 - **level-bonus:** **Level bonus.** Kal-Arath has none, unless you use its optional level modifier: each level you're above or below an enemy is ±1 on your rolls against it. Every other +1 that Kal-Arath would add to a 2d6 roll (a skill, say) adds 1 here too. Neither counts toward the ±3 limit.
 - **attack-bonus:** **STR** − 1 (melee) or **AGI** − 1 (missiles)
 - **defense-bonus:** **AGI** − 1 (you dodge; there's no blocking)
-- **max-footing:** is 3 at levels 1–3, 4 at 4–6 and 5 at 7–9, plus your armour value (light 1, medium 2, heavy 3)
+- **max-footing:** is 3 at levels 1–3, 4 at 4–6 and 5 at 7–9, plus your armour value ({{armour-values}})
 - **starting-footing:** —
-- **wounds:** You have half your Kal-Arath HP in Wounds, rounded up (§0).
+- **wounds:** You have half your Kal-Arath HP in Wounds, rounded up.
 - **death-bonus:** **TOU** − 1
 - **casting:** roll 2d6 + **INT** − 1, the same odds as Kal-Arath's own casting roll. A total of 6 works, at a cost: the caster loses 1 Footing. A failure has whatever consequence Kal-Arath gives a failed casting
 - **retreat-bonus:** AGI − 1
@@ -147,24 +147,21 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-A
 - **roll-dex:** rolls AGI
 - **roll-con:** rolls TOU
 
+**Numbers used in several places** (the build puts them in wherever `{{name}}` appears above):
+
+- **armour-values:** light 1, medium 2, heavy 3
+- **shield:** sacrifice it to turn one failed defense into a success
+
 **For the play aid:**
 
 - **aid-game:** Kal-Arath play aid
-- **aid-attack:** STR − 1 (AGI − 1 for missiles)
-- **aid-defend:** AGI − 1 (dodge only)
 - **aid-bonuses:** **Bonus = your stat − 1:** the same odds as Kal-Arath's 2d6 + stat, 8+. Skills and other +1s add 1; optional level modifier ±1 per level above or below the enemy.
 
-  **Armour 0:** your armour adds to max Footing instead. **Shield:** sacrifice it to turn one failed defense into a success.
-- **aid-retreat:** AGI − 1
-- **aid-footing:** | Level | 1–3 | 4–6 | 7–9 |
-  |---|---|---|---|
-  | Max Footing | 3 | 4 | 5 |
-
-  + armour (light 1, medium 2, heavy 3) · +1 solo · surprised 0
-- **aid-wounds:** **Wounds = half your HP**, rounded up.
-- **aid-death:** TOU − 1
+  **Armour 0:** your armour adds to max Footing instead. **Shield:** {{shield}}.
+- **aid-footing:** **Max Footing** {{max-footing}} · +1 solo · surprised 0
+- **aid-wounds:** {{wounds}}
 - **aid-abilities-title:** Sorcery, fate & surprise
-- **aid-abilities:** | Spells | Casting is an action: 2d6 + INT − 1. A 6 works but costs 1 Footing; a failure has Kal-Arath's own consequence. Lost if you lose a Wound earlier in the round |
+- **aid-abilities:** | Spells | Casting is an action: {{casting}}. Lost if you lose a Wound earlier in the round |
   | Fate point | Reroll any one roll, once per session |
 
 ---
