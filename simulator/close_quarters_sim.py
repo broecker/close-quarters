@@ -12,6 +12,7 @@ Usage (current rules):
     python3 close_quarters_sim.py --v04b --overflow --bestiary 1000               # bestiary fight table
     python3 close_quarters_sim.py --v04b --overflow --budget 400                  # solo encounter budget
     python3 close_quarters_sim.py --v04b --overflow --wager-study 2000             # Wager variants
+    python3 close_quarters_sim.py --v04b --overflow --fad 2000 --fad-level 1        # Four Against Darkness connector
 
 Monsters (--enemy): wolves, orcs (+ captain), ogres, goblins, bandits, bear, spiders,
 skeletons, ghouls, wraith, owlbear, harpies.
@@ -70,6 +71,10 @@ class PC:
     spell: str = ""        # "sleep" / "mm" / ""
     spell_queue: list = field(default_factory=list)
     level: int = 1
+    atk_bonus: int = 0     # Four Against Darkness connector: class bonus to attack TNs
+    def_bonus: int = 0     # ... and to defense TNs
+    fad_level: int = 0     # 4AD level (1-5); 0 = not a 4AD character
+    fad_life: int = 0      # 4AD life points
     max_hp: int = 0
     dice: int = 2
     footing: int = 0
@@ -109,6 +114,8 @@ class PC:
     def setup(self, solo, light_bonus=True):
         self.max_hp = self.hp
         tier = 3 if self.level <= 3 else 4 if self.level <= 6 else 5 if self.level <= 9 else 6
+        if self.fad_level:
+            tier = 3 + (self.fad_level - 1) // 2
         self.max_footing = tier + (1 if solo else 0)
         if self.armour_kind == "plate":
             self.max_footing -= 1
@@ -193,6 +200,8 @@ class Fight:
                     u.gpool = g.guard
                     w = (2 * u.hd - 1 if self.o.big_monsters else u.hd) + (1 if g.kind == "captain" else 0)
                     u.hp = u.max_hp = max(1, w + self.o.mon_wounds)
+                    if getattr(u, "fixed_wounds", 0):
+                        u.hp = u.max_hp = u.fixed_wounds
         self.cur_act = 0
         self.off = set(getattr(opts, "smart_off", "") .split(",")) if getattr(opts, "smart_off", "") else set()
 
@@ -566,7 +575,7 @@ class Fight:
         if exposed:
             edges += 2
         if self.o.gw:
-            tn = pc.STR + clamp(edges - g.armour, -6, 6) + self.lvl_tn(pc)
+            tn = pc.STR + clamp(edges - g.armour, -6, 6) + self.lvl_tn(pc) + pc.atk_bonus
             press = min(pc.plan_press, pc.footing)
             if press:
                 pc.footing -= press
@@ -882,7 +891,7 @@ class Fight:
         edges = pc.armour + (1 if pc.position == "high" else 0)
         over = 0
         if self.o.gw:
-            tn = max(pc.STR, pc.DEX) + clamp(edges - snags, -6, 6) + self.lvl_tn(pc)
+            tn = max(pc.STR, pc.DEX) + clamp(edges - snags, -6, 6) + self.lvl_tn(pc) + pc.def_bonus
             step = self.use_aid(pc, step, heavy)
             spend = 0
             if self.o.punish and heavy and not harry:
@@ -1743,6 +1752,20 @@ class Fight:
                         g.fled = True
             return
         figures = sum(len(g.alive_units) for g in alive_groups)
+        if "fad" in alive_groups[0].special:
+            # Four Against Darkness morale: once, when more than half are lost
+            # (or a lone monster has lost more than half its Wounds): d6, 1-3 they flee.
+            lone = len(self.groups) == 1 and len(self.groups[0].units) == 1
+            u = alive_groups[0].alive_units[0]
+            lost = (u.hp < u.max_hp / 2) if lone else (figures < self.start_figures / 2)
+            if lost and "fad" not in self.morale_checked and "nomorale" not in alive_groups[0].special:
+                self.morale_checked.add("fad")
+                r = self.d(6)
+                self.log(f"  4AD morale: d6={r} -> {'FLEE' if r <= 3 else 'fight on'}")
+                if r <= 3:
+                    for g in alive_groups:
+                        g.fled = True
+            return
         had_captain = any(g.kind == "captain" for g in self.groups)
         cap_down = had_captain and not any(g.kind == "captain" and g.active for g in self.groups)
         triggers = []
@@ -1826,6 +1849,8 @@ class Fight:
                 w = {"fighter": 3, "cleric": 3, "thief": 2, "magic-user": 2}[pc.cls]
                 w += (1 if pc.CON >= 13 else -1 if pc.CON <= 8 else 0) + self.o.pc_wounds + (pc.level - 1) // 3
                 pc.hp = pc.max_hp = max(1, w)
+                if pc.fad_life:
+                    pc.hp = pc.max_hp = (pc.fad_life + 1) // 2
         if not self.o.no_surprise:
             self.surprise()
         return self.loop(max_rounds)
@@ -2080,6 +2105,123 @@ def rates(res):
             sum(r["deaths"] for r in res) / n)
 
 
+# ---------------- Four Against Darkness connector ----------------
+# 4AD party: (key, CQ class, weapon, Armour, armour kind, life base, attack bonus(L), defense bonus(L))
+FAD_CLASSES = {
+    "warrior": ("fighter", "sword", 3, "light", 6, lambda L: L, lambda L: 0),
+    "cleric": ("cleric", "mace", 3, "light", 4, lambda L: L // 2, lambda L: 0),
+    "rogue": ("thief", "short sword", 2, "light", 3, lambda L: 0, lambda L: L),
+    "wizard": ("magic-user", "dagger", 0, "none", 2, lambda L: 0, lambda L: 0),
+}
+FAD_TEMPLATES = {
+    "vermin": {1: ("guard",), 2: ("harry",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)},
+    "minion": {1: ("guard",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)},
+    "monster": {1: ("guard", "pos"), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy",), 6: ("finisher",)},
+    "big": {1: ("cry",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)},
+}
+# Encounters a level-1 party meets: (label, kind, L, count or life, attacks, larger, extra harm)
+FAD_ENCOUNTERS = [
+    ("6 L1 vermin", "vermin", 1, 6, 1, False, 0),
+    ("4 L2 vermin", "vermin", 2, 4, 1, False, 0),
+    ("5 L3 minions", "minion", 3, 5, 1, False, 0),
+    ("4 L4 minions", "minion", 4, 4, 1, False, 0),
+    ("6 L4 minions", "minion", 4, 6, 1, False, 0),
+    ("L4 weird, 4 life", "weird", 4, 4, 1, False, 0),
+    ("L5 weird, 4 life, 2 att", "weird", 5, 4, 2, False, 0),
+    ("L5 boss, 6 life, big", "boss", 5, 6, 1, True, 1),
+    ("L5 boss, 6 life, 3 att", "boss", 5, 6, 3, False, 0),
+    ("L6 boss, 5 life, 2 att", "boss", 6, 5, 2, False, 0),
+]
+
+
+def fad_party(level, policy="smart"):
+    pcs = []
+    for key, (cls, wpn, armour, kind, base, atk, dfn) in FAD_CLASSES.items():
+        pc = PC(key.capitalize(), cls, 12, 12, 12, 1, WEAPONS[wpn], armour, kind, policy=policy, level=1)
+        pc.fad_level, pc.fad_life = level, base + level
+        pc.atk_bonus, pc.def_bonus = atk(level), dfn(level)
+        pcs.append(pc)
+    return pcs
+
+
+def fad_convert(o, kind, L, n, attacks, larger, extra):
+    """4AD stat line -> Close Quarters groups, using the connector's formulas."""
+    minor = kind in ("vermin", "minion")
+    threat = max(0, L + (o.fad_minor_threat if minor else o.fad_major_threat))
+    armour = max(0, L + o.fad_armour)
+    guard = 0 if kind == "vermin" else 1 if minor else o.fad_major_guard
+    harm = min(3, (1 if minor else o.fad_major_harm) + (1 if larger else 0) + extra)
+    block = FAD_TEMPLATES["big" if larger else "monster" if not minor else kind]
+    special = frozenset({"fad"})
+    if minor:
+        units = [Unit(f"{kind}{i + 1}", 1, hd=1) for i in range(n)]
+        size = 1 if n <= 3 else 2
+        return [Group("gen", "+".join(u.name for u in units[i:i + size]), units[i:i + size], threat=threat,
+                      armour=armour, guard=guard, dmg=6, dtype="slashing", harm=harm, dice=1, block=block,
+                      special=special) for i in range(0, n, size)]
+    wounds = max(1, round(n * o.fad_life_mult))
+    u = Unit(kind.capitalize(), wounds, hd=1)
+    u.fixed_wounds = wounds
+    return [Group("gen", kind.capitalize(), [u], threat=threat, armour=armour, guard=guard, dmg=6,
+                  dtype="bludgeoning" if larger else "slashing", harm=harm, dice=attacks * o.fad_dice_mult + o.fad_dice_plus + (o.fad_big_dice if larger else 0),
+                  larger=larger,
+                  block=block, special=special)]
+
+
+def fad_native(rng, level, kind, L, n, attacks, larger, extra):
+    """The same encounter under plain Four Against Darkness combat (no spells, no items)."""
+    def d6x():
+        r = t = rng.randint(1, 6)
+        while r == 6:
+            r = rng.randint(1, 6)
+            t += r
+        return t
+    party = []
+    for key, (cls, wpn, armour, akind, base, atk, dfn) in FAD_CLASSES.items():
+        light_wpn = wpn in ("dagger", "short sword")
+        dbonus = {"warrior": 2, "cleric": 2, "rogue": 1, "wizard": 0}[key] + dfn(level)
+        party.append({"key": key, "life": base + level, "atk": atk(level) - (1 if light_wpn else 0), "def": dbonus})
+    minor = kind in ("vermin", "minion")
+    foes, life, lvl = (n, 0, L) if minor else (1, n, L)
+    start = foes if minor else life
+    morale_done, rounds = False, 0
+    while rounds < 40:
+        rounds += 1
+        for pc in [p for p in party if p["life"] > 0]:
+            if (minor and foes <= 0) or (not minor and life <= 0):
+                break
+            roll = rng.randint(1, 6)
+            if roll == 1:
+                continue
+            if roll == 6:
+                roll += d6x()
+            bonus = pc["atk"] + (level if pc["key"] == "rogue" and minor and foes > len(party) else 0)
+            total = roll + bonus
+            if minor:
+                foes -= total // lvl
+            elif total >= lvl:
+                life -= 1
+                if life <= start / 2 and lvl == L:
+                    lvl = L - 1
+        if (minor and foes <= 0) or (not minor and life <= 0):
+            return "win", sum(p["life"] <= 0 for p in party), rounds
+        if not morale_done and ((minor and foes < start / 2) or (not minor and life <= start / 2)):
+            morale_done = True
+            if rng.randint(1, 6) <= 3:
+                return "win", sum(p["life"] <= 0 for p in party), rounds
+        for _ in range(foes if minor else attacks):
+            alive = [p for p in party if p["life"] > 0]
+            if not alive:
+                break
+            pc = rng.choice(alive)
+            r = rng.randint(1, 6)
+            if r != 6 and (r == 1 or r + pc["def"] <= lvl):
+                pc["life"] -= 1 + (0 if minor else extra)
+        if all(p["life"] <= 0 for p in party):
+            return "loss", 4, rounds
+    return "draw", sum(p["life"] <= 0 for p in party), rounds
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--log", action="store_true")
@@ -2092,6 +2234,18 @@ def main():
     ap.add_argument("--enemy", choices=["wolves", "orcs", "ogres"] + list(MONSTERS), default="wolves")
     ap.add_argument("--overflow", action="store_true", help="harm left over after a kill carries to the next squad member")
     ap.add_argument("--budget", type=int, default=0, help="largest group a solo fighter beats 80%% of the time")
+    ap.add_argument("--fad", type=int, default=0, help="Four Against Darkness connector study, N fights per cell")
+    ap.add_argument("--fad-level", type=int, default=1)
+    ap.add_argument("--fad-show", type=int, default=-1, help="narrate one connector fight: index into FAD_ENCOUNTERS")
+    ap.add_argument("--fad-minor-threat", type=int, default=-3, help="vermin/minion Threat = L + this")
+    ap.add_argument("--fad-major-threat", type=int, default=0, help="weird/boss Threat = L + this")
+    ap.add_argument("--fad-armour", type=int, default=0, help="Armour = L + this")
+    ap.add_argument("--fad-dice-mult", type=int, default=1)
+    ap.add_argument("--fad-dice-plus", type=int, default=1)
+    ap.add_argument("--fad-big-dice", type=int, default=1)
+    ap.add_argument("--fad-major-guard", type=int, default=2)
+    ap.add_argument("--fad-major-harm", type=int, default=2)
+    ap.add_argument("--fad-life-mult", type=float, default=4.0, help="weird/boss Wounds = life x this")
     ap.add_argument("--bestiary", type=int, default=0, help="bestiary difficulty table, N fights per cell")
     ap.add_argument("--count", type=int, default=None)
     ap.add_argument("--terrain", choices=["random", "none", "wall", "high", "both"], default="random")
@@ -2214,6 +2368,29 @@ def main():
                         break
                 row.append(f"{best}{'+' if best == 8 else ''}")
             print(f"{enemy:12s} L1 {row[0]:>3s}  L4 {row[1]:>3s}  L7 {row[2]:>3s}")
+        a.smart_off = ""
+
+    if a.fad_show >= 0:
+        label, kind, L, n, att, big, extra = FAD_ENCOUNTERS[a.fad_show]
+        print(f"== {label}")
+        f = Fight(fad_party(a.fad_level), fad_convert(a, kind, L, n, att, big, extra), rng, a, log=True)
+        print(f.run())
+
+    if a.fad:
+        a.smart_off = "retreat"
+        print(f"\n4AD connector: party of 4 (warrior, cleric, rogue, wizard) at 4AD level {a.fad_level}, "
+              f"{a.fad} fights per cell. Cells: win% / PC deaths per fight / rounds")
+        print(f"{'encounter':26s} {'plain 4AD':>22s} {'Close Quarters':>22s}")
+        for label, kind, L, n, att, big, extra in FAD_ENCOUNTERS:
+            nat = [fad_native(rng, a.fad_level, kind, L, n, att, big, extra) for _ in range(a.fad)]
+            cq = []
+            for _ in range(a.fad):
+                f = Fight(fad_party(a.fad_level), fad_convert(a, kind, L, n, att, big, extra), rng, a)
+                out, d = f.run()
+                cq.append((out, d, f.round))
+            cell = lambda r: (f"{sum(x[0] == 'win' for x in r) / len(r):4.0%} /{statistics.mean(x[1] for x in r):5.2f} /"
+                              f"{statistics.mean(x[2] for x in r):4.1f}")
+            print(f"{label:26s} {cell(nat):>22s} {cell(cq):>22s}")
         a.smart_off = ""
 
     if a.bestiary:

@@ -15,6 +15,7 @@ A fast, player-facing combat system for BX-style fantasy games, built around sta
 |---|---|
 | [rules.md](rules.md) | The combat rules (draft v0.4) |
 | [bestiary.md](bestiary.md) | How to convert BX monsters, plus 12 ready-made monsters with action blocks |
+| [four-against-darkness.md](four-against-darkness.md) | Connector: use Close Quarters combat in *Four Against Darkness* (draft) |
 | [play-aid/](play-aid/) | A two-sided, foldable play aid (US Letter, landscape): [PDF](play-aid/close-quarters-play-aid.pdf) and [HTML source](play-aid/play-aid.html) |
 | [simulator/](simulator/) | The Python simulator used to balance the rules |
 
