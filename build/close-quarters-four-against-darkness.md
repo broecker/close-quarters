@@ -23,6 +23,7 @@ In a fight, **every attack, defense and death roll is a Close Quarters 2d6 roll*
 | Any other +1 on a 4AD roll (an item, a racial bonus against certain foes) | **+1 edge** on the 2d6 roll. |
 | Roll several dice and keep the best, or a reroll | **Advantage** (roll 3d6, keep the best two), or reroll the 2d6. |
 | Life points | **Wounds = half the character's life, rounded up.** A level 1 warrior with 7 life has 4 Wounds. Recalculate when life goes up. |
+| One action per character each turn | **2 action dice**, as for every Close Quarters PC (rules, §2). That isn't two attacks: each weapon attacks once a round, so the second die goes on moving, Aid, Recover, Set Up or Withdraw. |
 | Level 1–2 / 3–4 / 5 | **Max Footing 3 / 4 / 5.** +1 in light armour or none. No solo bonus: you're running a party. |
 | Light weapon / hand weapon / two-handed weapon | **Light (1) / standard (2) / heavy (3)** harm. Bows and slings: standard. |
 | Light armour / heavy armour / shield | **Armour 1 / 2 / +1.** |
@@ -358,7 +359,7 @@ Footing refills after every fight. Wounds carry over between fights like 4AD lif
 
 ## Simulation notes
 
-The simulator compares each encounter under plain 4AD combat and under this connector, using the same party: a warrior, a cleric, a rogue and a wizard, playing well, without spells or magic items ([`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py), switches `--v05 --fad 2000`, with `--fad-level 3` for level 3). Win rate / PC deaths per fight / rounds, 2,000 fights per cell:
+The simulator compares each encounter under plain 4AD combat and under this connector, using the same party: a warrior, a cleric, a rogue and a wizard (or, for a party of three, a warrior, a cleric and a wizard), playing well, without spells or magic items ([`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py), switches `--v05 --fad 2000`, with `--fad-level 3` for level 3). Win rate / PC deaths per fight / rounds, 2,000 fights per cell:
 
 | Encounter | Plain 4AD, level 1 | Connector, level 1 | Plain 4AD, level 3 | Connector, level 3 |
 |---|---|---|---|---|
@@ -377,6 +378,7 @@ The simulator compares each encounter under plain 4AD combat and under this conn
 - **The level 6 boss is easier** under the connector (0.12 deaths per fight instead of 0.33). In plain 4AD, a level 6 monster needs a 6 to hit, so even a warrior misses most of the time; on 2d6 its Armour 3 is a steep snag but not a wall.
 - **Weird monsters hit a little harder** (0.01–0.08 deaths per fight instead of 0.00–0.04), because they act more often than their 4AD attack count.
 - **Higher-level parties stay in a little more danger.** In plain 4AD, a level 3 party almost never loses anyone, because +3 on a d6 is enormous. Under the connector, class bonuses are halved, so bosses still kill a level 3 character now and then (0.03–0.07 deaths per fight).
+- **A party of three** (warrior, cleric, wizard; `--fad-party warrior,cleric,wizard`) takes more risk, in plain 4AD and under the connector alike. At level 1, bosses kill 0.25–0.51 PCs per fight under the connector, against 0.25–0.80 in plain 4AD; the level 6 boss is again the exception (0.25 against 0.80). Minion fights stay safe (0.01–0.08 deaths).
 - **The conversion.** A base bonus of +1, class bonuses halved and rounded up, and the d20 version's monster numbers halved and rounded up. A base of +0 made level 1 boss fights far deadlier than plain 4AD (0.47–0.84 deaths per boss fight; `--d6-fad-base 0`). Class bonuses at full value (`--d6-fad full`) keep a level 3 party almost as safe as in plain 4AD (0.01–0.04 deaths per boss fight); halving them keeps bosses a threat as the party levels, as the d20 version did.
 - **Not simulated:** spells, magic items, class abilities other than the warrior's, cleric's and rogue's level bonuses, corridors, the first-strike and wandering-monster rules (the simulator uses the Close Quarters surprise roll), and 4AD's special monster rules. The simulated 4AD baseline is plain combat: exploding 6s on attacks, 1s always failing, boss level dropping at half life, and morale.
 

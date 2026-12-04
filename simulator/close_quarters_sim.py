@@ -2198,7 +2198,8 @@ def host_fight(rng, a, enemy, count, level):
     groups = make_enemies(rng, enemy, count)
     if a.bestiary_host == "fad" and enemy in LONE_MONSTERS:
         # A monster that fights alone, against a party: Wounds x M, +D action dice (the 4AD bestiary rule)
-        mult, plus = (int(x) for x in a.party_boss.split(":"))
+        m, d = a.party_boss.split(":")
+        mult, plus = (len(FAD_PARTY) if m == "n" else int(m)), int(d)
         for g in groups:
             g.dice += plus
             for u in g.units:
@@ -2235,6 +2236,7 @@ FAD_CLASSES = {
     "rogue": ("thief", "short sword", 2, "light", 3, lambda L: 0, lambda L: L),
     "wizard": ("magic-user", "dagger", 0, "none", 2, lambda L: 0, lambda L: 0),
 }
+FAD_PARTY = list(FAD_CLASSES)      # who's in the party: --fad-party
 FAD_TEMPLATES = {
     "vermin": {1: ("guard",), 2: ("harry",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)},
     "minion": {1: ("guard",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)},
@@ -2258,7 +2260,7 @@ FAD_ENCOUNTERS = [
 
 def fad_party(level, policy="smart", o=None):
     pcs = []
-    for key, (cls, wpn, armour, kind, base, atk, dfn) in FAD_CLASSES.items():
+    for key, (cls, wpn, armour, kind, base, atk, dfn) in ((k, FAD_CLASSES[k]) for k in FAD_PARTY):
         pc = PC(key.capitalize(), cls, 12, 12, 12, 1, WEAPONS[wpn], armour, kind, policy=policy, level=1)
         pc.fad_level, pc.fad_life = level, base + level
         pc.atk_bonus, pc.def_bonus = atk(level), dfn(level)
@@ -2303,7 +2305,7 @@ def fad_native(rng, level, kind, L, n, attacks, larger, extra):
             t += r
         return t
     party = []
-    for key, (cls, wpn, armour, akind, base, atk, dfn) in FAD_CLASSES.items():
+    for key, (cls, wpn, armour, akind, base, atk, dfn) in ((k, FAD_CLASSES[k]) for k in FAD_PARTY):
         light_wpn = wpn in ("dagger", "short sword")
         dbonus = {"warrior": 2, "cleric": 2, "rogue": 1, "wizard": 0}[key] + dfn(level)
         party.append({"key": key, "life": base + level, "atk": atk(level) - (1 if light_wpn else 0), "def": dbonus})
@@ -2482,7 +2484,8 @@ def main():
     ap.add_argument("--fad-life-mult", type=float, default=4.0, help="weird/boss Wounds = life x this")
     ap.add_argument("--bestiary-host", choices=["bx", "fad", "kal"], default="bx",
                     help="--bestiary / --budget: fight with a BX fighter, a 4AD party or a Kal-Arath warrior")
-    ap.add_argument("--party-boss", default="4:2", help="4AD bestiary: a lone monster gets Wounds x M and +D action dice (M:D)")
+    ap.add_argument("--fad-party", default="warrior,cleric,rogue,wizard", help="4AD party: comma-separated classes")
+    ap.add_argument("--party-boss", default="n:2", help="4AD bestiary: a lone monster gets Wounds x M and +D action dice (M:D; M=n is the party size)")
     ap.add_argument("--kal", type=int, default=0, help="Kal-Arath connector study, N fights per cell")
     ap.add_argument("--kal-level", type=int, default=1)
     ap.add_argument("--kal-hp", choices=["roll", "max"], default="roll")
@@ -2568,6 +2571,7 @@ def main():
     ap.add_argument("--fights", type=int, default=0)
     a = ap.parse_args()
     HALF_UP[0] = a.d6_round == "up"
+    FAD_PARTY[:] = a.fad_party.split(",")
     if a.v05:
         a.v04b = a.overflow = True
         a.dice = "2d6"
