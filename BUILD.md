@@ -148,51 +148,48 @@ Edit `rules.md` (or a connector). If the change touches wording a game might nee
 
 ### 2. Find the code
 
+The simulator only knows the current rules: every number in it is the one the documents use, at the 2d6 scale.
+
 | Rule | Where it lives in `close_quarters_sim.py` |
 |---|---|
-| Rolling: the 2d6 result ladder, advantage, criticals, harm margins | `Fight.roll2d6` (`classify_d20` and the d20 branches of `Fight.check` and `Fight.check2` serve only the old d20 presets) |
-| The Wager and In Debt | `Fight.coin`, `Fight.may_flip` |
-| The round, action dice, acts, ties, disruption | `Fight.begin_round`, `Fight.play_round`, `Fight.enemy_dice`, `Fight.mark_hit`, `Fight.hurt_unit` |
-| PC actions: strikes, Press, Recover, Reposition, spells | `Fight.pc_act`, `Fight.pc_strike`, `Fight.damage_roll`, `Fight.reposition`, `Fight.cast` |
-| How the PC chooses (smart, simple, random play) | `Fight.plan_pc`, `Fight.gw_plan`, `Fight.set_stance`, `Fight.press_amount` |
-| Defending, harm, pile-on, the harm cap | `Fight.defend`, `Fight.harm_pc` |
-| Footing: maximum, starting value, spending | `PC.setup`, `Fight.lose_f`, `Fight.total_f` |
+| Rolling: the 2d6 result ladder, advantage, criticals, harm margins | `Fight.roll`, `Fight.check` |
+| The Wager and In Debt | `Fight.coin` (and the calls to it after each roll) |
+| The round, action dice, acts, disruption | `Fight.play_round`, `Fight.enemy_dice`, `Fight.mark_hit`, `Fight.enemy_act` |
+| PC actions: strikes, Press, Recover, Reposition, Aid, spells | `Fight.pc_act`, `Fight.pc_strike`, `Fight.weapon_harm`, `Fight.reposition`, `Fight.use_aid`, `Fight.cast` |
+| How the PC chooses (smart, simple, random play) | `Fight.plan_pc`, `Fight.option_plan`, `Fight.plan_random`, `Fight.choose_target` |
+| Defending, harm, pile-on, the harm cap | `Fight.defend`, `Fight.forced_check`, `Fight.harm_pc` |
+| Footing: maximum, starting value, spending | `PC.setup`, `Fight.lose_f` |
 | Wounds, going Down, injuries, death | `Fight.run` (starting Wounds), `Fight.hurt_pc`, `Fight.go_down`, `Fight.resist_death`, `Fight.pc_injury` |
-| Monsters: stats, Guard, Wounds, injuries | `Group`, `Unit`, `Fight.__init__` (starting Wounds), `Fight.enemy_injury` |
+| Monsters: stats, Guard, Wounds, Cut through, injuries | `Group`, `Unit`, `Fight.__init__` (starting Wounds), `Fight.hurt_unit`, `Fight.enemy_injury` |
 | Monster action blocks | `Fight.wolf_act`, `orc_act`, `captain_act`, `ogre_act`, `warden_act` (guard captain, with `arrive_reinforcements`); everything else through `Fight.gen_act` and the `MONSTERS` table |
 | Morale, retreat, surprise | `Fight.morale`, `Fight.pc_retreat`, `Fight.surprise` |
 | Solo play: smart enemies' 2d6, footwork | `Fight.enemy_dice` |
-| BX characters: ability bonuses, level bonuses | `WEAPONS`, `BUILDS`, `make_pc`, `Fight.nb`, `Fight.lvl2` |
+| BX characters: ability bonuses, level bonuses | `WEAPONS`, `BUILDS`, `make_pc`, `Fight.nb`, `Fight.level_bonus` |
 | Four Against Darkness | `FAD_*`, `fad_party`, `fad_convert`, `fad_native` (plain 4AD) |
 | Kal-Arath | `KAL_*`, `kal_party`, `kal_convert`, `kal_native` (plain Kal-Arath) |
 | The bestiary in each game: PCs, encounters, the party boss rule | `host_pcs`, `host_fight`, `HOST_ENCOUNTERS`, `HOST_LEVELS`, `LONE_MONSTERS` |
-| Halving d20-scale Armour, Threat and snags | `half` (monster stats are stored at d20 scale and halved where they're used) |
-| The current rules preset | `--v06` in `main()` switches on everything the documents describe (`--v04b --overflow` is the old d20 core) |
 
-### 3. Put the change behind a switch first
+### 3. Try the change
 
-Add a command-line switch (`ap.add_argument("--my-rule", …)` in `main()`) and test the new behaviour against the old one. Most rules in the documents were decided this way; the old switches are still there for comparison.
-
-### 4. Compare
+Add a command-line switch for the new rule (`ap.add_argument("--my-rule", …)` in `main()`) so you can run the study with and without it:
 
 ```sh
 cd simulator
-sh regression.sh > after.txt          # about 20 seconds
-diff baseline.txt after.txt
+python3 close_quarters_sim.py --levels 2000 --fighter-only              # as it is
+python3 close_quarters_sim.py --levels 2000 --fighter-only --my-rule    # with the change
 ```
 
-`regression.sh` runs the studies the documents quote (the BX level matrix, the bestiary, 4AD and Kal-Arath), with fixed seeds, so the same rules always print the same numbers. For a single question, run the study directly with more fights, e.g. `python3 close_quarters_sim.py --v06 --levels 2000 --fighter-only --my-rule`.
+Use enough fights that the difference isn't noise: at 2,000 fights a cell, win rates move by a point or two from seed to seed. The studies the documents quote are `--levels`, `--bestiary` and `--budget` (with `--bestiary-host bx`, `fad` or `kal`), `--fad` and `--kal`.
 
-### 5. Adopt it
+### 4. Adopt it
 
-When the change is decided, make it part of `--v06` (or start a new preset for a new version), then:
+When the change is decided, make it the simulator's only behaviour: remove the switch and the code for the old rule, so the simulator keeps describing the current rules and nothing else (git keeps the history). Then re-run the studies and rebuild:
 
 ```sh
-sh regression.sh > baseline.txt       # the new reference
 python3 ../build.py                   # rebuild the books
 ```
 
-Update every number the change moved: [`simulation-notes.md`](simulation-notes.md), the budget tables in `bestiary.md` and the connectors, and the play aid template (or a connector's play aid fills) if it quotes the rule. Commit the Markdown, the simulator, `baseline.txt` and `build/` together.
+Update every number the change moved: [`simulation-notes.md`](simulation-notes.md), the budget tables in `bestiary.md` and the connectors, and the play aid template (or a connector's play aid fills) if it quotes the rule. Commit the Markdown, the simulator and `build/` together.
 
 ### What the simulator doesn't cover
 

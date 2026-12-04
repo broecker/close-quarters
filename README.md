@@ -31,14 +31,15 @@ A fast, player-facing combat system for old-school fantasy games, built around s
 Python 3, no dependencies. From the `simulator/` folder:
 
 ```sh
-python3 close_quarters_sim.py --v06 --log --enemy ogres --count 1 --party fighter --fights 1   # one narrated fight
-python3 close_quarters_sim.py --v06 --bestiary 1000   # win rates for every monster at levels 1, 4, 7
-python3 close_quarters_sim.py --v06 --budget 400      # largest group a solo fighter beats 80% of the time
-python3 close_quarters_sim.py --v06 --fad 2000        # Four Against Darkness connector vs plain 4AD
-python3 close_quarters_sim.py --v06 --kal 2000        # Kal-Arath connector vs plain Kal-Arath
+python3 close_quarters_sim.py --log --enemy ogres --count 1   # one narrated fight
+python3 close_quarters_sim.py --levels 1000 --fighter-only    # a BX fighter at levels 1, 4, 7
+python3 close_quarters_sim.py --bestiary 1000                 # win rates for every monster at levels 1, 4, 7
+python3 close_quarters_sim.py --budget 400                    # largest group a solo fighter beats 80% of the time
+python3 close_quarters_sim.py --fad 2000                      # Four Against Darkness connector vs plain 4AD
+python3 close_quarters_sim.py --kal 2000                      # Kal-Arath connector vs plain Kal-Arath
 ```
 
-`--v06` selects the current rules (the 2d6 core); `--v04b --overflow` is the d20 version, and the other switches are earlier experiments, kept for comparison.
+The simulator plays the current rules (v0.6) only; `--help` lists the options. Earlier versions, including the d20 core, are in the git history.
 
 ## License
 
