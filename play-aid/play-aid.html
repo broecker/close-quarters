@@ -35,12 +35,16 @@ li{margin:0 0 1px}
 <div style="font-family: Oswald, 'Liberation Sans Narrow', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8E3417">Rolls &amp; modifiers</div>
 </div>
 <section>
-<h2 class="h">Resolve: d20 vs TN</h2>
+<h2 class="h">Resolve: 2d6 + bonus</h2>
 <table class="t">
-<tr><th>= TN</th><th>Under TN</th><th>TN +1 to +3</th><th>TN +4 or more</th></tr>
-<tr><td>Critical</td><td>Success</td><td>Success at a cost</td><td>Failure</td></tr>
+<tr><th>Double 6</th><th>7 or more</th><th>6</th><th>5 or less</th><th>Double 1</th></tr>
+<tr><td>Critical</td><td>Success</td><td>Success at a cost</td><td>Failure</td><td>Crit fail</td></tr>
 </table>
-<p><b>Steps:</b> advantage = 2d20, <b>you pick</b> · disadvantage = 2d20, <b>worse</b> counts.</p>
+<table class="t">
+<tr><th>Bonus</th><th>−3</th><th>−2</th><th>−1</th><th>0</th><th>+1</th><th>+2</th><th>+3</th></tr>
+<tr><td>Success</td><td>17%</td><td>28%</td><td>42%</td><td>58%</td><td>72%</td><td>83%</td><td>92%</td></tr>
+</table>
+<p><b>Steps:</b> advantage = 3d6, keep the <b>best two</b> · disadvantage = 3d6, keep the <b>worst two</b>. Doubles count on the kept dice.</p>
 </section>
 <section>
 <h2 class="h">The Wager</h2>
@@ -58,18 +62,22 @@ li{margin:0 0 1px}
 </table>
 </section>
 <section>
-<h2 class="h">Target numbers</h2>
-<p><b>Attack:</b> STR / DEX (ranged) − Armour + level + edges. <b>Press:</b> +2 per Footing.</p>
-<p><b>Defend:</b> DEX / STR + your Armour − Threat + level bonus ± edges.</p>
+<h2 class="h">Your bonus</h2>
+<p><b>Attack:</b> STR / DEX (ranged) bonus + level − Armour ± edges. <b>Press:</b> +1 per Footing.</p>
+<p><b>Defend:</b> DEX / STR bonus + level + your Armour − Threat ± edges.</p>
 <p><b>Defense step:</b> vs light adv. · vs heavy disadv. · off balance one lower.</p>
-<p><b>Edges/snags</b> ±1 each (max ±6) · <b>Armour:</b> leather 2, chain 4, plate 6, shield +1</p>
-<p><b>Level bonus:</b> +1 per 2 levels (fighter), 3 (cleric, thief), 4 (magic-user).</p>
+<p><b>Edges/snags</b> ±1 each (max ±3; level and Press on top) · <b>Armour:</b> leather 1, chain 2, plate 3, shield +1</p>
+<table class="t">
+<tr><th>Score</th><th>3</th><th>4–5</th><th>6–7</th><th>8–9</th><th>10–11</th><th>12–13</th><th>14–15</th><th>16–17</th><th>18</th></tr>
+<tr><td>Bonus</td><td>−4</td><td>−3</td><td>−2</td><td>−1</td><td>0</td><td>+1</td><td>+2</td><td>+3</td><td>+4</td></tr>
+</table>
+<p><b>Level bonus:</b> +1 per 4 levels above 1st (fighter), 5 (cleric, thief), 6 (magic-user).</p>
 </section>
 <section>
 <h2 class="h">Harm you deal</h2>
 <table class="t">
 <tr><td>Weapon</td><td>Improvised 1 · light 1 · standard 2 · heavy 3</td></tr>
-<tr><td>Margin</td><td>+1 per 3 points under the TN</td></tr>
+<tr><td>Margin</td><td>+1 per point over 7</td></tr>
 <tr><td>Critical</td><td>Double harm + injury (d6 heavy strike, else d3)</td></tr>
 <tr><td>Failure</td><td>Lose 1 Footing (not below 1)</td></tr>
 <tr><td>Guard</td><td>Soaks first; in a squad, leftover harm carries on</td></tr>
@@ -77,14 +85,14 @@ li{margin:0 0 1px}
 </section>
 <section>
 <h2 class="h">Harm you take</h2>
-<p><b>Monster Harm</b> +1 heavy · <b>pile-on:</b> +1 harm and +2 snags per extra attacker (max 4) · +1 per 3 past TN+3 · <b>crit fail</b> +2, d6 injury · <b>max 4</b></p>
+<p><b>Monster Harm</b> +1 heavy · <b>pile-on:</b> +1 harm and +1 snag per extra attacker (max 2 snags) · +1 per 2 points under 5 · <b>crit fail</b> +2, d6 injury · <b>max 4</b></p>
 </section>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 3px solid #1C1B18; padding-bottom: 3px; margin-bottom: 2px">
 <div style="font-family: Oswald, 'Liberation Sans Narrow', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: .04em; text-transform: uppercase">The round</div>
-<div style="font-family: Oswald, 'Liberation Sans Narrow', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8E3417">Play aid · v0.4</div>
+<div style="font-family: Oswald, 'Liberation Sans Narrow', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8E3417">Play aid · v0.5</div>
 </div>
 <section>
 <h2 class="h">Phases</h2>
@@ -92,7 +100,7 @@ li{margin:0 0 1px}
 <tr><td>1 Begin</td><td>Dice: PC 2 · monster 1 · leader 2 · big monster 1 per 3 HD</td></tr>
 <tr><td>2 Set</td><td>Monster dice + footwork, then PCs set theirs</td></tr>
 <tr><td>3 Acts 1–6</td><td>Count up. <b>Monsters first on ties.</b> Free short move per die</td></tr>
-<tr><td>4 Retreat</td><td>Monster morale, then PC retreat (DEX)</td></tr>
+<tr><td>4 Retreat</td><td>Monster morale, then PC retreat (DEX bonus)</td></tr>
 <tr><td>5 End</td><td>Bleeding, timers; Footing over max drops back</td></tr>
 </table>
 </section>
@@ -114,13 +122,13 @@ li{margin:0 0 1px}
 <table class="t">
 <tr><td>High ground</td><td>+1 edge to attack and defense</td></tr>
 <tr><td>Back to wall</td><td>One attacker at a time; no pile-on or pack bonus</td></tr>
-<tr><td>Flank</td><td>+2 edges on your next attack this round</td></tr>
+<tr><td>Flank</td><td>+1 edge on your next attack this round</td></tr>
 </table>
 <p><b>Solo terrain d6:</b> 1–2 open ground · 3–4 one feature · 5–6 both.</p>
 </section>
 <section>
 <h2 class="h">Monster dice</h2>
-<p><b>Footwork d6:</b> 5 flank (2 snags on your defense; a wall cancels) · 6 crowd (you lose position, it gains +1 Guard).</p>
+<p><b>Footwork d6:</b> 5 flank (1 snag on your defense; a wall cancels) · 6 crowd (you lose position, it gains +1 Guard).</p>
 <p><b>Disruption:</b> any harm before it acts spoils its Act 5–6 attack.</p>
 </section>
 <section>
@@ -155,7 +163,7 @@ li{margin:0 0 1px}
 <p>CON 13+ +1, ≤8 −1 · +1 at levels 4, 7, 10 · <b>bind</b> (Recover): +1 Wound, stop Bleeding</p>
 </section>
 <section>
-<h2 class="h">Down: out of Wounds, roll under CON</h2>
+<h2 class="h">Down: out of Wounds, 2d6 + CON bonus</h2>
 <table class="t">
 <tr><td>Critical</td><td><b>Second wind:</b> back up with 1 Wound and 0 Footing</td></tr>
 <tr><td>Success</td><td>Unconscious but stable</td></tr>
@@ -164,11 +172,11 @@ li{margin:0 0 1px}
 </table>
 </section>
 <section>
-<h2 class="h">Resist death: from an injury, roll under CON</h2>
+<h2 class="h">Resist death: from an injury, 2d6 + CON bonus</h2>
 <table class="t">
 <tr><td>Critical</td><td><b>Second wind:</b> regain a lost action die</td></tr>
 <tr><td>Success</td><td><b>Not today:</b> lose an action die until you rest</td></tr>
-<tr><td>Cost</td><td>Not today, and 2 snags on death rolls until dawn</td></tr>
+<tr><td>Cost</td><td>Not today, and 1 snag on death rolls until dawn</td></tr>
 <tr><td>Failure</td><td>Down and dying</td></tr>
 <tr><td>Crit fail</td><td>Dead</td></tr>
 </table>
@@ -189,14 +197,14 @@ li{margin:0 0 1px}
 <section>
 <h2 class="h">Morale &amp; retreat</h2>
 <p><b>Monsters:</b> 2d6 over morale = flee or surrender. Check at first death, half down (lone: half Wounds), leader falls (−2). <i>Never</i>: no check.</p>
-<p><b>PCs</b> roll DEX (adv. with Withdraw). Success: escape. Cost: escape, but drop something or take a graze. Failure: caught.</p>
+<p><b>PCs</b> roll 2d6 + DEX bonus (adv. with Withdraw). Success: escape. Cost: escape, but drop something or take a graze. Failure: caught.</p>
 </section>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 3px solid #1C1B18; padding-bottom: 3px; margin-bottom: 2px">
 <div style="font-family: Oswald, 'Liberation Sans Narrow', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: .04em; text-transform: uppercase">Injuries</div>
-<div style="font-family: Oswald, 'Liberation Sans Narrow', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8E3417">Play aid · v0.4</div>
+<div style="font-family: Oswald, 'Liberation Sans Narrow', sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8E3417">Play aid · v0.5</div>
 </div>
 <section>
 <h2 class="h">Injury table: d3, or d6</h2>

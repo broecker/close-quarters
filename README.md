@@ -21,7 +21,7 @@ A fast, player-facing combat system for old-school fantasy games, built around s
 | [connectors/four-against-darkness.md](connectors/four-against-darkness.md) | *Four Against Darkness* (draft) |
 | [connectors/kal-arath.md](connectors/kal-arath.md) | *Kal-Arath* (draft) |
 | [bestiary.md](bestiary.md) | How to build an action block, plus 12 ready-made monsters |
-| [play-aid/](play-aid/) | A two-sided, foldable play aid using the BX connector (US Letter, landscape). *Still the d20 version (v0.4)*: [PDF](play-aid/close-quarters-play-aid.pdf) and [HTML source](play-aid/play-aid.html) |
+| [play-aid/](play-aid/) | A two-sided, foldable play aid using the BX connector (US Letter, landscape): [PDF](play-aid/close-quarters-play-aid.pdf) and [HTML source](play-aid/play-aid.html) |
 | [simulator/](simulator/) | The Python simulator used to balance the rules and the connectors |
 
 ## The simulator
