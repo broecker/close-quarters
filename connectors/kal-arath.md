@@ -2,9 +2,13 @@
 
 This connector lets you play *Kal-Arath* with Close Quarters combat. Keep everything else from Kal-Arath: character creation, skills, pacts and spells, travel, foraging, settlements, the oracle and the bestiary. Whenever a fight starts, use the [Close Quarters core rules](../rules.md) with the conversions below. See the [connector guide](README.md) for how connectors work in general.
 
-You need your own copy of Kal-Arath for its stat blocks and tables. This document only says how to turn them into Close Quarters numbers.
+You need your own copy of Kal-Arath for its stat blocks and tables. This document only says how to turn them into Close Quarters numbers. To get one stand-alone Kal-Arath rulebook, run `python3 build.py kal-arath` (see [BUILD.md](../BUILD.md)); the result is [build/close-quarters-kal-arath.md](../build/close-quarters-kal-arath.md).
 
-> **Which dice?** In a fight, **every attack, defense and death roll is a Close Quarters d20 roll-under** against a target number (TN). You never roll Kal-Arath's 2d6 to hit or dodge, and you never roll damage dice. Kal-Arath's 2d6 stays for everything outside those rolls: checks out of combat, the oracle, encounter and travel tables, and morale.
+---
+
+## Which dice?
+
+In a fight, **every attack, defense and death roll is a Close Quarters d20 roll-under** against a target number (TN). You never roll Kal-Arath's 2d6 to hit or dodge, and you never roll damage dice. Kal-Arath's 2d6 stays for everything outside those rolls: checks out of combat, the oracle, encounter and travel tables, and morale.
 
 ---
 
@@ -28,7 +32,6 @@ You need your own copy of Kal-Arath for its stat blocks and tables. This documen
 | TOU for death and endurance | **Death TN** = 10 + 2 × TOU. |
 | Any other +1 or −1 on a 2d6 roll (a skill, the optional level modifier, outnumbered) | **±2 on the TN.** |
 | Advantage / disadvantage | Advantage / disadvantage. |
-| Fate point | Reroll any one d20, once per session. |
 | HP | **Wounds = half the character's HP, rounded up.** |
 | Armour: light 1, medium 2, heavy 3 | **Adds to max Footing**, not to Armour: it soaks hits the way Kal-Arath armour does. Your Armour (for defense) is 0. |
 | Shield | As in Kal-Arath: sacrifice it to turn one failed defense into a success. |
@@ -62,7 +65,20 @@ You need your own copy of Kal-Arath for its stat blocks and tables. This documen
 1. **No initiative roll:** action dice replace it.
 2. **Fight** with the Close Quarters round. Kal-Arath's backstab and ambush rules work as surprise: unaware enemies give each PC a free action.
 3. **Down:** when your Wounds run out, use the Close Quarters Down roll against your death TN, or Kal-Arath's own Death and Wounding table if you prefer its injuries.
-4. **Afterwards**, Footing refills, Wounds carry over, and Kal-Arath's healing restores half as many Wounds as it would restore HP (rounded up).
+
+---
+
+## Abilities
+
+- **Skills** that add to a 2d6 roll add 2 per point to the TN.
+- **Spells and pacts** keep their Kal-Arath effects; casting is an action, and its TN is 10 + 2 × INT. A spell's damage dice become harm the way weapons' do: one die is standard harm (2). *Not simulated.*
+- **Fate point:** reroll any one d20, once per session.
+
+---
+
+## Between fights
+
+Footing refills after every fight. Wounds carry over. Kal-Arath's recovery after a fight, and its healing, restore half as many Wounds as they would restore HP (rounded up).
 
 ---
 
@@ -93,6 +109,24 @@ These numbers come from a first pass: the connector's numbers were tuned against
 - Should armour also count toward Armour (to be hit less), not just Footing? Kal-Arath armour never stops a hit, only shrinks it, so this connector says no.
 - How should Kal-Arath's crit effects (a weapon's special on double 6) map: to natural criticals, or to coin criticals?
 - Pacts and spells: which spells deal damage, and how much harm should they do?
+
+---
+
+## Fills
+
+The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-Arath rulebook.
+
+- **title:** Close Quarters for Kal-Arath
+- **intro:** These rules replace combat in *Kal-Arath*. Keep everything else from Kal-Arath (character creation, skills, pacts and spells, travel, foraging, settlements, the oracle and its bestiary) and fight with these rules. You need your own copy of Kal-Arath for its stat blocks and tables.
+- **base-tn:** Your base TN is 10 + 2 × the stat Kal-Arath would roll (§0)
+- **armour-threat:** Your armour adds to Footing instead (§0), so your own **Armour** is 0. A monster's **Armour** is twice its Kal-Arath armour, and its **Threat** is its number of HP dice (§0).
+- **level-bonus:** **Level bonus.** Kal-Arath has none, unless you use its optional level modifier: each level you're above or below an enemy is ±2 on your TNs against it. Every other +1 that Kal-Arath would add to a 2d6 roll (a skill, say) adds 2 to the TN. Neither counts toward the ±6 limit.
+- **attack-tn:** 10 + 2 × **STR** (melee) or **AGI** (missiles)
+- **defense-tn:** 10 + 2 × **AGI** (you dodge; there's no blocking)
+- **max-footing:** is 3 at levels 1–3, 4 at 4–6 and 5 at 7–9, plus your armour value (light 1, medium 2, heavy 3)
+- **starting-footing:** —
+- **wounds:** You have half your Kal-Arath HP in Wounds, rounded up (§0).
+- **death-tn:** **death TN** of 10 + 2 × TOU
 
 ---
 

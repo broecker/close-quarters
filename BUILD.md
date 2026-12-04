@@ -1,0 +1,167 @@
+# Building Close Quarters
+
+This file explains how the pieces fit together: how to turn the core rules and a connector into one stand-alone rulebook for a game, how to add a connector, and how to keep the simulator in step when a rule changes.
+
+## Where the truth lives
+
+| Piece | What it's the source of |
+|---|---|
+| [`rules.md`](rules.md) | **The rules**, in plain Markdown: every mechanic, in the words players read. |
+| [`connectors/*.md`](connectors/README.md) | **One game's numbers and procedures**: how its characters and monsters become Close Quarters numbers, which dice it keeps, how healing works. |
+| [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) | **The evidence**: an implementation of the rules that checks the numbers quoted in the documents. It follows the Markdown, never the other way round. |
+| [`build/`](build/) | **Generated** rulebooks, one per connector. Never edit these by hand. |
+
+The rule of thumb: **change the Markdown first, then the simulator, then rerun the numbers, then rebuild.**
+
+---
+
+## Building a rulebook
+
+```sh
+python3 build.py                        # every connector -> build/close-quarters-<name>.md
+python3 build.py kal-arath              # just one
+python3 build.py --check                # exit with an error if any book in build/ is out of date
+```
+
+Python 3, no dependencies. For each connector the script reports:
+- **fills that match no slot**: usually a typo in a slot name;
+- **slots that kept the core text**: fine where the core wording already suits the game, a gap otherwise.
+
+---
+
+## How the merge works
+
+### Slots in `rules.md`
+
+Any text a game might need to change is wrapped in a slot marker, an HTML comment that's invisible when the Markdown is rendered:
+
+```markdown
+**TN** = <!-- slot:attack-tn -->your **attack TN** (melee or ranged)<!-- /slot -->, minus the target's **Armour** …
+```
+
+Read on GitHub, the core rules show the default text. In a built book, the slot holds the connector's text instead.
+
+- A slot can be a few words inside a sentence, or whole paragraphs. Slots can contain other slots.
+- `<!-- slot:core-only -->…<!-- /slot -->` is **always left out** of built books. Use it for text that only makes sense in the stand-alone core ("your connector says…", the changelog).
+- Slots named `example-…` are **left out** of built books unless the connector's Fills say `- **examples:** keep` (the core's examples use BX numbers).
+- A block slot can set the heading level of what fills it: `<!-- slot:which-dice level=2 -->`. Without it, a filling section sits one level below the heading it's under.
+
+| Slot | Where | What the connector puts there |
+|---|---|---|
+| `title` | title | The book's title |
+| `intro` | opening | What the book is for, and what to keep from the game |
+| `which-dice` | after the intro | Which rolls use Close Quarters dice and which stay with the game |
+| `characters`, `monsters` | §0 | How characters and monsters become Close Quarters numbers |
+| `base-tn`, `armour-threat`, `level-bonus` | §1 | Where TNs, Armour, Threat and level bonuses come from |
+| `attack-tn` | §3 | The attack TN, as it reads in "TN = …" |
+| `defense-tn` | §4 | The defense TN, likewise |
+| `max-footing`, `starting-footing`, `wounds` | §5 | Footing and Wounds |
+| `death-tn` | §6 (twice) | The death TN |
+| `retreat-tn` | §7 | The roll for retreating |
+| `surprise`, `abilities` | §9 | Surprise, spells and class abilities |
+| `the-encounter`, `between-fights` | §11 | How fights start, and healing between them |
+| `simulation-notes` | before the design notes | The connector's own numbers |
+| `example-check`, `example-tn`, `example-attack`, `example-defense`, `example-footing`, `example-of-play` | throughout | Worked examples |
+
+### What a connector provides
+
+A connector is an ordinary, readable Markdown document. The build uses two kinds of content from it:
+
+**Sections.** A `##` section whose heading matches a slot name fills that slot, heading and all, up to the next `---` line. These headings are standard:
+
+| Section heading | Fills |
+|---|---|
+| `## Which dice?` | `which-dice` |
+| `## Characters` | `characters` |
+| `## Monsters` | `monsters` |
+| `## Abilities` | `abilities` |
+| `## The encounter` | `the-encounter` |
+| `## Between fights` | `between-fights` |
+| `## Simulation notes` | `simulation-notes` |
+
+Any other section (a summary of how the game's own combat works, open questions) stays in the connector only.
+
+**Fills.** A `## Fills` section, near the end, lists short texts for the in-sentence slots, one per line:
+
+```markdown
+## Fills
+
+- **title:** Close Quarters for Kal-Arath
+- **attack-tn:** 10 + 2 × **STR** (melee) or **AGI** (missiles)
+- **starting-footing:** —
+```
+
+Write each fill so that it reads correctly in the core's sentence: build the book and read the result. A fill of `—` removes the slot's text. Relative links in fills and sections are rewritten so they still work from `build/`.
+
+---
+
+## Adding a connector
+
+1. Read [`connectors/README.md`](connectors/README.md) for how to design the conversion.
+2. Copy an existing connector (Kal-Arath is the shortest complete one) to `connectors/<game>.md`.
+3. Write the standard sections and the Fills. Every slot in the table above that the core wording doesn't already fit needs a fill.
+4. `python3 build.py <game>`, and read `build/close-quarters-<game>.md` from top to bottom. Look for sentences that don't read, doubled phrases, and stray mentions of other games.
+5. Add the game to the simulator (below) and fill in its Simulation notes.
+6. List it in `connectors/README.md` and the main `README.md`.
+
+---
+
+## When a rule changes
+
+### 1. Change the Markdown
+
+Edit `rules.md` (or a connector). If the change touches wording a game might need to replace, put it in a slot.
+
+### 2. Find the code
+
+| Rule | Where it lives in `close_quarters_sim.py` |
+|---|---|
+| Rolling: the result ladder, advantage, criticals, 2d6 mode | `classify`, `Fight.check`, `Fight.check2`, `Fight.roll2d6` |
+| The Wager and In Debt | `Fight.coin`, `Fight.may_flip` |
+| The round, action dice, acts, ties, disruption | `Fight.begin_round`, `Fight.play_round`, `Fight.enemy_dice`, `Fight.mark_hit`, `Fight.hurt_unit` |
+| PC actions: strikes, Press, Recover, Reposition, spells | `Fight.pc_act`, `Fight.pc_strike`, `Fight.damage_roll`, `Fight.reposition`, `Fight.cast` |
+| How the PC chooses (smart, simple, random play) | `Fight.plan_pc`, `Fight.gw_plan`, `Fight.set_stance`, `Fight.press_amount` |
+| Defending, harm, pile-on, the harm cap | `Fight.defend`, `Fight.harm_pc` |
+| Footing: maximum, starting value, spending | `PC.setup`, `Fight.lose_f`, `Fight.total_f` |
+| Wounds, going Down, injuries, death | `Fight.run` (starting Wounds), `Fight.hurt_pc`, `Fight.go_down`, `Fight.resist_death`, `Fight.pc_injury` |
+| Monsters: stats, Guard, Wounds, injuries | `Group`, `Unit`, `Fight.__init__` (starting Wounds), `Fight.enemy_injury` |
+| Monster action blocks | `Fight.wolf_act`, `orc_act`, `captain_act`, `ogre_act`; everything else through `Fight.gen_act` and the `MONSTERS` table |
+| Morale, retreat, surprise | `Fight.morale`, `Fight.pc_retreat`, `Fight.surprise` |
+| Solo play: smart enemies' 2d6, footwork | `Fight.enemy_dice` |
+| BX characters | `WEAPONS`, `BUILDS`, `make_pc`, `Fight.lvl_tn` |
+| Four Against Darkness | `FAD_*`, `fad_party`, `fad_convert`, `fad_native` (plain 4AD) |
+| Kal-Arath | `KAL_*`, `kal_party`, `kal_convert`, `kal_native` (plain Kal-Arath) |
+| The current rules preset | `--v04b` in `main()` switches on everything the documents describe |
+
+### 3. Put the change behind a switch first
+
+Add a command-line switch (`ap.add_argument("--my-rule", …)` in `main()`) and test the new behaviour against the old one. Most rules in the documents were decided this way; the old switches are still there for comparison.
+
+### 4. Compare
+
+```sh
+cd simulator
+sh regression.sh > after.txt          # about 20 seconds
+diff baseline.txt after.txt
+```
+
+`regression.sh` runs the studies the documents quote (the BX level matrix, the bestiary, 4AD and Kal-Arath), with fixed seeds, so the same rules always print the same numbers. For a single question, run the study directly with more fights, e.g. `python3 close_quarters_sim.py --v04b --overflow --levels 2000 --fighter-only --my-rule`.
+
+### 5. Adopt it
+
+When the change is decided, make it part of `--v04b` (or start a new preset for a new version), then:
+
+```sh
+sh regression.sh > baseline.txt       # the new reference
+python3 ../build.py                   # rebuild the books
+```
+
+Update every number the change moved: the Simulation notes in the connectors, the design notes in `rules.md`, the tables in `bestiary.md`, and the play aid if it quotes the rule. Commit the Markdown, the simulator, `baseline.txt` and `build/` together.
+
+### What the simulator doesn't cover
+
+Spells beyond Sleep and Magic Missile, magic items, shields' special uses, corridors and marching order, most monster specials, and characters above level 1 in the 4AD and Kal-Arath studies. A rule in these areas can still change, but its notes should say it isn't simulated.
+
+---
+
+*Close Quarters © 2026 Markus Broecker, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*

@@ -4,7 +4,13 @@ This connector lets you play *Four Against Darkness* (4AD) with Close Quarters c
 
 You need your own copy of 4AD for its tables and monster stats. This document only says how to turn them into Close Quarters numbers.
 
-> **Which dice?** In a fight, **every attack, defense and death roll is a Close Quarters d20 roll-under** against a target number (TN), with the usual critical / success / cost / failure results. You never roll 4AD's d6 to hit or to defend. 4AD's d6 stays for everything outside those rolls: generating rooms and encounters, reactions, the number of monsters, saves called for by a monster's special rule, morale, and treasure.
+To get one stand-alone 4AD rulebook, run `python3 build.py four-against-darkness` (see [BUILD.md](../BUILD.md)); the result is [build/close-quarters-four-against-darkness.md](../build/close-quarters-four-against-darkness.md).
+
+---
+
+## Which dice?
+
+In a fight, **every attack, defense and death roll is a Close Quarters d20 roll-under** against a target number (TN), with the usual critical / success / cost / failure results. You never roll 4AD's d6 to hit or to defend. 4AD's d6 stays for everything outside those rolls: generating rooms and encounters, reactions, the number of monsters, saves called for by a monster's special rule, morale, and treasure.
 
 ---
 
@@ -32,8 +38,6 @@ You need your own copy of 4AD for its tables and monster stats. This document on
 | Light weapon / hand weapon / two-handed weapon | **Light (1) / standard (2) / heavy (3)** harm. Bows and slings: standard. |
 | Light armour / heavy armour / shield | **Armour 2 / 4 / +1.** |
 
-**Healing and damage from 4AD effects:** for characters, 2 life = 1 Wound (round up). A potion that heals d6 life heals half that many Wounds.
-
 > *Example:* a level 1 4AD warrior with light armour, a shield, a hand weapon and 7 life becomes **TN 12, +1 to attack TNs, Armour 3, Footing 4, Wounds 4, standard weapon (2 harm)**. A level 1 wizard with 3 life and a light weapon becomes **TN 12, Armour 0, Footing 4, Wounds 2, light weapon (1 harm)**.
 
 ---
@@ -52,7 +56,6 @@ You need your own copy of 4AD for its tables and monster stats. This document on
 
 - **Fight to the death:** never checks morale.
 - **Special rules** (gaze attacks, poison, regeneration, breath weapons) work as 4AD describes. Where a special rule calls for a save, use 4AD's save as written, on a d6. Where it triggers "on its turn", use its Act 6.
-- **Spells against monsters:** for weird monsters and bosses, 1 life = 4 harm, so a spell that takes 2 life deals 8 harm. A spell that kills minions takes out that many squad members.
 - **Undead and immunities** carry over unchanged.
 
 > *Example:* a group of five level 4 minions becomes two squads (2 and 3): **Threat 1, Armour 4, Guard 1, Wounds 1, Harm 1**. A level 5 boss with 6 life and 2 attacks becomes **Threat 5, Armour 5, Guard 2, Wounds 24, Harm 2, 3 action dice**. If it's an ogre-sized brute, Harm 3 and 4 dice.
@@ -78,7 +81,20 @@ Use the block of the closest monster in the [bestiary](../bestiary.md) (wolf for
 2. **Corridors.** Where 4AD lets only two monsters attack in a corridor, only the first two PCs in marching order fight in melee, and both count as having their **back to the wall**. The others can use ranged attacks and spells.
 3. **Rooms.** Use the Close Quarters solo terrain roll (d6) the first time anyone Repositions.
 4. **Fight** with the Close Quarters round, as a party: you set all four PCs' dice before rolling the monsters'.
-5. **Afterwards**, Footing refills, and Wounds carry over between fights like 4AD life. Death and dying use the Close Quarters Down roll: d20 under 12.
+
+---
+
+## Abilities
+
+- **Class bonuses** add to the TNs of the rolls 4AD names (§0).
+- **Spells** keep their 4AD effects; casting is an action. Against weird monsters and bosses, 1 life = 4 harm, so a spell that takes 2 life deals 8 harm. A spell that kills minions takes out that many squad members.
+- **Healing magic** on characters: 2 life = 1 Wound (round up).
+
+---
+
+## Between fights
+
+Footing refills after every fight. Wounds carry over between fights like 4AD life, and heal the way 4AD life does: 2 life of healing = 1 Wound (round up), so a potion that heals d6 life heals half that many Wounds. Death and dying use the Close Quarters Down roll: d20 under 12.
 
 ---
 
@@ -112,6 +128,24 @@ The simulator compares each encounter under plain 4AD combat and under this conn
 - Is 4 Wounds per life point too much to track for big bosses (24 Wounds for a 6-life boss)? Boxes of four on the record sheet help.
 - Should higher-level 4AD characters get more Footing to keep their 4AD safety, or is the extra danger welcome?
 - How should the classes without a simple level bonus (barbarian, elf, dwarf, halfling) map in detail?
+
+---
+
+## Fills
+
+The [build](../BUILD.md) puts these into the core rules' slots to make the 4AD rulebook.
+
+- **title:** Close Quarters for Four Against Darkness
+- **intro:** These rules replace combat in *Four Against Darkness*. Keep everything else from 4AD (dungeon generation, room contents, reactions, treasure, traps, quests, spells and levelling) and fight with these rules whenever 4AD says *fight*. You need your own copy of 4AD for its tables and monster stats.
+- **base-tn:** Every TN starts at 12, plus your class's 4AD bonus for that roll (§0)
+- **armour-threat:** Your **Armour** comes from what you wear (light 2, heavy 4, a shield +1). A monster's **Armour** is its level; its **Threat** is its level for weird monsters and bosses, and its level − 3 for vermin and minions (§0).
+- **level-bonus:** **Level bonus.** In 4AD terms, your level bonus for a roll is whatever your class adds to it (usually your level): a warrior's goes on attacks, a rogue's on defense, and so on. Add it to that TN; it doesn't count toward the ±6 limit. Any other +1 that 4AD gives counts as 2 edges.
+- **attack-tn:** 12
+- **defense-tn:** 12
+- **max-footing:** is 3 at 4AD levels 1–2, 4 at 3–4 and 5 at level 5; +1 in light armour or none
+- **starting-footing:** —
+- **wounds:** You have half your 4AD life in Wounds, rounded up (§0).
+- **death-tn:** **death TN** of 12
 
 ---
 

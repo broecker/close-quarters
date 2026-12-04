@@ -2,13 +2,19 @@
 
 This connector is the original home of Close Quarters: B/X-style games (Basic/Expert, Old-School Essentials, Black Sword Hack, White Hack and their cousins). Every example in the [core rules](../rules.md) uses it, and the [bestiary](../bestiary.md) is written for it.
 
-Keep your game's character creation, equipment, spells and adventure procedures. Use the core rules for fights, with these numbers.
+Keep your game's character creation, equipment, spells and adventure procedures. Use the core rules for fights, with these numbers. To get one stand-alone BX rulebook, run `python3 build.py bx` (see [BUILD.md](../BUILD.md)); the result is [build/close-quarters-bx.md](../build/close-quarters-bx.md).
+
+---
+
+## Which dice?
+
+In a fight, **every attack, defense and death roll is a d20 roll-under** against a target number, as in the core rules. BX's to-hit tables, damage dice and hit points aren't used: harm and Wounds replace them. BX's own dice stay for everything else: reactions, surprise, morale, saving throws called for by spells and monsters, and treasure.
 
 ---
 
 ## Characters
 
-| Core input | BX |
+| Number | BX |
 |---|---|
 | **Attack TN** | **STR** for melee, **DEX** for missile attacks. |
 | **Defense TN** | **DEX** to dodge, or **STR** to block or parry, whichever is better for the situation. |
@@ -42,7 +48,9 @@ Then **+1 in light armour or none** and **−1 in plate** (plus the core +1 for 
 
 **+1 for CON 13+**, **−1 for CON 8 or less** (minimum 1), and **+1 at levels 4, 7 and 10.**
 
-### Class abilities (proposed)
+---
+
+## Abilities
 
 These were modelled in the simulator:
 - **Thief, backstab:** against an enemy you're flanking, or one that's unaware of you, deal **double harm**.
@@ -71,9 +79,47 @@ For action blocks, see the [bestiary](../bestiary.md): it explains how to build 
 
 ---
 
+## Between fights
+
+Footing refills after every fight. Wounds stay lost until they're healed:
+- **Rest:** a full day of rest heals 1 Wound.
+- **Healing magic:** a *cure light wounds* spell or a *potion of healing* heals 2 Wounds. In general, 2 BX hit points of healing heal 1 Wound (round up).
+
+---
+
 ## Simulation notes
 
-The level-spread numbers in the [core rules](../rules.md#simulation-notes-v04) and the monster tables in the [bestiary](../bestiary.md#simulation-notes) all use this connector (`--v04b --overflow` in the simulator). A smart level 1 fighter beats 2 wolves 96% of the time, 3 orcs and a captain 81–85%, and an ogre 83%, in 3–5 rounds.
+All the numbers in the design notes and in the [bestiary](../bestiary.md#simulation-notes) use these conversions (`--v04b --overflow` in the simulator).
+
+**A smart solo fighter at each level** (sword, chain + shield; 1,000 fights per cell; win rate, then average rounds; run before Cut through, which shifts these by 1–2 points):
+
+| Level | 2 wolves | 3 orcs + captain | 1 ogre | 2 ogres |
+|---|---|---|---|---|
+| 1 | 96%, 4.3 | 81%, 3.4 | 83%, 4.1 | 42%, 4.8 |
+| 4 | 100%, 3.8 | 95%, 3.0 | 93%, 3.7 | 63%, 5.2 |
+| 7 | 100%, 3.0 | 99%, 2.6 | 99%, 3.1 | 93%, 5.2 |
+
+Healing between fights isn't simulated: every simulated fight starts fresh.
+
+---
+
+## Fills
+
+The [build](../BUILD.md) puts these into the core rules' slots to make the BX rulebook.
+
+- **title:** Close Quarters for B/X
+- **intro:** These rules replace combat in B/X D&D and its descendants (Old-School Essentials, Black Sword Hack, White Hack). Keep your game's character creation, equipment, spells and adventure procedures, and fight with these rules. The [bestiary](../bestiary.md) has 12 ready-made monsters with action blocks.
+- **base-tn:** Your base TN is usually one of your ability scores (§0)
+- **armour-threat:** **Armour** is 9 − AC (leather 2, chain 4, plate 6, a shield +1), and a monster's **Threat** is its HD (§0).
+- **level-bonus:** **Level bonus.** Add your class's level bonus (§0) to your attack and defense TNs, on top of edges and snags. It doesn't count toward the ±6 limit.
+- **attack-tn:** **STR** for melee or **DEX** for missile attacks
+- **defense-tn:** **DEX** to dodge, or **STR** to block or parry
+- **max-footing:** is 3 at levels 1–3, 4 at 4–6, 5 at 7–9 and 6 at 10+; +1 in light armour or none, −1 in plate
+- **starting-footing:** , −1 if your DEX is 8 or less, +1 if it's 13 or more
+- **wounds:** Fighters and clerics have 3, thieves and magic-users 2; +1 for CON 13+, −1 for CON 8 or less (minimum 1), and +1 at levels 4, 7 and 10.
+- **death-tn:** **CON**
+- **retreat-tn:** DEX
+- **examples:** keep
 
 ---
 

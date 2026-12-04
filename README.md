@@ -14,6 +14,8 @@ A fast, player-facing combat system for old-school fantasy games, built around s
 | File | What it is |
 |---|---|
 | [rules.md](rules.md) | The core combat rules (draft v0.4), independent of any one game |
+| [build/](build/) | **Ready-to-play rulebooks**, one per game: [B/X](build/close-quarters-bx.md), [Four Against Darkness](build/close-quarters-four-against-darkness.md), [Kal-Arath](build/close-quarters-kal-arath.md). Generated; don't edit |
+| [BUILD.md](BUILD.md) | How the core and a connector combine into a rulebook, and how to keep the simulator in step when a rule changes |
 | [connectors/](connectors/README.md) | How to use Close Quarters with a particular game, and how to write a new connector |
 | [connectors/bx.md](connectors/bx.md) | B/X D&D and its descendants (the reference connector) |
 | [connectors/four-against-darkness.md](connectors/four-against-darkness.md) | *Four Against Darkness* (draft) |

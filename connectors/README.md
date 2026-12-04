@@ -10,6 +10,12 @@ The [core rules](../rules.md) only know about target numbers, Armour, Threat, Gu
 
 ---
 
+## Rulebooks
+
+Each connector, combined with the core rules, builds into one stand-alone rulebook for its game: run `python3 build.py` from the top folder, and read the result in [build/](../build/). [BUILD.md](../BUILD.md) explains the standard sections and the Fills list a connector needs for that.
+
+---
+
 ## What a connector must supply
 
 Every connector answers the same questions ([core rules, §0](../rules.md#0-what-your-connector-supplies)):
