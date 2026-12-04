@@ -113,7 +113,7 @@ The monsters in the [bestiary](../bestiary.md) work in Kal-Arath as written: the
 - **Rolls:** where a monster makes the PC roll STR, DEX or CON, roll **STR**, **AGI** or **TOU** (each − 1, as usual).
 - **Morale** works as in Kal-Arath: 2d6 over the monster's morale score, it flees.
 - **Sleep and charm magic** means Kal-Arath's sorcery that puts minds to sleep or bends them; undead shrug it off.
-- **They're as deadly as Kal-Arath's own enemies.** A level 1 hero wins about two fights in three against a pair of wolves or four skeletons, and fewer than half against an orc war band or an owlbear. Pick fights, use the terrain, and run.
+- **They're as deadly as Kal-Arath's own enemies.** A level 1 hero wins about two fights in three against a pair of wolves or four skeletons, and fewer than half against an orc war band or an owlbear. Pick fights, use the terrain, and run. Never pick a fight with the town guard: two guards and their captain beat a level 1 hero more than four times in five. Talk, bribe, or flee before the whistle blows.
 
 ---
 
@@ -135,6 +135,7 @@ The simulator ran each bestiary monster against a **Kal-Arath warrior** (STR +2,
 | Ogre | 0 | 0 | 1 | 1 ogre: 53%, 3.2 rounds |
 | Wraith (silver weapon) | 0 | 0 | 1 | 1 wraith: 63%, 4.9 rounds |
 | Owlbear | 0 | 0 | 0 | 1 owlbear: 39%, 3.5 rounds |
+| Guard (with a captain) | 0 | 0 | 0 | 2 guards + captain: 17%, 2.8 rounds |
 
 The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
 
@@ -158,9 +159,10 @@ These numbers come from [`simulator/close_quarters_sim.py`](../simulator/close_q
 | 1 wraith (silver) | 63%, 4.9 | 74%, 6.1 | 82%, 5.8 |
 | 1 owlbear | 39%, 3.5 | 52%, 4.9 | 67%, 5.6 |
 | 2 harpies | 49%, 3.5 | 71%, 4.8 | 86%, 5.4 |
+| 2 guards + captain | 17%, 2.8 | 29%, 4.3 | 42%, 5.2 |
 
 - **Level 1 is lethal**, as in Kal-Arath: these are the same encounters a BX fighter in chain and shield wins 76–97% of the time. The Kal-Arath warrior has no shield, fewer Wounds and no Armour (their armour adds to Footing instead).
-- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain, the owlbear and the wraith stay dangerous.
+- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain, the owlbear and the wraith stay dangerous, and the town guard is the worst of all (42% at level 5).
 - **Not modelled:** skills, fate points, spells, shields, ambush, flight, and weapons that can't hurt a monster.
 
 ---

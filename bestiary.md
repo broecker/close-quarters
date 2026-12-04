@@ -89,6 +89,7 @@ The simulator ran each monster against a **solo fighter** (sword, chain and shie
 | Wolf | 4 | 5 | 8+ | 2 wolves: 96%, 3.8 rounds |
 | Orc | 2 (with a captain) | 6 | 8+ | 3 orcs + captain: 82%, 3.2 rounds |
 | Harpy | 2 | 4 | 6 | 2 harpies: 87%, 3.8 rounds |
+| Guard | 1 (with a captain) | 3 | 7 | 2 guards + captain: 78%, 4.8 rounds |
 | Black bear | 1 | 1 | 4 | 1 bear: 94%, 2.7 rounds |
 | Ogre | 1 | 1 | 2 | 1 ogre: 88%, 3.8 rounds |
 | Wraith (silver weapon) | 1 | 1 | 2 | 1 wraith: 91%, 5.3 rounds |
@@ -163,6 +164,37 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 | **Any** | **Command:** instead of using his own block, he has one squad act again at this act's number. |
 
 *Tactics:* he usually puts one die on a group action and the other on a Command, so that a squad attacks twice. That makes him the top target. PCs who hurt him before his Command acts can cancel it. When he falls, the orcs check morale at −2.
+
+### Guard
+<!-- slot:only-bx -->*(BX: fighter level 1, AC 5 (chain), spear d6 or crossbow d6, morale 8)*<!-- /slot -->
+**Threat 1 · Armour 2** (chain) **· Guard 1 · Wounds 1 · Harm 1** (piercing) · 1 die per squad · **Morale 8** (the group uses its captain's 9 while she stands) · Smart.
+
+| Act | Action |
+|---|---|
+| **1** | **Form Up:** +1 Guard. |
+| **2** | **Hem In:** the guards spread around the PC. The PC is knocked out of position, and for the rest of the round defends against every guard with 1 snag. |
+| **3** | **Spear Jab:** light attack. |
+| **4** | **Thrust:** standard attack. **Or Crossbow:** standard ranged attack. |
+| **5** | **Take Them Down:** heavy attack if another guard has already attacked this PC this round, or the squad has 2 or more guards. On a failed defense, the PC is also **held**: the guards want prisoners. Otherwise a Thrust. |
+| **6** | **Stand Fast:** while their captain stands, +1 Guard. Without a captain, a guard that's hurt, or whose squad has lost someone, **runs for help**: it leaves the fight, and may come back later with more. Otherwise a Spear Jab. |
+
+*Tactics:* the city watch, a lord's men-at-arms, the gate guards. They're disciplined and armoured, and would rather arrest than kill: Hem In sets up Take Them Down, and a held PC is a prisoner. Without a captain they don't fight to the last; they run for help, so a fight with the watch rarely stays small.
+
+### Guard Captain (leader)
+<!-- slot:only-bx -->*(BX: fighter level 3, AC 5 (chain), sword d8, morale 9)*<!-- /slot -->
+**Threat 2 · Armour 2 · Guard 2 · Wounds 6 · Harm 2** (slashing) · **2 dice** · **Morale 9** (the group uses it while she stands) · Smart · Command.
+
+| Act | Action |
+|---|---|
+| **1** | **Shields Up!** She and every guard within earshot gain +1 Guard. |
+| **2** | **Hem Them In!** Her guards close around one PC, as their Hem In: the PC is knocked out of position and defends against every guard with 1 snag this round. |
+| **3** | **Pommel Strike:** light attack. |
+| **4** | **Cut:** standard attack. |
+| **5** | **Lunge:** heavy attack. |
+| **6** | **Call for Reinforcements!** A whistle or a horn: **2 guards** arrive at the start of the round after next, as a new squad (a call in round 1 brings them at the start of round 3). She can call **twice** per fight; after that, **Hold the Line!**: the group automatically passes its next morale check. Like a heavy attack, the call is **spoiled** if she has been hurt earlier in the round, and guards still on their way turn back if she falls before they arrive. |
+| **Any** | **Command:** instead of using her own block, she has one squad act again at this act's number. |
+
+*Tactics:* she calls for help at the first chance (in solo play, she takes a 6 on either of her dice while she has calls left), so the clock starts at once. The PCs have three answers: hurt her early in the round to spoil the call, take her down before help arrives, or get out. When she falls, the guards check morale at −2, and the survivors run for help.
 
 ### Ogre
 <!-- slot:only-bx -->*(BX: HD 4+1, AC 5, club d10, morale 10)*<!-- /slot -->
@@ -340,11 +372,13 @@ These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quar
 | 1 wraith (silver) | 91%, 5.3 | 95%, 5.1 | 99%, 3.5 |
 | 1 owlbear | 76%, 4.0 | 81%, 4.1 | 95%, 3.5 |
 | 2 harpies | 87%, 3.8 | 94%, 3.8 | 99%, 2.9 |
+| 2 guards + captain | 78%, 4.8 | 85%, 4.6 | 98%, 3.6 |
 
 - **Compared with the d20 version**, most fights come out within a few points. At level 1, big monsters (ogre, bear, owlbear) are a little easier, and orcs with a captain and harpies a little harder. At level 4 most fights are a few points harder than they were, because level bonuses now come more slowly.
 - **Undead fights run long** because they never break: the wraith takes 5.3 rounds, and 4 skeletons 4.2. Everything else lands in the 3–5 round target, or under it for fodder.
+- **Guards and their captain** are about as dangerous as orcs with a captain, but the fights run longer (4.8 rounds at level 1): the captain's Guard and Shields Up soak a lot. Her reinforcements arrive in fewer than one fight in three, because she's often hurt before her call or down before help comes.
 - **Goblins and bandits are very easy** for a solo fighter, partly because they break quickly. That suits fodder, but if you want them scarier, field more of them or give them a leader.
-- **Not modelled:** ambush, flight and reach, the Bones rule, a harpy's Song (it's simulated as a STR roll), and weapons that can't hurt a monster.
+- **Not modelled:** ambush, flight and reach, the Bones rule, a harpy's Song (it's simulated as a STR roll), crossbows, guards who run for help coming back, and weapons that can't hurt a monster.
 <!-- /slot -->
 
 ---

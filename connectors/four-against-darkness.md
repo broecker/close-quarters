@@ -131,7 +131,7 @@ The simulator compares each encounter under plain 4AD combat and under this conn
 
 The monsters in the [bestiary](../bestiary.md) are written for one hero on their own. A 4AD party is three or four characters, so use them like this:
 
-- **Groups** (goblins, bandits, orcs, skeletons, wolves, ghouls, giant spiders, harpies) work as written: treat them as vermin or minions, in squads (rules, §8). A party handles about **twice as many** as a lone hero; the table below has the numbers.
+- **Groups** (goblins, bandits, orcs, guards, skeletons, wolves, ghouls, giant spiders, harpies) work as written: treat them as vermin or minions, in squads (rules, §8). A party handles about **twice as many** as a lone hero; the table below has the numbers.
 - **Monsters that fight alone** (the ogre, black bear, grizzly, owlbear and wraith) are **bosses** for a party: multiply their **Wounds by the number of characters** (3 or 4) and give them **+2 action dice**. Against four characters an ogre has 28 Wounds and 4 dice; against three, 21 Wounds and 4 dice. That puts them about level with a 4AD level 5 boss.
 - **Rolls:** where a monster makes the PC roll STR, DEX or CON, roll 2d6 + the attack, defense or death bonus.
 - **Morale:** use the morale scores with the core rule (2d6 over the score, they flee), or 4AD's own morale roll if you prefer. *Never* still means never.
@@ -153,6 +153,7 @@ The simulator ran each bestiary monster against a **4AD party** of three (warrio
 | Wolf | 4 / 6 | 6 / 8 | 8 / 9 | 4 wolves: 0.03 / 0.02 |
 | Harpy | 4 / 6 | 6 / 8 | 8 / 10 | 3 harpies: 0.07 / 0.04 |
 | Orc (with a captain) | 3 / 6 | 7 / 11 | 9 / 12+ | 5 orcs + captain: 0.13 / 0.07 |
+| Guard (with a captain) | 4 / 6 | 6 / 9 | 8 / 12+ | 4 guards + captain: 0.11 / 0.04 |
 | Black bear (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 bear: 0.15 / 0.09 |
 | Ogre (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 ogre: 0.16 / 0.08 |
 | Wraith (boss, silver weapons) | 0 / 0 | 1 / 1 | 1 / 1 | 1 wraith: 0.26 / 0.09 |
@@ -178,6 +179,7 @@ These numbers come from [`simulator/close_quarters_sim.py`](../simulator/close_q
 | 1 wraith (boss, silver) | 95% / 0.26 / 4.8 | 100% / 0.09 / 4.3 | 100% / 0.06 / 3.3 | 100% / 0.03 / 3.3 | 100% / 0.03 / 2.9 | 100% / 0.02 / 3.1 |
 | 1 owlbear (boss) | 87% / 0.45 / 4.3 | 97% / 0.22 / 4.0 | 96% / 0.18 / 3.3 | 100% / 0.08 / 3.3 | 98% / 0.09 / 2.9 | 100% / 0.04 / 2.9 |
 | 3 harpies | 99% / 0.07 / 2.5 | 100% / 0.04 / 2.1 | 100% / 0.03 / 2.1 | 100% / 0.01 / 1.9 | 100% / 0.02 / 2.0 | 100% / 0.01 / 1.9 |
+| 4 guards + captain | 98% / 0.11 / 2.6 | 100% / 0.04 / 2.0 | 100% / 0.03 / 2.0 | 100% / 0.01 / 1.8 | 100% / 0.03 / 1.9 | 100% / 0.00 / 1.7 |
 
 - **Groups play like 4AD minions:** quick fights (1.5–3 rounds) with a small risk to one character.
 - **The boss rule.** Unscaled, a lone ogre or owlbear lasts barely more than a round against four characters, and kills almost nobody. With Wounds × 4 and +2 dice, the bosses here kill 0.08–0.22 PCs per fight at level 1 and last 3–4 rounds, close to the 4AD bosses in this connector's simulation notes (0.12–0.24 deaths, 3–4 rounds). × 3 Wounds and +1 die left them too easy (0.02–0.07 deaths).

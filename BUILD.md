@@ -7,7 +7,7 @@ This file explains how the pieces fit together: how to turn the core rules, the 
 | Piece | What it's the source of |
 |---|---|
 | [`rules.md`](rules.md) | **The rules**, in plain Markdown: every mechanic, in the words players read. |
-| [`bestiary.md`](bestiary.md) | **The monsters**: how to build an action block, and 12 ready-made monsters, written for BX. |
+| [`bestiary.md`](bestiary.md) | **The monsters**: how to build an action block, and 14 ready-made monsters, written for BX. |
 | [`connectors/*.md`](connectors/README.md) | **One game's numbers and procedures**: how its characters and monsters become Close Quarters numbers, which dice it keeps, how healing works. |
 | [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) | **The evidence**: an implementation of the rules that checks the numbers quoted in the documents. It follows the Markdown, never the other way round. |
 | [`build/`](build/) | **Generated** books, two per connector (`close-quarters-<game>.md` and `bestiary-<game>.md`). Never edit these by hand. |
@@ -142,7 +142,7 @@ Edit `rules.md` (or a connector). If the change touches wording a game might nee
 | Footing: maximum, starting value, spending | `PC.setup`, `Fight.lose_f`, `Fight.total_f` |
 | Wounds, going Down, injuries, death | `Fight.run` (starting Wounds), `Fight.hurt_pc`, `Fight.go_down`, `Fight.resist_death`, `Fight.pc_injury` |
 | Monsters: stats, Guard, Wounds, injuries | `Group`, `Unit`, `Fight.__init__` (starting Wounds), `Fight.enemy_injury` |
-| Monster action blocks | `Fight.wolf_act`, `orc_act`, `captain_act`, `ogre_act`; everything else through `Fight.gen_act` and the `MONSTERS` table |
+| Monster action blocks | `Fight.wolf_act`, `orc_act`, `captain_act`, `ogre_act`, `warden_act` (guard captain, with `arrive_reinforcements`); everything else through `Fight.gen_act` and the `MONSTERS` table |
 | Morale, retreat, surprise | `Fight.morale`, `Fight.pc_retreat`, `Fight.surprise` |
 | Solo play: smart enemies' 2d6, footwork | `Fight.enemy_dice` |
 | BX characters: ability bonuses, level bonuses | `WEAPONS`, `BUILDS`, `make_pc`, `Fight.nb`, `Fight.lvl2` |

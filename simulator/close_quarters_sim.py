@@ -205,6 +205,8 @@ class Fight:
         self.morale_checked = set()
         self.hold_the_line = False
         self.terrain = self.roll_terrain()
+        self.reinforcements = []                  # rounds at which called guards arrive
+        self.calls_left = getattr(opts, "reinforce_calls", 2)
         self.aid_dice = []
         self.intent = None
         self._edice = None
@@ -1171,6 +1173,64 @@ class Fight:
             self.defend(pc, g, -1, "Drag Down", 6, True, extra_snags=2 if pc.attacked else 0,
                         attackers=n, on_fail=self.knock_prone)
 
+    def squads_of(self, g):
+        """The squads a leader commands: orc squads for an orc captain, guard squads for a guard captain."""
+        if "warden" in g.special:
+            return [x for x in self.groups if x.kind == "gen" and "guard" in x.special and x.active]
+        return [x for x in self.groups if x.kind == "orc" and x.active]
+
+    def warden_act(self, g, act):
+        """Guard Captain: Shields Up, Hem In, three attacks, and Call for Reinforcements at Act 6."""
+        squads = self.squads_of(g)
+        if act == 1:
+            for x in squads + [g]:
+                for u in x.alive_units:
+                    u.gpool = min(3, u.gpool + 1)
+            self.log(f"    {g.name}: SHIELDS UP")
+            return
+        if act == 6:
+            if self.calls_left > 0:
+                self.calls_left -= 1
+                self.reinforcements.append(self.round + self.o.reinforce_delay)
+                self.log(f"    {g.name}: CALLS FOR REINFORCEMENTS (arrive in round {self.round + self.o.reinforce_delay})")
+            else:
+                self.hold_the_line = True
+                self.log(f"    {g.name}: HOLD THE LINE")
+            return
+        pc = self.pick_pc(g)
+        if not pc:
+            return
+        if act == 2:
+            for x in squads:
+                x.footwork = "flank"
+            self.lose_position(pc, f"{g.name} has them hem you in")
+        elif act == 3:
+            self.defend(pc, g, 1, "Pommel", 8, False)
+        elif act == 4:
+            self.defend(pc, g, 0, "Cut", 8, False)
+        elif act == 5:
+            self.defend(pc, g, -1, "Lunge", 8, True)
+
+    def arrive_reinforcements(self):
+        due = [r for r in self.reinforcements if r <= self.round]
+        if not due or not any(x.kind == "captain" and x.active and "warden" in x.special for x in self.groups):
+            self.reinforcements = [r for r in self.reinforcements if r > self.round] if due else self.reinforcements
+            return
+        self.reinforcements = [r for r in self.reinforcements if r > self.round]
+        t, ar, gd, whd, harm, dice, larger, dtype, ml, smart, special, block = MONSTERS["guards"]
+        for _ in due:
+            k = len([x for x in self.groups if "guard" in x.special]) + 1
+            units = [Unit(f"Guard{k}{c}", 1, hd=whd) for c in "ab"[:self.o.reinforce_size]]
+            for u in units:
+                w = 2 * u.hd - 1 if self.o.big_monsters else u.hd
+                u.hp = u.max_hp = max(1, w + self.o.mon_wounds)
+                u.gpool = gd
+            self.groups.append(Group("gen", f"Reinforcements{k}", units, threat=t, armour=ar, guard=gd, dmg=6,
+                                     dtype=dtype, harm=harm, dice=dice, block=block, morale_score=ml,
+                                     smart_enemy=smart, special=frozenset(special)))
+            self.start_figures += len(units)
+            self.log(f"  REINFORCEMENTS: {len(units)} guards arrive")
+
     def has_leader(self):
         return any(x.kind == "captain" and x.active for x in self.groups)
 
@@ -1212,6 +1272,8 @@ class Fight:
             pc.cleave = 0
 
     def captain_act(self, g, act):
+        if "warden" in g.special:
+            return self.warden_act(g, act)
         squad = next((x for x in self.groups if x.kind == "orc" and x.active), None)
         if act == 1:
             for x in self.groups:
@@ -1306,6 +1368,14 @@ class Fight:
                 self.log(f"    {g.name} cuts and runs")
                 return
             op, arg = "light", None
+        if op == "standfast":
+            op = "guard" if self.has_leader() else "flee_if_hurt"
+            if op == "flee_if_hurt":
+                if any(u.hp < u.max_hp for u in g.alive_units) or len(g.alive_units) < len(g.units):
+                    g.fled = True
+                    self.log(f"    {g.name} runs for help")
+                    return
+                op = "light"
         if op == "reassemble":
             dead = [] if any(u.revived for u in g.units) else [u for u in g.units if not u.alive]
             if dead:
@@ -1373,11 +1443,11 @@ class Fight:
             return
         g.unaware = False
         if command:
-            squads = [x for x in self.groups if x.kind == "orc" and x.active]
+            squads = self.squads_of(g)
             if squads:
                 sq = max(squads, key=lambda x: len(x.alive_units))
                 self.log(f"    {g.name} COMMANDS {sq.name} (act {act})")
-                self.orc_act(sq, act)
+                (self.gen_act if sq.kind == "gen" else self.orc_act)(sq, act)
             return
         g.prone = False
         if g.footwork == "crowd":
@@ -1408,9 +1478,13 @@ class Fight:
         for g in self.groups:
             if not g.active:
                 continue
-            if g.kind == "captain":
+            if g.kind == "captain" and "warden" in g.special and self.calls_left > 0:
+                r = (self.d(6), self.d(6))                 # a guard captain calls for help as soon as he can
+                out.append((6 if 6 in r else max(r, key=pref.index), g, False))
+                out.append((max(self.d(6), self.d(6), key=pref.index), g, bool(self.squads_of(g))))
+            elif g.kind == "captain":
                 out.append((max(self.d(6), self.d(6), key=pref.index), g, False))
-                squads = any(x.kind == "orc" and x.active for x in self.groups)
+                squads = bool(self.squads_of(g))
                 out.append((max(self.d(6), self.d(6), key=pref.index), g, squads))
             else:
                 for _ in range(g.dice):
@@ -1856,7 +1930,9 @@ class Fight:
         had_captain = any(g.kind == "captain" for g in self.groups)
         cap_down = had_captain and not any(g.kind == "captain" and g.active for g in self.groups)
         triggers = []
-        base_ml = alive_groups[0].morale_score if alive_groups[0].kind == "gen" else 8
+        leader = next((g for g in alive_groups if g.kind == "captain"), None)
+        base_ml = (leader.morale_score if leader else
+                   alive_groups[0].morale_score if alive_groups[0].kind == "gen" else 8)
         if figures < self.start_figures and "first" not in self.morale_checked:
             triggers.append(("first", base_ml))
         if figures <= self.start_figures / 2 and "half" not in self.morale_checked:
@@ -1945,6 +2021,7 @@ class Fight:
     # ---------- round structure (split so the look-ahead player can resume mid-round) ----------
     def begin_round(self):
         self.round += 1
+        self.arrive_reinforcements()
         self.war_cry = 0
         self.aid_dice = []
         for pc in self.pcs:
@@ -2129,6 +2206,8 @@ MONSTERS = {
                 5: ("heavy", "drain2"), 6: ("finisher",)}),
     "owlbear": (5, 4, 0, 5, 3, 2, True, "slashing", 9, False, (),
                 {1: ("cry",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
+    "guards": (1, 4, 1, 1, 1, 1, False, "piercing", 8, True, ("guard",),
+               {1: ("guard",), 2: ("flank",), 3: ("light",), 4: ("std",), 5: ("pack", "held"), 6: ("standfast",)}),
     "harpies": (3, 2, 2, 3, 2, 1, False, "slashing", 7, True, (),
                 {1: ("guard",), 2: ("song",), 3: ("light",), 4: ("std",), 5: ("heavy", "prone"), 6: ("flee_if_hurt",)}),
 }
@@ -2148,7 +2227,20 @@ def make_generic(rng, enemy, n):
     return groups
 
 
+WARDEN_ARMOUR = [4]
+
+
 def make_enemies(rng, enemy, n):
+    if enemy == "guards":
+        groups = []
+        for i in range(0, n, 3):
+            groups += make_generic(rng, "guards", min(3, n - i))
+        for j, g in enumerate(groups):
+            g.name = f"Guards{j + 1}"
+        groups.append(Group("captain", "Guard Captain", [Unit("Guard Captain", 1, hd=3)], threat=3, armour=WARDEN_ARMOUR[0], guard=2,
+                            dmg=8, dtype="slashing", dice=2, harm=2, morale_score=9, smart_enemy=True,
+                            special=frozenset({"warden"})))
+        return groups
     if enemy in MONSTERS:
         return make_generic(rng, enemy, n)
     if enemy == "ogres":
@@ -2214,9 +2306,11 @@ LONE_MONSTERS = {"ogres", "bear", "owlbear", "wraith"}
 HOST_LEVELS = {"bx": (1, 4, 7), "fad": (1, 3, 5), "kal": (1, 3, 5)}
 HOST_ENCOUNTERS = {
     "bx": [("goblins", 4), ("bandits", 3), ("orcs", 3), ("ogres", 1), ("wolves", 2), ("bear", 1),
-           ("spiders", 2), ("skeletons", 4), ("ghouls", 2), ("wraith", 1), ("owlbear", 1), ("harpies", 2)],
+           ("spiders", 2), ("skeletons", 4), ("ghouls", 2), ("wraith", 1), ("owlbear", 1), ("harpies", 2),
+           ("guards", 2)],
     "fad": [("goblins", 8), ("bandits", 6), ("orcs", 5), ("ogres", 1), ("wolves", 4), ("bear", 1),
-            ("spiders", 3), ("skeletons", 6), ("ghouls", 4), ("wraith", 1), ("owlbear", 1), ("harpies", 3)],
+            ("spiders", 3), ("skeletons", 6), ("ghouls", 4), ("wraith", 1), ("owlbear", 1), ("harpies", 3),
+            ("guards", 4)],
 }
 HOST_ENCOUNTERS["kal"] = HOST_ENCOUNTERS["bx"]
 
@@ -2484,6 +2578,10 @@ def main():
     ap.add_argument("--fad-life-mult", type=float, default=4.0, help="weird/boss Wounds = life x this")
     ap.add_argument("--bestiary-host", choices=["bx", "fad", "kal"], default="bx",
                     help="--bestiary / --budget: fight with a BX fighter, a 4AD party or a Kal-Arath warrior")
+    ap.add_argument("--warden-armour", type=int, default=4, help="guard captain's Armour (d20 scale; halved on 2d6)")
+    ap.add_argument("--reinforce-calls", type=int, default=2, help="guard captain: calls for reinforcements per fight")
+    ap.add_argument("--reinforce-delay", type=int, default=2, help="guard captain: reinforcements arrive this many rounds later")
+    ap.add_argument("--reinforce-size", type=int, default=2, help="guard captain: guards per call")
     ap.add_argument("--fad-party", default="warrior,cleric,rogue,wizard", help="4AD party: comma-separated classes")
     ap.add_argument("--party-boss", default="n:2", help="4AD bestiary: a lone monster gets Wounds x M and +D action dice (M:D; M=n is the party size)")
     ap.add_argument("--kal", type=int, default=0, help="Kal-Arath connector study, N fights per cell")
@@ -2572,6 +2670,7 @@ def main():
     a = ap.parse_args()
     HALF_UP[0] = a.d6_round == "up"
     FAD_PARTY[:] = a.fad_party.split(",")
+    WARDEN_ARMOUR[0] = a.warden_armour
     if a.v05:
         a.v04b = a.overflow = True
         a.dice = "2d6"
@@ -2620,7 +2719,7 @@ def main():
         print(f"\nEncounter budget ({a.bestiary_host}): most monsters the PCs beat {rule} ({a.budget} fights per test)")
         a.smart_off = "retreat"
         for enemy in ["goblins", "bandits", "orcs", "wolves", "spiders", "skeletons", "ghouls", "harpies",
-                      "bear", "ogres", "owlbear", "wraith"]:
+                      "bear", "ogres", "owlbear", "wraith", "guards"]:
             row = []
             for lvl in levels:
                 best = 0
@@ -2689,7 +2788,7 @@ def main():
                 w, e, dth = rates(res)
                 rd = statistics.mean(r["rounds"] for r in res)
                 cells.append(f"{w:4.0%} /{dth:5.2f} /{rd:4.1f}")
-            print(f"{(str(n) + ' ' + enemy + (' + capt' if enemy == 'orcs' else '')):22s} " + " ".join(f"{c:>18s}" for c in cells))
+            print(f"{(str(n) + ' ' + enemy + (' + capt' if enemy in ('orcs', 'guards') else '')):22s} " + " ".join(f"{c:>18s}" for c in cells))
         a.smart_off = ""
 
     if a.wager_study:

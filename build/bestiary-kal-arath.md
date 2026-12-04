@@ -21,7 +21,7 @@ The monsters in the [bestiary](bestiary-kal-arath.md) work in Kal-Arath as writt
 - **Rolls:** where a monster makes the PC roll STR, DEX or CON, roll **STR**, **AGI** or **TOU** (each − 1, as usual).
 - **Morale** works as in Kal-Arath: 2d6 over the monster's morale score, it flees.
 - **Sleep and charm magic** means Kal-Arath's sorcery that puts minds to sleep or bends them; undead shrug it off.
-- **They're as deadly as Kal-Arath's own enemies.** A level 1 hero wins about two fights in three against a pair of wolves or four skeletons, and fewer than half against an orc war band or an owlbear. Pick fights, use the terrain, and run.
+- **They're as deadly as Kal-Arath's own enemies.** A level 1 hero wins about two fights in three against a pair of wolves or four skeletons, and fewer than half against an orc war band or an owlbear. Pick fights, use the terrain, and run. Never pick a fight with the town guard: two guards and their captain beat a level 1 hero more than four times in five. Talk, bribe, or flee before the whistle blows.
 
 ---
 
@@ -97,6 +97,7 @@ The simulator ran each bestiary monster against a **Kal-Arath warrior** (STR +2,
 | Ogre | 0 | 0 | 1 | 1 ogre: 53%, 3.2 rounds |
 | Wraith (silver weapon) | 0 | 0 | 1 | 1 wraith: 63%, 4.9 rounds |
 | Owlbear | 0 | 0 | 0 | 1 owlbear: 39%, 3.5 rounds |
+| Guard (with a captain) | 0 | 0 | 0 | 2 guards + captain: 17%, 2.8 rounds |
 
 The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
 
@@ -166,6 +167,37 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 | **Any** | **Command:** instead of using his own block, he has one squad act again at this act's number. |
 
 *Tactics:* he usually puts one die on a group action and the other on a Command, so that a squad attacks twice. That makes him the top target. PCs who hurt him before his Command acts can cancel it. When he falls, the orcs check morale at −2.
+
+### Guard
+
+**Threat 1 · Armour 2** (chain) **· Guard 1 · Wounds 1 · Harm 1** (piercing) · 1 die per squad · **Morale 8** (the group uses its captain's 9 while she stands) · Smart.
+
+| Act | Action |
+|---|---|
+| **1** | **Form Up:** +1 Guard. |
+| **2** | **Hem In:** the guards spread around the PC. The PC is knocked out of position, and for the rest of the round defends against every guard with 1 snag. |
+| **3** | **Spear Jab:** light attack. |
+| **4** | **Thrust:** standard attack. **Or Crossbow:** standard ranged attack. |
+| **5** | **Take Them Down:** heavy attack if another guard has already attacked this PC this round, or the squad has 2 or more guards. On a failed defense, the PC is also **held**: the guards want prisoners. Otherwise a Thrust. |
+| **6** | **Stand Fast:** while their captain stands, +1 Guard. Without a captain, a guard that's hurt, or whose squad has lost someone, **runs for help**: it leaves the fight, and may come back later with more. Otherwise a Spear Jab. |
+
+*Tactics:* the city watch, a lord's men-at-arms, the gate guards. They're disciplined and armoured, and would rather arrest than kill: Hem In sets up Take Them Down, and a held PC is a prisoner. Without a captain they don't fight to the last; they run for help, so a fight with the watch rarely stays small.
+
+### Guard Captain (leader)
+
+**Threat 2 · Armour 2 · Guard 2 · Wounds 6 · Harm 2** (slashing) · **2 dice** · **Morale 9** (the group uses it while she stands) · Smart · Command.
+
+| Act | Action |
+|---|---|
+| **1** | **Shields Up!** She and every guard within earshot gain +1 Guard. |
+| **2** | **Hem Them In!** Her guards close around one PC, as their Hem In: the PC is knocked out of position and defends against every guard with 1 snag this round. |
+| **3** | **Pommel Strike:** light attack. |
+| **4** | **Cut:** standard attack. |
+| **5** | **Lunge:** heavy attack. |
+| **6** | **Call for Reinforcements!** A whistle or a horn: **2 guards** arrive at the start of the round after next, as a new squad (a call in round 1 brings them at the start of round 3). She can call **twice** per fight; after that, **Hold the Line!**: the group automatically passes its next morale check. Like a heavy attack, the call is **spoiled** if she has been hurt earlier in the round, and guards still on their way turn back if she falls before they arrive. |
+| **Any** | **Command:** instead of using her own block, she has one squad act again at this act's number. |
+
+*Tactics:* she calls for help at the first chance (in solo play, she takes a 6 on either of her dice while she has calls left), so the clock starts at once. The PCs have three answers: hurt her early in the round to spoil the call, take her down before help arrives, or get out. When she falls, the guards check morale at −2, and the survivors run for help.
 
 ### Ogre
 
@@ -342,9 +374,10 @@ These numbers come from [`simulator/close_quarters_sim.py`](../simulator/close_q
 | 1 wraith (silver) | 63%, 4.9 | 74%, 6.1 | 82%, 5.8 |
 | 1 owlbear | 39%, 3.5 | 52%, 4.9 | 67%, 5.6 |
 | 2 harpies | 49%, 3.5 | 71%, 4.8 | 86%, 5.4 |
+| 2 guards + captain | 17%, 2.8 | 29%, 4.3 | 42%, 5.2 |
 
 - **Level 1 is lethal**, as in Kal-Arath: these are the same encounters a BX fighter in chain and shield wins 76–97% of the time. The Kal-Arath warrior has no shield, fewer Wounds and no Armour (their armour adds to Footing instead).
-- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain, the owlbear and the wraith stay dangerous.
+- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain, the owlbear and the wraith stay dangerous, and the town guard is the worst of all (42% at level 5).
 - **Not modelled:** skills, fate points, spells, shields, ambush, flight, and weapons that can't hurt a monster.
 
 ---

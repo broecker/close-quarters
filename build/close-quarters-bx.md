@@ -4,7 +4,7 @@
 
 **Close Quarters** is a fast combat system for old-school fantasy games, built on stances, positioning and quick fights. It puts **action-die initiative**, **the Wager** and **Footing** on a **2d6** core: roll two dice, add a bonus, and read the total against 7. The rules are **player-facing**: the players make every roll, and monsters never roll. Initiative is ordered through action selection, and enemies can select their actions randomly; this makes the system solo-friendly.
 
-These rules replace combat in B/X D&D and its descendants (Old-School Essentials, Black Sword Hack, White Hack). Keep your game's character creation, equipment, spells and adventure procedures, and fight with these rules. The [bestiary](bestiary-bx.md) has 12 ready-made monsters with action blocks.
+These rules replace combat in B/X D&D and its descendants (Old-School Essentials, Black Sword Hack, White Hack). Keep your game's character creation, equipment, spells and adventure procedures, and fight with these rules. The [bestiary](bestiary-bx.md) has 14 ready-made monsters with action blocks.
 
 ## Which dice?
 
@@ -73,7 +73,7 @@ Then **+1 in light armour or none** and **−1 in plate** (plus the core +1 for 
 
 > *Example:* a BX orc has HD 1, AC 6, a d6 weapon and morale 8. That becomes **Threat 1, Armour 2, Guard 0, Wounds 1, Harm 1** (slashing), morale 8. An ogre (HD 4+1, AC 5, club d10, morale 10) becomes **Threat 2, Armour 2, Guard 1, Wounds 7, Harm 3** (d10 is Harm 2, +1 for being larger), 2 action dice, larger, morale 10.
 
-For action blocks, see the [bestiary](bestiary-bx.md): it explains how to build one and has 12 ready-made monsters.
+For action blocks, see the [bestiary](bestiary-bx.md): it explains how to build one and has 14 ready-made monsters.
 
 ---
 
