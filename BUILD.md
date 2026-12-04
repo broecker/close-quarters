@@ -9,6 +9,8 @@ This file explains how the pieces fit together: how to turn the core rules, the 
 | [`rules.md`](rules.md) | **The rules**, in plain Markdown: every mechanic, in the words players read. |
 | [`bestiary.md`](bestiary.md) | **The monsters**: how to build an action block, and 21 ready-made monsters, written for BX. |
 | [`connectors/*.md`](connectors/README.md) | **One game's numbers and procedures**: how its characters and monsters become Close Quarters numbers, which dice it keeps, how healing works. |
+| [`simulation-notes.md`](simulation-notes.md) | **The results**: design notes and every simulated table, for the core rules, the bestiary and each connector. |
+| [`open-questions.md`](open-questions.md) | **What's still undecided**, from the rules, the bestiary and the connectors. |
 | [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) | **The evidence**: an implementation of the rules that checks the numbers quoted in the documents. It follows the Markdown, never the other way round. |
 | [`build/`](build/) | **Generated** books, two per connector (`close-quarters-<game>.md` and `bestiary-<game>.md`). Never edit these by hand. |
 
@@ -62,7 +64,6 @@ Read on GitHub, the core rules show the default text. In a built book, the slot 
 | `retreat-bonus` | §7 | The bonus for retreating |
 | `surprise`, `abilities` | §9 | Surprise, spells and class abilities |
 | `the-encounter`, `between-fights` | §11 | How fights start, and healing between them |
-| `simulation-notes` | before the design notes | The connector's own numbers |
 | `example-check`, `example-bonus`, `example-attack`, `example-defense`, `example-footing`, `example-of-play` | throughout | Worked examples |
 
 **Slots in `bestiary.md`:**
@@ -73,7 +74,6 @@ Read on GitHub, the core rules show the default text. In a built book, the slot 
 | `using-the-bestiary` | after the stat lines | How the monsters fit the game: scaling for a party, stat names, morale |
 | `roll-str`, `roll-dex`, `roll-con` | action blocks | What "rolls STR / DEX / CON" becomes in the game |
 | `how-tough-is-it` | before the monsters | Encounter budgets for the game's own PCs |
-| `bestiary-simulation-notes` | after the monsters | The fight table behind the budgets |
 
 The build fills both files from the same connector, and links between them point to the same game's books: in `bestiary-kal-arath.md`, a link to the rules goes to `close-quarters-kal-arath.md`.
 
@@ -91,12 +91,10 @@ A connector is an ordinary, readable Markdown document. The build uses two kinds
 | `## Abilities` | `abilities` |
 | `## The encounter` | `the-encounter` |
 | `## Between fights` | `between-fights` |
-| `## Simulation notes` | `simulation-notes` |
 | `## Using the bestiary` | `using-the-bestiary` (bestiary) |
 | `## How tough is it?` | `how-tough-is-it` (bestiary) |
-| `## Bestiary simulation notes` | `bestiary-simulation-notes` (bestiary) |
 
-Any other section (a summary of how the game's own combat works, open questions) stays in the connector only.
+Any other section (a summary of how the game's own combat works) stays in the connector only. Simulation results and open questions don't go in the connector at all: they go in [`simulation-notes.md`](simulation-notes.md) and [`open-questions.md`](open-questions.md), one section per game.
 
 **Fills.** A `## Fills` section, near the end, lists short texts for the in-sentence slots, one per line:
 
@@ -118,7 +116,7 @@ Write each fill so that it reads correctly in the core's sentence: build the boo
 2. Copy an existing connector (Kal-Arath is the shortest complete one) to `connectors/<game>.md`.
 3. Write the standard sections and the Fills. Every slot in the table above that the core wording doesn't already fit needs a fill.
 4. `python3 build.py <game>`, and read `build/close-quarters-<game>.md` from top to bottom. Look for sentences that don't read, doubled phrases, and stray mentions of other games.
-5. Add the game to the simulator (below) and fill in its Simulation notes. For the bestiary sections, add the game's PCs to `host_pcs` and run `--bestiary` and `--budget` with `--bestiary-host`.
+5. Add the game to the simulator (below), and give it a section in `simulation-notes.md` (and `open-questions.md`, if it has any). For the bestiary sections, add the game's PCs to `host_pcs` and run `--bestiary` and `--budget` with `--bestiary-host`.
 6. List it in `connectors/README.md` and the main `README.md`.
 
 ---
@@ -175,7 +173,7 @@ sh regression.sh > baseline.txt       # the new reference
 python3 ../build.py                   # rebuild the books
 ```
 
-Update every number the change moved: the Simulation notes in the connectors, the design notes in `rules.md`, the tables in `bestiary.md`, and the play aid if it quotes the rule. Commit the Markdown, the simulator, `baseline.txt` and `build/` together.
+Update every number the change moved: [`simulation-notes.md`](simulation-notes.md), the budget tables in `bestiary.md` and the connectors, and the play aid if it quotes the rule. Commit the Markdown, the simulator, `baseline.txt` and `build/` together.
 
 ### What the simulator doesn't cover
 

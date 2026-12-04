@@ -62,7 +62,7 @@ Armour and Threat are on the same scale: each point is a snag, and a whole ±3 i
 **What "good" looks like:**
 - Win rates within about **10 points** of the host game at low level, and the **same ordering** of threats.
 - Fights of **3–5 rounds** for real threats (minions and vermin can be quicker).
-- Write down where it differs and why, in the connector's simulation notes, and what isn't simulated.
+- Write down where it differs and why, in the game's section of [simulation-notes.md](../simulation-notes.md), and what isn't simulated.
 
 ---
 

@@ -62,17 +62,9 @@ On 2d6, a single snag already moves a PC's chances by about one roll in seven, s
 
 ---
 
-## Squads and Cut through
-
-Monsters of one type fight in **squads** that share an action die (rules, §8). **Cut through:** when a hit takes out a member of a squad, any harm left over carries to the next member of the same squad.
-
-Cut through keeps fights against hordes of 1-Wound monsters quick without changing who wins: in the d20 version's simulations, 4 skeletons went from 7.2 rounds to 5.1, and 4 goblins from 3.5 to 2.8, while win rates moved by 1–3 points. All the numbers below include it.
-
----
-
 ## How tough is it?
 
-The simulator ran each monster against a **solo fighter** (sword, chain and shield, playing well). The "budget" is the biggest group the fighter beats at least 80% of the time. Use it to size encounters: halve it for a thief or magic-user without spells, and remember that a party of two or three can take much more.
+The [simulator](../simulation-notes.md#the-bestiary-against-a-bx-fighter) ran each monster against a **solo fighter** (sword, chain and shield, playing well). The "budget" is the biggest group the fighter beats at least 80% of the time. Use it to size encounters: halve it for a thief or magic-user without spells, and remember that a party of two or three can take much more.
 
 | Monster | Solo budget, level 1 | Level 4 | Level 7 | Typical fight (level 1) |
 |---|---|---|---|---|
@@ -436,47 +428,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ---
 
-## Simulation notes
-
-These numbers come from [`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py) (switch `--v05`, with `--bestiary` for the fight table and `--budget` for the budget table). The PC is a smart solo fighter: STR 13+, a sword, chain and shield. Each cell is 1,000 fights (400 for the budget table). Win rate, then average rounds:
-
-| Encounter | Level 1 | Level 4 | Level 7 |
-|---|---|---|---|
-| 4 goblins | 97%, 2.8 rounds | 99%, 2.8 | 100%, 2.2 |
-| 3 bandits | 96%, 3.5 | 98%, 3.3 | 100%, 2.8 |
-| 3 orcs + captain | 82%, 3.2 | 88%, 3.2 | 97%, 2.4 |
-| 1 ogre | 88%, 3.8 | 94%, 3.7 | 98%, 3.0 |
-| 2 wolves | 96%, 3.8 | 99%, 3.5 | 100%, 2.9 |
-| 1 black bear | 94%, 2.7 | 96%, 2.7 | 99%, 2.1 |
-| 2 giant spiders | 97%, 2.5 | 99%, 2.4 | 100%, 2.0 |
-| 4 skeletons | 93%, 4.2 | 97%, 4.1 | 100%, 3.1 |
-| 2 ghouls | 97%, 3.5 | 99%, 3.5 | 100%, 2.6 |
-| 1 wraith (silver) | 91%, 5.3 | 95%, 5.1 | 99%, 3.5 |
-| 1 owlbear | 76%, 4.0 | 81%, 4.1 | 95%, 3.5 |
-| 2 harpies | 87%, 3.8 | 94%, 3.8 | 99%, 2.9 |
-| 2 guards + captain | 78%, 4.8 | 85%, 4.6 | 98%, 3.6 |
-| 6 giant rats | 91%, 4.5 | 96%, 4.4 | 99%, 3.5 |
-| 2 giant bats | 97%, 3.9 | 99%, 3.8 | 100%, 2.8 |
-| 3 skeleton archers | 94%, 4.4 | 99%, 4.1 | 100%, 3.6 |
-| 1 boar | 98%, 2.1 | 100%, 1.9 | 100%, 1.7 |
-| 1 giant scorpion | 80%, 4.8 | 89%, 4.8 | 98%, 3.7 |
-| 1 grizzly bear | 82%, 3.4 | 88%, 3.5 | 98%, 2.6 |
-
-- **Compared with the d20 version**, most fights come out within a few points. At level 1, big monsters (ogre, bear, owlbear) are a little easier, and orcs with a captain and harpies a little harder. At level 4 most fights are a few points harder than they were, because level bonuses now come more slowly.
-- **Undead fights run long** because they never break: the wraith takes 5.3 rounds, and 4 skeletons 4.2. Everything else lands in the 3–5 round target, or under it for fodder.
-- **Guards and their captain** are about as dangerous as orcs with a captain, but the fights run longer (4.8 rounds at level 1): the captain's Guard and Shields Up soak a lot. Her reinforcements arrive in fewer than one fight in three, because she's often hurt before her call or down before help comes.
-- **The giant scorpion's Armour is 3**, not the 4 that AC 2 converts to: at Armour 4 a fight with it ran past 7 rounds. Even at 3 it's one of the longest fights here (4.8 rounds).
-- **Rats, bats and skeleton archers grind.** Big packs of rats and fluttering bats take 4–5 rounds without being very dangerous to a fighter in chain; they're better as a complication than as the main fight.
-- **A lone boar is easy** (98%, about 2 rounds) for a fighter in chain and shield: no Guard and thin hide. Its Ferocity isn't simulated, and a sounder of 2–3 is a fair fight at level 1.
-- **Goblins and bandits are very easy** for a solo fighter, partly because they break quickly. That suits fodder, but if you want them scarier, field more of them or give them a leader.
-- **Not modelled:** ambush, flight and reach, the Bones rule, a harpy's Song (it's simulated as a STR roll), crossbows, guards who run for help coming back, and weapons that can't hurt a monster.
-
----
-
-## Open questions
-
-- Should goblins be tougher (Threat 1), or stay fodder?
-- Is the wraith's Drain harsh enough? In many old-school games energy drain costs whole levels; this only costs Footing until you rest.
+The fight tables behind the encounter budgets are in [simulation-notes.md](../simulation-notes.md), and the things still to decide in [open-questions.md](../open-questions.md).
 
 ---
 

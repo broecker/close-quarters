@@ -10,6 +10,8 @@ These rules replace combat in *Kal-Arath*. Keep everything else from Kal-Arath (
 
 **Close Quarters and Kal-Arath roll the same dice.** In a fight, every attack, defense and death roll is the Close Quarters roll, 2d6 + a bonus read against 7, and your bonus is your Kal-Arath stat − 1. That is exactly Kal-Arath's own 2d6 + stat, 8 or more, with the same double 6 and double 1. If you prefer, keep rolling 2d6 + stat against 8 and read a total of 7 as a success at a cost. What changes is what happens around the roll: you never roll damage dice, and harm, Footing and Wounds replace HP. Kal-Arath's 2d6 stays as it is for everything outside a fight: checks, the oracle, encounter and travel tables, and morale.
 
+How this connector compares with plain Kal-Arath, encounter by encounter: [simulation notes](../simulation-notes.md#kal-arath).
+
 ---
 
 ## 0. Characters and monsters
@@ -293,8 +295,9 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 - **Harm:** 1, 2 or 3, what a failed defense against it costs.
 - **Action dice:** 1, unless the stat line gives more.
 
-- **Mobs:** monsters of the same type share **one die**. Everyone in the group who can reach a target takes the action. A group can split into **squads**, each with its own die.
-- **Cut through:** when your hit takes out a member of a squad, any harm left over carries to the next member of the same squad (its Guard soaks first, as usual).
+- **Mobs:** monsters of the same type share **one die**. Everyone in the group who can reach a target takes the action.
+- **Squads:** a big group splits into **squads** of two or three, each with its own die. Monster stat lines say "1 die per squad". In solo play, up to three enemies each get their own die anyway (§10).
+- **Cut through:** when your hit takes out a member of a squad, any harm left over carries to the next member of the same squad (its Guard soaks first, as usual). It keeps fights against hordes of 1-Wound monsters quick.
 - **Leaders** have 2 dice and +1 Guard. **Command:** in any act, a leader can spend a die to have one squad act again on that number. If the leader is taken out before that act comes up, the extra action is lost.
 - **Big monsters** (larger than a human) often get extra action dice (an ogre has 2). Their heavy hits cause d6 injuries.
 - **Morale:** while the leader stands, the group uses the leader's morale. When the leader falls, the group checks at −2.
@@ -343,60 +346,7 @@ Footing refills after every fight. Wounds carry over. Kal-Arath's recovery after
 
 ---
 
-## Simulation notes
-
-The simulator compares each fight under plain Kal-Arath combat and under this connector, for one level 1 warrior (STR +2, TOU +1, AGI +1, medium armour, sword, no skills or fate points), with HP rolled (d6 + TOU) or taken at maximum ([`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py), switches `--v05 --kal 2000`, with `--kal-hp max` or `roll`). The enemies are shaped like Kal-Arath stat lines. Win rate and average rounds, 2,000 fights per cell:
-
-| Encounter | Kal-Arath, max HP | Connector, max HP | Kal-Arath, rolled HP | Connector, rolled HP |
-|---|---|---|---|---|
-| 3 beasts, d6 HP each | 69%, 3.0 | 62%, 2.1 | 54%, 2.6 | 53%, 1.8 |
-| 2 thugs, 2d6 HP, armour 1 | 57%, 4.2 | 50%, 3.2 | 45%, 3.4 | 39%, 2.6 |
-| 2 wolves, 2d6 HP, 2 attacks | 46%, 2.8 | 40%, 2.2 | 36%, 2.2 | 33%, 1.9 |
-| Duelist, 3d6 HP, armour 2, 2 attacks | 38%, 4.0 | 63%, 3.9 | 28%, 3.2 | 51%, 3.4 |
-| Big beast, 4d6 HP, armour 1 | 67%, 5.2 | 58%, 3.1 | 51%, 4.5 | 50%, 2.7 |
-| Champion, 5d6 HP, armour 2, heavy, 2 attacks | 7%, 3.3 | 12%, 3.2 | 6%, 2.6 | 9%, 2.8 |
-
-- **The connector keeps Kal-Arath's lethality.** Win rates stay within about 10 points of plain Kal-Arath, except for the duelist, and the ordering of threats is the same: a level 1 hero alone is in real danger from almost anything.
-- **The same roll.** Because the bonus is the stat − 1, a roll with no edges or snags succeeds exactly as often as in Kal-Arath; the differences come from Threat and Armour, harm, Footing and action dice. With a bonus equal to the stat, the hero won too easily. With the stat − 1 and monster Threat and Armour halved and rounded up, weak monsters were too hard, so they're rounded down.
-- **Heavily armoured enemies are easier** under the connector (the duelist: 63% instead of 38%), because Guard soaks once while Kal-Arath armour soaks every hit.
-- **Fights are shorter**: about 2–4 rounds instead of 3–5, because harm grows with a good roll.
-- **Losses differ in kind:** in plain Kal-Arath every loss here is a trip to the Death and Wounding table (not modelled); under the connector three to four in five losses are deaths, the rest Down and dying or stable.
-- **Not simulated:** skills, fate points, spells, shields, the level modifier, criticals and fumbles in plain Kal-Arath, monster specials, Kal-Arath's morale triggers (the simulator uses the core ones), and characters above level 1.
-
-These numbers come from a first pass: the connector's numbers were tuned against a plain-Kal-Arath baseline that leaves out skills and fate, which make real characters sturdier. If your table plays Kal-Arath "pulp" (max HP, a skill or two), compare with the max-HP columns.
-
----
-
-## Design notes (v0.5)
-
-The simulator ([`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py)) runs these rules with the switch `--v05` (the 2d6 core, with Cut through). These findings come from simulated BX characters.
-
-- **Why 2d6.** A d20 gives every result the same chance, so a +1 is worth the same 5% everywhere. On 2d6 most rolls land near 7: a +1 is worth 14–17% in the middle and much less at the edges, so a good fighter is reliable and a long shot stays a long shot. A total of 6 (the cost band) comes up about one roll in seven, close to the d20's three in twenty.
-- **The conversion.** The 2d6 numbers were tuned so that fights come out about as they did on the d20. An ability score of 10–11 gives +0, and each 2 points more give +1. Armour, Threat, edges and snags are about half their d20 size (rounded up), and the limit is ±3. Press, flanking and footwork are worth 1 each, and harm grows by 1 for every point over 7. A solo level 1 fighter in chain and shield wins 95% against 2 wolves, 81% against 3 orcs and a captain, 89% against an ogre and 49% against two ogres (on the d20: 95%, 82%, 82% and 40%). Level bonuses come more slowly than on the d20 (see the BX connector), because a +1 on 2d6 is worth more.
-- **Fights last about 3–5 rounds**, as before.
-- **Skill counts a little more.** Smart play beats simple play by about 9 points against 3 orcs and a captain, against about 3 on the d20: edges and snags, and so positioning and Press, matter more on a curve.
-- **Criticals are rarer and fixed.** Double 6 and double 1 each come up once in 36 rolls (about once in 14 with advantage), whatever the bonus. On the d20, a critical meant rolling exactly the TN.
-
-### Earlier findings (v0.4, d20)
-
-These come from the d20 version (switches `--v04b --overflow`). The 2d6 core was tuned to match it, so they should still hold, but they haven't been re-run.
-
-- Random play wins 5–35%. Smart play beats simple play by 7–16 points in hard fights. Most of that comes from targeting, positioning, the timing of Recover, and Pressing for kills.
-- **Magic-users** with their spells win 83–100% of these fights, usually in round 1. Without spells they win 22–54%, so they're deliberately squishy.
-- **Strike types:** always using Light Strikes is the weakest choice (14–82%). Standard and Heavy Strikes are about equal, and Heavy Strikes end fights about a round sooner. Disruption is worth 0–3 points; it's a small edge, not a dominant one.
-- **Recover:** with the old +2 Footing, a level 1 fighter wins 70% against 3 orcs + captain. With "max Footing *or* bind a wound" it's 83%, and with "max *and* bind" 85%.
-- **Footing** decides fights, because it's what keeps you standing. Across eight tested versions, *how* you spend Footing was worth only a few points, and simple rules of thumb capture most of it. The depth comes from targeting, positioning and timing instead.
-- **The Wager** (switch `--wager-study`, 2,000 fights per case, debt carried between fights). Three rules were tested for taking the Wager while In Debt. With the **Wager locked** (this rule), a level 1 fighter wins 83% against 3 orcs + captain and owes about 0.5 flips after a fight. **Free Wagers** (debt doesn't stack) drop that to 79%. **Stacking debt** (each Wager owes one forced flip) gives 80%, but the debt runs away, to 7–13 owed flips, because debt is only paid on failures and a winning character rarely fails. Stacking with a cap of 2 matches the locked Wager, at the cost of tracking a counter.
-- **Cut through** shortens fights against squads of 1-Wound monsters without changing who wins: 4 skeletons go from 7.2 rounds to 5.1, 4 goblins from 3.5 to 2.8, and win rates move by 1–3 points.
-
----
-
-## Open questions (to tune in play)
-
-- The cost band is a single total (6). Should it be 5–6, to make grazes more common?
-- Should a double 1 still be a critical failure for someone with a big bonus, and a double 6 a critical for someone with a big penalty?
-- Light Strikes are rarely worth taking. Should light weapons strike without disadvantage?
-- Is Sleep too decisive in single encounters? Over a whole adventuring day it gets spent.
+The numbers behind these rules are in [simulation-notes.md](../simulation-notes.md), and the things still to decide in [open-questions.md](../open-questions.md).
 
 ---
 

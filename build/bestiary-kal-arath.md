@@ -71,17 +71,9 @@ On 2d6, a single snag already moves a PC's chances by about one roll in seven, s
 
 ---
 
-## Squads and Cut through
-
-Monsters of one type fight in **squads** that share an action die (rules, §8). **Cut through:** when a hit takes out a member of a squad, any harm left over carries to the next member of the same squad.
-
-Cut through keeps fights against hordes of 1-Wound monsters quick without changing who wins: in the d20 version's simulations, 4 skeletons went from 7.2 rounds to 5.1, and 4 goblins from 3.5 to 2.8, while win rates moved by 1–3 points. All the numbers below include it.
-
----
-
 ## How tough is it?
 
-The simulator ran each bestiary monster against a **Kal-Arath warrior** (STR +2, TOU +1, AGI +1, medium armour, sword, playing well). The "budget" is the biggest group the warrior beats at least 80% of the time; a 0 means even one is a worse bet than that, so check its win rate.
+The [simulator](../simulation-notes.md#the-bestiary-against-a-kal-arath-warrior) ran each bestiary monster against a **Kal-Arath warrior** (STR +2, TOU +1, AGI +1, medium armour, sword, playing well). The "budget" is the biggest group the warrior beats at least 80% of the time; a 0 means even one is a worse bet than that, so check its win rate.
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | Typical fight (level 1) |
 |---|---|---|---|---|
@@ -445,42 +437,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ---
 
-## Bestiary simulation notes
-
-These numbers come from [`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py) (switches `--v05 --bestiary-host kal`, with `--bestiary` for the fight table and `--budget` for the budget table). The PC is the same warrior as in this connector's simulation notes, with average HP, at Kal-Arath levels 1, 3 and 5. Each cell is 1,000 fights (400 for the budget table). Win rate, then average rounds:
-
-| Encounter | Level 1 | Level 3 | Level 5 |
-|---|---|---|---|
-| 4 goblins | 80%, 2.6 rounds | 94%, 3.0 | 96%, 2.8 |
-| 3 bandits | 62%, 3.0 | 85%, 3.9 | 94%, 3.8 |
-| 3 orcs + captain | 44%, 2.3 | 55%, 3.3 | 69%, 3.8 |
-| 1 ogre | 53%, 3.2 | 74%, 4.4 | 88%, 4.5 |
-| 2 wolves | 62%, 4.0 | 90%, 4.8 | 96%, 4.9 |
-| 1 black bear | 66%, 2.8 | 84%, 3.5 | 90%, 3.6 |
-| 2 giant spiders | 80%, 2.3 | 95%, 2.7 | 98%, 2.6 |
-| 4 skeletons | 66%, 3.8 | 88%, 4.7 | 93%, 4.6 |
-| 2 ghouls | 79%, 3.4 | 93%, 4.2 | 98%, 3.9 |
-| 1 wraith (silver) | 63%, 4.9 | 74%, 6.1 | 82%, 5.8 |
-| 1 owlbear | 39%, 3.5 | 52%, 4.9 | 67%, 5.6 |
-| 2 harpies | 49%, 3.5 | 71%, 4.8 | 86%, 5.4 |
-| 2 guards + captain | 17%, 2.8 | 29%, 4.3 | 42%, 5.2 |
-| 6 giant rats | 55%, 3.3 | 82%, 4.6 | 91%, 4.8 |
-| 2 giant bats | 71%, 3.7 | 94%, 4.5 | 98%, 4.0 |
-| 3 skeleton archers | 62%, 3.7 | 89%, 4.8 | 97%, 4.6 |
-| 1 boar | 93%, 2.0 | 100%, 2.1 | 100%, 2.0 |
-| 1 giant scorpion | 40%, 3.7 | 61%, 5.3 | 76%, 5.9 |
-| 1 grizzly bear | 48%, 3.3 | 69%, 4.3 | 79%, 4.9 |
-
-- **Level 1 is lethal**, as in Kal-Arath: these are the same encounters a BX fighter in chain and shield wins 76–98% of the time. The Kal-Arath warrior has no shield, fewer Wounds and no Armour (their armour adds to Footing instead).
-- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain, the big beasts (owlbear, grizzly, giant scorpion) and the wraith stay dangerous, and the town guard is the worst of all (42% at level 5).
-- **Not modelled:** skills, fate points, spells, shields, ambush, flight, and weapons that can't hurt a monster.
-
----
-
-## Open questions
-
-- Should goblins be tougher (Threat 1), or stay fodder?
-- Is the wraith's Drain harsh enough? In many old-school games energy drain costs whole levels; this only costs Footing until you rest.
+The fight tables behind the encounter budgets are in [simulation-notes.md](../simulation-notes.md), and the things still to decide in [open-questions.md](../open-questions.md).
 
 ---
 

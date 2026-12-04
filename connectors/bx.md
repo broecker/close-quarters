@@ -10,6 +10,8 @@ Keep your game's character creation, equipment, spells and adventure procedures.
 
 In a fight, **every attack, defense and death roll is 2d6 + a bonus**, read against 7, as in the core rules. The bonus comes from an ability score, the same way BX's own modifiers do. BX's to-hit tables, damage dice and hit points aren't used: harm and Wounds replace them. BX's own dice stay for everything else: reactions, surprise, morale, saving throws called for by spells and monsters, and treasure.
 
+How these numbers were tuned, and how fights come out with them: [simulation notes](../simulation-notes.md#bx-connector).
+
 ---
 
 ## Characters
@@ -90,24 +92,6 @@ For action blocks, see the [bestiary](../bestiary.md): it explains how to build 
 Footing refills after every fight. Wounds stay lost until they're healed:
 - **Rest:** a full day of rest heals 1 Wound.
 - **Healing magic:** a *cure light wounds* spell or a *potion of healing* heals 2 Wounds. In general, 2 BX hit points of healing heal 1 Wound (round up).
-
----
-
-## Simulation notes
-
-All the numbers in the core rules' design notes and in the [bestiary](../bestiary.md#simulation-notes) use these conversions (`--v05` in the simulator).
-
-**A smart solo fighter at each level** (sword, chain + shield; 1,000 fights per cell; win rate, then average rounds):
-
-| Level | 2 wolves | 3 orcs + captain | 1 ogre | 2 ogres |
-|---|---|---|---|---|
-| 1 | 95%, 3.9 | 81%, 3.3 | 89%, 4.0 | 49%, 4.9 |
-| 4 | 98%, 3.7 | 90%, 3.1 | 93%, 3.9 | 61%, 5.4 |
-| 7 | 100%, 2.9 | 97%, 2.5 | 99%, 3.0 | 88%, 5.2 |
-
-On the d20 core (v0.4), the same fighter won 95%, 82%, 82% and 40% at level 1. The 2d6 conversion was tuned to match: an ability bonus of (score − 10) ÷ 2, success on 7, Armour and Threat halved and rounded up, and level bonuses every 4 levels for fighters. BX's own modifier table (−3 to +3) made fights too hard, and a level bonus every 3 levels made higher levels too easy.
-
-Healing between fights isn't simulated: every simulated fight starts fresh.
 
 ---
 

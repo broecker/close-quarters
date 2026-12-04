@@ -12,6 +12,8 @@ To get one stand-alone 4AD rulebook, run `python3 build.py four-against-darkness
 
 In a fight, **every attack, defense and death roll is a Close Quarters 2d6 roll**: 2d6 + a bonus, read against 7, with the usual critical / success / cost / failure results. You never roll 4AD's single d6 to hit or to defend. 4AD's d6 stays for everything outside those rolls: generating rooms and encounters, reactions, the number of monsters, saves called for by a monster's special rule, morale, and treasure.
 
+
+How this connector compares with plain 4AD, encounter by encounter: [simulation notes](../simulation-notes.md#four-against-darkness).
 ---
 
 ## How 4AD combat works (for reference)
@@ -100,33 +102,6 @@ Footing refills after every fight. Wounds carry over between fights like 4AD lif
 
 ---
 
-## Simulation notes
-
-The simulator compares each encounter under plain 4AD combat and under this connector, using the same party: a warrior, a cleric, a rogue and a wizard (or, for a party of three, a warrior, a cleric and a wizard), playing well, without spells or magic items ([`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py), switches `--v05 --fad 2000`, with `--fad-level 3` for level 3). Win rate / PC deaths per fight / rounds, 2,000 fights per cell:
-
-| Encounter | Plain 4AD, level 1 | Connector, level 1 | Plain 4AD, level 3 | Connector, level 3 |
-|---|---|---|---|---|
-| 6 level 1 vermin | 100% / 0.00 / 1.0 | 100% / 0.02 / 1.3 | 100% / 0.00 / 1.0 | 100% / 0.01 / 1.3 |
-| 4 level 2 vermin | 100% / 0.00 / 1.1 | 100% / 0.01 / 1.1 | 100% / 0.00 / 1.1 | 100% / 0.00 / 1.1 |
-| 5 level 3 minions | 100% / 0.00 / 1.6 | 100% / 0.03 / 1.7 | 100% / 0.00 / 1.3 | 100% / 0.01 / 1.5 |
-| 4 level 4 minions | 100% / 0.02 / 1.9 | 100% / 0.01 / 1.5 | 100% / 0.00 / 1.6 | 100% / 0.00 / 1.3 |
-| 6 level 4 minions | 100% / 0.07 / 2.4 | 100% / 0.05 / 2.0 | 100% / 0.00 / 2.0 | 100% / 0.03 / 1.8 |
-| Level 4 weird monster, 4 life | 100% / 0.00 / 1.8 | 100% / 0.01 / 2.0 | 100% / 0.00 / 1.6 | 100% / 0.01 / 1.8 |
-| Level 5 weird monster, 4 life, 2 attacks | 100% / 0.04 / 2.6 | 99% / 0.08 / 2.7 | 100% / 0.00 / 1.9 | 100% / 0.03 / 2.1 |
-| Level 5 boss, 6 life, big | 100% / 0.15 / 3.8 | 99% / 0.12 / 3.4 | 100% / 0.00 / 2.8 | 100% / 0.03 / 2.8 |
-| Level 5 boss, 6 life, 3 attacks | 100% / 0.26 / 3.8 | 96% / 0.24 / 3.8 | 100% / 0.00 / 2.7 | 100% / 0.07 / 2.8 |
-| Level 6 boss, 5 life, 2 attacks | 100% / 0.33 / 5.0 | 99% / 0.12 / 3.0 | 100% / 0.01 / 3.2 | 100% / 0.03 / 2.4 |
-
-- **At level 1, the connector keeps 4AD's difficulty:** level 5 bosses kill about as many PCs as in plain 4AD, and minion fights stay quick.
-- **The level 6 boss is easier** under the connector (0.12 deaths per fight instead of 0.33). In plain 4AD, a level 6 monster needs a 6 to hit, so even a warrior misses most of the time; on 2d6 its Armour 3 is a steep snag but not a wall.
-- **Weird monsters hit a little harder** (0.01–0.08 deaths per fight instead of 0.00–0.04), because they act more often than their 4AD attack count.
-- **Higher-level parties stay in a little more danger.** In plain 4AD, a level 3 party almost never loses anyone, because +3 on a d6 is enormous. Under the connector, class bonuses are halved, so bosses still kill a level 3 character now and then (0.03–0.07 deaths per fight).
-- **A party of three** (warrior, cleric, wizard; `--fad-party warrior,cleric,wizard`) takes more risk, in plain 4AD and under the connector alike. At level 1, bosses kill 0.25–0.51 PCs per fight under the connector, against 0.25–0.80 in plain 4AD; the level 6 boss is again the exception (0.25 against 0.80). Minion fights stay safe (0.01–0.08 deaths).
-- **The conversion.** A base bonus of +1, class bonuses halved and rounded up, and the d20 version's monster numbers halved and rounded up. A base of +0 made level 1 boss fights far deadlier than plain 4AD (0.47–0.84 deaths per boss fight; `--d6-fad-base 0`). Class bonuses at full value (`--d6-fad full`) keep a level 3 party almost as safe as in plain 4AD (0.01–0.04 deaths per boss fight); halving them keeps bosses a threat as the party levels, as the d20 version did.
-- **Not simulated:** spells, magic items, class abilities other than the warrior's, cleric's and rogue's level bonuses, corridors, the first-strike and wandering-monster rules (the simulator uses the Close Quarters surprise roll), and 4AD's special monster rules. The simulated 4AD baseline is plain combat: exploding 6s on attacks, 1s always failing, boss level dropping at half life, and morale.
-
----
-
 ## Using the bestiary
 
 The monsters in the [bestiary](../bestiary.md) are written for one hero on their own. A 4AD party is three or four characters, so use them like this:
@@ -141,7 +116,7 @@ The monsters in the [bestiary](../bestiary.md) are written for one hero on their
 
 ## How tough is it?
 
-The simulator ran each bestiary monster against a **4AD party** of three (warrior, cleric, wizard) or four (plus a rogue), playing well, without spells or magic items. The "budget" is the biggest group the party beats at least 95% of the time **and** with no more than 0.1 PC deaths per fight, about the risk of a 4AD minion fight. For the lone monsters it counts bosses; a 0 means even one boss is riskier than that. Each cell gives **three characters / four characters**.
+The [simulator](../simulation-notes.md#the-bestiary-against-a-4ad-party) ran each bestiary monster against a **4AD party** of three (warrior, cleric, wizard) or four (plus a rogue), playing well, without spells or magic items. The "budget" is the biggest group the party beats at least 95% of the time **and** with no more than 0.1 PC deaths per fight, about the risk of a 4AD minion fight. For the lone monsters it counts bosses; a 0 means even one boss is riskier than that. Each cell gives **three characters / four characters**.
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | PC deaths per fight, level 1 |
 |---|---|---|---|---|
@@ -164,47 +139,6 @@ The simulator ran each bestiary monster against a **4AD party** of three (warrio
 | Giant scorpion (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 scorpion: 0.31 / 0.16 |
 | Wraith (boss, silver weapons) | 0 / 0 | 1 / 1 | 1 / 1 | 1 wraith: 0.26 / 0.09 |
 | Owlbear (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 owlbear: 0.45 / 0.22 |
-
----
-
-## Bestiary simulation notes
-
-These numbers come from [`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py) (switches `--v05 --bestiary-host fad`, with `--bestiary` for the fight table, `--budget` for the budget table, `--fad-party warrior,cleric,wizard` for three characters, and `--party-boss` for the boss rule). The parties are the ones in this connector's simulation notes, at 4AD levels 1, 3 and 5. Each cell is 1,000 fights (300 for the budget table). Win rate / PC deaths per fight / rounds:
-
-| Encounter | 3 PCs, level 1 | 4 PCs, level 1 | 3 PCs, level 3 | 4 PCs, level 3 | 3 PCs, level 5 | 4 PCs, level 5 |
-|---|---|---|---|---|---|---|
-| 8 goblins | 100% / 0.10 / 2.5 | 100% / 0.04 / 2.0 | 100% / 0.06 / 2.1 | 100% / 0.04 / 1.8 | 100% / 0.02 / 1.9 | 100% / 0.01 / 1.8 |
-| 6 bandits | 100% / 0.05 / 2.2 | 100% / 0.04 / 1.8 | 100% / 0.02 / 1.8 | 100% / 0.01 / 1.6 | 100% / 0.01 / 1.8 | 100% / 0.01 / 1.6 |
-| 5 orcs + captain | 99% / 0.13 / 1.9 | 100% / 0.07 / 1.6 | 100% / 0.06 / 1.6 | 100% / 0.03 / 1.5 | 100% / 0.04 / 1.6 | 100% / 0.02 / 1.5 |
-| 1 ogre (boss) | 97% / 0.16 / 3.5 | 100% / 0.08 / 3.3 | 100% / 0.07 / 2.8 | 100% / 0.04 / 2.8 | 100% / 0.01 / 2.4 | 100% / 0.01 / 2.5 |
-| 4 wolves | 100% / 0.03 / 2.9 | 100% / 0.02 / 2.3 | 100% / 0.01 / 2.4 | 100% / 0.01 / 2.1 | 100% / 0.00 / 2.3 | 100% / 0.01 / 2.1 |
-| 1 black bear (boss) | 98% / 0.15 / 2.8 | 100% / 0.09 / 2.7 | 100% / 0.05 / 2.2 | 100% / 0.02 / 2.3 | 100% / 0.02 / 2.1 | 100% / 0.03 / 2.1 |
-| 3 giant spiders | 100% / 0.02 / 1.7 | 100% / 0.02 / 1.5 | 100% / 0.01 / 1.6 | 100% / 0.00 / 1.4 | 100% / 0.01 / 1.6 | 100% / 0.00 / 1.4 |
-| 6 skeletons | 100% / 0.09 / 2.6 | 100% / 0.04 / 2.0 | 100% / 0.04 / 2.2 | 100% / 0.02 / 1.8 | 100% / 0.01 / 2.1 | 100% / 0.01 / 1.8 |
-| 4 ghouls | 100% / 0.03 / 2.6 | 100% / 0.02 / 2.2 | 100% / 0.01 / 2.1 | 100% / 0.01 / 2.0 | 100% / 0.01 / 2.0 | 100% / 0.01 / 1.8 |
-| 1 wraith (boss, silver) | 95% / 0.26 / 4.8 | 100% / 0.09 / 4.3 | 100% / 0.06 / 3.3 | 100% / 0.03 / 3.3 | 100% / 0.03 / 2.9 | 100% / 0.02 / 3.1 |
-| 1 owlbear (boss) | 87% / 0.45 / 4.3 | 97% / 0.22 / 4.0 | 96% / 0.18 / 3.3 | 100% / 0.08 / 3.3 | 98% / 0.09 / 2.9 | 100% / 0.04 / 2.9 |
-| 3 harpies | 99% / 0.07 / 2.5 | 100% / 0.04 / 2.1 | 100% / 0.03 / 2.1 | 100% / 0.01 / 1.9 | 100% / 0.02 / 2.0 | 100% / 0.01 / 1.9 |
-| 4 guards + captain | 98% / 0.11 / 2.6 | 100% / 0.04 / 2.0 | 100% / 0.03 / 2.0 | 100% / 0.01 / 1.8 | 100% / 0.03 / 1.9 | 100% / 0.00 / 1.7 |
-| 10 giant rats | 100% / 0.15 / 3.3 | 100% / 0.08 / 2.4 | 100% / 0.06 / 2.7 | 100% / 0.04 / 2.1 | 100% / 0.03 / 2.4 | 100% / 0.01 / 2.0 |
-| 5 giant bats | 100% / 0.04 / 3.8 | 100% / 0.02 / 3.0 | 100% / 0.01 / 2.9 | 100% / 0.00 / 2.5 | 100% / 0.01 / 2.6 | 100% / 0.00 / 2.4 |
-| 5 skeleton archers | 100% / 0.04 / 2.2 | 100% / 0.02 / 1.7 | 100% / 0.02 / 1.9 | 100% / 0.01 / 1.5 | 100% / 0.00 / 1.9 | 100% / 0.00 / 1.6 |
-| 3 boars | 99% / 0.10 / 2.6 | 100% / 0.05 / 2.1 | 100% / 0.03 / 2.2 | 100% / 0.02 / 1.8 | 100% / 0.02 / 2.0 | 100% / 0.02 / 1.8 |
-| 1 giant scorpion (boss) | 91% / 0.31 / 4.8 | 99% / 0.16 / 4.4 | 99% / 0.09 / 3.4 | 100% / 0.06 / 3.4 | 100% / 0.03 / 2.9 | 100% / 0.02 / 3.0 |
-| 1 grizzly bear (boss) | 91% / 0.34 / 3.8 | 98% / 0.19 / 3.5 | 98% / 0.14 / 3.0 | 100% / 0.06 / 2.9 | 99% / 0.06 / 2.7 | 100% / 0.03 / 2.7 |
-
-- **Groups play like 4AD minions:** quick fights (1.5–3 rounds) with a small risk to one character.
-- **The boss rule.** Unscaled, a lone ogre or owlbear lasts barely more than a round against four characters, and kills almost nobody. With Wounds × 4 and +2 dice, the bosses here kill 0.08–0.22 PCs per fight at level 1 and last 3–4 rounds, close to the 4AD bosses in this connector's simulation notes (0.12–0.24 deaths, 3–4 rounds). × 3 Wounds and +1 die left them too easy (0.02–0.07 deaths).
-- **Three characters** have a harder time, as they do in plain 4AD: bosses (× 3 Wounds, +2 dice) kill 0.15–0.45 PCs per fight at level 1. In plain 4AD, three characters lose 0.25–0.80 PCs per fight to the bosses in this connector's study, against 0.15–0.33 for four. Keeping × 4 Wounds against three characters made the owlbear kill 0.66 per fight.
-- **Not modelled:** spells (Sleep would end most group fights at once), magic items, corridors, ambush, flight, and weapons that can't hurt a monster.
-
----
-
-## Open questions
-
-- Is 4 Wounds per life point too much to track for big bosses (24 Wounds for a 6-life boss)? Boxes of four on the record sheet help.
-- Should class bonuses count in full, to keep 4AD's safety at higher levels, or is the extra danger welcome?
-- How should the classes without a simple level bonus (barbarian, elf, dwarf, halfling) map in detail?
 
 ---
 

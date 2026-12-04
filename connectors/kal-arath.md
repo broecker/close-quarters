@@ -10,6 +10,8 @@ You need your own copy of Kal-Arath for its stat blocks and tables. This documen
 
 **Close Quarters and Kal-Arath roll the same dice.** In a fight, every attack, defense and death roll is the Close Quarters roll, 2d6 + a bonus read against 7, and your bonus is your Kal-Arath stat − 1. That is exactly Kal-Arath's own 2d6 + stat, 8 or more, with the same double 6 and double 1. If you prefer, keep rolling 2d6 + stat against 8 and read a total of 7 as a success at a cost. What changes is what happens around the roll: you never roll damage dice, and harm, Footing and Wounds replace HP. Kal-Arath's 2d6 stays as it is for everything outside a fight: checks, the oracle, encounter and travel tables, and morale.
 
+
+How this connector compares with plain Kal-Arath, encounter by encounter: [simulation notes](../simulation-notes.md#kal-arath).
 ---
 
 ## How Kal-Arath combat works (for reference)
@@ -82,30 +84,6 @@ Footing refills after every fight. Wounds carry over. Kal-Arath's recovery after
 
 ---
 
-## Simulation notes
-
-The simulator compares each fight under plain Kal-Arath combat and under this connector, for one level 1 warrior (STR +2, TOU +1, AGI +1, medium armour, sword, no skills or fate points), with HP rolled (d6 + TOU) or taken at maximum ([`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py), switches `--v05 --kal 2000`, with `--kal-hp max` or `roll`). The enemies are shaped like Kal-Arath stat lines. Win rate and average rounds, 2,000 fights per cell:
-
-| Encounter | Kal-Arath, max HP | Connector, max HP | Kal-Arath, rolled HP | Connector, rolled HP |
-|---|---|---|---|---|
-| 3 beasts, d6 HP each | 69%, 3.0 | 62%, 2.1 | 54%, 2.6 | 53%, 1.8 |
-| 2 thugs, 2d6 HP, armour 1 | 57%, 4.2 | 50%, 3.2 | 45%, 3.4 | 39%, 2.6 |
-| 2 wolves, 2d6 HP, 2 attacks | 46%, 2.8 | 40%, 2.2 | 36%, 2.2 | 33%, 1.9 |
-| Duelist, 3d6 HP, armour 2, 2 attacks | 38%, 4.0 | 63%, 3.9 | 28%, 3.2 | 51%, 3.4 |
-| Big beast, 4d6 HP, armour 1 | 67%, 5.2 | 58%, 3.1 | 51%, 4.5 | 50%, 2.7 |
-| Champion, 5d6 HP, armour 2, heavy, 2 attacks | 7%, 3.3 | 12%, 3.2 | 6%, 2.6 | 9%, 2.8 |
-
-- **The connector keeps Kal-Arath's lethality.** Win rates stay within about 10 points of plain Kal-Arath, except for the duelist, and the ordering of threats is the same: a level 1 hero alone is in real danger from almost anything.
-- **The same roll.** Because the bonus is the stat − 1, a roll with no edges or snags succeeds exactly as often as in Kal-Arath; the differences come from Threat and Armour, harm, Footing and action dice. With a bonus equal to the stat, the hero won too easily. With the stat − 1 and monster Threat and Armour halved and rounded up, weak monsters were too hard, so they're rounded down.
-- **Heavily armoured enemies are easier** under the connector (the duelist: 63% instead of 38%), because Guard soaks once while Kal-Arath armour soaks every hit.
-- **Fights are shorter**: about 2–4 rounds instead of 3–5, because harm grows with a good roll.
-- **Losses differ in kind:** in plain Kal-Arath every loss here is a trip to the Death and Wounding table (not modelled); under the connector three to four in five losses are deaths, the rest Down and dying or stable.
-- **Not simulated:** skills, fate points, spells, shields, the level modifier, criticals and fumbles in plain Kal-Arath, monster specials, Kal-Arath's morale triggers (the simulator uses the core ones), and characters above level 1.
-
-These numbers come from a first pass: the connector's numbers were tuned against a plain-Kal-Arath baseline that leaves out skills and fate, which make real characters sturdier. If your table plays Kal-Arath "pulp" (max HP, a skill or two), compare with the max-HP columns.
-
----
-
 ## Using the bestiary
 
 The monsters in the [bestiary](../bestiary.md) work in Kal-Arath as written: their stat lines are already Close Quarters numbers, and like Kal-Arath's own enemies they fight a lone hero. Use them alongside the monsters you convert from Kal-Arath's own bestiary (rules, §0), and borrow their action blocks for those.
@@ -119,7 +97,7 @@ The monsters in the [bestiary](../bestiary.md) work in Kal-Arath as written: the
 
 ## How tough is it?
 
-The simulator ran each bestiary monster against a **Kal-Arath warrior** (STR +2, TOU +1, AGI +1, medium armour, sword, playing well). The "budget" is the biggest group the warrior beats at least 80% of the time; a 0 means even one is a worse bet than that, so check its win rate.
+The [simulator](../simulation-notes.md#the-bestiary-against-a-kal-arath-warrior) ran each bestiary monster against a **Kal-Arath warrior** (STR +2, TOU +1, AGI +1, medium armour, sword, playing well). The "budget" is the biggest group the warrior beats at least 80% of the time; a 0 means even one is a worse bet than that, so check its win rate.
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | Typical fight (level 1) |
 |---|---|---|---|---|
@@ -144,46 +122,6 @@ The simulator ran each bestiary monster against a **Kal-Arath warrior** (STR +2,
 | Guard (with a captain) | 0 | 0 | 0 | 2 guards + captain: 17%, 2.8 rounds |
 
 The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
-
----
-
-## Bestiary simulation notes
-
-These numbers come from [`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py) (switches `--v05 --bestiary-host kal`, with `--bestiary` for the fight table and `--budget` for the budget table). The PC is the same warrior as in this connector's simulation notes, with average HP, at Kal-Arath levels 1, 3 and 5. Each cell is 1,000 fights (400 for the budget table). Win rate, then average rounds:
-
-| Encounter | Level 1 | Level 3 | Level 5 |
-|---|---|---|---|
-| 4 goblins | 80%, 2.6 rounds | 94%, 3.0 | 96%, 2.8 |
-| 3 bandits | 62%, 3.0 | 85%, 3.9 | 94%, 3.8 |
-| 3 orcs + captain | 44%, 2.3 | 55%, 3.3 | 69%, 3.8 |
-| 1 ogre | 53%, 3.2 | 74%, 4.4 | 88%, 4.5 |
-| 2 wolves | 62%, 4.0 | 90%, 4.8 | 96%, 4.9 |
-| 1 black bear | 66%, 2.8 | 84%, 3.5 | 90%, 3.6 |
-| 2 giant spiders | 80%, 2.3 | 95%, 2.7 | 98%, 2.6 |
-| 4 skeletons | 66%, 3.8 | 88%, 4.7 | 93%, 4.6 |
-| 2 ghouls | 79%, 3.4 | 93%, 4.2 | 98%, 3.9 |
-| 1 wraith (silver) | 63%, 4.9 | 74%, 6.1 | 82%, 5.8 |
-| 1 owlbear | 39%, 3.5 | 52%, 4.9 | 67%, 5.6 |
-| 2 harpies | 49%, 3.5 | 71%, 4.8 | 86%, 5.4 |
-| 2 guards + captain | 17%, 2.8 | 29%, 4.3 | 42%, 5.2 |
-| 6 giant rats | 55%, 3.3 | 82%, 4.6 | 91%, 4.8 |
-| 2 giant bats | 71%, 3.7 | 94%, 4.5 | 98%, 4.0 |
-| 3 skeleton archers | 62%, 3.7 | 89%, 4.8 | 97%, 4.6 |
-| 1 boar | 93%, 2.0 | 100%, 2.1 | 100%, 2.0 |
-| 1 giant scorpion | 40%, 3.7 | 61%, 5.3 | 76%, 5.9 |
-| 1 grizzly bear | 48%, 3.3 | 69%, 4.3 | 79%, 4.9 |
-
-- **Level 1 is lethal**, as in Kal-Arath: these are the same encounters a BX fighter in chain and shield wins 76–98% of the time. The Kal-Arath warrior has no shield, fewer Wounds and no Armour (their armour adds to Footing instead).
-- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain, the big beasts (owlbear, grizzly, giant scorpion) and the wraith stay dangerous, and the town guard is the worst of all (42% at level 5).
-- **Not modelled:** skills, fate points, spells, shields, ambush, flight, and weapons that can't hurt a monster.
-
----
-
-## Open questions
-
-- Should armour also count toward Armour (to be hit less), not just Footing? Kal-Arath armour never stops a hit, only shrinks it, so this connector says no.
-- How should Kal-Arath's crit effects (a weapon's special on double 6) map? Close Quarters criticals are the same double 6, so they could simply add to the critical's double harm.
-- Pacts and spells: which spells deal damage, and how much harm should they do?
 
 ---
 
