@@ -223,6 +223,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the 4AD r
 - **starting-footing:** —
 - **wounds:** You have half your 4AD life in Wounds, rounded up (§0).
 - **death-bonus:** **death bonus** of +1
+- **casting:** where 4AD has a spellcaster roll for a spell, make it a Close Quarters roll at +1 plus half the caster's level (rounded up); against a monster, its Armour counts as snags. A spell that simply works in 4AD works here too
 - **bestiary-title:** Close Quarters for Four Against Darkness — Bestiary
 - **roll-str:** rolls 2d6 + their attack bonus
 - **roll-dex:** rolls 2d6 + their defense bonus

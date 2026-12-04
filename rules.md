@@ -326,6 +326,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 
 - **Surprise:** <!-- slot:surprise -->each side rolls a d6, and 1–2 means surprised (unless your game has its own surprise rule)<!-- /slot -->. A surprised PC starts at 0 Footing. If only the monsters are surprised, each PC gets one free action against unaware enemies.
 - **Spells:** casting is an action, and **if you lose a Wound earlier in the round, the spell is lost.**
+- **Casting rolls:** <!-- slot:casting -->if your game rolls to cast a spell, make that roll as a Close Quarters roll with the bonus of the ability it names. If a spell simply works in your game, it works here too. Targets keep any saving throw your game gives them<!-- /slot -->.
 
 <!-- slot:abilities -->
 - **Spells and class abilities** come from your game; the connector says how they fit the round.

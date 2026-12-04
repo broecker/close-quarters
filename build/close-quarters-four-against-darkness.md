@@ -319,6 +319,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 
 - **Surprise:** each side rolls a d6, and 1–2 means surprised (unless your game has its own surprise rule). A surprised PC starts at 0 Footing. If only the monsters are surprised, each PC gets one free action against unaware enemies.
 - **Spells:** casting is an action, and **if you lose a Wound earlier in the round, the spell is lost.**
+- **Casting rolls:** where 4AD has a spellcaster roll for a spell, make it a Close Quarters roll at +1 plus half the caster's level (rounded up); against a monster, its Armour counts as snags. A spell that simply works in 4AD works here too.
 
 ### Abilities
 

@@ -739,7 +739,8 @@ class Fight:
             pc.spell = pc.spell_queue.pop(0) if pc.spell_queue else ""
             return
         spell = pc.spell
-        pc.spell = pc.spell_queue.pop(0) if pc.spell_queue else ""
+        if not (spell == "mm" and self.o.mm_at_will):          # an at-will Magic Missile is never used up
+            pc.spell = pc.spell_queue.pop(0) if pc.spell_queue else ""
         if spell == "sleep":
             pool = self.d(8) + self.d(8)
             victims = sorted(((g, u) for g in self.enemies() for u in g.alive_units), key=lambda gu: gu[1].hd)
@@ -756,7 +757,8 @@ class Fight:
                 g, u = self.choose_target(pc)
                 if u:
                     self.mark_hit(u)
-                    self.hurt_unit(u, 2 if self.o.gw else self.d(6) + 1, f"{pc.name}'s magic missile")
+                    harm = self.o.mm_harm if self.o.mm_at_will else 2
+                    self.hurt_unit(u, harm if self.o.gw else self.d(6) + 1, f"{pc.name}'s magic missile")
 
     def pc_act(self, pc, action):
         if pc.out:
@@ -1644,7 +1646,8 @@ class Fight:
     def gw_plan(self, pc):
         f, m = pc.footing, self.fmode(pc)
         heavy_ok = pc.weapon.wclass != "light"
-        if pc.spell and not (self.o.cast == "heavy" and self.total_f(pc) == 0):
+        at_will_rest = self.o.mm_at_will and pc.spell == "mm" and (pc.footing == 0 or pc.prone)
+        if pc.spell and not (self.o.cast == "heavy" and self.total_f(pc) == 0) and not at_will_rest:
             pc.plan_press = 0
             act = {"any": 2, "light": 3, "heavy": 5, "late": 5}[self.o.cast]
             return [(act, "cast"), (4, "strike_standard")][:pc.dice]
@@ -2609,6 +2612,8 @@ def main():
     ap.add_argument("--cast", choices=["any", "light", "heavy", "late", "none"], default="any",
                     help="spell timing: any act (Act 2), like a Light Strike (Act 3), or like a Heavy Strike "
                          "(Act 5, 1 Footing, spoiled by any harm earlier in the round)")
+    ap.add_argument("--mm-at-will", action="store_true", help="Magic Missile can be cast every round")
+    ap.add_argument("--mm-harm", type=int, default=1, help="harm per at-will missile")
     ap.add_argument("--mu-spell", choices=["sleep", "mm"], default=None,
                     help="--levels: the magic-user's first spell (default Sleep)")
     ap.add_argument("--reinforce-calls", type=int, default=2, help="guard captain: calls for reinforcements per fight")

@@ -305,11 +305,12 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 
 - **Surprise:** each side rolls a d6, and 1–2 means surprised (unless your game has its own surprise rule). A surprised PC starts at 0 Footing. If only the monsters are surprised, each PC gets one free action against unaware enemies.
 - **Spells:** casting is an action, and **if you lose a Wound earlier in the round, the spell is lost.**
+- **Casting rolls:** roll 2d6 + **INT** − 1, the same odds as Kal-Arath's own casting roll. A total of 6 works, at a cost: the caster loses 1 Footing. A failure has whatever consequence Kal-Arath gives a failed casting.
 
 ### Abilities
 
 - **Skills** that add to a 2d6 roll add the same to the Close Quarters roll.
-- **Spells and pacts** keep their Kal-Arath effects; casting is an action, rolled at INT − 1. A spell's damage dice become harm the way weapons' do: one die is standard harm (2). *Not simulated.*
+- **Spells and pacts** keep their Kal-Arath effects; casting is an action, with the casting roll in the rules' §9. A spell's damage dice become harm the way weapons' do: one die is standard harm (2). *Not simulated.*
 - **Fate point:** reroll any one roll, once per session.
 
 ---

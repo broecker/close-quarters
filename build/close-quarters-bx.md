@@ -342,6 +342,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 
 - **Surprise:** each side rolls a d6, and 1–2 means surprised (unless your game has its own surprise rule). A surprised PC starts at 0 Footing. If only the monsters are surprised, each PC gets one free action against unaware enemies.
 - **Spells:** casting is an action, and **if you lose a Wound earlier in the round, the spell is lost.**
+- **Casting rolls:** B/X has **no casting roll**: a memorized spell simply works, and INT doesn't affect it. Targets still make their B/X saving throws where the spell allows one. If your game adds a casting roll (some B/X descendants do), make it as a Close Quarters roll with the bonus of the ability it names, usually INT.
 
 ### Abilities
 

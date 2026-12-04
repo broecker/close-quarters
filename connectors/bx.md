@@ -127,6 +127,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the BX ru
 - **wounds:** Fighters and clerics have 3, thieves and magic-users 2; +1 for CON 13+, −1 for CON 8 or less (minimum 1), and +1 at levels 4, 7 and 10.
 - **death-bonus:** **CON** bonus
 - **retreat-bonus:** your DEX bonus
+- **casting:** B/X has **no casting roll**: a memorized spell simply works, and INT doesn't affect it. Targets still make their B/X saving throws where the spell allows one. If your game adds a casting roll (some B/X descendants do), make it as a Close Quarters roll with the bonus of the ability it names, usually INT
 - **bestiary-title:** Close Quarters for B/X — Bestiary
 - **examples:** keep
 

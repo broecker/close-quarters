@@ -71,7 +71,7 @@ You need your own copy of Kal-Arath for its stat blocks and tables. This documen
 ## Abilities
 
 - **Skills** that add to a 2d6 roll add the same to the Close Quarters roll.
-- **Spells and pacts** keep their Kal-Arath effects; casting is an action, rolled at INT − 1. A spell's damage dice become harm the way weapons' do: one die is standard harm (2). *Not simulated.*
+- **Spells and pacts** keep their Kal-Arath effects; casting is an action, with the casting roll in the rules' §9. A spell's damage dice become harm the way weapons' do: one die is standard harm (2). *Not simulated.*
 - **Fate point:** reroll any one roll, once per session.
 
 ---
@@ -202,6 +202,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-A
 - **starting-footing:** —
 - **wounds:** You have half your Kal-Arath HP in Wounds, rounded up (§0).
 - **death-bonus:** **TOU** − 1
+- **casting:** roll 2d6 + **INT** − 1, the same odds as Kal-Arath's own casting roll. A total of 6 works, at a cost: the caster loses 1 Footing. A failure has whatever consequence Kal-Arath gives a failed casting
 - **retreat-bonus:** AGI − 1
 - **bestiary-title:** Close Quarters for Kal-Arath — Bestiary
 - **roll-str:** rolls STR
