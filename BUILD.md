@@ -27,6 +27,7 @@ python3 build.py                        # every connector -> build/close-quarter
 python3 build.py --pdf                  # the same, and print every book to PDF (print_book.py: needs Chrome or Chromium, and the Python package markdown)
 python3 build.py kal-arath              # just one
 python3 build.py --check                # exit with an error if any book in build/ is out of date
+python3 build.py --tactics --pdf bx     # also a GM bestiary with the Tactics lines (build/bestiary-bx-tactics.pdf, not committed)
 ```
 
 Python 3, no dependencies. For each connector the script reports:
@@ -51,6 +52,7 @@ Read on GitHub, the core rules show the default text. In a built book, the slot 
 - `<!-- slot:core-only -->…<!-- /slot -->` is **always left out** of built books. Use it for text that only makes sense in the stand-alone core ("your connector says…", the changelog).
 - `<!-- slot:only-bx -->…<!-- /slot -->` is **kept only in that connector's books** (here, BX's). The bestiary uses it for the BX source line of each monster.
 - Slots named `example-…` are **left out** of built books unless the connector's Fills say `- **examples:** keep` (the core's examples use BX numbers).
+- `<!-- slot:tactics -->…<!-- /slot -->` wraps a monster's *Tactics* line in the bestiary. It's left out of the books, so players don't get the monsters' playbook; `python3 build.py --tactics` also writes a GM copy, `build/bestiary-<game>-tactics.md` (and its PDF with `--pdf`), with every Tactics line in. The GM copies aren't committed. Give every new monster a Tactics line in this slot.
 - A block slot can set the heading level of what fills it: `<!-- slot:which-dice level=2 -->`. Without it, a filling section sits one level below the heading it's under.
 
 | Slot | Where | What the connector puts there |

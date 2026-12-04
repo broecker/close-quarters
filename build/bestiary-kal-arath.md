@@ -68,6 +68,8 @@ On 2d6, a single snag already moves a PC's chances by about one roll in seven, s
 > | 4 | |
 > | 5 | |
 > | 6 | |
+>
+> 
 
 ---
 
@@ -142,8 +144,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **5** | **Swarm:** heavy attack if another goblin has already attacked this PC this round, or the squad has 2 or more goblins. Otherwise a Spear. |
 | **6** | **Cheap Shot:** a finisher. Otherwise Swarm. |
 
-*Tactics:* fodder that breaks easily. Goblins are only dangerous in big numbers, or when a Trip lands and the Cheap Shots follow. Give them a boss (a hobgoblin, using the Orc Captain block) to hold them together.
-
 ### Bandit
 
 **Threat 1 · Armour 2** (leather + shield) **· Guard 1 · Wounds 1 · Harm 1** (slashing, or piercing at range) · 1 die · **Morale 8** · **Takes captives** · Smart.
@@ -157,8 +157,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **5** | **Gang Up:** heavy attack if another bandit is next to the same PC. Otherwise a Strike. **Or Grab:** on a failed defense, the PC is held instead of taking harm. |
 | **6** | **Cut and Run:** if any bandit is hurt or down, this one flees without checking morale. Otherwise a Quick Cut. **Or Hostage:** it grabs a helpless person nearby and makes demands. |
 
-*Tactics:* cowardly opportunists. They set up with Flank so the Gang Up lands, and run as soon as it goes wrong.
-
 ### Orc
 
 **Threat 1 · Armour 2** (crude armour + shield) **· Guard 0 · Wounds 1 · Harm 1** (slashing or piercing) · 1 die per squad · **Morale 8** · **Takes captives** · In daylight, PCs gain 1 edge on defense rolls against orcs.
@@ -171,8 +169,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **4** | **Chop:** standard attack. |
 | **5** | **Overhead Smash:** heavy attack. The squad's Guard drops to 0 until its next action. |
 | **6** | **Stomp the Fallen:** a finisher, against prone or downed PCs only. **Otherwise Squabble:** with no leader present, the orc grabs loot or starts a fight with another orc. With a leader present, it makes an Overhead Smash instead. |
-
-*Tactics:* the opposite of wolves. Orcs have no Guard and hit hard, but leave themselves open. They're usually fielded in squads, and a PC with their back to a doorway faces one orc at a time.
 
 ### Orc Captain (leader)
 
@@ -188,8 +184,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **6** | **Hold the Line!** The group automatically passes its next morale check. **Or** he calls a squad that has fled back into the fight. |
 | **Any** | **Command:** instead of using his own block, he has one squad act again at this act's number. |
 
-*Tactics:* he usually puts one die on a group action and the other on a Command, so that a squad attacks twice. That makes him the top target. PCs who hurt him before his Command acts can cancel it. When he falls, the orcs check morale at −2.
-
 ### Guard
 
 **Threat 1 · Armour 2** (chain) **· Guard 1 · Wounds 1 · Harm 1** (piercing) · 1 die per squad · **Morale 8** (the group uses its captain's 9 while she stands) · **Takes captives** · Smart.
@@ -202,8 +196,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **4** | **Thrust:** standard attack. **Or Crossbow:** standard ranged attack. |
 | **5** | **Take Them Down:** heavy attack if another guard has already attacked this PC this round, or the squad has 2 or more guards. On a failed defense, the PC is also **held**: the guards want prisoners. Otherwise a Thrust. |
 | **6** | **Stand Fast:** while their captain stands, +1 Guard. Without a captain, a guard that's hurt, or whose squad has lost someone, **runs for help**: it leaves the fight, and may come back later with more. Otherwise a Spear Jab. |
-
-*Tactics:* the city watch, a lord's men-at-arms, the gate guards. They're disciplined and armoured, and would rather arrest than kill: Hem In sets up Take Them Down, and a held PC is a prisoner. Without a captain they don't fight to the last; they run for help, so a fight with the watch rarely stays small.
 
 ### Guard Captain (leader)
 
@@ -219,8 +211,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **6** | **Call for Reinforcements!** A whistle or a horn: **2 guards** arrive at the start of the round after next, as a new squad (a call in round 1 brings them at the start of round 3). She can call **twice** per fight; after that, **Hold the Line!**: the group automatically passes its next morale check. Like a heavy attack, the call is **spoiled** if she has been hurt earlier in the round, and guards still on their way turn back if she falls before they arrive. |
 | **Any** | **Command:** instead of using her own block, she has one squad act again at this act's number. |
 
-*Tactics:* she calls for help at the first chance (in solo play, she takes a 6 on either of her dice while she has calls left), so the clock starts at once. The PCs have three answers: hurt her early in the round to spoil the call, take her down before help arrives, or get out. When she falls, the guards check morale at −2, and the survivors run for help.
-
 ### Ogre
 
 **Threat 2 · Armour 2 · Guard 1 · Wounds 7 · Harm 3** (bludgeoning) · **2 dice** · Larger · **Morale 10** · **Takes captives**.
@@ -233,8 +223,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **4** | **Club:** standard attack. |
 | **5** | **Smash:** heavy attack (d6 injury if it costs a Wound). |
 | **6** | **Stomp:** a finisher, against prone or downed PCs. Otherwise a Smash. |
-
-*Tactics:* two dice and Harm 3 make every round dangerous. Hurt it early in the round to spoil its Smash, keep your back to something solid, and don't stay prone.
 
 ---
 
@@ -253,8 +241,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **5** | **Drag Down:** heavy attack. On a failed defense, the PC is also knocked **prone**. If another wolf has already attacked this PC this round, the defense takes 1 snag (not with their back to the wall). |
 | **6** | **Go for the Throat:** a finisher, with a d6 injury even though the wolf is smaller. Otherwise Drag Down. |
 
-*Tactics:* pack hunters. Random rolls already produce the right behaviour: circling to break the PC's position, harrying to wear down Footing, then dragging prey down.
-
 ### Black Bear
 
 **Threat 2 · Armour 2 · Guard 0 · Wounds 7 · Harm 2** (slashing; d6 bite, +1 for several attacks) · **2 dice** · Larger · **Morale 7**.
@@ -268,15 +254,11 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **5** | **Bear Hug:** heavy attack. On a failed defense, the PC is also **held**. |
 | **6** | **Savage:** a finisher, also against a held PC. Otherwise a Bear Hug. |
 
-*Tactics:* no Guard, so a bear goes down fast once you hit it, usually in 2–3 rounds. Its two dice and the Hug make it dangerous at level 1. A wounded bear checks morale and often lumbers off.
-
 ### Grizzly Bear
 
 **Threat 3 · Armour 2 · Guard 0 · Wounds 9 · Harm 3** (slashing) · **2 dice** · Larger · **Morale 8** · **Takes captives**.
 
 **Action block:** as the Black Bear: Rear Up, Swat, Claw, Maul, Bear Hug (held on a failed defense), Savage.
-
-*Tactics:* a black bear with more of everything. Harm 3 and 9 Wounds make it nearly as dangerous as an owlbear, though it's likelier to break off when hurt.
 
 ### Boar
 
@@ -290,8 +272,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **4** | **Gore:** standard attack. |
 | **5** | **Tusk Rip:** heavy attack. On a failed defense, the PC is also **Bleeding**. |
 | **6** | **Trample:** a finisher. Otherwise a Tusk Rip. |
-
-*Tactics:* no Guard and a thin hide, so a boar goes down in a couple of rounds, but it charges PCs off their feet and keeps fighting when it should be dead. Ready a spear with Set Up and let the Charge come to you. A sounder of three or four is a real fight. *Ferocity isn't simulated.*
 
 ### Giant Rat
 
@@ -308,8 +288,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **5** | **Swarm:** heavy attack if another rat has already attacked this PC this round, or the squad has 2 or more rats. Otherwise a Bite. |
 | **6** | **Gnaw:** a finisher. Otherwise Swarm. |
 
-*Tactics:* vermin. One rat is nothing; a pack keeps knocking the PC out of position and piling on. Put your back to a wall or a doorway so they come one at a time, and expect a long, grinding fight against a big pack.
-
 ### Giant Bat
 
 **Threat 1 · Armour 2 · Guard 2 · Wounds 3 · Harm 1** (piercing) · 1 die each (squads of 2 in bigger flocks) · **Morale 8** · Flies.
@@ -322,8 +300,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **4** | **Bite:** standard attack. |
 | **5** | **Latch On:** heavy attack. On a failed defense, the PC is also **Bleeding**. |
 | **6** | **Scatter:** if it or its squad has been hurt, it flies off into the dark. Otherwise a Nip. |
-
-*Tactics:* more nuisance than threat. Bats flit in and out, wear down Footing with Swoops, and scatter as soon as they're hurt, so fights with them drag. Their real danger is everything else in the cave: bats are best as a complication, attacking while the PCs fight something worse.
 
 ### Giant Spider
 
@@ -338,8 +314,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **5** | **Venom Bite:** heavy attack. **Poison:** if it costs a Wound, the PC rolls TOU. Failure: poisoned; lose an action die until the poison is treated or you rest. |
 | **6** | **Wrap Up:** a finisher. Otherwise a Venom Bite. |
 
-*Tactics:* the danger is the ambush and the poison, not the fight itself. A poisoned PC with one action die can't Recover and attack in the same fight.
-
 ### Giant Scorpion
 
 **Threat 2 · Armour 3 · Guard 1 · Wounds 7 · Harm 3** (piercing) · **2 dice** · Larger · **Morale 11** · **Takes captives**.
@@ -352,8 +326,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **4** | **Claws:** standard attack. |
 | **5** | **Sting:** heavy attack. **Poison:** if it costs a Wound, the PC rolls TOU with 1 snag. Failure: poisoned; lose an action die until the poison is treated or you rest. |
 | **6** | **Sting the Helpless:** a finisher. Otherwise the Sting. |
-
-*Tactics:* a thick shell and two claws that hold a PC still for the Sting. Fights with it run long, so Press, flank and heavy strikes are the way in. *Deadlier:* in BX the sting is save-or-die. To match that, a failed poison roll puts the PC **Down**.
 
 ---
 
@@ -372,8 +344,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **5** | **Relentless Blow:** heavy attack. |
 | **6** | **No Mercy:** a finisher. Otherwise a Relentless Blow. |
 
-*Tactics:* weak one at a time, but they never break, so a fight with them lasts until the last one falls. Maces and hammers stop them getting back up. *The Bones rule isn't simulated.*
-
 ### Skeleton Archer
 
 **Threat 1 · Armour 1 · Guard 1 · Wounds 1 · Harm 1** (piercing) · 1 die per squad · **Morale never** · Undead. **Bones:** piercing weapons deal 1 less harm to skeletons. **Behind the line:** while Skeletons stand between the archers and a PC, the PC has to Dash past them to reach the archers in melee.
@@ -386,8 +356,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **4** | **Loose:** standard ranged attack. |
 | **5** | **Volley:** heavy ranged attack if another archer has already shot at this PC this round, or the squad has 2 or more archers. Otherwise Loose. |
 | **6** | **Point Blank:** a finisher. Otherwise a Volley. |
-
-*Tactics:* on their own they're brittle; behind a line of Skeletons they're the real danger, wearing down Footing while the swordsmen hold. Close the distance, or put the swordsmen between you and the bows. *Behind the line and the Bones rule aren't simulated.*
 
 ### Ghoul
 
@@ -403,8 +371,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **4** | **Claw and Bite:** standard attack, with paralysis. |
 | **5** | **Feast:** heavy attack against a prone or off-balance PC. Otherwise Claw and Bite. |
 | **6** | **Drag Off:** a finisher. A ghoul that downs a PC drags them away instead of killing them, if it can. |
-
-*Tactics:* the claws are weak, but paralysis sets up the Feast. Keep your Footing up and they're manageable; in packs of 4 or more they get deadly.
 
 ### Wraith
 
@@ -423,8 +389,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **5** | **Draining Embrace:** heavy attack, with Drain 2. |
 | **6** | **Claim:** a finisher. Otherwise the Embrace. |
 
-*Tactics:* low harm, but every touch makes the PC worse at surviving the next one, and the drain lasts beyond the fight. Without silver, a fighter can only hold it off by stripping its Guard and spoiling its Embrace, so the real answer is to run, or come back prepared. *Simulated with a silver weapon.*
-
 ---
 
 ## Mythical beasts
@@ -442,8 +406,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **5** | **Crushing Hug:** heavy attack. On a failed defense, the PC is also **held**. |
 | **6** | **Rend:** a finisher, also against a held PC. Otherwise a Crushing Hug. |
 
-*Tactics:* the deadliest thing in this list for a level 1 character: a solo fighter wins only 76% against one. Two dice, Harm 3 and the Hug-and-Rend combination punish anyone who loses their Footing. Fight it from a wall or a doorway, and disrupt the Hug.
-
 ### Harpy
 
 **Threat 2 · Armour 1 · Guard 2 · Wounds 5 · Harm 2** (slashing; d6, +1 for several attacks) · 1 die · **Morale 7** · **Takes captives** · Smart · Flies.
@@ -456,8 +418,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **4** | **Dive:** standard attack. |
 | **5** | **Snatch:** heavy attack. On a failed defense, the PC is lifted and dropped, and falls **prone**. |
 | **6** | **Shriek and Scatter:** if any harpy is hurt or down, this one flies off. Otherwise Talons. |
-
-*Tactics:* they fight from the air and sing PCs out of good positions. Bring a bow or a spear. In a flock, the songs come one after another. *Flight isn't simulated.*
 
 ---
 
