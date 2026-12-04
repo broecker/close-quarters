@@ -4,6 +4,8 @@ This connector lets you play *Four Against Darkness* (4AD) with Close Quarters c
 
 You need your own copy of 4AD for its tables and monster stats. This document only says how to turn them into Close Quarters numbers.
 
+> **Which dice?** In a fight, **every attack, defense and death roll is a Close Quarters d20 roll-under** against a target number (TN), with the usual critical / success / cost / failure results. You never roll 4AD's d6 to hit or to defend. 4AD's d6 stays for everything outside those rolls: generating rooms and encounters, reactions, the number of monsters, saves called for by a monster's special rule, morale, and treasure.
+
 ---
 
 ## How 4AD combat works (for reference)
@@ -13,6 +15,7 @@ You need your own copy of 4AD for its tables and monster stats. This document on
 - **Vermin and minions** come in groups and have 1 life each: one attack can kill several (the total divided by L). **Weird monsters and bosses** have life points, and each hit takes 1.
 - **Characters have no attributes.** A character is a class, a level (1–5), life points, equipment and a few class bonuses, most of which add the character's level to certain rolls.
 - **Morale:** when a group has lost more than half its number, or a boss more than half its life, roll d6: on 1–3 they flee.
+- **4AD's dice:** all of this is d6. Under the connector, combat rolls switch to the d20 (see below).
 
 ---
 
@@ -20,10 +23,10 @@ You need your own copy of 4AD for its tables and monster stats. This document on
 
 | 4AD | Close Quarters |
 |---|---|
-| No attributes | **Every TN starts at 12**: attacks, defenses, death rolls and any other check. |
+| No attributes | **Every TN starts at 12**: attacks, defenses, death rolls and any other check. Roll a d20 under it. |
 | Class bonus to a roll (usually the character's level) | **Add it to that TN**, point for point. A warrior adds its level to attack TNs; a rogue adds its level to defense TNs; and so on, exactly as 4AD says. This replaces the Close Quarters level bonus. |
-| Any other +1 on a 4AD roll (an item, a racial bonus against certain foes) | **+2 edges.** A +1 on a d6 is worth much more than +1 on a d20. |
-| Roll several dice and keep the best, or a reroll | **Advantage**, or reroll the d20. |
+| Any other +1 on a 4AD roll (an item, a racial bonus against certain foes) | **+2 edges** on the d20 roll. A +1 on a d6 is worth much more than +1 on a d20. |
+| Roll several dice and keep the best, or a reroll | **Advantage** (roll 2d20, pick one), or reroll the d20. |
 | Life points | **Wounds = half the character's life, rounded up.** A level 1 warrior with 7 life has 4 Wounds. Recalculate when life goes up. |
 | Level 1–2 / 3–4 / 5 | **Max Footing 3 / 4 / 5.** +1 in light armour or none. No solo bonus: you're running a party. |
 | Light weapon / hand weapon / two-handed weapon | **Light (1) / standard (2) / heavy (3)** harm. Bows and slings: standard. |
@@ -48,7 +51,7 @@ You need your own copy of 4AD for its tables and monster stats. This document on
 | **Morale** | 4AD's own: once, when more than half are gone, d6 1–3 they flee | 4AD's own: once, when it has lost more than half its Wounds, d6 1–3 it flees |
 
 - **Fight to the death:** never checks morale.
-- **Special rules** (gaze attacks, poison, regeneration, breath weapons) work as 4AD describes. Where a special rule calls for a save, use 4AD's save as written. Where it triggers "on its turn", use its Act 6.
+- **Special rules** (gaze attacks, poison, regeneration, breath weapons) work as 4AD describes. Where a special rule calls for a save, use 4AD's save as written, on a d6. Where it triggers "on its turn", use its Act 6.
 - **Spells against monsters:** for weird monsters and bosses, 1 life = 4 harm, so a spell that takes 2 life deals 8 harm. A spell that kills minions takes out that many squad members.
 - **Undead and immunities** carry over unchanged.
 
@@ -75,7 +78,7 @@ Use the block of the closest monster in the [bestiary](bestiary.md) (wolf for pa
 2. **Corridors.** Where 4AD lets only two monsters attack in a corridor, only the first two PCs in marching order fight in melee, and both count as having their **back to the wall**. The others can use ranged attacks and spells.
 3. **Rooms.** Use the Close Quarters solo terrain roll (d6) the first time anyone Repositions.
 4. **Fight** with the Close Quarters round, as a party: you set all four PCs' dice before rolling the monsters'.
-5. **Afterwards**, Footing refills, and Wounds carry over between fights like 4AD life. Death and dying use the Close Quarters Down roll (TN 12).
+5. **Afterwards**, Footing refills, and Wounds carry over between fights like 4AD life. Death and dying use the Close Quarters Down roll: d20 under 12.
 
 ---
 
