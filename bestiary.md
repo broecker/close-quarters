@@ -14,8 +14,6 @@ Every monster here is already in Close Quarters numbers (Threat, Armour, Guard, 
 
 **Monsters don't resist death.** At 0 Wounds, or when an injury says "resist death", they're out of the fight.
 
-**Undead** are immune to sleep and charm magic, don't bleed, and never check morale.
-
 <!-- slot:using-the-bestiary level=2 --><!-- /slot -->
 
 ---
@@ -361,6 +359,10 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 ---
 
 ## Ghosts and undead
+
+Important: 
+
+**Undead** are immune to sleep and charm magic, don't bleed, and never check morale.
 
 ### Skeleton
 <!-- slot:only-bx -->*(BX: HD 1, AC 7, weapon d6, morale 12)*<!-- /slot -->
