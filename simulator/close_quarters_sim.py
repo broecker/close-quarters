@@ -46,6 +46,14 @@ def classify(roll, tn):
     return FAIL
 
 
+HALF_UP = [True]
+
+
+def half(x):
+    """Halve a d20-scale number for the 2d6 core (Armour, Threat, snags)."""
+    return -(-x // 2) if HALF_UP[0] else x // 2
+
+
 def clamp(v, lo, hi):
     return max(lo, min(hi, v))
 
@@ -79,6 +87,7 @@ class PC:
     fad_life: int = 0      # the host game's life/HP: Wounds = half of it, rounded up
     footing_base: int = 0  # connector override for max Footing before modifiers
     no_armour_footing: bool = False  # connector: skip the light/no-armour Footing bonus
+    native: dict = field(default_factory=dict)  # 2d6 core: connector bonuses {atk, def, death, dex}
     max_hp: int = 0
     dice: int = 2
     footing: int = 0
@@ -254,8 +263,11 @@ class Fight:
         Returns (result, text, margin) with the margin scaled to the d20 code paths:
         a success's margin // 3 = +1 per 2 over 8; a failure's (margin - 4) // 3 = +1 per 2 under 6."""
         step = clamp(step, -1, 1)
-        q, odd = divmod(tn - self.o.d6_base, 2)
-        bonus = q + (1 if odd and self.rng.random() < 0.5 else 0)
+        if self.o.dice == "2d6":
+            bonus = tn                       # the 2d6 core: the caller already worked out the bonus
+        else:                                # "2d6conv": convert a d20 TN
+            q, odd = divmod(tn - self.o.d6_base, 2)
+            bonus = q + (1 if odd and self.rng.random() < 0.5 else 0)
         dice = [self.d(6) for _ in range(2 if step == 0 else 3)]
         keep = sorted(dice)[-2:] if step > 0 else sorted(dice)[:2]
         total = sum(keep) + bonus
@@ -263,23 +275,23 @@ class Fight:
             res = CRIT
         elif keep == [1, 1]:
             res = CF
-        elif total >= 8:
+        elif total >= self.o.d6_target:
             res = SUCC
-        elif total == 7:
+        elif total >= self.o.d6_target - self.o.d6_cost:
             res = COST
         else:
             res = FAIL
         if res in (CRIT, SUCC):
-            margin = 3 * max(0, (total - 8) // self.o.d6_margin)
+            margin = 3 * max(0, (total - self.o.d6_target) // self.o.d6_margin)
         elif res == COST:
             margin = 1
         else:
-            margin = 4 + 3 * max(0, (6 - total) // 2)
+            margin = 4 + 3 * max(0, (self.o.d6_target - 2 - total) // 2)
         txt = f"2d6{'+' if step > 0 else '-' if step < 0 else ''}={','.join(map(str, dice))}{bonus:+d}"
         return res, txt, margin
 
     def check(self, tn, step):
-        if self.o.dice == "2d6":
+        if self.o.dice in ("2d6", "2d6conv"):
             res, txt, _ = self.roll2d6(tn, step)
             return res, txt
         step = clamp(step, -1, 1)
@@ -289,6 +301,26 @@ class Fight:
         a, b = self.d(20), self.d(20)
         ra, rb = classify(a, tn), classify(b, tn)
         return (max(ra, rb) if step > 0 else min(ra, rb)), f"{'adv' if step > 0 else 'dis'} {a},{b}"
+
+    @property
+    def native(self):
+        return self.o.dice == "2d6"
+
+    def nb(self, pc, key):
+        """2d6 core: a PC's bonus for attack / defense / death / dex rolls."""
+        if key in pc.native:
+            return pc.native[key]
+        score = {"atk": pc.STR, "def": max(pc.STR, pc.DEX), "death": pc.CON, "dex": pc.DEX}[key]
+        if self.o.d6_mod == "bx":
+            return BX_MOD[clamp(score, 3, 18)]
+        return (score - 10) // 2
+
+    def lvl2(self, pc):
+        if not self.o.level_tn or pc.native:
+            return 0
+        step = {"fighter": self.o.d6_lvl, "cleric": self.o.d6_lvl + 1, "thief": self.o.d6_lvl + 1,
+                "magic-user": self.o.d6_lvl + 2}[pc.cls]
+        return (pc.level - 1) // step
 
     def lvl_tn(self, pc):
         if not self.o.level_tn:
@@ -312,7 +344,7 @@ class Fight:
 
     def check2(self, tn, step):
         """Like check(), but also returns the margin: TN-roll on a success, roll-TN on a miss."""
-        if self.o.dice == "2d6":
+        if self.o.dice in ("2d6", "2d6conv"):
             return self.roll2d6(tn, step)
         step = clamp(step, -1, 1)
         dice = [self.d(20)] if step == 0 else [self.d(20), self.d(20)]
@@ -398,7 +430,8 @@ class Fight:
         if pc.out:
             return
         pc.death_rolls += 1
-        res, txt = self.check(pc.CON - pc.death_snags, -1 if pc.resisted_since_dawn else 0)
+        tn = self.nb(pc, "death") - half(pc.death_snags) if self.native else pc.CON - pc.death_snags
+        res, txt = self.check(tn, -1 if pc.resisted_since_dawn else 0)
         if res == FAIL:
             if pc.debt:
                 res, _ = self.coin(pc, res, False)
@@ -423,7 +456,7 @@ class Fight:
         if pc.out:
             return
         pc.death_rolls += 1
-        tn = pc.CON - pc.death_snags
+        tn = self.nb(pc, "death") - half(pc.death_snags) if self.native else pc.CON - pc.death_snags
         res, txt = self.check(tn, -1 if pc.resisted_since_dawn else 0)
         self.log(f"      {pc.name} RESIST DEATH ({why}): TN {tn}, {txt} -> {NAMES[res]}")
         if res == FAIL:
@@ -617,11 +650,15 @@ class Fight:
         if exposed:
             edges += 2
         if self.o.gw:
-            tn = pc.STR + clamp(edges - g.armour, -6, 6) + self.lvl_tn(pc) + pc.atk_bonus
+            if self.native:
+                edges2 = edges - (1 if pc.flank_target is g else 0)      # flanking is +1 on 2d6
+                tn = self.nb(pc, "atk") + clamp(edges2 - half(g.armour), -3, 3) + self.lvl2(pc)
+            else:
+                tn = pc.STR + clamp(edges - g.armour, -6, 6) + self.lvl_tn(pc) + pc.atk_bonus
             press = min(pc.plan_press, pc.footing)
             if press:
                 pc.footing -= press
-                tn += press * self.o.press_val
+                tn += press * (1 if self.native else self.o.press_val)
                 self.log(f"    {pc.name} PRESSES {press}")
         else:
             tn = pc.STR + clamp(edges - (g.armour + g.guard + g.temp_guard), -6, 6)
@@ -932,8 +969,13 @@ class Fight:
             self.war_cry = 0
         edges = pc.armour + (1 if pc.position == "high" else 0)
         over = 0
+        if self.o.gw and self.native:
+            snags2 = half(g.threat) + half(extra_snags) + half(pile) + (1 if pc.prone else 0) + half(snags - g.threat - extra_snags - pile - (1 if pc.prone else 0))
+            edges2 = half(pc.armour) + (1 if pc.position == "high" else 0)
+            tn = self.nb(pc, "def") + clamp(edges2 - snags2, -3, 3) + self.lvl2(pc)
         if self.o.gw:
-            tn = max(pc.STR, pc.DEX) + clamp(edges - snags, -6, 6) + self.lvl_tn(pc) + pc.def_bonus
+            if not self.native:
+                tn = max(pc.STR, pc.DEX) + clamp(edges - snags, -6, 6) + self.lvl_tn(pc) + pc.def_bonus
             step = self.use_aid(pc, step, heavy)
             spend = 0
             if self.o.punish and heavy and not harry:
@@ -1067,7 +1109,10 @@ class Fight:
     def forced_check(self, pc, g, label, attackers=1):
         if pc.position == "wall":
             attackers = 1
-        tn = pc.STR + clamp(-(g.threat + min(4, 2 * (attackers - 1))), -6, 6)
+        if self.native:
+            tn = self.nb(pc, "atk") + clamp(-(half(g.threat) + min(2, attackers - 1)), -3, 3)
+        else:
+            tn = pc.STR + clamp(-(g.threat + min(4, 2 * (attackers - 1))), -6, 6)
         res, txt = self.check(tn, 0)
         self.log(f"    {g.name} {label} -> {pc.name}: STR TN {tn}, {txt} -> {NAMES[res]}")
         if res == FAIL and pc.debt:
@@ -1229,7 +1274,7 @@ class Fight:
             self.knock_prone(pc)
             self.log(f"      {pc.name} is {'held' if eff == 'held' else 'knocked down'}")
         elif eff in ("poison", "paralyse"):
-            res, _ = self.check(pc.CON - g.threat // 2, 0)
+            res, _ = self.check(self.nb(pc, 'death') - half(g.threat) // 2 if self.native else pc.CON - g.threat // 2, 0)
             if res <= FAIL:
                 if eff == "poison":
                     pc.dice = max(1, pc.dice - 1)
@@ -1846,7 +1891,7 @@ class Fight:
                 want = pc.withdraw and self.losing(pc)
             if not want:
                 continue
-            res, txt = self.check(pc.DEX, 1)
+            res, txt = self.check(self.nb(pc, 'dex') if self.native else pc.DEX, 1)
             self.log(f"  {pc.name} retreats: DEX {pc.DEX}, {txt} -> {NAMES[res]}")
             if res >= COST:
                 if res == COST:
@@ -2176,12 +2221,16 @@ FAD_ENCOUNTERS = [
 ]
 
 
-def fad_party(level, policy="smart"):
+def fad_party(level, policy="smart", o=None):
     pcs = []
     for key, (cls, wpn, armour, kind, base, atk, dfn) in FAD_CLASSES.items():
         pc = PC(key.capitalize(), cls, 12, 12, 12, 1, WEAPONS[wpn], armour, kind, policy=policy, level=1)
         pc.fad_level, pc.fad_life = level, base + level
         pc.atk_bonus, pc.def_bonus = atk(level), dfn(level)
+        if o is not None and o.dice == "2d6":
+            conv = (lambda b: -(-b // 2)) if o.d6_fad == "half" else (lambda b: b)
+            b = o.d6_fad_base
+            pc.native = {"atk": b + conv(atk(level)), "def": b + conv(dfn(level)), "death": b, "dex": b}
         pcs.append(pc)
     return pcs
 
@@ -2334,6 +2383,9 @@ def kal_party(o, level):
         hp = 6 + pcd["TOU"] + 3.5 * (level - 1)
     pc.fad_life = round(hp)
     pc.footing_base = 3 + (level - 1) // 3 + (pcd["armour"] if o.kal_armour_footing else 0)
+    if o.dice == "2d6":
+        sh = o.d6_kal_shift
+        pc.native = {"atk": pcd["STR"] + sh, "def": pcd["AGI"] + sh, "death": pcd["TOU"] + sh, "dex": pcd["AGI"] + sh}
     pc.no_armour_footing = True
     if not o.kal_armour_footing:
         pc.armour = pcd["armour"]
@@ -2346,8 +2398,12 @@ def kal_convert(o, n, hd, armour, dmg, attacks, morale):
     for u in units:
         u.fixed_wounds = max(1, o.kal_wounds_mult * hd - 1 + o.kal_wounds_armour * armour)
     size = 1 if n <= 3 else 2
-    return [Group("gen", "+".join(u.name for u in units[i:i + size]), units[i:i + size], threat=hd,
-                  armour=o.kal_armour_base + armour * o.kal_armour_mult, guard=armour if o.kal_guard else 0, dmg=6,
+    threat = hd
+    if o.dice == "2d6" and o.d6_kal_threat == "down":
+        threat = 2 * (hd // 2)          # so that half() gives n // 2
+    return [Group("gen", "+".join(u.name for u in units[i:i + size]), units[i:i + size], threat=threat,
+                  armour=(2 * (armour // 2) if o.dice == "2d6" and o.d6_kal_armour == "half"
+                          else o.kal_armour_base + armour * o.kal_armour_mult), guard=armour if o.kal_guard else 0, dmg=6,
                   dtype="slashing", harm=max(1, harm), dice=attacks + o.kal_dice_plus + (o.kal_big_dice if hd >= 4 else 0), block=FAD_TEMPLATES["monster"],
                   morale_score=morale) for i in range(0, n, size)]
 
@@ -2359,7 +2415,17 @@ def main():
     ap.add_argument("--policy", choices=["random", "simple", "smart"], default="smart")
     ap.add_argument("--d6-base", type=int, default=9, help="2d6: bonus = (TN - this) / 2")
     ap.add_argument("--d6-margin", type=int, default=1, help="2d6: +1 harm per this many points over 8")
-    ap.add_argument("--dice", choices=["d20", "2d6"], default="d20", help="core resolution (2d6 is experimental)")
+    ap.add_argument("--d6-mod", choices=["bx", "half"], default="half", help="2d6: ability bonus = BX table or (score-10)/2")
+    ap.add_argument("--d6-round", choices=["up", "down"], default="up", help="2d6: halving Armour/Threat/snags rounds up or down")
+    ap.add_argument("--d6-lvl", type=int, default=4, help="2d6: fighters +1 per this many levels (others slower)")
+    ap.add_argument("--d6-fad", choices=["half", "full"], default="half", help="2d6: 4AD class bonus halved or 1:1")
+    ap.add_argument("--d6-fad-base", type=int, default=1, help="2d6: 4AD base bonus")
+    ap.add_argument("--d6-kal-threat", choices=["up", "down"], default="down", help="2d6: Kal-Arath Threat = HP dice / 2, rounded up or down")
+    ap.add_argument("--d6-kal-armour", choices=["same", "half"], default="half", help="2d6: Kal-Arath Armour = armour or armour / 2")
+    ap.add_argument("--d6-kal-shift", type=int, default=-1, help="2d6: Kal-Arath bonus = stat + this")
+    ap.add_argument("--d6-target", type=int, default=7, help="2d6: total for a success")
+    ap.add_argument("--d6-cost", type=int, default=1, help="2d6: how many totals below the target are 'at a cost'")
+    ap.add_argument("--dice", choices=["d20", "2d6", "2d6conv"], default="d20", help="core resolution (2d6 is experimental)")
     ap.add_argument("--smart-off", default="", help="comma list: terrain,target,footing,retreat,timing,coin")
     ap.add_argument("--bold", action="store_true", help="smart flips the coin for Deathblows")
     ap.add_argument("--compare", type=int, default=0)
@@ -2450,6 +2516,7 @@ def main():
     ap.add_argument("--down-rule", action="store_true", help="out of Wounds = Down; death roll decides")
     ap.add_argument("--recover-mode", choices=["plus", "either", "both"], default=None)
     ap.add_argument("--v04b", action="store_true", help="v0.4 + level bonus, big monsters, fixes 1-3")
+    ap.add_argument("--v05", action="store_true", help="the current rules: v0.4 with Cut through and the 2d6 core")
     ap.add_argument("--hits-disrupt", action="store_true", help="only hits (not grazes) disrupt heavy attacks")
     ap.add_argument("--pre", type=int, default=0, help="Footing committed BEFORE the defense roll, +N TN per point")
     ap.add_argument("--recover-gain", type=int, default=2)
@@ -2462,6 +2529,10 @@ def main():
     ap.add_argument("--party", default="", help="comma-separated builds for a party run")
     ap.add_argument("--fights", type=int, default=0)
     a = ap.parse_args()
+    HALF_UP[0] = a.d6_round == "up"
+    if a.v05:
+        a.v04b = a.overflow = True
+        a.dice = "2d6"
     if a.v04b:
         a.v04 = a.level_tn = a.big_monsters = a.big_dice = a.fix_crit = a.down_rule = True
         a.harm_cap = a.harm_cap or 4
@@ -2520,7 +2591,7 @@ def main():
     if a.fad_show >= 0:
         label, kind, L, n, att, big, extra = FAD_ENCOUNTERS[a.fad_show]
         print(f"== {label}")
-        f = Fight(fad_party(a.fad_level), fad_convert(a, kind, L, n, att, big, extra), rng, a, log=True)
+        f = Fight(fad_party(a.fad_level, o=a), fad_convert(a, kind, L, n, att, big, extra), rng, a, log=True)
         print(f.run())
 
     if a.fad:
@@ -2532,7 +2603,7 @@ def main():
             nat = [fad_native(rng, a.fad_level, kind, L, n, att, big, extra) for _ in range(a.fad)]
             cq = []
             for _ in range(a.fad):
-                f = Fight(fad_party(a.fad_level), fad_convert(a, kind, L, n, att, big, extra), rng, a)
+                f = Fight(fad_party(a.fad_level, o=a), fad_convert(a, kind, L, n, att, big, extra), rng, a)
                 out, d = f.run()
                 cq.append((out, d, f.round))
             cell = lambda r: (f"{sum(x[0] == 'win' for x in r) / len(r):4.0%} /{statistics.mean(x[1] for x in r):5.2f} /"
