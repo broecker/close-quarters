@@ -4,7 +4,7 @@
 # Fixed seeds, so the same rules always give the same output.
 set -e
 cd "$(dirname "$0")"
-SIM="python3 close_quarters_sim.py --v04b --overflow"
+SIM="python3 close_quarters_sim.py --v05"
 echo "== BX: level matrix (smart solo fighter)"
 $SIM --levels 2000 --fighter-only --seed 1 | tail -4
 echo "== BX: bestiary"

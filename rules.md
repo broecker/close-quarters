@@ -1,13 +1,13 @@
-# <!-- slot:title -->Close Quarters — Core Rules<!-- /slot --> (draft v0.4)
+# <!-- slot:title -->Close Quarters — Core Rules<!-- /slot --> (draft v0.5)
 
-**Close Quarters** is a fast combat system for old-school fantasy games, built on stances, positioning and quick fights. It puts **action-die initiative**, **the Wager** and **Footing** on a **d20 roll-under** core. The rules are **player-facing**: the players make every roll, and monsters never roll. Initiative is ordered through action selection, and enemies can select their actions randomly; this makes the system solo-friendly.
+**Close Quarters** is a fast combat system for old-school fantasy games, built on stances, positioning and quick fights. It puts **action-die initiative**, **the Wager** and **Footing** on a **2d6** core: roll two dice, add a bonus, and read the total against 7. The rules are **player-facing**: the players make every roll, and monsters never roll. Initiative is ordered through action selection, and enemies can select their actions randomly; this makes the system solo-friendly.
 
 <!-- slot:core-only -->
-**What's new in v0.4:** BX hit points and damage dice are gone. **Footing soaks harm**, and **Wounds** are what you lose when your Footing runs out. Monsters act first when they tie with a PC, and hurting a monster before it acts spoils its heavy attack. Levels add to your TNs (where the connector says so), and big monsters get more action dice. While you're In Debt, you can't take the Wager. Harm carries through squads (**Cut through**, §8).
+**What's new in v0.5:** the d20 roll-under is gone. Every roll is now **2d6 + a bonus**, read against 7 (§1), so results bunch up in the middle and each edge or snag counts for more. Armour, Threat and most edges and snags are about half their old size, and the limit on them is ±3. Everything else works as in v0.4, which brought Footing soaking harm, Wounds, monsters winning ties, disruption, extra dice for big monsters, the locked Wager and Cut through.
 <!-- /slot -->
 
 <!-- slot:intro -->
-These are the **core rules**. They talk only about target numbers, Armour, Threat, Footing, Wounds and harm. A **connector** turns a particular game's characters and monsters into those numbers: see [connectors/](connectors/README.md) for [BX](connectors/bx.md), [Four Against Darkness](connectors/four-against-darkness.md) and [Kal-Arath](connectors/kal-arath.md), and for how to write a new one. The examples in these rules use the BX connector. The [bestiary](bestiary.md) has 12 ready-made monsters with action blocks.
+These are the **core rules**. They talk only about bonuses, Armour, Threat, Footing, Wounds and harm. A **connector** turns a particular game's characters and monsters into those numbers: see [connectors/](connectors/README.md) for [BX](connectors/bx.md), [Four Against Darkness](connectors/four-against-darkness.md) and [Kal-Arath](connectors/kal-arath.md), and for how to write a new one. The examples in these rules use the BX connector. The [bestiary](bestiary.md) has 12 ready-made monsters with action blocks.
 <!-- /slot -->
 
 <!-- slot:which-dice level=2 --><!-- /slot -->
@@ -21,9 +21,9 @@ These are the **core rules**. They talk only about target numbers, Armour, Threa
 
 | Number | What it's for |
 |---|---|
-| **Attack TN** | melee and ranged attacks |
-| **Defense TN** | dodging or blocking |
-| **Death TN** | Down and death rolls |
+| **Attack bonus** | melee and ranged attacks |
+| **Defense bonus** | dodging or blocking |
+| **Death bonus** | Down and death rolls |
 | **Armour** | edges on your defense |
 | **Max Footing** | and any starting adjustment |
 | **Wounds** | how much harm gets past Footing before you're Down |
@@ -53,14 +53,23 @@ Everything else (the round, steps, the Wager, positions, harm, injuries, morale)
 
 ## 1. Checks
 
-Roll a d20 against a **target number (TN)**. <!-- slot:base-tn -->Your connector says where the base TN comes from (in BX, an ability score)<!-- /slot -->; then adjust it for edges and snags (see below).
+Roll **2d6** and add your **bonus**. <!-- slot:base-bonus -->Your connector says where the bonus comes from (in BX, an ability score)<!-- /slot -->; then add your edges and subtract your snags (see below).
 
 | Roll | Result |
 |---|---|
-| Exactly the TN | **Critical success** |
-| Below the TN | **Success** |
-| TN+1 to TN+3 | **Success at a cost** |
-| TN+4 or more | **Failure**, with a consequence |
+| Double 6 | **Critical success**, whatever the total |
+| Total 7 or more | **Success** |
+| Total 6 | **Success at a cost** |
+| Total 5 or less | **Failure**, with a consequence |
+| Double 1 | **Critical failure**, whatever the total |
+
+How often each result comes up, by bonus (successes include criticals, failures include critical failures):
+
+| Bonus | −3 | −2 | −1 | 0 | +1 | +2 | +3 |
+|---|---|---|---|---|---|---|---|
+| **Success** | 17% | 28% | 42% | 58% | 72% | 83% | 92% |
+| **At a cost** | 11% | 14% | 17% | 14% | 11% | 8% | 6% |
+| **Failure** | 72% | 58% | 42% | 28% | 17% | 8% | 3% |
 
 **Costs.** Outside combat, the GM (or the oracle, in solo play) chooses the price: time, noise, a used-up resource, or a minor harm.
 
@@ -74,29 +83,31 @@ In combat, the costs are fixed, so nobody has to invent one in the middle of a f
 | **Retreat** | You escape, but drop something or take a graze (§7). |
 
 <!-- slot:example-check -->
-> *Example<!-- slot:core-only --> (BX)<!-- /slot -->:* Wren (DEX 12) leaps a ditch and rolls a 14, which is TN+2. She makes it across, but drops her torch in the mud. If she'd made that leap mid-fight to escape a wolf, the default cost would instead be 1 Footing: she lands badly.
+> *Example<!-- slot:core-only --> (BX)<!-- /slot -->:* Wren (DEX 12, a +1 bonus) leaps a ditch and rolls 3 and 2: a total of 6, a success at a cost. She makes it across, but drops her torch in the mud. If she'd made that leap mid-fight to escape a wolf, the default cost would instead be 1 Footing: she lands badly.
 <!-- /slot -->
 
 ### Edges and snags
 
-Count the **edges** (in your favour) and **snags** (against you). Each net point moves the TN by **1**, up to a maximum of **±6**.
+Count the **edges** (in your favour) and **snags** (against you). Each net point adds or subtracts **1**, up to a maximum of **±3**.
 
-- **Edges:** your Armour when defending, a position you hold (§2), flanking, a target that is unaware or prone, a useful background, the right tool, Press (§3).
+- **Edges:** your Armour when defending, a position you hold (§2), flanking, a target that is unaware or prone, a useful background, the right tool.
 - **Snags:** the enemy's Armour when you attack, its Threat when you defend, a larger foe, bad terrain, darkness.
 
-<!-- slot:armour-threat -->**Armour** is how hard someone is to hit, and **Threat** is how dangerous a monster is; your connector gives both (in BX, Armour is 9 − AC and Threat is the monster's HD).<!-- /slot -->
+<!-- slot:armour-threat -->**Armour** is how hard someone is to hit, and **Threat** is how dangerous a monster is; your connector gives both (in BX, Armour runs from 1 for leather to 3 for plate, and Threat is half the monster's HD).<!-- /slot -->
 
-<!-- slot:level-bonus -->**Level bonus.** If your connector gives a level bonus, add it to the TNs it names, on top of edges and snags. It doesn't count toward the ±6 limit.<!-- /slot -->
+<!-- slot:level-bonus -->**Level bonus.** If your connector gives a level bonus, add it to the rolls it names, on top of edges and snags. It doesn't count toward the ±3 limit.<!-- /slot -->
 
-<!-- slot:example-tn -->
-> *Example<!-- slot:core-only --> (BX)<!-- /slot -->:* Wren (STR 14) attacks an orc (Armour 3) from higher ground. She has 1 edge and 3 snags, a net of −2, so her TN is 12. At level 5 it would be 14.
+<!-- slot:example-bonus -->
+> *Example<!-- slot:core-only --> (BX)<!-- /slot -->:* Wren (STR 14, a +2 bonus) attacks an orc (Armour 2) from higher ground. She has 1 edge and 2 snags, a net of −1, so she rolls 2d6 + 1. At level 5 her level bonus would make it 2d6 + 2.
 <!-- /slot -->
 
 ### Advantage and disadvantage
 
-Roll **2d20**.
-- **Advantage:** you **choose** which die counts. Rolling exactly the TN is the best result, so the lower die isn't always the better one.
-- **Disadvantage:** the **worse result** counts.
+Roll **3d6** and keep two of them.
+- **Advantage:** keep the **two highest**.
+- **Disadvantage:** keep the **two lowest**.
+
+Doubles count on the two dice you keep: with advantage, two 6s among the three dice are a critical.
 
 Think of your dice as a ladder of **steps**: disadvantage → normal → advantage. Advantage and disadvantage come from **when you act** (hasty or focused), from **Aid**, from being **off balance** (§5), and from specific abilities. Each source moves you one step, and you can't go past either end. Circumstances are always edges and snags, never steps.
 
@@ -152,21 +163,21 @@ Instead of just moving, you can spend a Dash to **Reposition** and take one of t
 |---|---|---|
 | **High ground** (stairs, a rock, firm footing) | +1 edge on your attack and defense rolls. | Until you're knocked out of position |
 | **Back to the wall** (a doorway, a tree, a corner) | Only one enemy can reach you at a time. Pile-on (§4) and pack bonuses (a wolf's Drag Down, a bandit's Flank) don't apply to you. | Until you're knocked out of position |
-| **Flank** | Pick one enemy: +2 edges on your next attack against it this round. | This round |
+| **Flank** | Pick one enemy: +1 edge on your next attack against it this round. | This round |
 
 You're **knocked out of position** when you fall prone, when you're shoved, or when an enemy repositions around you. You can hold high ground or a wall and still flank.
 
 The scene decides what's on offer. In solo play, roll a d6 the first time you Reposition in a fight: **1–2** open ground (flank only), **3–4** one feature (your choice of high ground or a wall), **5–6** both.
 
-**Monster footwork.** When monster dice are set, also roll a d6 for each monster. On a **5** it **flanks** you: its attacks this round add 2 snags to your defense (a wall cancels this). On a **6** it **crowds** you: when it acts, you're knocked out of position and it gains +1 Guard (up to 3).
+**Monster footwork.** When monster dice are set, also roll a d6 for each monster. On a **5** it **flanks** you: its attacks this round add 1 snag to your defense (a wall cancels this). On a **6** it **crowds** you: when it acts, you're knocked out of position and it gains +1 Guard (up to 3).
 
 ---
 
 ## 3. Attacking
 
-**TN** = <!-- slot:attack-tn -->your **attack TN** (melee or ranged)<!-- /slot -->, minus the target's **Armour**, plus your level bonus and any other edges and snags.
+Roll 2d6 + <!-- slot:attack-bonus -->your **attack bonus** (melee or ranged)<!-- /slot -->, plus your level bonus, plus edges minus snags. The target's **Armour** counts as snags.
 
-**Press.** Before you roll, you may spend Footing: each point adds **+2** to the TN. Pressing makes a hit more likely and, through the margin, a bigger one, but it uses up the Footing that keeps you standing.
+**Press.** Before you roll, you may spend Footing: each point adds **+1** to the roll, outside the ±3 limit. Pressing makes a hit more likely and, through the margin, a bigger one, but it uses up the Footing that keeps you standing.
 
 **Harm.** There are no damage dice. A hit deals the weapon's harm:
 - **Improvised:** 1, and can't cause injuries.
@@ -174,7 +185,7 @@ The scene decides what's on offer. In solo play, roll a d6 the first time you Re
 - **Standard** (sword, mace, spear, bow): 2.
 - **Heavy** (two-handed weapons): 3. Can't make light strikes.
 
-Add **+1 harm for every 3 points you roll under the TN.** A monster's **Guard** soaks harm first; the rest removes its **Wounds**. A monster with no Wounds left is out of the fight. Against a squad, leftover harm carries on (**Cut through**, §8).
+Add **+1 harm for every point your total is over 7.** A monster's **Guard** soaks harm first; the rest removes its **Wounds**. A monster with no Wounds left is out of the fight. Against a squad, leftover harm carries on (**Cut through**, §8).
 
 | Result | Effect |
 |---|---|
@@ -186,7 +197,7 @@ Add **+1 harm for every 3 points you roll under the TN.** A monster's **Guard** 
 | **Critical failure** | **Fumble:** drop or break your weapon, fall prone, or hit the wrong target. |
 
 <!-- slot:example-attack -->
-> *Example<!-- slot:core-only --> (BX)<!-- /slot -->:* Brakka (STR 14, sword) makes a Heavy Strike against an ogre (Armour 4, Guard 1), flanking it (+2), and Presses 1 Footing (+2). Her TN is 14 − 4 + 2 + 2 = 14, and she rolls with advantage: 1 and 10. She picks the 1, a margin of 13. That's 2 harm for the sword plus 4 for the margin: 6 harm. The ogre's Guard soaks 1, and 5 Wounds come off.
+> *Example<!-- slot:core-only --> (BX)<!-- /slot -->:* Brakka (STR 14, a +2 bonus, sword) makes a Heavy Strike against an ogre (Armour 2, Guard 1), flanking it (1 edge), and Presses 1 Footing (+1). Her edges and snags net −1, so she rolls 2d6 + 2 − 1 + 1 = 2d6 + 2, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 11, four over 7. That's 2 harm for the sword plus 4 for the margin: 6 harm. The ogre's Guard soaks 1, and 5 Wounds come off.
 <!-- /slot -->
 
 ---
@@ -195,7 +206,7 @@ Add **+1 harm for every 3 points you roll under the TN.** A monster's **Guard** 
 
 When a monster's action targets you, **you roll to defend**.
 
-**TN** = <!-- slot:defense-tn -->your **defense TN** (in BX, DEX to dodge or STR to block)<!-- /slot -->, **plus your Armour** (shield included), **minus the attacker's Threat**, plus your level bonus.
+Roll 2d6 + <!-- slot:defense-bonus -->your **defense bonus** (in BX, DEX to dodge or STR to block)<!-- /slot -->, plus your level bonus, plus edges minus snags. Your **Armour** (shield included) counts as edges, and the attacker's **Threat** as snags.
 
 The monster's timing sets your starting step: against a **light** attack you roll with **advantage**, and against a **heavy** attack with **disadvantage**. If you're off balance, start one step lower.
 
@@ -207,12 +218,12 @@ The monster's timing sets your starting step: against a **light** attack you rol
 | **Failure** | Take the monster's harm (below). If it was a **heavy** attack and you lose a Wound, roll an injury: d3, or d6 if the attacker is larger than you. |
 | **Critical failure** | Take the monster's harm **+2**, and roll a d6 injury if you lose a Wound. |
 
-**Monster harm** = the monster's Harm (on its stat line: 1 for most, 2 for a captain, 3 for an ogre), **+1** for a heavy attack, **+1** for each extra attacker in a pile-on, and **+1 for every 3 points** you rolled beyond the cost band. **No single attack deals more than 4 harm.**
+**Monster harm** = the monster's Harm (on its stat line: 1 for most, 2 for a captain, 3 for an ogre), **+1** for a heavy attack, **+1** for each extra attacker in a pile-on, and **+1 for every 2 points** your total was below 5. **No single attack deals more than 4 harm.**
 
-**Pile-on:** when a squad attacks you, make **one** defense roll. Each attacker after the first adds 2 snags (up to 4) and +1 harm. A PC with their **back to the wall** faces only one attacker.
+**Pile-on:** when a squad attacks you, make **one** defense roll. Each attacker after the first adds 1 snag (up to 2) and +1 harm. A PC with their **back to the wall** faces only one attacker.
 
 <!-- slot:example-defense -->
-> *Example<!-- slot:core-only --> (BX)<!-- /slot -->:* An ogre (Threat 4, Harm 3) Clubs Brakka, a standard attack. Her TN is STR 14 + Armour 5 − 4 = 15. She rolls a 19, a failure, and takes the Wager. Tails: a critical failure. That's 3 + 2 = 5 harm, capped at 4. Her 3 Footing soaks 3, and she loses 1 Wound. She rolls a d6 injury because of the critical failure, and gets a broken arm. She's now In Debt, so she can't take the Wager again until the debt comes due.
+> *Example<!-- slot:core-only --> (BX)<!-- /slot -->:* An ogre (Threat 2, Harm 3) Smashes Brakka: a heavy attack, so she defends with disadvantage. Her bonus is +2 for STR, and her Armour 3 against its Threat 2 nets 1 edge: 2d6 + 3. She rolls 5, 2 and 1, keeps the 2 and 1, and totals 6: a success at a cost. She takes the Wager, hoping for a clean block. Tails: a failure. That's 3 + 1 for the heavy attack = 4 harm. Her 3 Footing soaks 3, and she loses 1 Wound. A heavy hit from a larger attacker cost her a Wound, so she rolls a d6 injury, and gets a broken arm. She's now In Debt, so she can't take the Wager again until the debt comes due.
 <!-- /slot -->
 
 ---
@@ -227,7 +238,7 @@ The monster's timing sets your starting step: against a **light** attack you rol
 
 **Spending and losing Footing:**
 - **Soak:** harm comes off Footing first.
-- **Press:** +2 TN per point on an attack (§3).
+- **Press:** +1 per point on an attack roll (§3).
 - **Heavy Strike:** costs 1.
 - **Lose:** 1 on a graze you deal, and 1 on a failed attack (but not below 1). Some injuries take more.
 - **Regain:** Recover, which takes your whole round and restores your Footing to its maximum (unless you choose to bind a wound instead). After the fight, Footing refills to its maximum.
@@ -256,14 +267,14 @@ The monster's timing sets your starting step: against a **light** attack you rol
 
 Against **monsters**, Footing losses come off their Guard instead, and "resist death" means the monster is simply out of the fight.
 
-**Resisting death from an injury:** roll under your <!-- slot:death-tn -->**death TN** (in BX, CON)<!-- /slot -->, with disadvantage if you've already rolled against death since dawn.
+**Resisting death from an injury:** roll 2d6 + your <!-- slot:death-bonus -->**death bonus** (in BX, CON)<!-- /slot -->, with disadvantage if you've already rolled against death since dawn.
 - **Critical:** *Second wind*, get back a lost action die.
 - **Success:** *Not today*, lose one action die until you rest.
-- **Success at a cost:** as *Not today*, and death rolls take 2 snags until dawn.
+- **Success at a cost:** as *Not today*, and death rolls take 1 snag until dawn.
 - **Failure:** you're **Down** and dying (see below).
 - **Critical failure:** you die.
 
-**Going Down.** When your Wounds run out, you're **Down**: out of the fight. Roll under your <!-- slot:death-tn -->**death TN** (in BX, CON)<!-- /slot --> (with disadvantage if you've already rolled against death since dawn):
+**Going Down.** When your Wounds run out, you're **Down**: out of the fight. Roll 2d6 + your <!-- slot:death-bonus -->**death bonus** (in BX, CON)<!-- /slot --> (with disadvantage if you've already rolled against death since dawn):
 
 | Result | Effect |
 |---|---|
@@ -289,7 +300,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 
 **Monsters** check morale in the Retreat phase: roll 2d6 against the monster's morale score, and on a roll above it they flee or surrender. Check after the first death on their side, when half the group is down or a lone monster is at half its Wounds, and when their leader falls (−2 to morale). Monsters with morale *never* (undead, constructs) don't check.
 
-**PCs** can retreat in the Retreat phase with a <!-- slot:retreat-tn -->defense-TN<!-- /slot --> roll, with advantage if they have a Withdraw die readied. On a success you escape. On a success at a cost you escape, but drop something or take a graze. On a failure you're caught and stay in the fight. If every PC retreats, combat ends, though the enemies may come after you later.
+**PCs** can retreat in the Retreat phase: roll 2d6 + <!-- slot:retreat-bonus -->your defense bonus<!-- /slot -->, with advantage if they have a Withdraw die readied. On a success you escape. On a success at a cost you escape, but drop something or take a graze. On a failure you're caught and stay in the fight. If every PC retreats, combat ends, though the enemies may come after you later.
 
 ---
 
@@ -335,11 +346,11 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 9. *Easy mode:* roll the enemies' dice **before** you set your own, so you can see their attacks coming.
 
 <!-- slot:example-of-play -->
-> *Example of play<!-- slot:core-only --> (BX)<!-- /slot -->: Brakka vs. an ogre.* Brakka is a level 1 fighter with STR 14, DEX 12 and CON 13, carrying a sword, chain and shield (Armour 5). She has Footing 4 and Wounds 4. The ogre has Wounds 7, Guard 1, Armour 4, Harm 3 and 2 action dice. They fight on open ground.
-> - **Round 1:** The ogre rolls 2 and 5, and its footwork roll means it **crowds in** (Guard 2). It tries to **Grab** her in Act 2; she breaks free. She flanks it. In Act 5 the ogre acts first: its **Smash** comes in at disadvantage, and she still blocks it. Her Heavy Strike (TN 12, advantage) hits for 3 harm, and Guard soaks 2. *Ogre: 6 Wounds.*
-> - **Round 2:** Both its dice show 4: two Clubs. She blocks one. The other gets through, and she **takes the Wager: tails.** It's a critical failure for 4 harm: 3 Footing and 1 Wound. The d6 injury is a broken arm and a death roll, and she rolls exactly her CON: *Second wind.* *Brakka: 3 Wounds, 0 Footing, and In Debt: no more Wagers until her next failure.*
-> - **Round 3:** Off balance, she **Recovers** (whole round, Footing back to 4). The ogre's Act 3 Backhand meets a perfect parry, a **riposte** for 2 harm. Because it was hurt before Act 6, its second swing is **disrupted**. *Ogre: 4 Wounds.*
-> - **Round 4:** She turns two Backhands aside. In Act 5 she **Presses** 1 Footing and makes a Heavy Strike at TN 14, rolling a 1. That's 6 harm, and **the ogre falls.** *4 rounds; Brakka ends on 3 Wounds and is still In Debt: her next failure, even in the next fight, forces the flip.*
+> *Example of play<!-- slot:core-only --> (BX)<!-- /slot -->: Brakka vs. an ogre.* Brakka is a level 1 fighter with STR 14, DEX 12 and CON 13 (bonuses +2, +1 and +1), carrying a sword, chain and shield (Armour 3). She has Footing 4 and Wounds 4. The ogre has Wounds 7, Guard 1, Armour 2, Threat 2, Harm 3 and 2 action dice. They fight on open ground. She attacks at 2d6 + 2 − 2 (Armour) and defends at 2d6 + 2 + 3 − 2 (Armour against Threat): 2d6 + 0 and 2d6 + 3.
+> - **Round 1:** The ogre rolls 2 and 5, and its footwork roll means it **crowds in** (Guard 2). It tries to **Grab** her in Act 2; she breaks free. She flanks it. In Act 5 the ogre acts first: its **Smash** comes in at disadvantage, and she still blocks it. Her Heavy Strike (2d6 + 1 with the flank, advantage) comes up 5, 2 and 1: a total of 8, one over 7, for 3 harm. Guard soaks 2. *Ogre: 6 Wounds.*
+> - **Round 2:** The ogre's dice show 4 and 5: a Club and a Smash. She blocks the Club. Against the Smash she keeps a 2 and a 1: 6, at a cost. She **takes the Wager: tails**, a failure, for 4 harm: 3 Footing and 1 Wound. The d6 injury is a broken arm and a death roll, and she rolls double 6: *Second wind.* *Brakka: 3 Wounds, 0 Footing, and In Debt: no more Wagers until her next failure.*
+> - **Round 3:** Off balance, she **Recovers** (whole round, Footing back to 4). The ogre's Act 3 Backhand meets a perfect parry, a double 6 and a **riposte** for 2 harm. Because it was hurt before Act 6, its second swing is **disrupted**. *Ogre: 4 Wounds.*
+> - **Round 4:** She turns two Backhands aside. In Act 5 she **Presses** 1 Footing and makes a Heavy Strike at 2d6 + 1 with advantage, keeping a 6 and a 4: 11, four over 7. That's 6 harm, and **the ogre falls.** *4 rounds; Brakka ends on 3 Wounds and is still In Debt: her next failure, even in the next fight, forces the flip.*
 <!-- /slot -->
 
 ---
@@ -364,26 +375,36 @@ Each connector has its own simulation notes, comparing it with the game it conne
 
 ---
 
-## Design notes (v0.4)
+## Design notes (v0.5)
 
-The simulator ([`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py)) runs these rules (switches `--v04b --overflow`; `--overflow` is Cut through). These findings come from simulated BX characters<!-- slot:core-only -->; each connector has its own numbers<!-- /slot -->.
+The simulator ([`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py)) runs these rules with the switch `--v05` (the 2d6 core, with Cut through). These findings come from simulated BX characters<!-- slot:core-only -->; each connector has its own numbers<!-- /slot -->.
 
-- **Fights last about 3–5 rounds.** Random play wins 5–35%. Smart play beats simple play by 7–16 points in hard fights. Most of that comes from targeting, positioning, the timing of Recover, and Pressing for kills.
+- **Why 2d6.** A d20 gives every result the same chance, so a +1 is worth the same 5% everywhere. On 2d6 most rolls land near 7: a +1 is worth 14–17% in the middle and much less at the edges, so a good fighter is reliable and a long shot stays a long shot. A total of 6 (the cost band) comes up about one roll in seven, close to the d20's three in twenty.
+- **The conversion.** The 2d6 numbers were tuned so that fights come out about as they did on the d20. An ability score of 10–11 gives +0, and each 2 points more give +1. Armour, Threat, edges and snags are about half their d20 size (rounded up), and the limit is ±3. Press, flanking and footwork are worth 1 each, and harm grows by 1 for every point over 7. A solo level 1 fighter in chain and shield wins 95% against 2 wolves, 81% against 3 orcs and a captain, 89% against an ogre and 49% against two ogres (on the d20: 95%, 82%, 82% and 40%). Level bonuses come more slowly than on the d20 (see the BX connector), because a +1 on 2d6 is worth more.
+- **Fights last about 3–5 rounds**, as before.
+- **Skill counts a little more.** Smart play beats simple play by about 9 points against 3 orcs and a captain, against about 3 on the d20: edges and snags, and so positioning and Press, matter more on a curve.
+- **Criticals are rarer and fixed.** Double 6 and double 1 each come up once in 36 rolls (about once in 14 with advantage), whatever the bonus. On the d20, a critical meant rolling exactly the TN.
+
+### Earlier findings (v0.4, d20)
+
+These come from the d20 version (switches `--v04b --overflow`). The 2d6 core was tuned to match it, so they should still hold, but they haven't been re-run.
+
+- Random play wins 5–35%. Smart play beats simple play by 7–16 points in hard fights. Most of that comes from targeting, positioning, the timing of Recover, and Pressing for kills.
 - **Magic-users** with their spells win 83–100% of these fights, usually in round 1. Without spells they win 22–54%, so they're deliberately squishy.
 - **Strike types:** always using Light Strikes is the weakest choice (14–82%). Standard and Heavy Strikes are about equal, and Heavy Strikes end fights about a round sooner. Disruption is worth 0–3 points; it's a small edge, not a dominant one.
 - **Recover:** with the old +2 Footing, a level 1 fighter wins 70% against 3 orcs + captain. With "max Footing *or* bind a wound" it's 83%, and with "max *and* bind" 85%.
-- **Footing** decides fights, because it's what keeps you standing. Across eight tested versions, *how* you spend Footing was worth only a few points, and simple rules of thumb capture most of it. In this version, the depth comes from targeting, positioning and timing instead.
+- **Footing** decides fights, because it's what keeps you standing. Across eight tested versions, *how* you spend Footing was worth only a few points, and simple rules of thumb capture most of it. The depth comes from targeting, positioning and timing instead.
 - **The Wager** (switch `--wager-study`, 2,000 fights per case, debt carried between fights). Three rules were tested for taking the Wager while In Debt. With the **Wager locked** (this rule), a level 1 fighter wins 83% against 3 orcs + captain and owes about 0.5 flips after a fight. **Free Wagers** (debt doesn't stack) drop that to 79%. **Stacking debt** (each Wager owes one forced flip) gives 80%, but the debt runs away, to 7–13 owed flips, because debt is only paid on failures and a winning character rarely fails. Stacking with a cap of 2 matches the locked Wager, at the cost of tracking a counter.
-- **Cut through** shortens fights against squads of 1-Wound monsters without changing who wins: 4 skeletons go from 7.2 rounds to 5.1, 4 goblins from 3.5 to 2.8, and win rates move by 1–3 points. The bestiary has the full monster-by-monster tables.
+- **Cut through** shortens fights against squads of 1-Wound monsters without changing who wins: 4 skeletons go from 7.2 rounds to 5.1, 4 goblins from 3.5 to 2.8, and win rates move by 1–3 points.
 
 ---
 
 ## Open questions (to tune in play)
 
-- The width of the "at a cost" band (currently TN+1 to TN+3).
+- The cost band is a single total (6). Should it be 5–6, to make grazes more common?
+- Should a double 1 still be a critical failure for someone with a big bonus, and a double 6 a critical for someone with a big penalty?
 - Light Strikes are rarely worth taking. Should light weapons strike without disadvantage?
 - Is Sleep too decisive in single encounters? Over a whole adventuring day it gets spent.
-- Whether natural criticals (rolling exactly the TN) stay in, alongside the coin critical.
 
 ---
 

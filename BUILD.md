@@ -36,7 +36,7 @@ Python 3, no dependencies. For each connector the script reports:
 Any text a game might need to change is wrapped in a slot marker, an HTML comment that's invisible when the Markdown is rendered:
 
 ```markdown
-**TN** = <!-- slot:attack-tn -->your **attack TN** (melee or ranged)<!-- /slot -->, minus the target's **Armour** …
+Roll 2d6 + <!-- slot:attack-bonus -->your **attack bonus** (melee or ranged)<!-- /slot -->, plus your level bonus …
 ```
 
 Read on GitHub, the core rules show the default text. In a built book, the slot holds the connector's text instead.
@@ -52,16 +52,16 @@ Read on GitHub, the core rules show the default text. In a built book, the slot 
 | `intro` | opening | What the book is for, and what to keep from the game |
 | `which-dice` | after the intro | Which rolls use Close Quarters dice and which stay with the game |
 | `characters`, `monsters` | §0 | How characters and monsters become Close Quarters numbers |
-| `base-tn`, `armour-threat`, `level-bonus` | §1 | Where TNs, Armour, Threat and level bonuses come from |
-| `attack-tn` | §3 | The attack TN, as it reads in "TN = …" |
-| `defense-tn` | §4 | The defense TN, likewise |
+| `base-bonus`, `armour-threat`, `level-bonus` | §1 | Where bonuses, Armour, Threat and level bonuses come from |
+| `attack-bonus` | §3 | The attack bonus, as it reads in "Roll 2d6 + …" |
+| `defense-bonus` | §4 | The defense bonus, likewise |
 | `max-footing`, `starting-footing`, `wounds` | §5 | Footing and Wounds |
-| `death-tn` | §6 (twice) | The death TN |
-| `retreat-tn` | §7 | The roll for retreating |
+| `death-bonus` | §6 (twice) | The death bonus |
+| `retreat-bonus` | §7 | The bonus for retreating |
 | `surprise`, `abilities` | §9 | Surprise, spells and class abilities |
 | `the-encounter`, `between-fights` | §11 | How fights start, and healing between them |
 | `simulation-notes` | before the design notes | The connector's own numbers |
-| `example-check`, `example-tn`, `example-attack`, `example-defense`, `example-footing`, `example-of-play` | throughout | Worked examples |
+| `example-check`, `example-bonus`, `example-attack`, `example-defense`, `example-footing`, `example-of-play` | throughout | Worked examples |
 
 ### What a connector provides
 
@@ -87,7 +87,7 @@ Any other section (a summary of how the game's own combat works, open questions)
 ## Fills
 
 - **title:** Close Quarters for Kal-Arath
-- **attack-tn:** 10 + 2 × **STR** (melee) or **AGI** (missiles)
+- **attack-bonus:** **STR** − 1 (melee) or **AGI** − 1 (missiles)
 - **starting-footing:** —
 ```
 
@@ -116,7 +116,7 @@ Edit `rules.md` (or a connector). If the change touches wording a game might nee
 
 | Rule | Where it lives in `close_quarters_sim.py` |
 |---|---|
-| Rolling: the result ladder, advantage, criticals, 2d6 mode | `classify`, `Fight.check`, `Fight.check2`, `Fight.roll2d6` |
+| Rolling: the 2d6 result ladder, advantage, criticals, harm margins | `Fight.roll2d6` (and `classify`, `Fight.check`, `Fight.check2` for the old d20 core) |
 | The Wager and In Debt | `Fight.coin`, `Fight.may_flip` |
 | The round, action dice, acts, ties, disruption | `Fight.begin_round`, `Fight.play_round`, `Fight.enemy_dice`, `Fight.mark_hit`, `Fight.hurt_unit` |
 | PC actions: strikes, Press, Recover, Reposition, spells | `Fight.pc_act`, `Fight.pc_strike`, `Fight.damage_roll`, `Fight.reposition`, `Fight.cast` |
@@ -128,10 +128,11 @@ Edit `rules.md` (or a connector). If the change touches wording a game might nee
 | Monster action blocks | `Fight.wolf_act`, `orc_act`, `captain_act`, `ogre_act`; everything else through `Fight.gen_act` and the `MONSTERS` table |
 | Morale, retreat, surprise | `Fight.morale`, `Fight.pc_retreat`, `Fight.surprise` |
 | Solo play: smart enemies' 2d6, footwork | `Fight.enemy_dice` |
-| BX characters | `WEAPONS`, `BUILDS`, `make_pc`, `Fight.lvl_tn` |
+| BX characters: ability bonuses, level bonuses | `WEAPONS`, `BUILDS`, `make_pc`, `Fight.nb`, `Fight.lvl2` |
 | Four Against Darkness | `FAD_*`, `fad_party`, `fad_convert`, `fad_native` (plain 4AD) |
 | Kal-Arath | `KAL_*`, `kal_party`, `kal_convert`, `kal_native` (plain Kal-Arath) |
-| The current rules preset | `--v04b` in `main()` switches on everything the documents describe |
+| Halving d20-scale Armour, Threat and snags | `half` (monster stats are stored at d20 scale and halved where they're used) |
+| The current rules preset | `--v05` in `main()` switches on everything the documents describe (`--v04b --overflow` is the old d20 core) |
 
 ### 3. Put the change behind a switch first
 
@@ -145,11 +146,11 @@ sh regression.sh > after.txt          # about 20 seconds
 diff baseline.txt after.txt
 ```
 
-`regression.sh` runs the studies the documents quote (the BX level matrix, the bestiary, 4AD and Kal-Arath), with fixed seeds, so the same rules always print the same numbers. For a single question, run the study directly with more fights, e.g. `python3 close_quarters_sim.py --v04b --overflow --levels 2000 --fighter-only --my-rule`.
+`regression.sh` runs the studies the documents quote (the BX level matrix, the bestiary, 4AD and Kal-Arath), with fixed seeds, so the same rules always print the same numbers. For a single question, run the study directly with more fights, e.g. `python3 close_quarters_sim.py --v05 --levels 2000 --fighter-only --my-rule`.
 
 ### 5. Adopt it
 
-When the change is decided, make it part of `--v04b` (or start a new preset for a new version), then:
+When the change is decided, make it part of `--v05` (or start a new preset for a new version), then:
 
 ```sh
 sh regression.sh > baseline.txt       # the new reference

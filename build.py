@@ -9,7 +9,7 @@ How it works (BUILD.md has the full conventions):
 - rules.md marks replaceable text with <!-- slot:NAME -->default<!-- /slot -->.
 - A connector fills a slot with a section whose heading matches the slot name
   ("## Which dice?" fills "which-dice"), or with an entry in its "## Fills" list
-  ("- **attack-tn:** text"). An entry of "—" drops the slot.
+  ("- **attack-bonus:** text"). An entry of "—" drops the slot.
 - "core-only" slots are always dropped; "example-*" slots are dropped unless the
   connector's Fills say "- **examples:** keep". Anything else keeps its default.
 """

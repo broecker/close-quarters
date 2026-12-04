@@ -3,7 +3,7 @@
 A fast, player-facing combat system for old-school fantasy games, built around stances, positioning and quick fights. The core rules work with any game through a **connector**: so far B/X D&D, *Four Against Darkness* and *Kal-Arath*.
 
 - **No initiative roll.** You set your two action dice on a six-act block each round; the act you pick is your timing.
-- **d20 roll-under** with a success-at-a-cost band, and edges and snags worth ±1 each.
+- **2d6 + a bonus**, read against 7: a bell curve with a success-at-a-cost band (a total of 6), criticals on doubles, and edges and snags worth ±1 each.
 - **Footing** is your balance: it soaks harm before you lose Wounds, and you spend it to Press attacks and make Heavy Strikes.
 - **The Wager:** flip a coin after any roll to push your luck one step up or down, then stay In Debt until a failure forces the next flip.
 - **Monsters never roll.** Each has a six-act action block that a GM picks from or a solo player rolls for.
@@ -13,7 +13,7 @@ A fast, player-facing combat system for old-school fantasy games, built around s
 
 | File | What it is |
 |---|---|
-| [rules.md](rules.md) | The core combat rules (draft v0.4), independent of any one game |
+| [rules.md](rules.md) | The core combat rules (draft v0.5, 2d6), independent of any one game |
 | [build/](build/) | **Ready-to-play rulebooks**, one per game: [B/X](build/close-quarters-bx.md), [Four Against Darkness](build/close-quarters-four-against-darkness.md), [Kal-Arath](build/close-quarters-kal-arath.md). Generated; don't edit |
 | [BUILD.md](BUILD.md) | How the core and a connector combine into a rulebook, and how to keep the simulator in step when a rule changes |
 | [connectors/](connectors/README.md) | How to use Close Quarters with a particular game, and how to write a new connector |
@@ -21,7 +21,7 @@ A fast, player-facing combat system for old-school fantasy games, built around s
 | [connectors/four-against-darkness.md](connectors/four-against-darkness.md) | *Four Against Darkness* (draft) |
 | [connectors/kal-arath.md](connectors/kal-arath.md) | *Kal-Arath* (draft) |
 | [bestiary.md](bestiary.md) | How to build an action block, plus 12 ready-made monsters |
-| [play-aid/](play-aid/) | A two-sided, foldable play aid using the BX connector (US Letter, landscape): [PDF](play-aid/close-quarters-play-aid.pdf) and [HTML source](play-aid/play-aid.html) |
+| [play-aid/](play-aid/) | A two-sided, foldable play aid using the BX connector (US Letter, landscape). *Still the d20 version (v0.4)*: [PDF](play-aid/close-quarters-play-aid.pdf) and [HTML source](play-aid/play-aid.html) |
 | [simulator/](simulator/) | The Python simulator used to balance the rules and the connectors |
 
 ## The simulator
@@ -29,14 +29,14 @@ A fast, player-facing combat system for old-school fantasy games, built around s
 Python 3, no dependencies. From the `simulator/` folder:
 
 ```sh
-python3 close_quarters_sim.py --v04b --overflow --log --enemy ogres --count 1 --party fighter --fights 1   # one narrated fight
-python3 close_quarters_sim.py --v04b --overflow --bestiary 1000   # win rates for every monster at levels 1, 4, 7
-python3 close_quarters_sim.py --v04b --overflow --budget 400      # largest group a solo fighter beats 80% of the time
-python3 close_quarters_sim.py --v04b --overflow --fad 2000        # Four Against Darkness connector vs plain 4AD
-python3 close_quarters_sim.py --v04b --overflow --kal 2000        # Kal-Arath connector vs plain Kal-Arath
+python3 close_quarters_sim.py --v05 --log --enemy ogres --count 1 --party fighter --fights 1   # one narrated fight
+python3 close_quarters_sim.py --v05 --bestiary 1000   # win rates for every monster at levels 1, 4, 7
+python3 close_quarters_sim.py --v05 --budget 400      # largest group a solo fighter beats 80% of the time
+python3 close_quarters_sim.py --v05 --fad 2000        # Four Against Darkness connector vs plain 4AD
+python3 close_quarters_sim.py --v05 --kal 2000        # Kal-Arath connector vs plain Kal-Arath
 ```
 
-`--v04b --overflow` selects the current rules; the other switches are earlier experiments, kept for comparison.
+`--v05` selects the current rules (the 2d6 core); `--v04b --overflow` is the d20 version, and the other switches are earlier experiments, kept for comparison.
 
 ## License
 

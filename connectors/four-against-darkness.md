@@ -10,7 +10,7 @@ To get one stand-alone 4AD rulebook, run `python3 build.py four-against-darkness
 
 ## Which dice?
 
-In a fight, **every attack, defense and death roll is a Close Quarters d20 roll-under** against a target number (TN), with the usual critical / success / cost / failure results. You never roll 4AD's d6 to hit or to defend. 4AD's d6 stays for everything outside those rolls: generating rooms and encounters, reactions, the number of monsters, saves called for by a monster's special rule, morale, and treasure.
+In a fight, **every attack, defense and death roll is a Close Quarters 2d6 roll**: 2d6 + a bonus, read against 7, with the usual critical / success / cost / failure results. You never roll 4AD's single d6 to hit or to defend. 4AD's d6 stays for everything outside those rolls: generating rooms and encounters, reactions, the number of monsters, saves called for by a monster's special rule, morale, and treasure.
 
 ---
 
@@ -21,7 +21,7 @@ In a fight, **every attack, defense and death roll is a Close Quarters d20 roll-
 - **Vermin and minions** come in groups and have 1 life each: one attack can kill several (the total divided by L). **Weird monsters and bosses** have life points, and each hit takes 1.
 - **Characters have no attributes.** A character is a class, a level (1–5), life points, equipment and a few class bonuses, most of which add the character's level to certain rolls.
 - **Morale:** when a group has lost more than half its number, or a boss more than half its life, roll d6: on 1–3 they flee.
-- **4AD's dice:** all of this is d6. Under the connector, combat rolls switch to the d20 (see below).
+- **4AD's dice:** all of this is a single d6. Under the connector, combat rolls switch to 2d6 (see below).
 
 ---
 
@@ -29,16 +29,16 @@ In a fight, **every attack, defense and death roll is a Close Quarters d20 roll-
 
 | 4AD | Close Quarters |
 |---|---|
-| No attributes | **Every TN starts at 12**: attacks, defenses, death rolls and any other check. Roll a d20 under it. |
-| Class bonus to a roll (usually the character's level) | **Add it to that TN**, point for point. A warrior adds its level to attack TNs; a rogue adds its level to defense TNs; and so on, exactly as 4AD says. This replaces the Close Quarters level bonus. |
-| Any other +1 on a 4AD roll (an item, a racial bonus against certain foes) | **+2 edges** on the d20 roll. A +1 on a d6 is worth much more than +1 on a d20. |
-| Roll several dice and keep the best, or a reroll | **Advantage** (roll 2d20, pick one), or reroll the d20. |
+| No attributes | **Every bonus starts at +1**: attacks, defenses, death rolls and any other check. Roll 2d6 + 1. |
+| Class bonus to a roll (usually the character's level) | **Add half of it, rounded up**, to that roll's bonus. A level 1 warrior attacks at +2; a level 3 rogue defends at +3; and so on, for every roll 4AD gives a class bonus. This replaces the Close Quarters level bonus. |
+| Any other +1 on a 4AD roll (an item, a racial bonus against certain foes) | **+1 edge** on the 2d6 roll. |
+| Roll several dice and keep the best, or a reroll | **Advantage** (roll 3d6, keep the best two), or reroll the 2d6. |
 | Life points | **Wounds = half the character's life, rounded up.** A level 1 warrior with 7 life has 4 Wounds. Recalculate when life goes up. |
 | Level 1–2 / 3–4 / 5 | **Max Footing 3 / 4 / 5.** +1 in light armour or none. No solo bonus: you're running a party. |
 | Light weapon / hand weapon / two-handed weapon | **Light (1) / standard (2) / heavy (3)** harm. Bows and slings: standard. |
-| Light armour / heavy armour / shield | **Armour 2 / 4 / +1.** |
+| Light armour / heavy armour / shield | **Armour 1 / 2 / +1.** |
 
-> *Example:* a level 1 4AD warrior with light armour, a shield, a hand weapon and 7 life becomes **TN 12, +1 to attack TNs, Armour 3, Footing 4, Wounds 4, standard weapon (2 harm)**. A level 1 wizard with 3 life and a light weapon becomes **TN 12, Armour 0, Footing 4, Wounds 2, light weapon (1 harm)**.
+> *Example:* a level 1 4AD warrior with light armour, a shield, a hand weapon and 7 life becomes **attack bonus +2, every other bonus +1, Armour 2, Footing 4, Wounds 4, standard weapon (2 harm)**. A level 1 wizard with 3 life and a light weapon becomes **every bonus +1, Armour 0, Footing 4, Wounds 2, light weapon (1 harm)**.
 
 ---
 
@@ -46,8 +46,9 @@ In a fight, **every attack, defense and death roll is a Close Quarters d20 roll-
 
 | 4AD | Vermin and minions | Weird monsters and bosses |
 |---|---|---|
-| **Threat** | L − 3 (minimum 0) | L |
-| **Armour** | L | L |
+| **In short** | L1–3: Threat 0, Armour 1–2 · L4–5: Threat 1, Armour 2–3 · L6: Threat 2, Armour 3 | L1–2: 1 · L3–4: 2 · L5–6: 3 (Threat and Armour alike) |
+| **Threat** | (L − 3) ÷ 2, rounded up (minimum 0) | L ÷ 2, rounded up |
+| **Armour** | L ÷ 2, rounded up | L ÷ 2, rounded up |
 | **Guard** | Vermin 0, minions 1 | 2 |
 | **Wounds** | 1 each | **4 × life** |
 | **Harm** | 1 | 2; **+1** if it's bigger than a human (trolls, ogres, giants, dragons); **+1** if 4AD says its hits cost extra life. Harm 3 at most. |
@@ -58,7 +59,7 @@ In a fight, **every attack, defense and death roll is a Close Quarters d20 roll-
 - **Special rules** (gaze attacks, poison, regeneration, breath weapons) work as 4AD describes. Where a special rule calls for a save, use 4AD's save as written, on a d6. Where it triggers "on its turn", use its Act 6.
 - **Undead and immunities** carry over unchanged.
 
-> *Example:* a group of five level 4 minions becomes two squads (2 and 3): **Threat 1, Armour 4, Guard 1, Wounds 1, Harm 1**. A level 5 boss with 6 life and 2 attacks becomes **Threat 5, Armour 5, Guard 2, Wounds 24, Harm 2, 3 action dice**. If it's an ogre-sized brute, Harm 3 and 4 dice.
+> *Example:* a group of five level 4 minions becomes two squads (2 and 3): **Threat 1, Armour 2, Guard 1, Wounds 1, Harm 1**. A level 5 boss with 6 life and 2 attacks becomes **Threat 3, Armour 3, Guard 2, Wounds 24, Harm 2, 3 action dice**. If it's an ogre-sized brute, Harm 3 and 4 dice.
 
 ### Action blocks
 
@@ -86,7 +87,7 @@ Use the block of the closest monster in the [bestiary](../bestiary.md) (wolf for
 
 ## Abilities
 
-- **Class bonuses** add to the TNs of the rolls 4AD names (§0).
+- **Class bonuses** add half their value (rounded up) to the rolls 4AD names (§0).
 - **Spells** keep their 4AD effects; casting is an action. Against weird monsters and bosses, 1 life = 4 harm, so a spell that takes 2 life deals 8 harm. A spell that kills minions takes out that many squad members.
 - **Healing magic** on characters: 2 life = 1 Wound (round up).
 
@@ -94,31 +95,32 @@ Use the block of the closest monster in the [bestiary](../bestiary.md) (wolf for
 
 ## Between fights
 
-Footing refills after every fight. Wounds carry over between fights like 4AD life, and heal the way 4AD life does: 2 life of healing = 1 Wound (round up), so a potion that heals d6 life heals half that many Wounds. Death and dying use the Close Quarters Down roll: d20 under 12.
+Footing refills after every fight. Wounds carry over between fights like 4AD life, and heal the way 4AD life does: 2 life of healing = 1 Wound (round up), so a potion that heals d6 life heals half that many Wounds. Death and dying use the Close Quarters Down roll: 2d6 + 1.
 
 ---
 
 ## Simulation notes
 
-The simulator compares each encounter under plain 4AD combat and under this connector, using the same party: a warrior, a cleric, a rogue and a wizard, playing well, without spells or magic items ([`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py), switches `--v04b --overflow --fad 2000`). Win rate / PC deaths per fight / rounds, 2,000 fights per cell:
+The simulator compares each encounter under plain 4AD combat and under this connector, using the same party: a warrior, a cleric, a rogue and a wizard, playing well, without spells or magic items ([`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py), switches `--v05 --fad 2000`, with `--fad-level 3` for level 3). Win rate / PC deaths per fight / rounds, 2,000 fights per cell:
 
 | Encounter | Plain 4AD, level 1 | Connector, level 1 | Plain 4AD, level 3 | Connector, level 3 |
 |---|---|---|---|---|
-| 6 level 1 vermin | 100% / 0.00 / 1.0 | 100% / 0.02 / 1.4 | 100% / 0.00 / 1.0 | 100% / 0.01 / 1.3 |
-| 4 level 2 vermin | 100% / 0.00 / 1.1 | 100% / 0.01 / 1.2 | 100% / 0.00 / 1.1 | 100% / 0.01 / 1.2 |
-| 5 level 3 minions | 100% / 0.00 / 1.5 | 100% / 0.04 / 1.9 | 100% / 0.00 / 1.3 | 100% / 0.01 / 1.7 |
-| 4 level 4 minions | 100% / 0.01 / 1.9 | 100% / 0.03 / 1.7 | 100% / 0.00 / 1.6 | 100% / 0.01 / 1.6 |
-| 6 level 4 minions | 100% / 0.08 / 2.5 | 100% / 0.08 / 2.4 | 100% / 0.00 / 2.0 | 100% / 0.04 / 2.1 |
-| Level 4 weird monster, 4 life | 100% / 0.00 / 1.8 | 100% / 0.04 / 2.4 | 100% / 0.00 / 1.6 | 100% / 0.01 / 2.2 |
-| Level 5 weird monster, 4 life, 2 attacks | 100% / 0.03 / 2.6 | 100% / 0.11 / 2.8 | 100% / 0.00 / 1.9 | 100% / 0.04 / 2.4 |
-| Level 5 boss, 6 life, big | 100% / 0.15 / 3.8 | 99% / 0.12 / 3.5 | 100% / 0.00 / 2.8 | 100% / 0.05 / 3.0 |
-| Level 5 boss, 6 life, 3 attacks | 100% / 0.27 / 3.8 | 96% / 0.29 / 3.8 | 100% / 0.01 / 2.8 | 100% / 0.09 / 3.1 |
-| Level 6 boss, 5 life, 2 attacks | 99% / 0.33 / 4.9 | 98% / 0.22 / 3.8 | 100% / 0.01 / 3.2 | 100% / 0.06 / 3.0 |
+| 6 level 1 vermin | 100% / 0.00 / 1.0 | 100% / 0.02 / 1.3 | 100% / 0.00 / 1.0 | 100% / 0.01 / 1.3 |
+| 4 level 2 vermin | 100% / 0.00 / 1.1 | 100% / 0.01 / 1.1 | 100% / 0.00 / 1.1 | 100% / 0.00 / 1.1 |
+| 5 level 3 minions | 100% / 0.00 / 1.6 | 100% / 0.03 / 1.7 | 100% / 0.00 / 1.3 | 100% / 0.01 / 1.5 |
+| 4 level 4 minions | 100% / 0.02 / 1.9 | 100% / 0.01 / 1.5 | 100% / 0.00 / 1.6 | 100% / 0.00 / 1.3 |
+| 6 level 4 minions | 100% / 0.07 / 2.4 | 100% / 0.05 / 2.0 | 100% / 0.00 / 2.0 | 100% / 0.03 / 1.8 |
+| Level 4 weird monster, 4 life | 100% / 0.00 / 1.8 | 100% / 0.01 / 2.0 | 100% / 0.00 / 1.6 | 100% / 0.01 / 1.8 |
+| Level 5 weird monster, 4 life, 2 attacks | 100% / 0.04 / 2.6 | 99% / 0.08 / 2.7 | 100% / 0.00 / 1.9 | 100% / 0.03 / 2.1 |
+| Level 5 boss, 6 life, big | 100% / 0.15 / 3.8 | 99% / 0.12 / 3.4 | 100% / 0.00 / 2.8 | 100% / 0.03 / 2.8 |
+| Level 5 boss, 6 life, 3 attacks | 100% / 0.26 / 3.8 | 96% / 0.24 / 3.8 | 100% / 0.00 / 2.7 | 100% / 0.07 / 2.8 |
+| Level 6 boss, 5 life, 2 attacks | 100% / 0.33 / 5.0 | 99% / 0.12 / 3.0 | 100% / 0.01 / 3.2 | 100% / 0.03 / 2.4 |
 
-- **At level 1, the connector keeps 4AD's difficulty:** bosses kill about as many PCs as in plain 4AD, and minion fights stay quick.
-- **Weird monsters hit a little harder** under the connector (0.04–0.11 deaths per fight instead of 0.00–0.03), because they act more often than their 4AD attack count.
-- **Higher-level parties stay in more danger.** In plain 4AD, a level 3 party almost never loses anyone, because +3 on a d6 is enormous. Under the connector, +3 on a d20 is modest, so bosses still threaten level 3 characters.
-- **Boss fights last 3–4 rounds**, a little shorter than plain 4AD's 3–5.
+- **At level 1, the connector keeps 4AD's difficulty:** level 5 bosses kill about as many PCs as in plain 4AD, and minion fights stay quick.
+- **The level 6 boss is easier** under the connector (0.12 deaths per fight instead of 0.33). In plain 4AD, a level 6 monster needs a 6 to hit, so even a warrior misses most of the time; on 2d6 its Armour 3 is a steep snag but not a wall.
+- **Weird monsters hit a little harder** (0.01–0.08 deaths per fight instead of 0.00–0.04), because they act more often than their 4AD attack count.
+- **Higher-level parties stay in a little more danger.** In plain 4AD, a level 3 party almost never loses anyone, because +3 on a d6 is enormous. Under the connector, class bonuses are halved, so bosses still kill a level 3 character now and then (0.03–0.07 deaths per fight).
+- **The conversion.** A base bonus of +1, class bonuses halved and rounded up, and the d20 version's monster numbers halved and rounded up. A base of +0 made level 1 boss fights far deadlier than plain 4AD (0.47–0.84 deaths per boss fight; `--d6-fad-base 0`). Class bonuses at full value (`--d6-fad full`) keep a level 3 party almost as safe as in plain 4AD (0.01–0.04 deaths per boss fight); halving them keeps bosses a threat as the party levels, as the d20 version did.
 - **Not simulated:** spells, magic items, class abilities other than the warrior's, cleric's and rogue's level bonuses, corridors, the first-strike and wandering-monster rules (the simulator uses the Close Quarters surprise roll), and 4AD's special monster rules. The simulated 4AD baseline is plain combat: exploding 6s on attacks, 1s always failing, boss level dropping at half life, and morale.
 
 ---
@@ -126,7 +128,7 @@ The simulator compares each encounter under plain 4AD combat and under this conn
 ## Open questions
 
 - Is 4 Wounds per life point too much to track for big bosses (24 Wounds for a 6-life boss)? Boxes of four on the record sheet help.
-- Should higher-level 4AD characters get more Footing to keep their 4AD safety, or is the extra danger welcome?
+- Should class bonuses count in full, to keep 4AD's safety at higher levels, or is the extra danger welcome?
 - How should the classes without a simple level bonus (barbarian, elf, dwarf, halfling) map in detail?
 
 ---
@@ -137,15 +139,15 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the 4AD r
 
 - **title:** Close Quarters for Four Against Darkness
 - **intro:** These rules replace combat in *Four Against Darkness*. Keep everything else from 4AD (dungeon generation, room contents, reactions, treasure, traps, quests, spells and levelling) and fight with these rules whenever 4AD says *fight*. You need your own copy of 4AD for its tables and monster stats.
-- **base-tn:** Every TN starts at 12, plus your class's 4AD bonus for that roll (§0)
-- **armour-threat:** Your **Armour** comes from what you wear (light 2, heavy 4, a shield +1). A monster's **Armour** is its level; its **Threat** is its level for weird monsters and bosses, and its level − 3 for vermin and minions (§0).
-- **level-bonus:** **Level bonus.** In 4AD terms, your level bonus for a roll is whatever your class adds to it (usually your level): a warrior's goes on attacks, a rogue's on defense, and so on. Add it to that TN; it doesn't count toward the ±6 limit. Any other +1 that 4AD gives counts as 2 edges.
-- **attack-tn:** 12
-- **defense-tn:** 12
+- **base-bonus:** Every bonus starts at +1, plus half your class's 4AD bonus for that roll (§0)
+- **armour-threat:** Your **Armour** comes from what you wear (light 1, heavy 2, a shield +1). A monster's **Armour** is half its level, rounded up; its **Threat** is half its level for weird monsters and bosses, and half of its level − 3 for vermin and minions, both rounded up (§0).
+- **level-bonus:** **Level bonus.** In 4AD terms, your level bonus for a roll is half (rounded up) of whatever your class adds to it, usually your level: a warrior's goes on attacks, a rogue's on defense, and so on. Add it to that roll; it doesn't count toward the ±3 limit. Any other +1 that 4AD gives counts as 1 edge.
+- **attack-bonus:** your **attack bonus** of +1
+- **defense-bonus:** your **defense bonus** of +1
 - **max-footing:** is 3 at 4AD levels 1–2, 4 at 3–4 and 5 at level 5; +1 in light armour or none
 - **starting-footing:** —
 - **wounds:** You have half your 4AD life in Wounds, rounded up (§0).
-- **death-tn:** **death TN** of 12
+- **death-bonus:** **death bonus** of +1
 
 ---
 

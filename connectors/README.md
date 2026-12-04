@@ -1,6 +1,6 @@
 # Connectors: using Close Quarters with other games
 
-The [core rules](../rules.md) only know about target numbers, Armour, Threat, Guard, Footing, Wounds and harm. A **connector** is a short document that turns one game's characters and monsters into those numbers, so you can keep playing that game (its character creation, dungeons, tables and spells) and fight with Close Quarters.
+The [core rules](../rules.md) only know about bonuses, Armour, Threat, Guard, Footing, Wounds and harm. A **connector** is a short document that turns one game's characters and monsters into those numbers, so you can keep playing that game (its character creation, dungeons, tables and spells) and fight with Close Quarters.
 
 | Connector | Game | Status |
 |---|---|---|
@@ -18,9 +18,9 @@ Each connector, combined with the core rules, builds into one stand-alone rulebo
 
 ## What a connector must supply
 
-Every connector answers the same questions ([core rules, §0](../rules.md#0-what-your-connector-supplies)):
+Every connector answers the same questions ([core rules, §0](../rules.md#0-characters-and-monsters)):
 
-**For each PC:** attack TN (melee and ranged), defense TN, death TN, Armour, max Footing (and any starting adjustment), Wounds, weapon class (light, standard, heavy), and a level bonus if the game has one.
+**For each PC:** attack bonus (melee and ranged), defense bonus, death bonus, Armour, max Footing (and any starting adjustment), Wounds, weapon class (light, standard, heavy), and a level bonus if the game has one.
 
 **For each monster:** Threat, Armour, Guard, Wounds, Harm, action dice, size, morale, smart or not, and an action block.
 
@@ -30,16 +30,18 @@ Every connector answers the same questions ([core rules, §0](../rules.md#0-what
 
 ## How to write one
 
-**1. Keep the host game; replace only the fight.** Everything outside combat (exploration, reactions, saves called for by monsters, treasure, levelling) keeps the host's own dice. Say so at the top of the connector, in a "Which dice?" box: in a fight, every attack, defense and death roll is a d20 roll-under.
+**1. Keep the host game; replace only the fight.** Everything outside combat (exploration, reactions, saves called for by monsters, treasure, levelling) keeps the host's own dice. Say so at the top of the connector, in a "Which dice?" box: in a fight, every attack, defense and death roll is the Close Quarters 2d6 + bonus.
 
-**2. Set the target numbers.** Pick a base TN so that a typical starting character succeeds at their best roll about 60–70% of the time before edges and snags (TN 12–14). Then translate the host's modifiers:
+**2. Set the bonuses.** Pick a base bonus so that a typical starting character succeeds at their best roll about 70% of the time before edges and snags (+1 is 72%). Then translate the host's modifiers:
 
 | Host dice | One point in the host is worth | Example |
 |---|---|---|
-| d20 (BX) | 1 on the TN | Ability scores are TNs directly |
-| 2d6 + stat (Kal-Arath) | 2 on the TN | TN = 10 + 2 × stat |
-| d6 + bonus (4AD) | 2 edges for one-off bonuses; level bonuses 1 for 1, so high levels don't break the d20 | Base TN 12, + level |
-| d100 | 1 on the TN per 5 points | A stat of 50 is TN 10 |
+| d20 ability scores (BX) | (score − 10) ÷ 2 | STR 14 is +2 |
+| 2d6 + stat, 8+ (Kal-Arath) | 1 for 1, with the bonus one lower | A +2 stat is +1: the same odds as Kal-Arath's own roll |
+| d6 + bonus (4AD) | 1 edge for one-off bonuses; level bonuses at half value, so high levels stay in danger | Base +1, + half the class bonus |
+| d100 | 1 per 10 points above or below 50 | A stat of 60 is +1 |
+
+Armour and Threat are on the same scale: each point is a snag, and a whole ±3 is a big swing (from 58% to 92% or 17%). Most monsters have 0–3 of each.
 
 **3. Convert life to Wounds.** Close Quarters hits deal 1–4 harm, and Footing soaks the first few. When the host's damage per hit is roughly twice Close Quarters harm (d6-based games), **PC Wounds = half the host's HP or life, rounded up**. Monster Wounds should take about as many hits to drop as in the host game: count hits-to-kill there and multiply by the 2–3 harm a typical Close Quarters hit deals.
 
@@ -49,7 +51,7 @@ Every connector answers the same questions ([core rules, §0](../rules.md#0-what
 
 **6. Harm.** 1 for ordinary attacks, 2 for dangerous ones, 3 for brutes and big monsters. Never more than 3 on a stat line; the core caps a single hit at 4.
 
-**7. Specials, morale and checks.** Keep them as written. A check the host would roll ("8+ on 2d6", "save versus level 4") becomes a d20 roll under the matching TN, or stays on the host's dice if it's outside combat. Keep the host's morale procedure if it has one.
+**7. Specials, morale and checks.** Keep them as written. A check the host would roll ("8+ on 2d6", "save versus level 4") becomes a Close Quarters roll with the matching bonus, or stays on the host's dice if it's outside combat. Keep the host's morale procedure if it has one.
 
 **8. Action blocks.** Use the closest monster in the [bestiary](../bestiary.md), or the four templates (vermin, minion, monster, brute) in the [Four Against Darkness connector](four-against-darkness.md#action-blocks).
 
@@ -66,12 +68,13 @@ Every connector answers the same questions ([core rules, §0](../rules.md#0-what
 
 | | BX | Four Against Darkness | Kal-Arath |
 |---|---|---|---|
-| **PC attack TN** | STR or DEX | 12 + class bonus | 10 + 2 × STR or AGI |
-| **PC defense TN** | DEX or STR, + Armour | 12 + class bonus, + Armour | 10 + 2 × AGI |
+| **PC attack bonus** | STR or DEX: (score − 10) ÷ 2 | +1, + half the class bonus | STR or AGI − 1 |
+| **PC defense bonus** | DEX or STR, + Armour as edges | +1, + half the class bonus, + Armour as edges | AGI − 1 |
+| **PC Armour** | Leather 1, chain 2, plate 3, shield +1 | Light 1, heavy 2, shield +1 | 0 (armour adds to Footing) |
 | **PC Wounds** | 2–3 by class, ±CON | Half of life | Half of HP |
 | **PC max Footing** | 3–6 by level, ±armour | 3–5 by level, +1 light armour | 3–5 by level, + armour value |
-| **Monster Threat** | HD | L − 3 (minor) or L (major) | HP dice |
-| **Monster Armour** | 9 − AC | L | 2 × armour |
+| **Monster Threat** | HD ÷ 2, rounded up | (L − 3) ÷ 2 (minor) or L ÷ 2 (major), rounded up | HP dice ÷ 2, rounded down |
+| **Monster Armour** | (9 − AC) ÷ 2, rounded up | L ÷ 2, rounded up | Armour ÷ 2, rounded down |
 | **Monster Wounds** | 2 × HD − 1 | 1 (minor) or 4 × life (major) | 3 × HP dice − 1 + armour |
 | **Monster action dice** | 1, +1 per 3 HD if big | 1 per squad (minor); attacks + 1, +1 if big (major) | Attacks + 1, +1 for 4+ HP dice |
 | **Tuned for** | One hero, 3–5 rounds | A party of four, matching plain 4AD | One hero, matching plain Kal-Arath |
@@ -80,7 +83,7 @@ Every connector answers the same questions ([core rules, §0](../rules.md#0-what
 
 ## Next candidates
 
-- **D100 Dungeon** (Martin Knight): a d100 roll-under game where you attack against STR or DEX, monsters have an attack value, a defence that subtracts from damage, and HP, and hits land on body locations. A connector would divide the stats by 5 for TNs, treat defence like Kal-Arath armour (Guard, plus Armour), and turn the hit-location table into the injury roll.
+- **D100 Dungeon** (Martin Knight): a d100 roll-under game where you attack against STR or DEX, monsters have an attack value, a defence that subtracts from damage, and HP, and hits land on body locations. A connector would turn each 10 points of a stat above or below 50 into ±1, treat defence like Kal-Arath armour (Guard, plus Armour), and turn the hit-location table into the injury roll.
 
 ---
 
