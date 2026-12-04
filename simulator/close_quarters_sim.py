@@ -1344,6 +1344,9 @@ class Fight:
                 else:
                     self.knock_prone(pc)
                     self.log(f"      {pc.name} is PARALYSED")
+        elif eff == "bleed":
+            pc.bleeding = True
+            self.log(f"      {pc.name} is BLEEDING")
         elif eff.startswith("drain"):
             n = int(eff[5:] or 1)
             pc.max_footing = max(1, pc.max_footing - n)
@@ -2206,6 +2209,18 @@ MONSTERS = {
                 5: ("heavy", "drain2"), 6: ("finisher",)}),
     "owlbear": (5, 4, 0, 5, 3, 2, True, "slashing", 9, False, (),
                 {1: ("cry",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
+    "rats": (0, 2, 1, 1, 1, 1, False, "piercing", 8, False, (),
+             {1: ("guard", "pos"), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)}),
+    "bats": (2, 3, 2, 2, 1, 1, False, "piercing", 8, False, (),
+             {1: ("guard", "pos"), 2: ("harry",), 3: ("light",), 4: ("std",), 5: ("heavy", "bleed"), 6: ("flee_if_hurt",)}),
+    "archers": (1, 2, 1, 1, 1, 1, False, "piercing", 12, False, ("undead",),
+                {1: ("guard",), 2: ("web",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)}),
+    "boars": (3, 2, 0, 3, 2, 1, False, "piercing", 9, False, (),
+              {1: ("cry",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "bleed"), 6: ("finisher",)}),
+    "scorpions": (4, 6, 1, 4, 3, 2, True, "piercing", 11, False, (),
+                  {1: ("cry",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "poison"), 6: ("finisher",)}),
+    "grizzly": (5, 3, 0, 5, 3, 2, True, "slashing", 8, False, (),
+                {1: ("cry",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
     "guards": (1, 4, 1, 1, 1, 1, False, "piercing", 8, True, ("guard",),
                {1: ("guard",), 2: ("flank",), 3: ("light",), 4: ("std",), 5: ("pack", "held"), 6: ("standfast",)}),
     "harpies": (3, 2, 2, 3, 2, 1, False, "slashing", 7, True, (),
@@ -2302,15 +2317,15 @@ def host_fight(rng, a, enemy, count, level):
     return {"outcome": outcome, "deaths": deaths, "rounds": f.round}
 
 
-LONE_MONSTERS = {"ogres", "bear", "owlbear", "wraith"}
+LONE_MONSTERS = {"ogres", "bear", "owlbear", "wraith", "scorpions", "grizzly"}
 HOST_LEVELS = {"bx": (1, 4, 7), "fad": (1, 3, 5), "kal": (1, 3, 5)}
 HOST_ENCOUNTERS = {
     "bx": [("goblins", 4), ("bandits", 3), ("orcs", 3), ("ogres", 1), ("wolves", 2), ("bear", 1),
            ("spiders", 2), ("skeletons", 4), ("ghouls", 2), ("wraith", 1), ("owlbear", 1), ("harpies", 2),
-           ("guards", 2)],
+           ("guards", 2), ("rats", 6), ("bats", 2), ("archers", 3), ("boars", 1), ("scorpions", 1), ("grizzly", 1)],
     "fad": [("goblins", 8), ("bandits", 6), ("orcs", 5), ("ogres", 1), ("wolves", 4), ("bear", 1),
             ("spiders", 3), ("skeletons", 6), ("ghouls", 4), ("wraith", 1), ("owlbear", 1), ("harpies", 3),
-            ("guards", 4)],
+            ("guards", 4), ("rats", 10), ("bats", 5), ("archers", 5), ("boars", 3), ("scorpions", 1), ("grizzly", 1)],
 }
 HOST_ENCOUNTERS["kal"] = HOST_ENCOUNTERS["bx"]
 
@@ -2719,7 +2734,8 @@ def main():
         print(f"\nEncounter budget ({a.bestiary_host}): most monsters the PCs beat {rule} ({a.budget} fights per test)")
         a.smart_off = "retreat"
         for enemy in ["goblins", "bandits", "orcs", "wolves", "spiders", "skeletons", "ghouls", "harpies",
-                      "bear", "ogres", "owlbear", "wraith", "guards"]:
+                      "bear", "ogres", "owlbear", "wraith", "guards", "rats", "bats", "archers", "boars",
+                      "scorpions", "grizzly"]:
             row = []
             for lvl in levels:
                 best = 0

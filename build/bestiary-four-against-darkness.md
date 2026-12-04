@@ -18,8 +18,8 @@ Every monster here is already in Close Quarters numbers (Threat, Armour, Guard, 
 
 The monsters in the [bestiary](bestiary-four-against-darkness.md) are written for one hero on their own. A 4AD party is three or four characters, so use them like this:
 
-- **Groups** (goblins, bandits, orcs, guards, skeletons, wolves, ghouls, giant spiders, harpies) work as written: treat them as vermin or minions, in squads (rules, §8). A party handles about **twice as many** as a lone hero; the table below has the numbers.
-- **Monsters that fight alone** (the ogre, black bear, grizzly, owlbear and wraith) are **bosses** for a party: multiply their **Wounds by the number of characters** (3 or 4) and give them **+2 action dice**. Against four characters an ogre has 28 Wounds and 4 dice; against three, 21 Wounds and 4 dice. That puts them about level with a 4AD level 5 boss.
+- **Groups** (goblins, bandits, orcs, guards, skeletons, skeleton archers, wolves, boars, giant rats, giant bats, ghouls, giant spiders, harpies) work as written: treat them as vermin or minions, in squads (rules, §8). A party handles about **twice as many** as a lone hero; the table below has the numbers.
+- **Monsters that fight alone** (the ogre, black bear, grizzly bear, giant scorpion, owlbear and wraith) are **bosses** for a party: multiply their **Wounds by the number of characters** (3 or 4) and give them **+2 action dice**. Against four characters an ogre has 28 Wounds and 4 dice; against three, 21 Wounds and 4 dice. That puts them about level with a 4AD level 5 boss.
 - **Rolls:** where a monster makes the PC roll STR, DEX or CON, roll 2d6 + the attack, defense or death bonus.
 - **Morale:** use the morale scores with the core rule (2d6 over the score, they flee), or 4AD's own morale roll if you prefer. *Never* still means never.
 - **4AD's own monsters** convert with the tables in the rules' §0; borrow a bestiary action block for any of them.
@@ -82,12 +82,15 @@ Cut through keeps fights against hordes of 1-Wound monsters quick without changi
 
 ## How tough is it?
 
-The simulator ran each bestiary monster against a **4AD party** of three (warrior, cleric, wizard) or four (plus a rogue), playing well, without spells or magic items. The "budget" is the biggest group the party beats at least 95% of the time **and** with no more than 0.1 PC deaths per fight, about the risk of a 4AD minion fight. For the five lone monsters it counts bosses; a 0 means even one boss is riskier than that. Each cell gives **three characters / four characters**.
+The simulator ran each bestiary monster against a **4AD party** of three (warrior, cleric, wizard) or four (plus a rogue), playing well, without spells or magic items. The "budget" is the biggest group the party beats at least 95% of the time **and** with no more than 0.1 PC deaths per fight, about the risk of a 4AD minion fight. For the lone monsters it counts bosses; a 0 means even one boss is riskier than that. Each cell gives **three characters / four characters**.
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | PC deaths per fight, level 1 |
 |---|---|---|---|---|
+| Giant rat | 8 / 10 | 12+ / 12+ | 12+ / 12+ | 10 rats: 0.15 / 0.08 |
 | Goblin | 8 / 8 | 9 / 10 | 12+ / 12+ | 8 goblins: 0.10 / 0.04 |
 | Bandit | 8 / 9 | 10 / 12+ | 11 / 12+ | 6 bandits: 0.05 / 0.04 |
+| Skeleton archer | 7 / 8 | 9 / 10 | 12+ / 12+ | 5 archers: 0.04 / 0.02 |
+| Giant bat | 6 / 8 | 10 / 12+ | 12+ / 12+ | 5 bats: 0.04 / 0.02 |
 | Skeleton | 6 / 8 | 8 / 10 | 10 / 12+ | 6 skeletons: 0.09 / 0.04 |
 | Giant spider | 6 / 7 | 8 / 10 | 10 / 12+ | 3 spiders: 0.02 / 0.02 |
 | Ghoul | 5 / 6 | 7 / 9 | 9 / 10 | 4 ghouls: 0.03 / 0.02 |
@@ -95,8 +98,11 @@ The simulator ran each bestiary monster against a **4AD party** of three (warrio
 | Harpy | 4 / 6 | 6 / 8 | 8 / 10 | 3 harpies: 0.07 / 0.04 |
 | Orc (with a captain) | 3 / 6 | 7 / 11 | 9 / 12+ | 5 orcs + captain: 0.13 / 0.07 |
 | Guard (with a captain) | 4 / 6 | 6 / 9 | 8 / 12+ | 4 guards + captain: 0.11 / 0.04 |
+| Boar | 4 / 5 | 6 / 6 | 7 / 8 | 3 boars: 0.10 / 0.05 |
 | Black bear (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 bear: 0.15 / 0.09 |
 | Ogre (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 ogre: 0.16 / 0.08 |
+| Grizzly bear (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 grizzly: 0.34 / 0.19 |
+| Giant scorpion (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 scorpion: 0.31 / 0.16 |
 | Wraith (boss, silver weapons) | 0 / 0 | 1 / 1 | 1 / 1 | 1 wraith: 0.26 / 0.09 |
 | Owlbear (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 owlbear: 0.45 / 0.22 |
 
@@ -247,7 +253,60 @@ The simulator ran each bestiary monster against a **4AD party** of three (warrio
 
 *Tactics:* no Guard, so a bear goes down fast once you hit it, usually in 2–3 rounds. Its two dice and the Hug make it dangerous at level 1. A wounded bear checks morale and often lumbers off.
 
-> *Grizzly:* bigger, with a crushing hug: **Threat 3, Wounds 9, Harm 3**, morale 8. Not simulated; expect something close to an owlbear.
+### Grizzly Bear
+
+**Threat 3 · Armour 2 · Guard 0 · Wounds 9 · Harm 3** (slashing) · **2 dice** · Larger · **Morale 8**.
+
+**Action block:** as the Black Bear: Rear Up, Swat, Claw, Maul, Bear Hug (held on a failed defense), Savage.
+
+*Tactics:* a black bear with more of everything. Harm 3 and 9 Wounds make it nearly as dangerous as an owlbear, though it's likelier to break off when hurt.
+
+### Boar
+
+**Threat 2 · Armour 1 · Guard 0 · Wounds 5 · Harm 2** (piercing) · 1 die each · **Morale 9** · **Ferocity:** when a boar is taken out, it makes one last Gore at once.
+
+| Act | Action |
+|---|---|
+| **1** | **Paw the Ground:** a Roar. |
+| **2** | **Charge:** a Slam. A boar is low and heavy enough to knock a PC flat. |
+| **3** | **Hook:** light attack. |
+| **4** | **Gore:** standard attack. |
+| **5** | **Tusk Rip:** heavy attack. On a failed defense, the PC is also **Bleeding**. |
+| **6** | **Trample:** a finisher. Otherwise a Tusk Rip. |
+
+*Tactics:* no Guard and a thin hide, so a boar goes down in a couple of rounds, but it charges PCs off their feet and keeps fighting when it should be dead. Ready a spear with Set Up and let the Charge come to you. A sounder of three or four is a real fight. *Ferocity isn't simulated.*
+
+### Giant Rat
+
+**Threat 0 · Armour 1 · Guard 1 · Wounds 1 · Harm 1** (piercing) · 1 die per squad · **Morale 8** · Packs of 3–18.
+
+**Filth:** after a fight in which a rat cost them a Wound, the PC rolls 2d6 + their death bonus. Failure: fever; −1 max Footing until they've rested a full day. *Not simulated.*
+
+| Act | Action |
+|---|---|
+| **1** | **Swarm Around:** +1 Guard, and the PC is knocked out of position. |
+| **2** | **Underfoot:** a Shove from below. |
+| **3** | **Nip:** light attack. |
+| **4** | **Bite:** standard attack. |
+| **5** | **Swarm:** heavy attack if another rat has already attacked this PC this round, or the squad has 2 or more rats. Otherwise a Bite. |
+| **6** | **Gnaw:** a finisher. Otherwise Swarm. |
+
+*Tactics:* vermin. One rat is nothing; a pack keeps knocking the PC out of position and piling on. Put your back to a wall or a doorway so they come one at a time, and expect a long, grinding fight against a big pack.
+
+### Giant Bat
+
+**Threat 1 · Armour 2 · Guard 2 · Wounds 3 · Harm 1** (piercing) · 1 die each (squads of 2 in bigger flocks) · **Morale 8** · Flies.
+
+| Act | Action |
+|---|---|
+| **1** | **Flutter:** +1 Guard, and the PC is knocked out of position. |
+| **2** | **Swoop:** a Harry. |
+| **3** | **Nip:** light attack. |
+| **4** | **Bite:** standard attack. |
+| **5** | **Latch On:** heavy attack. On a failed defense, the PC is also **Bleeding**. |
+| **6** | **Scatter:** if it or its squad has been hurt, it flies off into the dark. Otherwise a Nip. |
+
+*Tactics:* more nuisance than threat. Bats flit in and out, wear down Footing with Swoops, and scatter as soon as they're hurt, so fights with them drag. Their real danger is everything else in the cave: bats are best as a complication, attacking while the PCs fight something worse.
 
 ### Giant Spider
 
@@ -263,6 +322,21 @@ The simulator ran each bestiary monster against a **4AD party** of three (warrio
 | **6** | **Wrap Up:** a finisher. Otherwise a Venom Bite. |
 
 *Tactics:* the danger is the ambush and the poison, not the fight itself. A poisoned PC with one action die can't Recover and attack in the same fight.
+
+### Giant Scorpion
+
+**Threat 2 · Armour 3 · Guard 1 · Wounds 7 · Harm 3** (piercing) · **2 dice** · Larger · **Morale 11**.
+
+| Act | Action |
+|---|---|
+| **1** | **Raise the Tail:** a Roar. |
+| **2** | **Pincer Grab:** as a Slam, but a failure leaves the PC **held** in its claws. |
+| **3** | **Pincer:** light attack. |
+| **4** | **Claws:** standard attack. |
+| **5** | **Sting:** heavy attack. **Poison:** if it costs a Wound, the PC rolls 2d6 + their death bonus with 1 snag. Failure: poisoned; lose an action die until the poison is treated or you rest. |
+| **6** | **Sting the Helpless:** a finisher. Otherwise the Sting. |
+
+*Tactics:* a thick shell and two claws that hold a PC still for the Sting. Fights with it run long, so Press, flank and heavy strikes are the way in. *Deadlier:* in BX the sting is save-or-die. To match that, a failed poison roll puts the PC **Down**.
 
 ---
 
@@ -282,6 +356,21 @@ The simulator ran each bestiary monster against a **4AD party** of three (warrio
 | **6** | **No Mercy:** a finisher. Otherwise a Relentless Blow. |
 
 *Tactics:* weak one at a time, but they never break, so a fight with them lasts until the last one falls. Maces and hammers stop them getting back up. *The Bones rule isn't simulated.*
+
+### Skeleton Archer
+
+**Threat 1 · Armour 1 · Guard 1 · Wounds 1 · Harm 1** (piercing) · 1 die per squad · **Morale never** · Undead. **Bones:** piercing weapons deal 1 less harm to skeletons. **Behind the line:** while Skeletons stand between the archers and a PC, the PC has to Dash past them to reach the archers in melee.
+
+| Act | Action |
+|---|---|
+| **1** | **Nock:** +1 Guard. They step back behind the line. |
+| **2** | **Pinning Shot:** the PC rolls 2d6 + their defense bonus. Failure: knocked out of position, and lose 2 Footing. Cost: lose 1 Footing. |
+| **3** | **Snap Shot:** light ranged attack. |
+| **4** | **Loose:** standard ranged attack. |
+| **5** | **Volley:** heavy ranged attack if another archer has already shot at this PC this round, or the squad has 2 or more archers. Otherwise Loose. |
+| **6** | **Point Blank:** a finisher. Otherwise a Volley. |
+
+*Tactics:* on their own they're brittle; behind a line of Skeletons they're the real danger, wearing down Footing while the swordsmen hold. Close the distance, or put the swordsmen between you and the bows. *Behind the line and the Bones rule aren't simulated.*
 
 ### Ghoul
 
@@ -374,6 +463,12 @@ These numbers come from [`simulator/close_quarters_sim.py`](../simulator/close_q
 | 1 owlbear (boss) | 87% / 0.45 / 4.3 | 97% / 0.22 / 4.0 | 96% / 0.18 / 3.3 | 100% / 0.08 / 3.3 | 98% / 0.09 / 2.9 | 100% / 0.04 / 2.9 |
 | 3 harpies | 99% / 0.07 / 2.5 | 100% / 0.04 / 2.1 | 100% / 0.03 / 2.1 | 100% / 0.01 / 1.9 | 100% / 0.02 / 2.0 | 100% / 0.01 / 1.9 |
 | 4 guards + captain | 98% / 0.11 / 2.6 | 100% / 0.04 / 2.0 | 100% / 0.03 / 2.0 | 100% / 0.01 / 1.8 | 100% / 0.03 / 1.9 | 100% / 0.00 / 1.7 |
+| 10 giant rats | 100% / 0.15 / 3.3 | 100% / 0.08 / 2.4 | 100% / 0.06 / 2.7 | 100% / 0.04 / 2.1 | 100% / 0.03 / 2.4 | 100% / 0.01 / 2.0 |
+| 5 giant bats | 100% / 0.04 / 3.8 | 100% / 0.02 / 3.0 | 100% / 0.01 / 2.9 | 100% / 0.00 / 2.5 | 100% / 0.01 / 2.6 | 100% / 0.00 / 2.4 |
+| 5 skeleton archers | 100% / 0.04 / 2.2 | 100% / 0.02 / 1.7 | 100% / 0.02 / 1.9 | 100% / 0.01 / 1.5 | 100% / 0.00 / 1.9 | 100% / 0.00 / 1.6 |
+| 3 boars | 99% / 0.10 / 2.6 | 100% / 0.05 / 2.1 | 100% / 0.03 / 2.2 | 100% / 0.02 / 1.8 | 100% / 0.02 / 2.0 | 100% / 0.02 / 1.8 |
+| 1 giant scorpion (boss) | 91% / 0.31 / 4.8 | 99% / 0.16 / 4.4 | 99% / 0.09 / 3.4 | 100% / 0.06 / 3.4 | 100% / 0.03 / 2.9 | 100% / 0.02 / 3.0 |
+| 1 grizzly bear (boss) | 91% / 0.34 / 3.8 | 98% / 0.19 / 3.5 | 98% / 0.14 / 3.0 | 100% / 0.06 / 2.9 | 99% / 0.06 / 2.7 | 100% / 0.03 / 2.7 |
 
 - **Groups play like 4AD minions:** quick fights (1.5–3 rounds) with a small risk to one character.
 - **The boss rule.** Unscaled, a lone ogre or owlbear lasts barely more than a round against four characters, and kills almost nobody. With Wounds × 4 and +2 dice, the bosses here kill 0.08–0.22 PCs per fight at level 1 and last 3–4 rounds, close to the 4AD bosses in this connector's simulation notes (0.12–0.24 deaths, 3–4 rounds). × 3 Wounds and +1 die left them too easy (0.02–0.07 deaths).

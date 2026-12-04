@@ -85,18 +85,24 @@ The simulator ran each bestiary monster against a **Kal-Arath warrior** (STR +2,
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | Typical fight (level 1) |
 |---|---|---|---|---|
+| Giant rat | 4 | 6 | 7 | 6 rats: 55%, 3.3 rounds |
 | Goblin | 2 | 5 | 6 | 4 goblins: 80%, 2.6 rounds |
 | Bandit | 2 | 4 | 5 | 3 bandits: 62%, 3.0 rounds |
 | Skeleton | 2 | 4 | 4 | 4 skeletons: 66%, 3.8 rounds |
+| Skeleton archer | 2 | 4 | 6 | 3 archers: 62%, 3.7 rounds |
 | Giant spider | 2 | 2 | 4 | 2 spiders: 80%, 2.3 rounds |
 | Ghoul | 1 | 2 | 4 | 2 ghouls: 79%, 3.4 rounds |
 | Wolf | 1 | 2 | 2 | 2 wolves: 62%, 4.0 rounds |
+| Giant bat | 1 | 2 | 4 | 2 bats: 71%, 3.7 rounds |
 | Harpy | 1 | 1 | 2 | 2 harpies: 49%, 3.5 rounds |
+| Boar | 1 | 1 | 2 | 1 boar: 93%, 2.0 rounds |
 | Orc | 0 (with a captain) | 0 | 1 | 3 orcs + captain: 44%, 2.3 rounds |
 | Black bear | 0 | 1 | 1 | 1 bear: 66%, 2.8 rounds |
 | Ogre | 0 | 0 | 1 | 1 ogre: 53%, 3.2 rounds |
 | Wraith (silver weapon) | 0 | 0 | 1 | 1 wraith: 63%, 4.9 rounds |
 | Owlbear | 0 | 0 | 0 | 1 owlbear: 39%, 3.5 rounds |
+| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 48%, 3.3 rounds |
+| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 40%, 3.7 rounds |
 | Guard (with a captain) | 0 | 0 | 0 | 2 guards + captain: 17%, 2.8 rounds |
 
 The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
@@ -248,7 +254,60 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 *Tactics:* no Guard, so a bear goes down fast once you hit it, usually in 2–3 rounds. Its two dice and the Hug make it dangerous at level 1. A wounded bear checks morale and often lumbers off.
 
-> *Grizzly:* bigger, with a crushing hug: **Threat 3, Wounds 9, Harm 3**, morale 8. Not simulated; expect something close to an owlbear.
+### Grizzly Bear
+
+**Threat 3 · Armour 2 · Guard 0 · Wounds 9 · Harm 3** (slashing) · **2 dice** · Larger · **Morale 8**.
+
+**Action block:** as the Black Bear: Rear Up, Swat, Claw, Maul, Bear Hug (held on a failed defense), Savage.
+
+*Tactics:* a black bear with more of everything. Harm 3 and 9 Wounds make it nearly as dangerous as an owlbear, though it's likelier to break off when hurt.
+
+### Boar
+
+**Threat 2 · Armour 1 · Guard 0 · Wounds 5 · Harm 2** (piercing) · 1 die each · **Morale 9** · **Ferocity:** when a boar is taken out, it makes one last Gore at once.
+
+| Act | Action |
+|---|---|
+| **1** | **Paw the Ground:** a Roar. |
+| **2** | **Charge:** a Slam. A boar is low and heavy enough to knock a PC flat. |
+| **3** | **Hook:** light attack. |
+| **4** | **Gore:** standard attack. |
+| **5** | **Tusk Rip:** heavy attack. On a failed defense, the PC is also **Bleeding**. |
+| **6** | **Trample:** a finisher. Otherwise a Tusk Rip. |
+
+*Tactics:* no Guard and a thin hide, so a boar goes down in a couple of rounds, but it charges PCs off their feet and keeps fighting when it should be dead. Ready a spear with Set Up and let the Charge come to you. A sounder of three or four is a real fight. *Ferocity isn't simulated.*
+
+### Giant Rat
+
+**Threat 0 · Armour 1 · Guard 1 · Wounds 1 · Harm 1** (piercing) · 1 die per squad · **Morale 8** · Packs of 3–18.
+
+**Filth:** after a fight in which a rat cost them a Wound, the PC rolls TOU. Failure: fever; −1 max Footing until they've rested a full day. *Not simulated.*
+
+| Act | Action |
+|---|---|
+| **1** | **Swarm Around:** +1 Guard, and the PC is knocked out of position. |
+| **2** | **Underfoot:** a Shove from below. |
+| **3** | **Nip:** light attack. |
+| **4** | **Bite:** standard attack. |
+| **5** | **Swarm:** heavy attack if another rat has already attacked this PC this round, or the squad has 2 or more rats. Otherwise a Bite. |
+| **6** | **Gnaw:** a finisher. Otherwise Swarm. |
+
+*Tactics:* vermin. One rat is nothing; a pack keeps knocking the PC out of position and piling on. Put your back to a wall or a doorway so they come one at a time, and expect a long, grinding fight against a big pack.
+
+### Giant Bat
+
+**Threat 1 · Armour 2 · Guard 2 · Wounds 3 · Harm 1** (piercing) · 1 die each (squads of 2 in bigger flocks) · **Morale 8** · Flies.
+
+| Act | Action |
+|---|---|
+| **1** | **Flutter:** +1 Guard, and the PC is knocked out of position. |
+| **2** | **Swoop:** a Harry. |
+| **3** | **Nip:** light attack. |
+| **4** | **Bite:** standard attack. |
+| **5** | **Latch On:** heavy attack. On a failed defense, the PC is also **Bleeding**. |
+| **6** | **Scatter:** if it or its squad has been hurt, it flies off into the dark. Otherwise a Nip. |
+
+*Tactics:* more nuisance than threat. Bats flit in and out, wear down Footing with Swoops, and scatter as soon as they're hurt, so fights with them drag. Their real danger is everything else in the cave: bats are best as a complication, attacking while the PCs fight something worse.
 
 ### Giant Spider
 
@@ -264,6 +323,21 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 | **6** | **Wrap Up:** a finisher. Otherwise a Venom Bite. |
 
 *Tactics:* the danger is the ambush and the poison, not the fight itself. A poisoned PC with one action die can't Recover and attack in the same fight.
+
+### Giant Scorpion
+
+**Threat 2 · Armour 3 · Guard 1 · Wounds 7 · Harm 3** (piercing) · **2 dice** · Larger · **Morale 11**.
+
+| Act | Action |
+|---|---|
+| **1** | **Raise the Tail:** a Roar. |
+| **2** | **Pincer Grab:** as a Slam, but a failure leaves the PC **held** in its claws. |
+| **3** | **Pincer:** light attack. |
+| **4** | **Claws:** standard attack. |
+| **5** | **Sting:** heavy attack. **Poison:** if it costs a Wound, the PC rolls TOU with 1 snag. Failure: poisoned; lose an action die until the poison is treated or you rest. |
+| **6** | **Sting the Helpless:** a finisher. Otherwise the Sting. |
+
+*Tactics:* a thick shell and two claws that hold a PC still for the Sting. Fights with it run long, so Press, flank and heavy strikes are the way in. *Deadlier:* in BX the sting is save-or-die. To match that, a failed poison roll puts the PC **Down**.
 
 ---
 
@@ -283,6 +357,21 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 | **6** | **No Mercy:** a finisher. Otherwise a Relentless Blow. |
 
 *Tactics:* weak one at a time, but they never break, so a fight with them lasts until the last one falls. Maces and hammers stop them getting back up. *The Bones rule isn't simulated.*
+
+### Skeleton Archer
+
+**Threat 1 · Armour 1 · Guard 1 · Wounds 1 · Harm 1** (piercing) · 1 die per squad · **Morale never** · Undead. **Bones:** piercing weapons deal 1 less harm to skeletons. **Behind the line:** while Skeletons stand between the archers and a PC, the PC has to Dash past them to reach the archers in melee.
+
+| Act | Action |
+|---|---|
+| **1** | **Nock:** +1 Guard. They step back behind the line. |
+| **2** | **Pinning Shot:** the PC rolls AGI. Failure: knocked out of position, and lose 2 Footing. Cost: lose 1 Footing. |
+| **3** | **Snap Shot:** light ranged attack. |
+| **4** | **Loose:** standard ranged attack. |
+| **5** | **Volley:** heavy ranged attack if another archer has already shot at this PC this round, or the squad has 2 or more archers. Otherwise Loose. |
+| **6** | **Point Blank:** a finisher. Otherwise a Volley. |
+
+*Tactics:* on their own they're brittle; behind a line of Skeletons they're the real danger, wearing down Footing while the swordsmen hold. Close the distance, or put the swordsmen between you and the bows. *Behind the line and the Bones rule aren't simulated.*
 
 ### Ghoul
 
@@ -375,9 +464,15 @@ These numbers come from [`simulator/close_quarters_sim.py`](../simulator/close_q
 | 1 owlbear | 39%, 3.5 | 52%, 4.9 | 67%, 5.6 |
 | 2 harpies | 49%, 3.5 | 71%, 4.8 | 86%, 5.4 |
 | 2 guards + captain | 17%, 2.8 | 29%, 4.3 | 42%, 5.2 |
+| 6 giant rats | 55%, 3.3 | 82%, 4.6 | 91%, 4.8 |
+| 2 giant bats | 71%, 3.7 | 94%, 4.5 | 98%, 4.0 |
+| 3 skeleton archers | 62%, 3.7 | 89%, 4.8 | 97%, 4.6 |
+| 1 boar | 93%, 2.0 | 100%, 2.1 | 100%, 2.0 |
+| 1 giant scorpion | 40%, 3.7 | 61%, 5.3 | 76%, 5.9 |
+| 1 grizzly bear | 48%, 3.3 | 69%, 4.3 | 79%, 4.9 |
 
-- **Level 1 is lethal**, as in Kal-Arath: these are the same encounters a BX fighter in chain and shield wins 76–97% of the time. The Kal-Arath warrior has no shield, fewer Wounds and no Armour (their armour adds to Footing instead).
-- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain, the owlbear and the wraith stay dangerous, and the town guard is the worst of all (42% at level 5).
+- **Level 1 is lethal**, as in Kal-Arath: these are the same encounters a BX fighter in chain and shield wins 76–98% of the time. The Kal-Arath warrior has no shield, fewer Wounds and no Armour (their armour adds to Footing instead).
+- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain, the big beasts (owlbear, grizzly, giant scorpion) and the wraith stay dangerous, and the town guard is the worst of all (42% at level 5).
 - **Not modelled:** skills, fate points, spells, shields, ambush, flight, and weapons that can't hurt a monster.
 
 ---

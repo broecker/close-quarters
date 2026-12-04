@@ -7,7 +7,7 @@ This file explains how the pieces fit together: how to turn the core rules, the 
 | Piece | What it's the source of |
 |---|---|
 | [`rules.md`](rules.md) | **The rules**, in plain Markdown: every mechanic, in the words players read. |
-| [`bestiary.md`](bestiary.md) | **The monsters**: how to build an action block, and 14 ready-made monsters, written for BX. |
+| [`bestiary.md`](bestiary.md) | **The monsters**: how to build an action block, and 21 ready-made monsters, written for BX. |
 | [`connectors/*.md`](connectors/README.md) | **One game's numbers and procedures**: how its characters and monsters become Close Quarters numbers, which dice it keeps, how healing works. |
 | [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) | **The evidence**: an implementation of the rules that checks the numbers quoted in the documents. It follows the Markdown, never the other way round. |
 | [`build/`](build/) | **Generated** books, two per connector (`close-quarters-<game>.md` and `bestiary-<game>.md`). Never edit these by hand. |

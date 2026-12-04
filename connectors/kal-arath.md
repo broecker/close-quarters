@@ -123,18 +123,24 @@ The simulator ran each bestiary monster against a **Kal-Arath warrior** (STR +2,
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | Typical fight (level 1) |
 |---|---|---|---|---|
+| Giant rat | 4 | 6 | 7 | 6 rats: 55%, 3.3 rounds |
 | Goblin | 2 | 5 | 6 | 4 goblins: 80%, 2.6 rounds |
 | Bandit | 2 | 4 | 5 | 3 bandits: 62%, 3.0 rounds |
 | Skeleton | 2 | 4 | 4 | 4 skeletons: 66%, 3.8 rounds |
+| Skeleton archer | 2 | 4 | 6 | 3 archers: 62%, 3.7 rounds |
 | Giant spider | 2 | 2 | 4 | 2 spiders: 80%, 2.3 rounds |
 | Ghoul | 1 | 2 | 4 | 2 ghouls: 79%, 3.4 rounds |
 | Wolf | 1 | 2 | 2 | 2 wolves: 62%, 4.0 rounds |
+| Giant bat | 1 | 2 | 4 | 2 bats: 71%, 3.7 rounds |
 | Harpy | 1 | 1 | 2 | 2 harpies: 49%, 3.5 rounds |
+| Boar | 1 | 1 | 2 | 1 boar: 93%, 2.0 rounds |
 | Orc | 0 (with a captain) | 0 | 1 | 3 orcs + captain: 44%, 2.3 rounds |
 | Black bear | 0 | 1 | 1 | 1 bear: 66%, 2.8 rounds |
 | Ogre | 0 | 0 | 1 | 1 ogre: 53%, 3.2 rounds |
 | Wraith (silver weapon) | 0 | 0 | 1 | 1 wraith: 63%, 4.9 rounds |
 | Owlbear | 0 | 0 | 0 | 1 owlbear: 39%, 3.5 rounds |
+| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 48%, 3.3 rounds |
+| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 40%, 3.7 rounds |
 | Guard (with a captain) | 0 | 0 | 0 | 2 guards + captain: 17%, 2.8 rounds |
 
 The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
@@ -160,9 +166,15 @@ These numbers come from [`simulator/close_quarters_sim.py`](../simulator/close_q
 | 1 owlbear | 39%, 3.5 | 52%, 4.9 | 67%, 5.6 |
 | 2 harpies | 49%, 3.5 | 71%, 4.8 | 86%, 5.4 |
 | 2 guards + captain | 17%, 2.8 | 29%, 4.3 | 42%, 5.2 |
+| 6 giant rats | 55%, 3.3 | 82%, 4.6 | 91%, 4.8 |
+| 2 giant bats | 71%, 3.7 | 94%, 4.5 | 98%, 4.0 |
+| 3 skeleton archers | 62%, 3.7 | 89%, 4.8 | 97%, 4.6 |
+| 1 boar | 93%, 2.0 | 100%, 2.1 | 100%, 2.0 |
+| 1 giant scorpion | 40%, 3.7 | 61%, 5.3 | 76%, 5.9 |
+| 1 grizzly bear | 48%, 3.3 | 69%, 4.3 | 79%, 4.9 |
 
-- **Level 1 is lethal**, as in Kal-Arath: these are the same encounters a BX fighter in chain and shield wins 76–97% of the time. The Kal-Arath warrior has no shield, fewer Wounds and no Armour (their armour adds to Footing instead).
-- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain, the owlbear and the wraith stay dangerous, and the town guard is the worst of all (42% at level 5).
+- **Level 1 is lethal**, as in Kal-Arath: these are the same encounters a BX fighter in chain and shield wins 76–98% of the time. The Kal-Arath warrior has no shield, fewer Wounds and no Armour (their armour adds to Footing instead).
+- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain, the big beasts (owlbear, grizzly, giant scorpion) and the wraith stay dangerous, and the town guard is the worst of all (42% at level 5).
 - **Not modelled:** skills, fate points, spells, shields, ambush, flight, and weapons that can't hurt a monster.
 
 ---
