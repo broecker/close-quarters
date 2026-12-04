@@ -13,6 +13,7 @@ Usage (current rules):
     python3 close_quarters_sim.py --v04b --overflow --budget 400                  # solo encounter budget
     python3 close_quarters_sim.py --v04b --overflow --wager-study 2000             # Wager variants
     python3 close_quarters_sim.py --v04b --overflow --fad 2000 --fad-level 1        # Four Against Darkness connector
+    python3 close_quarters_sim.py --v04b --overflow --kal 2000 --kal-hp max        # Kal-Arath connector
 
 Monsters (--enemy): wolves, orcs (+ captain), ogres, goblins, bandits, bear, spiders,
 skeletons, ghouls, wraith, owlbear, harpies.
@@ -74,7 +75,9 @@ class PC:
     atk_bonus: int = 0     # Four Against Darkness connector: class bonus to attack TNs
     def_bonus: int = 0     # ... and to defense TNs
     fad_level: int = 0     # 4AD level (1-5); 0 = not a 4AD character
-    fad_life: int = 0      # 4AD life points
+    fad_life: int = 0      # the host game's life/HP: Wounds = half of it, rounded up
+    footing_base: int = 0  # connector override for max Footing before modifiers
+    no_armour_footing: bool = False  # connector: skip the light/no-armour Footing bonus
     max_hp: int = 0
     dice: int = 2
     footing: int = 0
@@ -116,10 +119,12 @@ class PC:
         tier = 3 if self.level <= 3 else 4 if self.level <= 6 else 5 if self.level <= 9 else 6
         if self.fad_level:
             tier = 3 + (self.fad_level - 1) // 2
+        if self.footing_base:
+            tier = self.footing_base
         self.max_footing = tier + (1 if solo else 0)
         if self.armour_kind == "plate":
             self.max_footing -= 1
-        if light_bonus and self.armour_kind in ("none", "light"):
+        if light_bonus and self.armour_kind in ("none", "light") and not self.no_armour_footing:
             self.max_footing += 1
         dex_adj = -1 if self.DEX <= 8 else 1 if self.DEX >= 13 else 0
         self.footing = max(0, self.max_footing + dex_adj)
@@ -2222,6 +2227,94 @@ def fad_native(rng, level, kind, L, n, attacks, larger, extra):
     return "draw", sum(p["life"] <= 0 for p in party), rounds
 
 
+# ---------------- Kal-Arath connector ----------------
+# Test enemies, shaped like Kal-Arath stat lines (not copied from the book):
+# (label, count, HP dice, armour, damage "d"/"n"/"a" (light/normal/heavy), attacks per round, morale)
+KAL_ENCOUNTERS = [
+    ("3 d6-HP beasts", 3, 1, 0, "n", 1, 6),
+    ("2 thugs, 2d6, armour 1", 2, 2, 1, "n", 1, 8),
+    ("2 wolves, 2d6, 2 attacks", 2, 2, 0, "n", 2, 8),
+    ("duelist, 3d6, armour 2, 2 att", 1, 3, 2, "n", 2, 8),
+    ("big beast, 4d6, armour 1", 1, 4, 1, "n", 1, 6),
+    ("champion, 5d6, armour 2, heavy x2", 1, 5, 2, "a", 2, 10),
+]
+# A starting Kal-Arath warrior: STR +2, TOU +1, AGI +1; medium armour (2), sword.
+KAL_PC = {"STR": 2, "TOU": 1, "AGI": 1, "armour": 2, "weapon": "n"}
+
+
+def kal_dmg(rng, kind):
+    def d():
+        r = rng.randint(1, 6)
+        return r + (rng.randint(1, 6) if r == 6 else 0)    # explodes once
+    if kind == "d":
+        return min(d(), d())
+    if kind == "a":
+        return max(d(), d())
+    return d()
+
+
+def kal_native(rng, level, n, hd, armour, dmg, attacks, morale, hp_rule="roll"):
+    """Plain Kal-Arath combat for one PC (no skills, fate points or level modifiers)."""
+    pc = KAL_PC
+    hp = (6 if hp_rule == "max" else rng.randint(1, 6)) + pc["TOU"] + sum(rng.randint(1, 6) for _ in range(level - 1))
+    foes = [sum(rng.randint(1, 6) for _ in range(hd)) for _ in range(n)]
+    maxhp = foes[:]
+    checked, rounds = False, 0
+    while rounds < 30:
+        rounds += 1
+        alive = [i for i, f in enumerate(foes) if f > 0]
+        t = min(alive, key=lambda i: foes[i])
+        if rng.randint(1, 6) + rng.randint(1, 6) + pc["STR"] >= 8:
+            dealt = max(0, kal_dmg(rng, pc["weapon"]) - armour)
+            foes[t] -= dealt
+            if foes[t] > 0 and dealt >= maxhp[t] / 2 and rng.randint(1, 6) + rng.randint(1, 6) > morale:
+                return "win", 0, rounds
+        alive = [i for i, f in enumerate(foes) if f > 0]
+        if not alive:
+            return "win", 0, rounds
+        if not checked and len(alive) <= n / 2 and n > 1:
+            checked = True
+            if rng.randint(1, 6) + rng.randint(1, 6) > morale:
+                return "win", 0, rounds
+        for _ in alive:
+            for _ in range(attacks):
+                if rng.randint(1, 6) + rng.randint(1, 6) + pc["AGI"] < 8:
+                    hp -= max(0, kal_dmg(rng, dmg) - pc["armour"])
+        if hp <= 0:
+            return "loss", 1, rounds
+    return "draw", 0, rounds
+
+
+def kal_party(o, level):
+    pcd = KAL_PC
+    tn = lambda stat: 10 + o.kal_stat_mult * stat
+    pc = PC("Warrior", "fighter", tn(pcd["AGI"]), tn(pcd["AGI"]), tn(pcd["TOU"]), 1, WEAPONS["sword"],
+            0, "medium", policy="smart", level=1)
+    pc.atk_bonus = tn(pcd["STR"]) - tn(pcd["AGI"]) + o.kal_level_tn * (level - 1)
+    pc.def_bonus = o.kal_level_tn * (level - 1)
+    hp = 3.5 + pcd["TOU"] + 3.5 * (level - 1)        # average Kal-Arath HP
+    if o.kal_hp == "max":
+        hp = 6 + pcd["TOU"] + 3.5 * (level - 1)
+    pc.fad_life = round(hp)
+    pc.footing_base = 3 + (level - 1) // 3 + (pcd["armour"] if o.kal_armour_footing else 0)
+    pc.no_armour_footing = True
+    if not o.kal_armour_footing:
+        pc.armour = pcd["armour"]
+    return [pc]
+
+
+def kal_convert(o, n, hd, armour, dmg, attacks, morale):
+    harm = {"d": o.kal_harm - 1, "n": o.kal_harm, "a": o.kal_harm + 1}[dmg]
+    units = [Unit(f"Foe{i + 1}", 1, hd=hd) for i in range(n)]
+    for u in units:
+        u.fixed_wounds = max(1, o.kal_wounds_mult * hd - 1 + o.kal_wounds_armour * armour)
+    size = 1 if n <= 3 else 2
+    return [Group("gen", "+".join(u.name for u in units[i:i + size]), units[i:i + size], threat=hd,
+                  armour=o.kal_armour_base + armour * o.kal_armour_mult, guard=armour if o.kal_guard else 0, dmg=6,
+                  dtype="slashing", harm=max(1, harm), dice=attacks + o.kal_dice_plus + (o.kal_big_dice if hd >= 4 else 0), block=FAD_TEMPLATES["monster"],
+                  morale_score=morale) for i in range(0, n, size)]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--log", action="store_true")
@@ -2246,6 +2339,20 @@ def main():
     ap.add_argument("--fad-major-guard", type=int, default=2)
     ap.add_argument("--fad-major-harm", type=int, default=2)
     ap.add_argument("--fad-life-mult", type=float, default=4.0, help="weird/boss Wounds = life x this")
+    ap.add_argument("--kal", type=int, default=0, help="Kal-Arath connector study, N fights per cell")
+    ap.add_argument("--kal-level", type=int, default=1)
+    ap.add_argument("--kal-hp", choices=["roll", "max"], default="roll")
+    ap.add_argument("--kal-stat-mult", type=int, default=2, help="TN = 10 + this x stat")
+    ap.add_argument("--kal-level-tn", type=int, default=2, help="TN + this per level above 1")
+    ap.add_argument("--kal-armour-footing", type=int, default=1, help="PC armour adds to max Footing (else to Armour)")
+    ap.add_argument("--kal-armour-base", type=int, default=0)
+    ap.add_argument("--kal-armour-mult", type=int, default=2)
+    ap.add_argument("--kal-guard", type=int, default=1, help="monster armour becomes Guard too")
+    ap.add_argument("--kal-dice-plus", type=int, default=1)
+    ap.add_argument("--kal-big-dice", type=int, default=1, help="extra die for enemies with 4+ HP dice")
+    ap.add_argument("--kal-wounds-mult", type=int, default=3)
+    ap.add_argument("--kal-wounds-armour", type=int, default=1, help="monster Wounds + this x armour")
+    ap.add_argument("--kal-harm", type=int, default=1, help="Harm for a normal d6 attack")
     ap.add_argument("--bestiary", type=int, default=0, help="bestiary difficulty table, N fights per cell")
     ap.add_argument("--count", type=int, default=None)
     ap.add_argument("--terrain", choices=["random", "none", "wall", "high", "both"], default="random")
@@ -2391,6 +2498,23 @@ def main():
             cell = lambda r: (f"{sum(x[0] == 'win' for x in r) / len(r):4.0%} /{statistics.mean(x[1] for x in r):5.2f} /"
                               f"{statistics.mean(x[2] for x in r):4.1f}")
             print(f"{label:26s} {cell(nat):>22s} {cell(cq):>22s}")
+        a.smart_off = ""
+
+    if a.kal:
+        a.smart_off = "retreat"
+        print(f"\nKal-Arath connector: solo warrior (STR+2 TOU+1 AGI+1, medium armour, sword), level {a.kal_level}, "
+              f"HP {a.kal_hp}, {a.kal} fights per cell. Cells: win% / PC down per fight / rounds")
+        print(f"{'encounter':34s} {'plain Kal-Arath':>22s} {'Close Quarters':>22s}")
+        for label, n, hd, arm, dmg, att, ml in KAL_ENCOUNTERS:
+            nat = [kal_native(rng, a.kal_level, n, hd, arm, dmg, att, ml, a.kal_hp) for _ in range(a.kal)]
+            cq = []
+            for _ in range(a.kal):
+                f = Fight(kal_party(a, a.kal_level), kal_convert(a, n, hd, arm, dmg, att, ml), rng, a)
+                out, d = f.run()
+                cq.append((out, d, f.round))
+            cell = lambda r: (f"{sum(x[0] == 'win' for x in r) / len(r):4.0%} /{statistics.mean(x[1] for x in r):5.2f} /"
+                              f"{statistics.mean(x[2] for x in r):4.1f}")
+            print(f"{label:34s} {cell(nat):>22s} {cell(cq):>22s}")
         a.smart_off = ""
 
     if a.bestiary:

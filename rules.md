@@ -1,16 +1,33 @@
 # Close Quarters — Combat Rules (draft v0.4)
 
-**Close Quarters** is a fast combat system for BX-style games, built on stances, positioning and quick fights. It puts **action-die initiative**, **the Wager** and **Footing** on a **d20 roll-under** core. The rules are **player-facing**: the players make every roll, and monsters never roll. Initiative is ordered through action selection, and enemies can select their actions randomly; this makes the system solo-friendly.
+**Close Quarters** is a fast combat system for old-school fantasy games, built on stances, positioning and quick fights. It puts **action-die initiative**, **the Wager** and **Footing** on a **d20 roll-under** core. The rules are **player-facing**: the players make every roll, and monsters never roll. Initiative is ordered through action selection, and enemies can select their actions randomly; this makes the system solo-friendly.
 
-**What's new in v0.4:** BX hit points and damage dice are gone. **Footing soaks harm**, and **Wounds** are what you lose when your Footing runs out. Monsters act first when they tie with a PC, and hurting a monster before it acts spoils its heavy attack. Levels add to your TNs, and big monsters get more action dice. While you're In Debt, you can't take the Wager. Harm carries through squads (**Cut through**, §8).
+**What's new in v0.4:** BX hit points and damage dice are gone. **Footing soaks harm**, and **Wounds** are what you lose when your Footing runs out. Monsters act first when they tie with a PC, and hurting a monster before it acts spoils its heavy attack. Levels add to your TNs (where the connector says so), and big monsters get more action dice. While you're In Debt, you can't take the Wager. Harm carries through squads (**Cut through**, §8).
 
-For converting monsters and 12 ready-made monsters with action blocks, see the [Monster Conversion & Bestiary](bestiary.md).
+These are the **core rules**. They talk only about target numbers, Armour, Threat, Footing, Wounds and harm. A **connector** turns a particular game's characters and monsters into those numbers: see [connectors/](connectors/README.md) for [BX](connectors/bx.md), [Four Against Darkness](connectors/four-against-darkness.md) and [Kal-Arath](connectors/kal-arath.md), and for how to write a new one. The examples in these rules use the BX connector. The [bestiary](bestiary.md) has 12 ready-made monsters with action blocks.
+
+---
+
+## 0. What your connector supplies
+
+| For each PC | | For each monster | |
+|---|---|---|---|
+| **Attack TN** | melee and ranged | **Threat** | snags on a PC's defense |
+| **Defense TN** | to dodge or block | **Armour** | snags on a PC's attack |
+| **Death TN** | for Down and death rolls | **Guard** | 0–3, a pool that soaks harm |
+| **Armour** | edges on your defense | **Wounds** | how much harm it takes to drop it |
+| **Max Footing** | and any starting adjustment | **Harm** | 1–3, what a failed defense costs |
+| **Wounds** | how much harm gets past Footing before you're Down | **Action dice** | 1 by default |
+| **Weapon** | light, standard or heavy | **Size, morale, smart or not** | and an action block |
+| **Level bonus** | if the game has one | | |
+
+Everything else (the round, steps, the Wager, positions, harm, injuries, morale) is the same for every game.
 
 ---
 
 ## 1. Checks
 
-Roll a d20 against a **target number (TN)**. The TN is usually an ability score, adjusted for edges and snags (see below).
+Roll a d20 against a **target number (TN)**. Your connector says where the base TN comes from (in BX, an ability score); then adjust it for edges and snags (see below).
 
 | Roll | Result |
 |---|---|
@@ -30,7 +47,7 @@ In combat, the costs are fixed, so nobody has to invent one in the middle of a f
 | **Other actions** (Hasty, Standard or Focused Actions, and rolls a monster forces on you) | Lose 1 Footing, **or** accept a cost from the situation: you drop something, an enemy closes in, or you can't take your free move. |
 | **Retreat** | You escape, but drop something or take a graze (§7). |
 
-> *Example:* Wren (DEX 12) leaps a ditch and rolls a 14, which is TN+2. She makes it across, but drops her torch in the mud. If she'd made that leap mid-fight to escape a wolf, the default cost would instead be 1 Footing: she lands badly.
+> *Example (BX):* Wren (DEX 12) leaps a ditch and rolls a 14, which is TN+2. She makes it across, but drops her torch in the mud. If she'd made that leap mid-fight to escape a wolf, the default cost would instead be 1 Footing: she lands badly.
 
 ### Edges and snags
 
@@ -39,14 +56,11 @@ Count the **edges** (in your favour) and **snags** (against you). Each net point
 - **Edges:** your Armour when defending, a position you hold (§2), flanking, a target that is unaware or prone, a useful background, the right tool, Press (§3).
 - **Snags:** the enemy's Armour when you attack, its Threat when you defend, a larger foe, bad terrain, darkness.
 
-**Armour** is 9 − AC, taken straight from BX descending AC (or AAC − 10 if you use ascending AC). So leather is 2, chain 4, plate 6, and a shield adds 1. **Threat** is the monster's HD.
+**Armour** is how hard someone is to hit, and **Threat** is how dangerous a monster is; your connector gives both (in BX, Armour is 9 − AC and Threat is the monster's HD).
 
-**Level bonus.** Add your level bonus to all your attack and defense TNs, on top of edges and snags (it doesn't count toward the ±6 limit):
-- **Fighters:** +1 per 2 levels above 1st (+1 at level 3, +2 at 5, +3 at 7).
-- **Clerics and thieves:** +1 per 3 levels above 1st.
-- **Magic-users:** +1 per 4 levels above 1st.
+**Level bonus.** If your connector gives a level bonus, add it to the TNs it names, on top of edges and snags. It doesn't count toward the ±6 limit.
 
-> *Example:* Wren (STR 14) attacks an orc (AC 6, so Armour 3) from higher ground. She has 1 edge and 3 snags, a net of −2, so her TN is 12. At level 5 it would be 14.
+> *Example (BX):* Wren (STR 14) attacks an orc (Armour 3) from higher ground. She has 1 edge and 3 snags, a net of −2, so her TN is 12. At level 5 it would be 14.
 
 ### Advantage and disadvantage
 
@@ -73,7 +87,7 @@ The Wager is always optional. It's a gamble, and on a failed defense tails can t
 
 ## 2. The combat round
 
-**Action dice:** a PC has 2 (minus any lost), a monster 1, a leader 2, and a big monster 1 per 3 HD (§8).
+**Action dice:** a PC has 2 (minus any lost), a monster 1, a leader 2, and a big monster as many as its connector gives (§8).
 
 | Phase | What happens |
 |---|---|
@@ -120,7 +134,7 @@ The scene decides what's on offer. In solo play, roll a d6 the first time you Re
 
 ## 3. Attacking
 
-**TN** = STR for melee, DEX for ranged, minus the target's **Armour**, plus your level bonus and any other edges and snags.
+**TN** = your **attack TN** (melee or ranged), minus the target's **Armour**, plus your level bonus and any other edges and snags.
 
 **Press.** Before you roll, you may spend Footing: each point adds **+2** to the TN. Pressing makes a hit more likely and, through the margin, a bigger one, but it uses up the Footing that keeps you standing.
 
@@ -141,7 +155,7 @@ Add **+1 harm for every 3 points you roll under the TN.** A monster's **Guard** 
 | **Failure** | **Off balance:** lose 1 Footing, but not below 1. |
 | **Critical failure** | **Fumble:** drop or break your weapon, fall prone, or hit the wrong target. |
 
-> *Example:* Brakka (STR 14, sword) makes a Heavy Strike against an ogre (Armour 4, Guard 1), flanking it (+2), and Presses 1 Footing (+2). Her TN is 14 − 4 + 2 + 2 = 14, and she rolls with advantage: 1 and 10. She picks the 1, a margin of 13. That's 2 harm for the sword plus 4 for the margin: 6 harm. The ogre's Guard soaks 1, and 5 Wounds come off.
+> *Example (BX):* Brakka (STR 14, sword) makes a Heavy Strike against an ogre (Armour 4, Guard 1), flanking it (+2), and Presses 1 Footing (+2). Her TN is 14 − 4 + 2 + 2 = 14, and she rolls with advantage: 1 and 10. She picks the 1, a margin of 13. That's 2 harm for the sword plus 4 for the margin: 6 harm. The ogre's Guard soaks 1, and 5 Wounds come off.
 
 ---
 
@@ -149,7 +163,7 @@ Add **+1 harm for every 3 points you roll under the TN.** A monster's **Guard** 
 
 When a monster's action targets you, **you roll to defend**.
 
-**TN** = DEX to dodge, or STR to block or parry, **plus your Armour** (shield included), **minus the attacker's Threat**, plus your level bonus.
+**TN** = your **defense TN** (in BX, DEX to dodge or STR to block), **plus your Armour** (shield included), **minus the attacker's Threat**, plus your level bonus.
 
 The monster's timing sets your starting step: against a **light** attack you roll with **advantage**, and against a **heavy** attack with **disadvantage**. If you're off balance, start one step lower.
 
@@ -165,7 +179,7 @@ The monster's timing sets your starting step: against a **light** attack you rol
 
 **Pile-on:** when a squad attacks you, make **one** defense roll. Each attacker after the first adds 2 snags (up to 4) and +1 harm. A PC with their **back to the wall** faces only one attacker.
 
-> *Example:* An ogre (Threat 4, Harm 3) Clubs Brakka, a standard attack. Her TN is STR 14 + Armour 5 − 4 = 15. She rolls a 19, a failure, and takes the Wager. Tails: a critical failure. That's 3 + 2 = 5 harm, capped at 4. Her 3 Footing soaks 3, and she loses 1 Wound. She rolls a d6 injury because of the critical failure, and gets a broken arm. She's now In Debt, so she can't take the Wager again until the debt comes due.
+> *Example (BX):* An ogre (Threat 4, Harm 3) Clubs Brakka, a standard attack. Her TN is STR 14 + Armour 5 − 4 = 15. She rolls a 19, a failure, and takes the Wager. Tails: a critical failure. That's 3 + 2 = 5 harm, capped at 4. Her 3 Footing soaks 3, and she loses 1 Wound. She rolls a d6 injury because of the critical failure, and gets a broken arm. She's now In Debt, so she can't take the Wager again until the debt comes due.
 
 ---
 
@@ -173,17 +187,9 @@ The monster's timing sets your starting step: against a **light** attack you rol
 
 **Footing** is your balance and your guard. **It soaks harm first:** every point of harm you take removes 1 Footing, and only what's left over becomes Wounds.
 
-**Maximum Footing** grows with level:
+**Maximum Footing** comes from your connector, usually 3 for a beginning character and growing with level. Add **+1 in solo play** (one hero on their own, not a solo player running a party).
 
-| Level | 1–3 | 4–6 | 7–9 | 10+ |
-|---|---|---|---|---|
-| **Max Footing** | 3 | 4 | 5 | 6 |
-
-Then add **+1 in solo play** and **+1 in light armour or none**, and take **−1 in plate**.
-
-> *Optional, by class:* fighters reach each tier one level earlier. Magic-users reach each tier one level later.
-
-**Starting Footing:** start each fight at your maximum, then take **−1 if DEX is 8 or less**, or **+1 if DEX is 13 or more**. The extra point lasts only for the first round. If you're **surprised**, you start at **0**. If you join a fight already under way, you arrive at your starting Footing.
+**Starting Footing:** start each fight at your maximum, adjusted as your connector says (in BX, by DEX). Anything above the maximum lasts only for the first round. If you're **surprised**, you start at **0**. If you join a fight already under way, you arrive at your starting Footing.
 
 **Spending and losing Footing:**
 - **Soak:** harm comes off Footing first.
@@ -193,15 +199,9 @@ Then add **+1 in solo play** and **+1 in light armour or none**, and take **−1
 - **Regain:** Recover, which takes your whole round and restores your Footing to its maximum (unless you choose to bind a wound instead). After the fight, Footing refills to its maximum.
 - **At 0 Footing:** you are **off balance**. Harm goes straight to Wounds, your defense rolls start one step lower, and you can't make heavy strikes.
 
-**Wounds** replace hit points:
+**Wounds** replace hit points. Your connector says how many you have: 2–4 for a beginning character is typical.
 
-| Class | Fighter | Cleric | Thief | Magic-user |
-|---|---|---|---|---|
-| **Wounds** | 3 | 3 | 2 | 2 |
-
-Take **+1 for CON 13+** and **−1 for CON 8 or less** (minimum 1), and gain **+1 at levels 4, 7 and 10.**
-
-> *Example:* Wren is a level 1 fighter in leather with DEX 12 and CON 13, playing solo. Her maximum Footing is 3 + 1 + 1 = 5, and she has 4 Wounds. A wolf bite that gets through takes 1 Footing; she doesn't lose a Wound until her Footing is gone.
+> *Example (BX):* Wren is a level 1 fighter in leather with DEX 12 and CON 13, playing solo. Her maximum Footing is 3 + 1 + 1 = 5, and she has 4 Wounds. A wolf bite that gets through takes 1 Footing; she doesn't lose a Wound until her Footing is gone.
 
 ---
 
@@ -220,14 +220,14 @@ Take **+1 for CON 13+** and **−1 for CON 8 or less** (minimum 1), and gain **+
 
 Against **monsters**, Footing losses come off their Guard instead, and "resist death" means the monster is simply out of the fight.
 
-**Resisting death from an injury:** roll under **CON**, with disadvantage if you've already rolled against death since dawn.
+**Resisting death from an injury:** roll under your **death TN** (in BX, CON), with disadvantage if you've already rolled against death since dawn.
 - **Critical:** *Second wind*, get back a lost action die.
 - **Success:** *Not today*, lose one action die until you rest.
 - **Success at a cost:** as *Not today*, and death rolls take 2 snags until dawn.
 - **Failure:** you're **Down** and dying (see below).
 - **Critical failure:** you die.
 
-**Going Down.** When your Wounds run out, you're **Down**: out of the fight. Roll under CON (with disadvantage if you've already rolled against death since dawn):
+**Going Down.** When your Wounds run out, you're **Down**: out of the fight. Roll under your death TN (with disadvantage if you've already rolled against death since dawn):
 
 | Result | Effect |
 |---|---|
@@ -251,35 +251,34 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 
 ## 7. Retreat and morale
 
-**Monsters** check morale in the Retreat phase: roll 2d6 against the BX morale score, and on a roll above it they flee or surrender. Check after the first death on their side, when half the group is down or a lone monster is at half its Wounds, and when their leader falls (−2 to morale). Monsters with morale *never* (undead, constructs) don't check.
+**Monsters** check morale in the Retreat phase: roll 2d6 against the monster's morale score, and on a roll above it they flee or surrender. Check after the first death on their side, when half the group is down or a lone monster is at half its Wounds, and when their leader falls (−2 to morale). Monsters with morale *never* (undead, constructs) don't check.
 
-**PCs** can retreat in the Retreat phase with a DEX roll, with advantage if they have a Withdraw die readied. On a success you escape. On a success at a cost you escape, but drop something or take a graze. On a failure you're caught and stay in the fight. If every PC retreats, combat ends, though the enemies may come after you later.
+**PCs** can retreat in the Retreat phase with a defense-TN roll, with advantage if they have a Withdraw die readied. On a success you escape. On a success at a cost you escape, but drop something or take a graze. On a failure you're caught and stay in the fight. If every PC retreats, combat ends, though the enemies may come after you later.
 
 ---
 
 ## 8. Monsters, groups and leaders
 
-**Monster stats** (the bestiary has the full conversion):
-- **Threat** = HD (snags on your defense).
-- **Armour** = 9 − AC (snags on your attacks).
+**Monster stats** (your connector converts them):
+- **Threat:** snags on a PC's defense.
+- **Armour:** snags on a PC's attack.
 - **Guard** (0–3) is a **pool**: it soaks harm before Wounds. It goes back up through the monster's own actions (Circle, Close Ranks, footwork).
-- **Wounds** = 2 × HD − 1 (minimum 1; a plus of +2 or more counts as one more HD), +1 for a leader. An orc has 1, a wolf 5, an ogre 7.
-- **Harm:** 1, 2 or 3, from the monster's biggest attack (+1 for several attacks or a larger monster).
+- **Wounds:** how much harm it takes to drop it. Leaders get +1.
+- **Harm:** 1, 2 or 3, what a failed defense against it costs.
+- **Action dice:** 1, unless the connector gives more.
 
 - **Mobs:** monsters of the same type share **one die**. Everyone in the group who can reach a target takes the action. A group can split into **squads**, each with its own die.
 - **Cut through:** when your hit takes out a member of a squad, any harm left over carries to the next member of the same squad (its Guard soaks first, as usual).
 - **Leaders** have 2 dice and +1 Guard. **Command:** in any act, a leader can spend a die to have one squad act again on that number. If the leader is taken out before that act comes up, the extra action is lost.
-- **Big monsters** (larger than a human) get **1 action die per 3 HD**, rounded up (an ogre has 2). Their heavy hits cause d6 injuries.
+- **Big monsters** (larger than a human) often get extra action dice from their connector (an ogre has 2). Their heavy hits cause d6 injuries.
 - **Morale:** while the leader stands, the group uses the leader's morale. When the leader falls, the group checks at −2.
 
 ---
 
-## 9. Class abilities (proposed)
+## 9. Surprise, spells and class abilities
 
-These were modelled in the simulator and are included here as a first draft:
-- **Thief, backstab:** against an enemy you're flanking, or one that's unaware of you, deal **double harm**.
-- **Magic-user, spells:** casting is an action on any act. Cast early (Act 2) and nothing can stop it. **If you lose a Wound earlier in the round, the spell is lost.** *Sleep* puts 2d8 HD of creatures to sleep, lowest HD first. *Magic Missile* deals 2 harm per missile, with 1 more missile every 5 levels; missiles always hit.
-- **Surprise:** each side rolls a d6, and 1–2 means surprised. A surprised PC starts at 0 Footing. If only the monsters are surprised, each PC gets one free action against unaware enemies.
+- **Surprise:** each side rolls a d6, and 1–2 means surprised (unless your game has its own surprise rule). A surprised PC starts at 0 Footing. If only the monsters are surprised, each PC gets one free action against unaware enemies.
+- **Spells and class abilities** come from your game; the connector says how they fit the round. One rule holds everywhere: **casting is an action, and if you lose a Wound earlier in the round, the spell is lost.**
 
 ---
 
@@ -295,7 +294,7 @@ These were modelled in the simulator and are included here as a first draft:
 8. **Terrain:** roll a d6 the first time you Reposition in a fight (§2).
 9. *Easy mode:* roll the enemies' dice **before** you set your own, so you can see their attacks coming.
 
-> *Example of play: Brakka vs. an ogre.* Brakka is a level 1 fighter with STR 14, DEX 12 and CON 13, carrying a sword, chain and shield (Armour 5). She has Footing 4 and Wounds 4. The ogre has Wounds 7, Guard 1, Armour 4, Harm 3 and 2 action dice. They fight on open ground.
+> *Example of play (BX): Brakka vs. an ogre.* Brakka is a level 1 fighter with STR 14, DEX 12 and CON 13, carrying a sword, chain and shield (Armour 5). She has Footing 4 and Wounds 4. The ogre has Wounds 7, Guard 1, Armour 4, Harm 3 and 2 action dice. They fight on open ground.
 > - **Round 1:** The ogre rolls 2 and 5, and its footwork roll means it **crowds in** (Guard 2). It tries to **Grab** her in Act 2; she breaks free. She flanks it. In Act 5 the ogre acts first: its **Smash** comes in at disadvantage, and she still blocks it. Her Heavy Strike (TN 12, advantage) hits for 3 harm, and Guard soaks 2. *Ogre: 6 Wounds.*
 > - **Round 2:** Both its dice show 4: two Clubs. She blocks one. The other gets through, and she **takes the Wager: tails.** It's a critical failure for 4 harm: 3 Footing and 1 Wound. The d6 injury is a broken arm and a death roll, and she rolls exactly her CON: *Second wind.* *Brakka: 3 Wounds, 0 Footing, and In Debt: no more Wagers until her next failure.*
 > - **Round 3:** Off balance, she **Recovers** (whole round, Footing back to 4). The ogre's Act 3 Backhand meets a perfect parry, a **riposte** for 2 harm. Because it was hurt before Act 6, its second swing is **disrupted**. *Ogre: 4 Wounds.*
@@ -305,7 +304,7 @@ These were modelled in the simulator and are included here as a first draft:
 
 ## Simulation notes (v0.4)
 
-The simulator ([`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py)) runs these rules (switches `--v04b --overflow`; `--overflow` is Cut through).
+The simulator ([`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py)) runs these rules (switches `--v04b --overflow`; `--overflow` is Cut through). The numbers below use the BX connector; each connector has its own notes.
 
 **A smart solo fighter at each level** (sword, chain + shield; 1,000 fights per cell; win rate, then average rounds; run before Cut through, which shifts these by 1–2 points):
 

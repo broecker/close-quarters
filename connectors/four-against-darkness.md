@@ -1,6 +1,6 @@
 # Close Quarters × Four Against Darkness (connector, draft)
 
-This connector lets you play *Four Against Darkness* (4AD) with Close Quarters combat. Keep everything else from 4AD: dungeon generation, room contents, reactions, treasure, traps, quests, spells and levelling. Whenever 4AD says *fight*, use the [Close Quarters rules](rules.md) with the conversions below.
+This connector lets you play *Four Against Darkness* (4AD) with Close Quarters combat. Keep everything else from 4AD: dungeon generation, room contents, reactions, treasure, traps, quests, spells and levelling. Whenever 4AD says *fight*, use the [Close Quarters core rules](../rules.md) with the conversions below. See the [connector guide](README.md) for how connectors work in general.
 
 You need your own copy of 4AD for its tables and monster stats. This document only says how to turn them into Close Quarters numbers.
 
@@ -59,7 +59,7 @@ You need your own copy of 4AD for its tables and monster stats. This document on
 
 ### Action blocks
 
-Use the block of the closest monster in the [bestiary](bestiary.md) (wolf for pack animals, skeleton for skeletons, ogre for big brutes, and so on). For everything else, use one of these four templates. The tricks (Gain Guard, Harry, Shove, Slam, Roar, Held, Finisher) are defined in the bestiary's toolbox.
+Use the block of the closest monster in the [bestiary](../bestiary.md) (wolf for pack animals, skeleton for skeletons, ogre for big brutes, and so on). For everything else, use one of these four templates. The tricks (Gain Guard, Harry, Shove, Slam, Roar, Held, Finisher) are defined in the bestiary's toolbox.
 
 | Act | Vermin | Minion | Monster | Brute (bigger than a human) |
 |---|---|---|---|---|
@@ -84,7 +84,7 @@ Use the block of the closest monster in the [bestiary](bestiary.md) (wolf for pa
 
 ## Simulation notes
 
-The simulator compares each encounter under plain 4AD combat and under this connector, using the same party: a warrior, a cleric, a rogue and a wizard, playing well, without spells or magic items ([`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py), switches `--v04b --overflow --fad 2000`). Win rate / PC deaths per fight / rounds, 2,000 fights per cell:
+The simulator compares each encounter under plain 4AD combat and under this connector, using the same party: a warrior, a cleric, a rogue and a wizard, playing well, without spells or magic items ([`simulator/close_quarters_sim.py`](../simulator/close_quarters_sim.py), switches `--v04b --overflow --fad 2000`). Win rate / PC deaths per fight / rounds, 2,000 fights per cell:
 
 | Encounter | Plain 4AD, level 1 | Connector, level 1 | Plain 4AD, level 3 | Connector, level 3 |
 |---|---|---|---|---|

@@ -1,6 +1,6 @@
 # Close Quarters
 
-A fast, player-facing combat system for BX-style fantasy games, built around stances, positioning and quick fights.
+A fast, player-facing combat system for old-school fantasy games, built around stances, positioning and quick fights. The core rules work with any game through a **connector**: so far B/X D&D, *Four Against Darkness* and *Kal-Arath*.
 
 - **No initiative roll.** You set your two action dice on a six-act block each round; the act you pick is your timing.
 - **d20 roll-under** with a success-at-a-cost band, and edges and snags worth ±1 each.
@@ -13,11 +13,14 @@ A fast, player-facing combat system for BX-style fantasy games, built around sta
 
 | File | What it is |
 |---|---|
-| [rules.md](rules.md) | The combat rules (draft v0.4) |
-| [bestiary.md](bestiary.md) | How to convert BX monsters, plus 12 ready-made monsters with action blocks |
-| [four-against-darkness.md](four-against-darkness.md) | Connector: use Close Quarters combat in *Four Against Darkness* (draft) |
-| [play-aid/](play-aid/) | A two-sided, foldable play aid (US Letter, landscape): [PDF](play-aid/close-quarters-play-aid.pdf) and [HTML source](play-aid/play-aid.html) |
-| [simulator/](simulator/) | The Python simulator used to balance the rules |
+| [rules.md](rules.md) | The core combat rules (draft v0.4), independent of any one game |
+| [connectors/](connectors/README.md) | How to use Close Quarters with a particular game, and how to write a new connector |
+| [connectors/bx.md](connectors/bx.md) | B/X D&D and its descendants (the reference connector) |
+| [connectors/four-against-darkness.md](connectors/four-against-darkness.md) | *Four Against Darkness* (draft) |
+| [connectors/kal-arath.md](connectors/kal-arath.md) | *Kal-Arath* (draft) |
+| [bestiary.md](bestiary.md) | How to build an action block, plus 12 ready-made monsters |
+| [play-aid/](play-aid/) | A two-sided, foldable play aid using the BX connector (US Letter, landscape): [PDF](play-aid/close-quarters-play-aid.pdf) and [HTML source](play-aid/play-aid.html) |
+| [simulator/](simulator/) | The Python simulator used to balance the rules and the connectors |
 
 ## The simulator
 
@@ -27,12 +30,14 @@ Python 3, no dependencies. From the `simulator/` folder:
 python3 close_quarters_sim.py --v04b --overflow --log --enemy ogres --count 1 --party fighter --fights 1   # one narrated fight
 python3 close_quarters_sim.py --v04b --overflow --bestiary 1000   # win rates for every monster at levels 1, 4, 7
 python3 close_quarters_sim.py --v04b --overflow --budget 400      # largest group a solo fighter beats 80% of the time
+python3 close_quarters_sim.py --v04b --overflow --fad 2000        # Four Against Darkness connector vs plain 4AD
+python3 close_quarters_sim.py --v04b --overflow --kal 2000        # Kal-Arath connector vs plain Kal-Arath
 ```
 
 `--v04b --overflow` selects the current rules; the other switches are earlier experiments, kept for comparison.
 
 ## License
 
-The rules, bestiary and play aid are © 2026 Markus Broecker and licensed under [Creative Commons Attribution-ShareAlike 4.0](LICENSE) (CC BY-SA 4.0).
+The rules, connectors, bestiary and play aid are © 2026 Markus Broecker and licensed under [Creative Commons Attribution-ShareAlike 4.0](LICENSE) (CC BY-SA 4.0).
 
 The simulator code is licensed under the [MIT License](simulator/LICENSE).

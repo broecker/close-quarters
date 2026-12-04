@@ -1,29 +1,16 @@
-# Close Quarters — Monster Conversion & Bestiary (draft v0.4)
+# Close Quarters — Bestiary (draft v0.4)
 
-These are companion rules to the [Close Quarters combat rules](rules.md). They show how to convert any BX stat block, and include ready-made monsters in four groups: humanoids, animals, undead and mythical beasts.
+These are companion rules to the [Close Quarters combat rules](rules.md): how to build an action block, and ready-made monsters in four groups: humanoids, animals, undead and mythical beasts.
 
 ---
 
-## Converting a BX stat block
+## Stat lines
 
-| BX stat | Becomes | Conversion |
-|---|---|---|
-| **HD** | **Threat**: snags on a PC's defense roll | **Threat = HD.** Ignore pluses. Below 1 HD (½, 1−1) counts as 0. |
-| **HD** | **Wounds** | **2 × HD − 1** (minimum 1). A plus of +2 or more counts as one more HD (a wolf's 2+2 counts as 3). Leaders get +1. |
-| **AC** | **Armour**: snags on a PC's attack roll | **Armour = 9 − AC** (or AAC − 10). AC 7 = 2, AC 6 = 3, AC 5 = 4, AC 3 = 6. |
-| **Damage** | **Harm** + damage type | Take the monster's biggest attack: an average of 3.5 or less (d6 and below) is **Harm 1**, 4–6 (d8, d10, 2d4) is **Harm 2**, 7 or more (2d6, 2d8) is **Harm 3**. Add **+1** if it makes several attacks a round **or** is larger than a human (only once, and Harm 3 at most). Tag it bludgeoning, slashing or piercing for injuries. |
-| — | **Guard** (0–3): a pool that soaks harm before Wounds | Reckless brutes 0 · trained fighters and skittish creatures 1 · agile, flying or incorporeal creatures 2 · masters 3. Leaders get +1. |
-| **Size** | **Larger** | Larger than a human: its heavy attacks cause d6 injuries, and it gets **1 action die per 3 HD**, rounded up (an ogre has 2). |
-| **Morale** | Morale | Unchanged. Rolled in the Retreat phase. **Never** (undead, constructs) means it never checks. |
-| **Intelligence** | Smart or not | **Smart** enemies roll 2d6 for their act in solo play and pick the one that fits best. Beasts and mindless monsters roll 1d6. |
-
-**Leaders:** 2 action dice, +1 Guard, +1 Wound and the **Command** ability (rules, §8).
+Every monster here is already in Close Quarters numbers (Threat, Armour, Guard, Wounds, Harm, action dice), with its BX source in brackets. To convert a monster from another game, use that game's connector: [BX](connectors/bx.md), [Four Against Darkness](connectors/four-against-darkness.md) or [Kal-Arath](connectors/kal-arath.md).
 
 **Monsters don't resist death.** At 0 Wounds, or when an injury says "resist death", they're out of the fight.
 
 **Undead** are immune to Sleep and charm, don't bleed, and never check morale.
-
-> *Example:* a BX orc has HD 1, AC 6, a d6 weapon and morale 8. That becomes **Threat 1, Armour 3, Guard 0, Wounds 1, Harm 1** (slashing), morale 8. An ogre (HD 4+1, AC 5, club d10, morale 10) becomes **Threat 4, Armour 4, Guard 1, Wounds 7, Harm 3** (d10 is Harm 2, +1 for being larger), 2 action dice, larger, morale 10.
 
 ---
 
