@@ -96,6 +96,12 @@ Use the block of the closest monster in the [bestiary](../bestiary.md) (wolf for
 
 ---
 
+## Experience and treasure
+
+Keep 4AD's experience and treasure rules unchanged: a fight counts toward XP rolls and levels exactly as the same encounter would in plain 4AD, and its treasure is rolled the same way. Wherever 4AD asks whether a monster was beaten, one that fled on a failed morale check or surrendered counts (§11).
+
+---
+
 ## Between fights
 
 Footing refills after every fight. Wounds carry over between fights like 4AD life, and heal the way 4AD life does: 2 life of healing = 1 Wound (round up), so a potion that heals d6 life heals half that many Wounds. Death and dying use the Close Quarters Down roll: 2d6 + 1.

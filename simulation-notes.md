@@ -87,6 +87,19 @@ These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quar
 
 ---
 
+### Taken alive (optional rule)
+
+With `--captives`, the monsters marked **Takes captives** pull their blows: a failed going-Down roll leaves the PC dying instead of dead, and a lost fight ends in capture. People (goblins, bandits, orcs, guards) bind a dying prisoner's wounds; beasts leave it to the flip at dawn, which counts as half a death. The same fights as the table above (seed 21, 1,000 fights per cell); PC deaths per fight at level 1, without and with the rule:
+
+| Encounter | Without | With | | Encounter | Without | With |
+|---|---|---|---|---|---|---|
+| 3 orcs + captain | 0.15 | 0.06 | | 1 grizzly | 0.15 | 0.08 |
+| 2 guards + captain | 0.17 | 0.06 | | 1 owlbear | 0.19 | 0.12 |
+| 1 ogre | 0.07 | 0.03 | | 1 giant scorpion | 0.12 | 0.05 |
+| 3 bandits | 0.04 | 0.02 | | 2 harpies | 0.10 | 0.06 |
+
+Win rates don't move, since the rule only starts once the PC is Down: about two thirds of what were deaths against people become captures, and a third to a half against beasts. Undead, bears, boars and bats don't take captives, so their numbers are unchanged. **Not simulated:** escapes, clocks and fates, and surrender.
+
 ## B/X connector
 
 All the numbers in the [core rules section](#core-rules-v06) and the [bestiary section](#the-bestiary-against-a-bx-fighter) use the B/X connector's conversions (the simulator's `BUILDS`, `make_pc` and `Fight.nb`).

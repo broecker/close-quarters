@@ -78,6 +78,12 @@ How this connector compares with plain Kal-Arath, encounter by encounter: [simul
 
 ---
 
+## Experience and treasure
+
+Keep Kal-Arath's experience and treasure rules unchanged: a fight earns what the same fight would earn in plain Kal-Arath, and loot comes from Kal-Arath's own tables and oracle. Count every defeated monster (§11), including those that fled on a failed morale check or surrendered.
+
+---
+
 ## Between fights
 
 Footing refills after every fight. Wounds carry over. Kal-Arath's recovery after a fight, and its healing, restore half as many Wounds as they would restore HP (rounded up).

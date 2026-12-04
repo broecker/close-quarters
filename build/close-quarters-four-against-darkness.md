@@ -278,7 +278,7 @@ Against **monsters**, Footing losses come off their Guard instead, and "resist d
 | **Success at a cost** | Dying. At dawn, flip a coin: heads means you wake with 1 Wound, tails means you die. |
 | **Failure** or worse | Dead. |
 
-Monsters that are still standing may finish off a downed PC (see the Act 6 finishers in the bestiary).
+Monsters that are still standing may finish off a downed PC (see the Act 6 finishers in the bestiary), unless they take captives (optional, §10).
 
 **Conditions:**
 - **Off balance:** at 0 Footing (see §5).
@@ -344,6 +344,13 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 8. **Terrain:** roll a d6 the first time you Reposition in a fight (§2).
 9. *Easy mode:* roll the enemies' dice **before** you set your own, so you can see their attacks coming.
 
+**Optional: taken alive.** In solo play a lost fight usually ends the story. With this rule, many monsters would rather take a beaten PC than kill them: the watch makes arrests, orcs and bandits take captives, and some beasts drag their prey home to their young. The bestiary marks these monsters **Takes captives** and says what happens to their prisoners.
+- **Pulled blows.** When a captor puts you Down, a failure on the going-Down roll leaves you dying instead of dead. A critical failure still kills.
+- **Taken, not finished off.** A captor's finisher against a downed PC doesn't kill. It binds, webs or drags them off, out of the fight. Friends who win the fight can still get them back.
+- **Surrender.** In the Retreat phase, a PC facing only people who take captives can surrender instead of retreating. Beasts don't take surrender.
+- **Captive.** If the fight ends with you taken, surrendered, or Down while captors stand, you wake as their prisoner with 1 Wound. People bind your wounds, so dying becomes stable; beasts don't, so a dying PC still flips at dawn. The captor's entry in the bestiary says where you wake, what you lose and how long you have.
+- **Getting out.** Each try at escape (slipping your bonds, picking the lock, a bribe, waiting for the guard to doze) is a check. **Success:** you're out. **At a cost:** you're out, but without your gear or with the alarm raised. **Failure:** the captor's **clock** ticks down 1. When the clock runs out, the captor's **fate** comes: not death by itself, but a scene to survive, such as a trial, the fighting pit or the young waking up.
+
 ---
 
 ## 11. Before and after the fight
@@ -355,13 +362,22 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 3. **Rooms.** Use the Close Quarters solo terrain roll (d6) the first time anyone Repositions.
 4. **Fight** with the Close Quarters round, as a party: you set all four PCs' dice before rolling the monsters'.
 
+### After the fight
+
+The fight is over when the last enemy is out, has fled or has given up, or when every PC is Down, has escaped or has been taken. Close Quarters only runs the fight itself: **experience, treasure and levelling come from your game**, and your connector says how they fit. What these rules add is what the fight leaves behind:
+- **Lasting harm** carries over: injuries (a lost eye, a broken arm), ill-fitting armour until it's refitted, destroyed shields and armour, poison until it's treated, a dying PC's flip at dawn, death snags until dawn, and the Wager's debt until it comes due.
+- **Who was beaten.** A monster that was taken out (by Wounds, an injury or a Coup de grâce), that fled on a failed morale check, or that surrendered counts as **defeated**, for experience or anything else your game counts. A monster that left the fight for its own reasons (a guard running for help, a bandit's Cut and Run) wasn't beaten, and may be back.
+- **Loot.** What the monsters carried is yours to take: weapons, shields and the armour named in their stat lines. Armour off a beaten enemy is ill-fitting until it's refitted for its new owner. Coins, gems and magic come from your game's treasure rules.
+- **Prisoners.** Monsters that surrendered can be questioned, ransomed, released or handed over. Your game's reaction or morale rules say how far they can be trusted.
+- **If you lost:** every PC Down with monsters still standing is the end, unless the monsters take captives (optional, §10).
+
+### Experience and treasure
+
+Keep 4AD's experience and treasure rules unchanged: a fight counts toward XP rolls and levels exactly as the same encounter would in plain 4AD, and its treasure is rolled the same way. Wherever 4AD asks whether a monster was beaten, one that fled on a failed morale check or surrendered counts (§11).
+
 ### Between fights
 
 Footing refills after every fight. Wounds carry over between fights like 4AD life, and heal the way 4AD life does: 2 life of healing = 1 Wound (round up), so a potion that heals d6 life heals half that many Wounds. Death and dying use the Close Quarters Down roll: 2d6 + 1.
-
----
-
-The numbers behind these rules are in [simulation-notes.md](../simulation-notes.md), and the things still to decide in [open-questions.md](../open-questions.md).
 
 ---
 

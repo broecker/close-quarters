@@ -51,7 +51,7 @@ Where an option has a condition (for example "only against a prone PC"), say wha
 | **Slam** | As Shove, but a failure knocks the PC **prone**. Big monsters only. |
 | **Harry** | A feint. The PC defends with advantage; on a cost or failure they lose 1 Footing instead of taking harm. |
 | **Held** | On a failed defense, the PC is held: prone, at 0 Footing, and can't move until they spend an action breaking free. |
-| **Finisher** | Heavy attack against a prone or off-balance PC, or kill a downed PC outright. Otherwise use Act 5. |
+| **Finisher** | Heavy attack against a prone or off-balance PC, or kill a downed PC outright (a monster that **takes captives** carries them off instead, with the optional rule). Otherwise use Act 5. |
 
 On 2d6, a single snag already moves a PC's chances by about one roll in seven, so a trick rarely needs more than **1 snag**. One that is meant to matter can also cost **Footing**, or move the PC's dice **one step down**.
 
@@ -101,13 +101,37 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ---
 
+## Taken alive (optional)
+
+With the optional **taken alive** rule (rules §10), monsters marked **Takes captives** don't kill a beaten PC: they take them. **People** (goblins, bandits, orcs, guards) bind a prisoner's wounds; **beasts** don't. You wake with 1 Wound. **Clock** is how many failed escape tries you get before the **fate** comes.
+
+| Captor | Where you wake | What you lose | Clock | Fate |
+|---|---|---|---|---|
+| Goblin | A pit in the warren | Everything; it's shared out | 3 | **The cook-pot.** They haul you out: break free from 2 goblins, unarmed. |
+| Bandit | Tied up in their camp | Weapons, money and anything worth selling | 4 | **Ransom.** Someone who knows you pays everything you own, or you're sold to the orcs. |
+| Orc | Chained in their camp | Everything; it's shared out as loot | 3 | **The pit.** You fight an Orc Captain with a club for their sport. Win, and you're a slave, not supper. |
+| Guard | A cell in the guardhouse | Weapons, armour and pack, locked in the guardroom | d6 (one try a day) | **The magistrate.** A fine of all you own, the stocks, or worse for a serious crime. |
+| Ogre | A sack in its larder | Nothing; your gear is in a heap by the fire | 2 | **Supper.** It comes for you: fight it at 0 Footing, with whatever you can reach. |
+| Wolf | The den | Your weapon, dropped where you fell | 2 | **The pups.** The pack brings its young: fight a wolf and d3 pups (giant rats). |
+| Grizzly bear | Half-buried in its cache | Your weapon, dropped where you fell | 3 | **It comes back to feed:** fight it at 0 Footing. |
+| Giant rat | Deep in the tunnels | Your pack, gnawed to rags | 2 | **The swarm:** 2d6 rats. |
+| Giant spider | Cocooned in its web | Nothing; your gear is wrapped up with you | 2 | **It comes to feed.** You start held. |
+| Giant scorpion | Its burrow | Your weapon, dropped where you fell | 2 | **The brood:** d6 young scorpions (giant rats with a Venom Bite). |
+| Ghoul | Its larder, among the dead | Nothing they care about | 3 | **The feast:** the ghoul and d3 more. |
+| Owlbear | Its nest | Your weapon, dropped where you fell | 2 | **The cubs:** d2 cubs (wolves). |
+| Harpy | A nest on a crag | Your weapon, dropped where you fell | 2 | **The chicks:** d3 chicks (giant bats), on a narrow ledge. |
+
+Leaders take captives along with their troops: an Orc Captain or a Guard Captain counts as an orc or a guard. Use the closest row for monsters from other games, and write a row when you build a monster of your own.
+
+---
+
 # Bestiary
 
 ## Humanoids
 
 ### Goblin
 
-**Threat 0 · Armour 2 · Guard 1 · Wounds 1 · Harm 1** (slashing or piercing) · 1 die per squad · **Morale 7** (9 while their king stands) · In daylight, PCs gain 1 edge on defense rolls against goblins.
+**Threat 0 · Armour 2 · Guard 1 · Wounds 1 · Harm 1** (slashing or piercing) · 1 die per squad · **Morale 7** (9 while their king stands) · **Takes captives** · In daylight, PCs gain 1 edge on defense rolls against goblins.
 
 | Act | Action |
 |---|---|
@@ -122,7 +146,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ### Bandit
 
-**Threat 1 · Armour 2** (leather + shield) **· Guard 1 · Wounds 1 · Harm 1** (slashing, or piercing at range) · 1 die · **Morale 8** · Smart.
+**Threat 1 · Armour 2** (leather + shield) **· Guard 1 · Wounds 1 · Harm 1** (slashing, or piercing at range) · 1 die · **Morale 8** · **Takes captives** · Smart.
 
 | Act | Action |
 |---|---|
@@ -137,7 +161,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ### Orc
 
-**Threat 1 · Armour 2** (crude armour + shield) **· Guard 0 · Wounds 1 · Harm 1** (slashing or piercing) · 1 die per squad · **Morale 8** · In daylight, PCs gain 1 edge on defense rolls against orcs.
+**Threat 1 · Armour 2** (crude armour + shield) **· Guard 0 · Wounds 1 · Harm 1** (slashing or piercing) · 1 die per squad · **Morale 8** · **Takes captives** · In daylight, PCs gain 1 edge on defense rolls against orcs.
 
 | Act | Action |
 |---|---|
@@ -152,7 +176,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ### Orc Captain (leader)
 
-**Threat 1 · Armour 2 · Guard 1 · Wounds 4 · Harm 2** (slashing) · **2 dice** · **Morale 8** (the group uses it while he stands) · Smart · Command.
+**Threat 1 · Armour 2 · Guard 1 · Wounds 4 · Harm 2** (slashing) · **2 dice** · **Morale 8** (the group uses it while he stands) · **Takes captives** · Smart · Command.
 
 | Act | Action |
 |---|---|
@@ -168,7 +192,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ### Guard
 
-**Threat 1 · Armour 2** (chain) **· Guard 1 · Wounds 1 · Harm 1** (piercing) · 1 die per squad · **Morale 8** (the group uses its captain's 9 while she stands) · Smart.
+**Threat 1 · Armour 2** (chain) **· Guard 1 · Wounds 1 · Harm 1** (piercing) · 1 die per squad · **Morale 8** (the group uses its captain's 9 while she stands) · **Takes captives** · Smart.
 
 | Act | Action |
 |---|---|
@@ -183,7 +207,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ### Guard Captain (leader)
 
-**Threat 2 · Armour 2 · Guard 2 · Wounds 6 · Harm 2** (slashing) · **2 dice** · **Morale 9** (the group uses it while she stands) · Smart · Command.
+**Threat 2 · Armour 2 · Guard 2 · Wounds 6 · Harm 2** (slashing) · **2 dice** · **Morale 9** (the group uses it while she stands) · **Takes captives** · Smart · Command.
 
 | Act | Action |
 |---|---|
@@ -199,7 +223,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ### Ogre
 
-**Threat 2 · Armour 2 · Guard 1 · Wounds 7 · Harm 3** (bludgeoning) · **2 dice** · Larger · **Morale 10**.
+**Threat 2 · Armour 2 · Guard 1 · Wounds 7 · Harm 3** (bludgeoning) · **2 dice** · Larger · **Morale 10** · **Takes captives**.
 
 | Act | Action |
 |---|---|
@@ -218,7 +242,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ### Wolf
 
-**Threat 1 · Armour 1 · Guard 2 · Wounds 5 · Harm 1** (piercing) · 1 die each (squads of 2 in larger packs) · **Morale 8** (6 when alone).
+**Threat 1 · Armour 1 · Guard 2 · Wounds 5 · Harm 1** (piercing) · 1 die each (squads of 2 in larger packs) · **Morale 8** (6 when alone) · **Takes captives**.
 
 | Act | Action |
 |---|---|
@@ -248,7 +272,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ### Grizzly Bear
 
-**Threat 3 · Armour 2 · Guard 0 · Wounds 9 · Harm 3** (slashing) · **2 dice** · Larger · **Morale 8**.
+**Threat 3 · Armour 2 · Guard 0 · Wounds 9 · Harm 3** (slashing) · **2 dice** · Larger · **Morale 8** · **Takes captives**.
 
 **Action block:** as the Black Bear: Rear Up, Swat, Claw, Maul, Bear Hug (held on a failed defense), Savage.
 
@@ -271,7 +295,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ### Giant Rat
 
-**Threat 0 · Armour 1 · Guard 1 · Wounds 1 · Harm 1** (piercing) · 1 die per squad · **Morale 8** · Packs of 3–18.
+**Threat 0 · Armour 1 · Guard 1 · Wounds 1 · Harm 1** (piercing) · 1 die per squad · **Morale 8** · **Takes captives** · Packs of 3–18.
 
 **Filth:** after a fight in which a rat cost them a Wound, the PC rolls TOU. Failure: fever; −1 max Footing until they've rested a full day. *Not simulated.*
 
@@ -303,7 +327,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ### Giant Spider
 
-**Threat 1 · Armour 1 · Guard 1 · Wounds 3 · Harm 2** (piercing) · 1 die · **Morale 7** · Ambusher: it surprises on 1–4.
+**Threat 1 · Armour 1 · Guard 1 · Wounds 3 · Harm 2** (piercing) · 1 die · **Morale 7** · **Takes captives** · Ambusher: it surprises on 1–4.
 
 | Act | Action |
 |---|---|
@@ -318,7 +342,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ### Giant Scorpion
 
-**Threat 2 · Armour 3 · Guard 1 · Wounds 7 · Harm 3** (piercing) · **2 dice** · Larger · **Morale 11**.
+**Threat 2 · Armour 3 · Guard 1 · Wounds 7 · Harm 3** (piercing) · **2 dice** · Larger · **Morale 11** · **Takes captives**.
 
 | Act | Action |
 |---|---|
@@ -367,7 +391,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ### Ghoul
 
-**Threat 1 · Armour 2 · Guard 1 · Wounds 3 · Harm 2** (slashing; d3, +1 for several attacks) · 1 die · **Morale 9** · Undead.
+**Threat 1 · Armour 2 · Guard 1 · Wounds 3 · Harm 2** (slashing; d3, +1 for several attacks) · 1 die · **Morale 9** · **Takes captives** · Undead.
 
 **Paralysis:** when a ghoul's claw or bite gets through (a failed defense), the PC rolls TOU. Failure: **paralysed**. They're prone and at 0 Footing, and standing up again takes their free move. Elves are immune, in games that have them.
 
@@ -407,7 +431,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ### Owlbear
 
-**Threat 3 · Armour 2 · Guard 0 · Wounds 9 · Harm 3** (slashing) · **2 dice** · Larger · **Morale 9**.
+**Threat 3 · Armour 2 · Guard 0 · Wounds 9 · Harm 3** (slashing) · **2 dice** · Larger · **Morale 9** · **Takes captives**.
 
 | Act | Action |
 |---|---|
@@ -422,7 +446,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ### Harpy
 
-**Threat 2 · Armour 1 · Guard 2 · Wounds 5 · Harm 2** (slashing; d6, +1 for several attacks) · 1 die · **Morale 7** · Smart · Flies.
+**Threat 2 · Armour 1 · Guard 2 · Wounds 5 · Harm 2** (slashing; d6, +1 for several attacks) · 1 die · **Morale 7** · **Takes captives** · Smart · Flies.
 
 | Act | Action |
 |---|---|

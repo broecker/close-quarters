@@ -66,7 +66,7 @@ Read on GitHub, the core rules show the default text. In a built book, the slot 
 | `death-bonus` | §6 (twice) | The death bonus |
 | `retreat-bonus` | §7 | The bonus for retreating |
 | `surprise`, `abilities` | §9 | Surprise, spells and class abilities |
-| `the-encounter`, `between-fights` | §11 | How fights start, and healing between them |
+| `the-encounter`, `experience-and-treasure`, `between-fights` | §11 | How fights start, what a fight is worth in the game's own experience and treasure rules, and healing between fights |
 | `example-check`, `example-bonus`, `example-attack`, `example-defense`, `example-footing`, `example-of-play` | throughout | Worked examples |
 
 **Slots in `bestiary.md`:**
@@ -102,6 +102,7 @@ A connector is an ordinary, readable Markdown document. The build uses two kinds
 | `## Monsters` | `monsters` |
 | `## Abilities` | `abilities` |
 | `## The encounter` | `the-encounter` |
+| `## Experience and treasure` | `experience-and-treasure` |
 | `## Between fights` | `between-fights` |
 | `## Using the bestiary` | `using-the-bestiary` (bestiary) |
 | `## How tough is it?` | `how-tough-is-it` (bestiary) |
@@ -193,7 +194,7 @@ Update every number the change moved: [`simulation-notes.md`](simulation-notes.m
 
 ### What the simulator doesn't cover
 
-Spells beyond Sleep and Magic Missile, magic items, shields' special uses, corridors and marching order, most monster specials, and characters above level 1 in the 4AD and Kal-Arath studies. A rule in these areas can still change, but its notes should say it isn't simulated.
+Spells beyond Sleep and Magic Missile, magic items, shields' special uses, corridors and marching order, most monster specials, escapes and fates under the taken-alive rule, and characters above level 1 in the 4AD and Kal-Arath studies. A rule in these areas can still change, but its notes should say it isn't simulated.
 
 ---
 

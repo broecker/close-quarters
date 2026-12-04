@@ -77,6 +77,7 @@ class PC:
     resisted_since_dawn: bool = False
     death_snags: int = 0
     guts_timer: int = 0
+    taken: bool = False    # carried off by a captor
     out: str = ""          # "", "stable", "dying", "dead", "escaped"
     position: str = ""
     flank_target: object = None
@@ -150,6 +151,7 @@ class Group:
     morale_score: int = 8
     smart_enemy: bool = False
     special: frozenset = frozenset()
+    captor: str = ""      # takes captives (optional rule): "people" bind their prisoners' wounds, "beast"s don't
 
     @property
     def alive_units(self):
@@ -329,9 +331,16 @@ class Fight:
         elif res == COST:
             pc.out = "dying"
             self.log(f"      {pc.name} is DOWN: dying (Wager at dawn)")
+        elif res == FAIL and self.captors():
+            pc.out = "dying"
+            self.log(f"      {pc.name} is DOWN: dying (a captor pulled the blow)")
         else:
             pc.out = "dead"
             self.log(f"      {pc.name} is DOWN: DEAD")
+
+    def captors(self):
+        """Monsters still in the fight that take captives (with --captives)."""
+        return [g for g in self.groups if g.active and g.captor] if self.o.captives else []
 
     def resist_death(self, pc, why):
         if pc.out:
@@ -730,6 +739,10 @@ class Fight:
         return None, False
 
     def finish_off(self, g, pc):
+        if self.o.captives and g.captor:
+            pc.taken = True
+            self.log(f"    {g.name} carries off the downed {pc.name}")
+            return
         pc.out = "dead"
         self.log(f"    {g.name} finishes off the downed {pc.name}: DEAD")
 
@@ -814,7 +827,7 @@ class Fight:
             for u in units:
                 u.hp = u.max_hp = max(1, 2 * u.hd - 1)
                 u.gpool = gd
-            self.groups.append(Group("gen", f"Reinforcements{k}", units, threat=t, armour=ar, guard=gd,
+            self.groups.append(Group("gen", f"Reinforcements{k}", units, threat=t, armour=ar, guard=gd, captor="people",
                                      dtype=dtype, harm=harm, dice=dice, block=block, morale_score=ml,
                                      smart_enemy=smart, special=frozenset(special)))
             self.start_figures += len(units)
@@ -1334,9 +1347,14 @@ class Fight:
         alive_enemies = self.any_enemy()
         fighting = [p for p in self.pcs if not p.out]
         deaths = 0
+        caps = self.captors() if alive_enemies else []
+        binds = any(g.captor == "people" for g in caps)
         for pc in self.pcs:
             if pc.out == "dead" or pc.guts_timer:
                 deaths += 1
+            elif caps and pc.out in ("dying", "stable") or pc.taken:
+                # taken alive: people bind a dying prisoner's wounds; beasts leave it to the flip at dawn
+                deaths += 0.5 if (pc.out == "dying" and not binds) else 0
             elif pc.out == "dying":
                 deaths += 0.5 if (fighting and not alive_enemies) else 1
             elif pc.out == "stable":
@@ -1448,7 +1466,19 @@ def make_generic(rng, enemy, n):
 WARDEN_ARMOUR = [2]
 
 
+CAPTORS = {"goblins": "people", "bandits": "people", "orcs": "people", "guards": "people",
+           "ogres": "beast", "wolves": "beast", "grizzly": "beast", "rats": "beast", "spiders": "beast",
+           "scorpions": "beast", "ghouls": "beast", "owlbear": "beast", "harpies": "beast"}
+
+
 def make_enemies(rng, enemy, n):
+    groups = _make_enemies(rng, enemy, n)
+    for g in groups:
+        g.captor = CAPTORS.get(enemy, "")
+    return groups
+
+
+def _make_enemies(rng, enemy, n):
     if enemy == "guards":
         groups = []
         for i in range(0, n, 3):
@@ -1790,6 +1820,8 @@ def main():
     ap.add_argument("--reinforce-calls", type=int, default=2, help="calls for reinforcements per fight")
     ap.add_argument("--reinforce-delay", type=int, default=2, help="reinforcements arrive this many rounds later")
     ap.add_argument("--reinforce-size", type=int, default=2, help="guards per call")
+    ap.add_argument("--captives", action="store_true",
+                    help="optional rule 'taken alive': monsters that take captives pull their blows and carry PCs off")
     # Four Against Darkness
     ap.add_argument("--fad-level", type=int, default=1)
     ap.add_argument("--fad-party", default="warrior,cleric,rogue,wizard", help="4AD party: comma-separated classes")

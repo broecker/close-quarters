@@ -78,6 +78,14 @@ For action blocks, see the [bestiary](../bestiary.md): it explains how to build 
 
 ---
 
+## Experience and treasure
+
+Keep B/X's experience rules. Every **defeated** monster (§11: taken out, routed by morale, or surrendered) is worth its B/X experience, by the Hit Dice in its B/X stat line (in brackets in the bestiary), with the usual bonus for special abilities. Treasure comes from the monster's treasure type, and is worth 1 XP per gold piece once it's brought home, as usual. Experience is shared among the PCs as your game shares it.
+
+A monster that left the fight on its own (a guard running for help) hasn't been defeated yet.
+
+---
+
 ## Between fights
 
 Footing refills after every fight. Wounds stay lost until they're healed:

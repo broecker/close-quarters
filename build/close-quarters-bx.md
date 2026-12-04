@@ -298,7 +298,7 @@ Against **monsters**, Footing losses come off their Guard instead, and "resist d
 | **Success at a cost** | Dying. At dawn, flip a coin: heads means you wake with 1 Wound, tails means you die. |
 | **Failure** or worse | Dead. |
 
-Monsters that are still standing may finish off a downed PC (see the Act 6 finishers in the bestiary).
+Monsters that are still standing may finish off a downed PC (see the Act 6 finishers in the bestiary), unless they take captives (optional, §10).
 
 **Conditions:**
 - **Off balance:** at 0 Footing (see §5).
@@ -364,6 +364,13 @@ These were modelled in the simulator:
 8. **Terrain:** roll a d6 the first time you Reposition in a fight (§2).
 9. *Easy mode:* roll the enemies' dice **before** you set your own, so you can see their attacks coming.
 
+**Optional: taken alive.** In solo play a lost fight usually ends the story. With this rule, many monsters would rather take a beaten PC than kill them: the watch makes arrests, orcs and bandits take captives, and some beasts drag their prey home to their young. The bestiary marks these monsters **Takes captives** and says what happens to their prisoners.
+- **Pulled blows.** When a captor puts you Down, a failure on the going-Down roll leaves you dying instead of dead. A critical failure still kills.
+- **Taken, not finished off.** A captor's finisher against a downed PC doesn't kill. It binds, webs or drags them off, out of the fight. Friends who win the fight can still get them back.
+- **Surrender.** In the Retreat phase, a PC facing only people who take captives can surrender instead of retreating. Beasts don't take surrender.
+- **Captive.** If the fight ends with you taken, surrendered, or Down while captors stand, you wake as their prisoner with 1 Wound. People bind your wounds, so dying becomes stable; beasts don't, so a dying PC still flips at dawn. The captor's entry in the bestiary says where you wake, what you lose and how long you have.
+- **Getting out.** Each try at escape (slipping your bonds, picking the lock, a bribe, waiting for the guard to doze) is a check. **Success:** you're out. **At a cost:** you're out, but without your gear or with the alarm raised. **Failure:** the captor's **clock** ticks down 1. When the clock runs out, the captor's **fate** comes: not death by itself, but a scene to survive, such as a trial, the fighting pit or the young waking up.
+
 > *Example of play: Brakka vs. an ogre.* Brakka is a level 1 fighter with STR 14, DEX 12 and CON 13 (bonuses +2, +1 and +1), carrying a sword, chain and shield (Armour 3). She has Footing 4 and Wounds 4. The ogre has Wounds 7, Guard 1, Armour 2, Threat 2, Harm 3 and 2 action dice. They fight on open ground. She attacks at 2d6 + 2 − 2 (Armour) and defends at 2d6 + 2 + 3 − 2 (Armour against Threat): 2d6 + 0 and 2d6 + 3.
 > - **Round 1:** The ogre rolls 2 and 5, and its footwork roll means it **crowds in** (Guard 2). It tries to **Grab** her in Act 2; she breaks free. She flanks it. In Act 5 the ogre acts first: its **Smash** comes in at disadvantage, and she still blocks it. Her Heavy Strike (2d6 + 1 with the flank, advantage) comes up 5, 2 and 1: a total of 8, one over 7, for 3 harm. Guard soaks 2. *Ogre: 6 Wounds.*
 > - **Round 2:** The ogre's dice show 4 and 5: a Club and a Smash. She blocks the Club. Against the Smash she keeps a 2 and a 1: 6, at a cost. She **takes the Wager: tails**, a failure, for 4 harm: 3 Footing and 1 Wound. The d6 injury is a broken arm and a death roll, and she rolls double 6: *Second wind.* *Brakka: 3 Wounds, 0 Footing, and In Debt: no more Wagers until her next failure.*
@@ -376,15 +383,26 @@ These were modelled in the simulator:
 
 Use your game's own procedures for how fights start: reactions, surprise, first strikes and marching order.
 
+### After the fight
+
+The fight is over when the last enemy is out, has fled or has given up, or when every PC is Down, has escaped or has been taken. Close Quarters only runs the fight itself: **experience, treasure and levelling come from your game**, and your connector says how they fit. What these rules add is what the fight leaves behind:
+- **Lasting harm** carries over: injuries (a lost eye, a broken arm), ill-fitting armour until it's refitted, destroyed shields and armour, poison until it's treated, a dying PC's flip at dawn, death snags until dawn, and the Wager's debt until it comes due.
+- **Who was beaten.** A monster that was taken out (by Wounds, an injury or a Coup de grâce), that fled on a failed morale check, or that surrendered counts as **defeated**, for experience or anything else your game counts. A monster that left the fight for its own reasons (a guard running for help, a bandit's Cut and Run) wasn't beaten, and may be back.
+- **Loot.** What the monsters carried is yours to take: weapons, shields and the armour named in their stat lines. Armour off a beaten enemy is ill-fitting until it's refitted for its new owner. Coins, gems and magic come from your game's treasure rules.
+- **Prisoners.** Monsters that surrendered can be questioned, ransomed, released or handed over. Your game's reaction or morale rules say how far they can be trusted.
+- **If you lost:** every PC Down with monsters still standing is the end, unless the monsters take captives (optional, §10).
+
+### Experience and treasure
+
+Keep B/X's experience rules. Every **defeated** monster (§11: taken out, routed by morale, or surrendered) is worth its B/X experience, by the Hit Dice in its B/X stat line (in brackets in the bestiary), with the usual bonus for special abilities. Treasure comes from the monster's treasure type, and is worth 1 XP per gold piece once it's brought home, as usual. Experience is shared among the PCs as your game shares it.
+
+A monster that left the fight on its own (a guard running for help) hasn't been defeated yet.
+
 ### Between fights
 
 Footing refills after every fight. Wounds stay lost until they're healed:
 - **Rest:** a full day of rest heals 1 Wound.
 - **Healing magic:** a *cure light wounds* spell or a *potion of healing* heals 2 Wounds. In general, 2 BX hit points of healing heal 1 Wound (round up).
-
----
-
-The numbers behind these rules are in [simulation-notes.md](../simulation-notes.md), and the things still to decide in [open-questions.md](../open-questions.md).
 
 ---
 

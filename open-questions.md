@@ -19,6 +19,7 @@ Things still to decide or to tune in play, gathered from the rules, the bestiary
 
 - Should goblins be tougher (Threat 1), or stay fodder?
 - Is the wraith's Drain harsh enough? In many old-school games energy drain costs whole levels; this only costs Footing until you rest.
+- Taken alive: are the clocks (2–4 failed escape tries) about right, and should a beast's fate be a fight at 0 Footing or something gentler? Should pulled blows apply to beasts at all, or only to people?
 
 ---
 
