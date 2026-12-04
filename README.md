@@ -13,7 +13,7 @@ A fast, player-facing combat system for old-school fantasy games, built around s
 
 | File | What it is |
 |---|---|
-| [rules.md](rules.md) | The core combat rules (draft v0.5, 2d6), independent of any one game |
+| [rules.md](rules.md) | The core combat rules (draft v0.6, 2d6), independent of any one game |
 | [build/](build/) | **Ready-to-play books** for each game, a rulebook, a bestiary and a play aid: B/X ([rules](build/close-quarters-bx.md), [bestiary](build/bestiary-bx.md)), Four Against Darkness ([rules](build/close-quarters-four-against-darkness.md), [bestiary](build/bestiary-four-against-darkness.md)), Kal-Arath ([rules](build/close-quarters-kal-arath.md), [bestiary](build/bestiary-kal-arath.md)). Generated; don't edit |
 | [BUILD.md](BUILD.md) | How the core and a connector combine into a rulebook, and how to keep the simulator in step when a rule changes |
 | [connectors/](connectors/README.md) | How to use Close Quarters with a particular game, and how to write a new connector |
@@ -31,14 +31,14 @@ A fast, player-facing combat system for old-school fantasy games, built around s
 Python 3, no dependencies. From the `simulator/` folder:
 
 ```sh
-python3 close_quarters_sim.py --v05 --log --enemy ogres --count 1 --party fighter --fights 1   # one narrated fight
-python3 close_quarters_sim.py --v05 --bestiary 1000   # win rates for every monster at levels 1, 4, 7
-python3 close_quarters_sim.py --v05 --budget 400      # largest group a solo fighter beats 80% of the time
-python3 close_quarters_sim.py --v05 --fad 2000        # Four Against Darkness connector vs plain 4AD
-python3 close_quarters_sim.py --v05 --kal 2000        # Kal-Arath connector vs plain Kal-Arath
+python3 close_quarters_sim.py --v06 --log --enemy ogres --count 1 --party fighter --fights 1   # one narrated fight
+python3 close_quarters_sim.py --v06 --bestiary 1000   # win rates for every monster at levels 1, 4, 7
+python3 close_quarters_sim.py --v06 --budget 400      # largest group a solo fighter beats 80% of the time
+python3 close_quarters_sim.py --v06 --fad 2000        # Four Against Darkness connector vs plain 4AD
+python3 close_quarters_sim.py --v06 --kal 2000        # Kal-Arath connector vs plain Kal-Arath
 ```
 
-`--v05` selects the current rules (the 2d6 core); `--v04b --overflow` is the d20 version, and the other switches are earlier experiments, kept for comparison.
+`--v06` selects the current rules (the 2d6 core); `--v04b --overflow` is the d20 version, and the other switches are earlier experiments, kept for comparison.
 
 ## License
 

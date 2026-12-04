@@ -1,9 +1,15 @@
-# <!-- slot:title -->Close Quarters — Core Rules<!-- /slot --> (draft v0.5)
+# <!-- slot:title -->Close Quarters — Core Rules<!-- /slot --> (draft v0.6)
 
 **Close Quarters** is a fast combat system for old-school fantasy games, built on stances, positioning and quick fights. It puts **action-die initiative**, **the Wager** and **Footing** on a **2d6** core: roll two dice, add a bonus, and read the total against 7. The rules are **player-facing**: the players make every roll, and monsters never roll. Initiative is ordered through action selection, and enemies can select their actions randomly; this makes the system solo-friendly.
 
 <!-- slot:core-only -->
-**What's new in v0.5:** the d20 roll-under is gone. Every roll is now **2d6 + a bonus**, read against 7 (§1), so results bunch up in the middle and each edge or snag counts for more. Armour, Threat and most edges and snags are about half their old size, and the limit on them is ±3. Everything else works as in v0.4, which brought Footing soaking harm, Wounds, monsters winning ties, disruption, extra dice for big monsters, the locked Wager and Cut through.
+**What's new in v0.6:**
+- **A 2d6 core.** The d20 roll-under is gone. Every roll is now **2d6 + a bonus**, read against 7 (§1), so results bunch up in the middle and each edge or snag counts for more. Armour, Threat and most edges and snags are about half their old size, and the limit on them is ±3.
+- **Connectors.** These core rules no longer assume BX. A connector turns a game's characters and monsters into Close Quarters numbers, and each game gets its own rulebook, bestiary and play aid: B/X, Four Against Darkness and Kal-Arath so far.
+- **Mobs, squads and Cut through** are all in §8, and **casting rolls** come from your game (§9).
+- **The bestiary** has 21 monsters, and the design notes and open questions moved to [simulation-notes.md](simulation-notes.md) and [open-questions.md](open-questions.md).
+
+Everything else works as in v0.4: Footing soaking harm, Wounds, monsters winning ties, disruption, extra dice for big monsters, the locked Wager and Cut through.
 <!-- /slot -->
 
 <!-- slot:intro -->

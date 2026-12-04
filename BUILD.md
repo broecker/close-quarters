@@ -161,7 +161,7 @@ Edit `rules.md` (or a connector). If the change touches wording a game might nee
 | Kal-Arath | `KAL_*`, `kal_party`, `kal_convert`, `kal_native` (plain Kal-Arath) |
 | The bestiary in each game: PCs, encounters, the party boss rule | `host_pcs`, `host_fight`, `HOST_ENCOUNTERS`, `HOST_LEVELS`, `LONE_MONSTERS` |
 | Halving d20-scale Armour, Threat and snags | `half` (monster stats are stored at d20 scale and halved where they're used) |
-| The current rules preset | `--v05` in `main()` switches on everything the documents describe (`--v04b --overflow` is the old d20 core) |
+| The current rules preset | `--v06` in `main()` switches on everything the documents describe (`--v04b --overflow` is the old d20 core) |
 
 ### 3. Put the change behind a switch first
 
@@ -175,11 +175,11 @@ sh regression.sh > after.txt          # about 20 seconds
 diff baseline.txt after.txt
 ```
 
-`regression.sh` runs the studies the documents quote (the BX level matrix, the bestiary, 4AD and Kal-Arath), with fixed seeds, so the same rules always print the same numbers. For a single question, run the study directly with more fights, e.g. `python3 close_quarters_sim.py --v05 --levels 2000 --fighter-only --my-rule`.
+`regression.sh` runs the studies the documents quote (the BX level matrix, the bestiary, 4AD and Kal-Arath), with fixed seeds, so the same rules always print the same numbers. For a single question, run the study directly with more fights, e.g. `python3 close_quarters_sim.py --v06 --levels 2000 --fighter-only --my-rule`.
 
 ### 5. Adopt it
 
-When the change is decided, make it part of `--v05` (or start a new preset for a new version), then:
+When the change is decided, make it part of `--v06` (or start a new preset for a new version), then:
 
 ```sh
 sh regression.sh > baseline.txt       # the new reference

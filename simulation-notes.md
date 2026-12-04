@@ -1,12 +1,12 @@
 # Close Quarters — Simulation notes
 
-What the simulator found, for the core rules, the bestiary and each connector. Every number here comes from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) with the switch `--v05` (the 2d6 core, with Cut through) unless it says otherwise; [BUILD.md](BUILD.md) explains how to run it, and `simulator/regression.sh` re-runs the main studies with fixed seeds. The rules themselves are in [rules.md](rules.md), the monsters in [bestiary.md](bestiary.md), and the things still to decide in [open-questions.md](open-questions.md).
+What the simulator found, for the core rules, the bestiary and each connector. Every number here comes from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) with the switch `--v06` (the 2d6 core, with Cut through; `--v05` is the same) unless it says otherwise; [BUILD.md](BUILD.md) explains how to run it, and `simulator/regression.sh` re-runs the main studies with fixed seeds. The rules themselves are in [rules.md](rules.md), the monsters in [bestiary.md](bestiary.md), and the things still to decide in [open-questions.md](open-questions.md).
 
 ---
 
-## Core rules (v0.5)
+## Core rules (v0.6)
 
-The simulator ([`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py)) runs these rules with the switch `--v05` (the 2d6 core, with Cut through). These findings come from simulated BX characters; the sections below have the numbers for each connector and for the bestiary.
+The simulator ([`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py)) runs these rules with the switch `--v06` (the 2d6 core, with Cut through; `--v05` is the same). These findings come from simulated BX characters; the sections below have the numbers for each connector and for the bestiary.
 
 - **Why 2d6.** A d20 gives every result the same chance, so a +1 is worth the same 5% everywhere. On 2d6 most rolls land near 7: a +1 is worth 14–17% in the middle and much less at the edges, so a good fighter is reliable and a long shot stays a long shot. A total of 6 (the cost band) comes up about one roll in seven, close to the d20's three in twenty.
 - **The conversion.** The 2d6 numbers were tuned so that fights come out about as they did on the d20. An ability score of 10–11 gives +0, and each 2 points more give +1. Armour, Threat, edges and snags are about half their d20 size (rounded up), and the limit is ±3. Press, flanking and footwork are worth 1 each, and harm grows by 1 for every point over 7. A solo level 1 fighter in chain and shield wins 95% against 2 wolves, 81% against 3 orcs and a captain, 89% against an ogre and 49% against two ogres (on the d20: 95%, 82%, 82% and 40%). Level bonuses come more slowly than on the d20 (see the BX connector), because a +1 on 2d6 is worth more.
@@ -52,7 +52,7 @@ These come from the d20 version (switches `--v04b --overflow`). The 2d6 core was
 
 Cut through keeps fights against hordes of 1-Wound monsters quick without changing who wins: in the d20 version's simulations, 4 skeletons went from 7.2 rounds to 5.1, and 4 goblins from 3.5 to 2.8, while win rates moved by 1–3 points. All the numbers in this document include it.
 
-These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switch `--v05`, with `--bestiary` for the fight table and `--budget` for the budget table). The PC is a smart solo fighter: STR 13+, a sword, chain and shield. Each cell is 1,000 fights (400 for the budget table). Win rate, then average rounds:
+These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switch `--v06`, with `--bestiary` for the fight table and `--budget` for the budget table). The PC is a smart solo fighter: STR 13+, a sword, chain and shield. Each cell is 1,000 fights (400 for the budget table). Win rate, then average rounds:
 
 | Encounter | Level 1 | Level 4 | Level 7 |
 |---|---|---|---|
@@ -89,7 +89,7 @@ These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quar
 
 ## B/X connector
 
-All the numbers in the [core rules section](#core-rules-v05) and the [bestiary section](#the-bestiary-against-a-bx-fighter) use the B/X connector's conversions (`--v05` in the simulator).
+All the numbers in the [core rules section](#core-rules-v06) and the [bestiary section](#the-bestiary-against-a-bx-fighter) use the B/X connector's conversions (`--v06` in the simulator).
 
 **A smart solo fighter at each level** (sword, chain + shield; 1,000 fights per cell; win rate, then average rounds):
 
@@ -109,7 +109,7 @@ Healing between fights isn't simulated: every simulated fight starts fresh.
 
 ### The connector against plain 4AD
 
-The simulator compares each encounter under plain 4AD combat and under this connector, using the same party: a warrior, a cleric, a rogue and a wizard (or, for a party of three, a warrior, a cleric and a wizard), playing well, without spells or magic items ([`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py), switches `--v05 --fad 2000`, with `--fad-level 3` for level 3). Win rate / PC deaths per fight / rounds, 2,000 fights per cell:
+The simulator compares each encounter under plain 4AD combat and under this connector, using the same party: a warrior, a cleric, a rogue and a wizard (or, for a party of three, a warrior, a cleric and a wizard), playing well, without spells or magic items ([`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py), switches `--v06 --fad 2000`, with `--fad-level 3` for level 3). Win rate / PC deaths per fight / rounds, 2,000 fights per cell:
 
 | Encounter | Plain 4AD, level 1 | Connector, level 1 | Plain 4AD, level 3 | Connector, level 3 |
 |---|---|---|---|---|
@@ -134,7 +134,7 @@ The simulator compares each encounter under plain 4AD combat and under this conn
 
 ### The bestiary against a 4AD party
 
-These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switches `--v05 --bestiary-host fad`, with `--bestiary` for the fight table, `--budget` for the budget table, `--fad-party warrior,cleric,wizard` for three characters, and `--party-boss` for the boss rule). The parties are the ones in the previous section, at 4AD levels 1, 3 and 5. Each cell is 1,000 fights (300 for the budget table). Win rate / PC deaths per fight / rounds:
+These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switches `--v06 --bestiary-host fad`, with `--bestiary` for the fight table, `--budget` for the budget table, `--fad-party warrior,cleric,wizard` for three characters, and `--party-boss` for the boss rule). The parties are the ones in the previous section, at 4AD levels 1, 3 and 5. Each cell is 1,000 fights (300 for the budget table). Win rate / PC deaths per fight / rounds:
 
 | Encounter | 3 PCs, level 1 | 4 PCs, level 1 | 3 PCs, level 3 | 4 PCs, level 3 | 3 PCs, level 5 | 4 PCs, level 5 |
 |---|---|---|---|---|---|---|
@@ -169,7 +169,7 @@ These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quar
 
 ### The connector against plain Kal-Arath
 
-The simulator compares each fight under plain Kal-Arath combat and under this connector, for one level 1 warrior (STR +2, TOU +1, AGI +1, medium armour, sword, no skills or fate points), with HP rolled (d6 + TOU) or taken at maximum ([`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py), switches `--v05 --kal 2000`, with `--kal-hp max` or `roll`). The enemies are shaped like Kal-Arath stat lines. Win rate and average rounds, 2,000 fights per cell:
+The simulator compares each fight under plain Kal-Arath combat and under this connector, for one level 1 warrior (STR +2, TOU +1, AGI +1, medium armour, sword, no skills or fate points), with HP rolled (d6 + TOU) or taken at maximum ([`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py), switches `--v06 --kal 2000`, with `--kal-hp max` or `roll`). The enemies are shaped like Kal-Arath stat lines. Win rate and average rounds, 2,000 fights per cell:
 
 | Encounter | Kal-Arath, max HP | Connector, max HP | Kal-Arath, rolled HP | Connector, rolled HP |
 |---|---|---|---|---|
@@ -191,7 +191,7 @@ These numbers come from a first pass: the connector's numbers were tuned against
 
 ### The bestiary against a Kal-Arath warrior
 
-These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switches `--v05 --bestiary-host kal`, with `--bestiary` for the fight table and `--budget` for the budget table). The PC is the same warrior as in the previous section, with average HP, at Kal-Arath levels 1, 3 and 5. Each cell is 1,000 fights (400 for the budget table). Win rate, then average rounds:
+These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switches `--v06 --bestiary-host kal`, with `--bestiary` for the fight table and `--budget` for the budget table). The PC is the same warrior as in the previous section, with average HP, at Kal-Arath levels 1, 3 and 5. Each cell is 1,000 fights (400 for the budget table). Win rate, then average rounds:
 
 | Encounter | Level 1 | Level 3 | Level 5 |
 |---|---|---|---|

@@ -2692,7 +2692,8 @@ def main():
     ap.add_argument("--down-rule", action="store_true", help="out of Wounds = Down; death roll decides")
     ap.add_argument("--recover-mode", choices=["plus", "either", "both"], default=None)
     ap.add_argument("--v04b", action="store_true", help="v0.4 + level bonus, big monsters, fixes 1-3")
-    ap.add_argument("--v05", action="store_true", help="the current rules: v0.4 with Cut through and the 2d6 core")
+    ap.add_argument("--v06", "--v05", dest="v05", action="store_true",
+                    help="the current rules (v0.6; same mechanics as v0.5): v0.4 with Cut through and the 2d6 core")
     ap.add_argument("--hits-disrupt", action="store_true", help="only hits (not grazes) disrupt heavy attacks")
     ap.add_argument("--pre", type=int, default=0, help="Footing committed BEFORE the defense roll, +N TN per point")
     ap.add_argument("--recover-gain", type=int, default=2)
