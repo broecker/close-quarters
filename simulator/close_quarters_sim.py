@@ -2609,6 +2609,8 @@ def main():
     ap.add_argument("--cast", choices=["any", "light", "heavy", "late", "none"], default="any",
                     help="spell timing: any act (Act 2), like a Light Strike (Act 3), or like a Heavy Strike "
                          "(Act 5, 1 Footing, spoiled by any harm earlier in the round)")
+    ap.add_argument("--mu-spell", choices=["sleep", "mm"], default=None,
+                    help="--levels: the magic-user's first spell (default Sleep)")
     ap.add_argument("--reinforce-calls", type=int, default=2, help="guard captain: calls for reinforcements per fight")
     ap.add_argument("--reinforce-delay", type=int, default=2, help="guard captain: reinforcements arrive this many rounds later")
     ap.add_argument("--reinforce-size", type=int, default=2, help="guard captain: guards per call")
@@ -2732,7 +2734,8 @@ def main():
                     a.smart_off = off
                     cells = []
                     for enemy, n in encounters:
-                        res = [run_fight(rng, [key], pol, a, enemy, n, level=lvl) for _ in range(a.levels)]
+                        res = [run_fight(rng, [key], pol, a, enemy, n, level=lvl,
+                                         spell=a.mu_spell if key == "mu" else None) for _ in range(a.levels)]
                         w, e, dth = rates(res)
                         rd = statistics.mean(r["rounds"] for r in res)
                         cells.append(f"{w:4.0%} /{dth:5.2f} /{rd:4.1f}")
@@ -2859,7 +2862,8 @@ def main():
 
     if a.party and a.fights:
         keys = a.party.split(",")
-        w, e, dth = rates([run_fight(rng, keys, a.policy, a, a.enemy, count) for _ in range(a.fights)])
+        w, e, dth = rates([run_fight(rng, keys, a.policy, a, a.enemy, count, spell=a.mu_spell)
+                           for _ in range(a.fights)])
         print(f"{' + '.join(keys)} ({a.policy}) vs {count} {a.enemy}: win {w:.0%}, escaped {e:.0%}, "
               f"deaths/fight {dth:.2f}")
 
