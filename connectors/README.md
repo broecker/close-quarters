@@ -79,7 +79,7 @@ Armour and Threat are on the same scale: each point is a snag, and a whole ±3 i
 | **PC max Footing** | 3–6 by level, ±armour | 3–5 by level, +1 light armour | 3–5 by level, + armour value |
 | **Monster Threat** | HD ÷ 2, rounded up | (L − 3) ÷ 2 (minor) or L ÷ 2 (major), rounded up | HP dice ÷ 2, rounded down |
 | **Monster Armour** | (9 − AC) ÷ 2, rounded up | L ÷ 2, rounded up | Armour ÷ 2, rounded down |
-| **Monster Wounds** | 2 × HD − 1 | 1 (minor) or 4 × life (major) | 3 × HP dice − 1 + armour |
+| **Monster Wounds** | 2 × HD − 1 (3 × HD − 1 if larger) | 1 (minor) or 4 × life (major) | 3 × HP dice − 1 + armour |
 | **Monster action dice** | 1, +1 per 3 HD if big | 1 per squad (minor); attacks + 1, +1 if big (major) | Attacks + 1, +1 for 4+ HP dice |
 | **Tuned for** | One hero, 3–5 rounds | A party of four, matching plain 4AD | One hero, matching plain Kal-Arath |
 

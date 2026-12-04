@@ -6,6 +6,7 @@ Things still to decide or to tune in play, gathered from the rules, the bestiary
 
 ## Core rules
 
+- **Success on 7+ or 8+?** 8+, with exactly 7 as success at a cost, may feel better at the table. On its own it's one more snag on every roll a PC makes, and makes the game much harder; with every bonus raised by 1 it plays exactly as now. Shelved until it's been played. See [Success on 7 or on 8](simulation-notes.md#success-on-7-or-on-8) in the simulation notes.
 - The cost band is a single total (6). Should it be 5–6, to make grazes more common?
 - Should a double 1 still be a critical failure for someone with a big bonus, and a double 6 a critical for someone with a big penalty?
 - Light Strikes are rarely worth taking. Should light weapons strike without disadvantage?

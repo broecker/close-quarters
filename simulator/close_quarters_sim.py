@@ -35,6 +35,11 @@ CF, FAIL, COST, SUCC, CRIT = range(5)
 NAMES = ["crit-fail", "failure", "at a cost", "success", "CRITICAL"]
 
 
+def monster_wounds(g, u):
+    """BX conversion: 2 x HD - 1 Wounds, or 3 x HD - 1 for a larger monster; leaders +1."""
+    return max(1, (3 if g.larger else 2) * u.hd - 1 + (1 if g.kind == "captain" else 0))
+
+
 def clamp(v, lo, hi):
     return max(lo, min(hi, v))
 
@@ -186,8 +191,7 @@ class Fight:
         for g in groups:
             for u in g.units:
                 u.gpool = g.guard
-                w = 2 * u.hd - 1 + (1 if g.kind == "captain" else 0)
-                u.hp = u.max_hp = u.fixed_wounds or max(1, w)
+                u.hp = u.max_hp = u.fixed_wounds or monster_wounds(g, u)
 
     # ---------- helpers ----------
     def log(self, msg):
@@ -1416,7 +1420,7 @@ MONSTERS = {
                 {1: ("guard",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)}),
     "bandits": (1, 2, 1, 1, 1, 1, False, "slashing", 8, True, (),
                 {1: ("guard",), 2: ("flank",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("flee_if_hurt",)}),
-    "bear": (2, 2, 0, 4, 2, 2, True, "slashing", 7, False, (),
+    "bear": (2, 2, 0, 4, 2, 3, True, "slashing", 7, False, (),
              {1: ("cry",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
     "spiders": (1, 1, 1, 2, 2, 1, False, "piercing", 7, False, (),
                 {1: ("guard",), 2: ("web",), 3: ("light",), 4: ("std",), 5: ("heavy", "poison"), 6: ("finisher",)}),
@@ -1428,7 +1432,7 @@ MONSTERS = {
     "wraith": (2, 3, 2, 4, 1, 1, False, "slashing", 12, True, ("undead",),
                {1: ("guard", "pos"), 2: ("dread",), 3: ("light", "drain1"), 4: ("std", "drain1"),
                 5: ("heavy", "drain2"), 6: ("finisher",)}),
-    "owlbear": (3, 2, 0, 5, 3, 2, True, "slashing", 9, False, (),
+    "owlbear": (4, 2, 0, 5, 3, 3, True, "slashing", 9, False, (),
                 {1: ("cry",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
     "rats": (0, 1, 1, 1, 1, 1, False, "piercing", 8, False, (),
              {1: ("guard", "pos"), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)}),
@@ -1438,9 +1442,9 @@ MONSTERS = {
                 {1: ("guard",), 2: ("web",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)}),
     "boars": (2, 1, 0, 3, 2, 1, False, "piercing", 9, False, (),
               {1: ("cry",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "bleed"), 6: ("finisher",)}),
-    "scorpions": (2, 3, 1, 4, 3, 2, True, "piercing", 11, False, (),
+    "scorpions": (2, 3, 1, 4, 3, 3, True, "piercing", 11, False, (),
                   {1: ("cry",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "poison"), 6: ("finisher",)}),
-    "grizzly": (3, 2, 0, 5, 3, 2, True, "slashing", 8, False, (),
+    "grizzly": (3, 2, 0, 5, 3, 3, True, "slashing", 8, False, (),
                 {1: ("cry",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
     "guards": (1, 2, 1, 1, 1, 1, False, "piercing", 8, True, ("guard",),
                {1: ("guard",), 2: ("flank",), 3: ("light",), 4: ("std",), 5: ("pack", "held"), 6: ("standfast",)}),
@@ -1536,14 +1540,15 @@ def host_pcs(a, level, rng, policy="smart"):
 def host_fight(rng, a, enemy, count, level):
     groups = make_enemies(rng, enemy, count)
     if a.bestiary_host == "fad" and enemy in LONE_MONSTERS:
-        # A monster that fights alone, against a party: Wounds x M, +D action dice (the 4AD bestiary rule)
-        m, d = a.party_boss.split(":")
-        mult, plus = (len(FAD_PARTY) if m == "n" else int(m)), int(d)
+        # A monster that fights alone, against a party: Wounds x M, +D action dice, at most C dice
+        # (the 4AD bestiary rule)
+        m, d, *c = a.party_boss.split(":")
+        mult = len(FAD_PARTY) if m == "n" else len(FAD_PARTY) - 1 if m == "n-1" else int(m)
+        plus, cap = int(d), int(c[0]) if c else 99
         for g in groups:
-            g.dice += plus
+            g.dice = min(cap, g.dice + plus)
             for u in g.units:
-                base = 2 * u.hd - 1 + (1 if g.kind == "captain" else 0)
-                u.fixed_wounds = max(1, base) * mult
+                u.fixed_wounds = monster_wounds(g, u) * mult
     f = Fight(host_pcs(a, level, rng), groups, rng, a)
     outcome, deaths = f.run()
     return {"outcome": outcome, "deaths": deaths, "rounds": f.round}
@@ -1825,8 +1830,8 @@ def main():
     # Four Against Darkness
     ap.add_argument("--fad-level", type=int, default=1)
     ap.add_argument("--fad-party", default="warrior,cleric,rogue,wizard", help="4AD party: comma-separated classes")
-    ap.add_argument("--party-boss", default="n:2",
-                    help="4AD bestiary: a lone monster gets Wounds x M and +D action dice (M:D; M=n is the party size)")
+    ap.add_argument("--party-boss", default="n-1:2:4",
+                    help="4AD bestiary: a lone monster gets Wounds x M and +D action dice, at most C (M:D or M:D:C; M=n is the party size, n-1 one less)")
     ap.add_argument("--d6-fad", choices=["half", "full"], default="half", help="4AD class bonus halved or 1:1")
     ap.add_argument("--d6-fad-base", type=int, default=1, help="4AD base bonus")
     # Kal-Arath

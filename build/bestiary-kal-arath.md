@@ -79,25 +79,27 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-kal-arath-warrior)
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | Typical fight (level 1) |
 |---|---|---|---|---|
-| Giant rat | 4 | 6 | 7 | 6 rats: 55%, 3.3 rounds |
-| Goblin | 2 | 5 | 6 | 4 goblins: 80%, 2.6 rounds |
-| Bandit | 2 | 4 | 5 | 3 bandits: 62%, 3.0 rounds |
-| Skeleton | 2 | 4 | 4 | 4 skeletons: 66%, 3.8 rounds |
-| Skeleton archer | 2 | 4 | 6 | 3 archers: 62%, 3.7 rounds |
-| Giant spider | 2 | 2 | 4 | 2 spiders: 80%, 2.3 rounds |
-| Ghoul | 1 | 2 | 4 | 2 ghouls: 79%, 3.4 rounds |
-| Wolf | 1 | 2 | 2 | 2 wolves: 62%, 4.0 rounds |
-| Giant bat | 1 | 2 | 4 | 2 bats: 71%, 3.7 rounds |
-| Harpy | 1 | 1 | 2 | 2 harpies: 49%, 3.5 rounds |
-| Boar | 1 | 1 | 2 | 1 boar: 93%, 2.0 rounds |
-| Orc | 0 (with a captain) | 0 | 1 | 3 orcs + captain: 44%, 2.3 rounds |
-| Black bear | 0 | 1 | 1 | 1 bear: 66%, 2.8 rounds |
-| Ogre | 0 | 0 | 1 | 1 ogre: 53%, 3.2 rounds |
-| Wraith (silver weapon) | 0 | 0 | 1 | 1 wraith: 63%, 4.9 rounds |
-| Owlbear | 0 | 0 | 0 | 1 owlbear: 39%, 3.5 rounds |
-| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 48%, 3.3 rounds |
-| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 40%, 3.7 rounds |
-| Guard (with a captain) | 0 | 0 | 0 | 2 guards + captain: 17%, 2.8 rounds |
+| Goblin | 2 | 5 | 6 | 4 goblins: 82%, 2.7 rounds |
+| Giant rat | 2 | 5 | 6 | 6 rats: 56%, 3.4 rounds |
+| Skeleton archer | 2 | 4 | 6 | 3 archers: 65%, 3.7 rounds |
+| Bandit | 2 | 4 | 5 | 3 bandits: 65%, 3.1 rounds |
+| Skeleton | 2 | 4 | 4 | 4 skeletons: 67%, 3.7 rounds |
+| Giant spider | 1 | 2 | 4 | 2 spiders: 79%, 2.3 rounds |
+| Ghoul | 1 | 2 | 4 | 2 ghouls: 75%, 3.4 rounds |
+| Giant bat | 1 | 2 | 4 | 2 bats: 74%, 3.6 rounds |
+| Wolf | 1 | 2 | 2 | 2 wolves: 68%, 4.0 rounds |
+| Boar | 1 | 1 | 2 | 1 boar: 92%, 2.1 rounds |
+| Harpy | 1 | 1 | 2 | 2 harpies: 48%, 3.6 rounds |
+| Wraith (silver weapon) | 0 | 0 | 1 | 1 wraith: 63%, 5.1 rounds |
+| Orc | 0 (with a captain) | 0 | 1 | 3 orcs + captain: 40%, 2.3 rounds |
+| Ogre | 0 | 0 | 0 | 1 ogre: 39%, 4.2 rounds |
+| Black bear | 0 | 0 | 0 | 1 bear: 31%, 2.9 rounds |
+| Guard | 0 (with a captain) | 0 | 0 | 2 guards + captain: 16%, 2.8 rounds |
+| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 16%, 2.7 rounds |
+| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 11%, 3.0 rounds |
+| Owlbear | 0 | 0 | 0 | 1 owlbear: 9%, 2.5 rounds |
+
+The bears, the giant scorpion and the owlbear are beyond a lone warrior at any of these levels (an owlbear wins 80% of the time even against level 5): meet them with companions, or run.
 
 The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
 
@@ -213,7 +215,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 ### Ogre
 
-**Threat 2 · Armour 2 · Guard 1 · Wounds 7 · Harm 3** (bludgeoning) · **2 dice** · Larger · **Morale 10** · **Takes captives**.
+**Threat 2 · Armour 2 · Guard 1 · Wounds 11 · Harm 3** (bludgeoning) · **2 dice** · Larger · **Morale 10** · **Takes captives**.
 
 | Act | Action |
 |---|---|
@@ -243,7 +245,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 ### Black Bear
 
-**Threat 2 · Armour 2 · Guard 0 · Wounds 7 · Harm 2** (slashing; d6 bite, +1 for several attacks) · **2 dice** · Larger · **Morale 7**.
+**Threat 2 · Armour 2 · Guard 0 · Wounds 11 · Harm 2** (slashing; d6 bite, +1 for several attacks) · **3 dice** · Larger · **Morale 7**.
 
 | Act | Action |
 |---|---|
@@ -256,7 +258,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 ### Grizzly Bear
 
-**Threat 3 · Armour 2 · Guard 0 · Wounds 9 · Harm 3** (slashing) · **2 dice** · Larger · **Morale 8** · **Takes captives**.
+**Threat 3 · Armour 2 · Guard 0 · Wounds 14 · Harm 3** (slashing) · **3 dice** · Larger · **Morale 8** · **Takes captives**.
 
 **Action block:** as the Black Bear: Rear Up, Swat, Claw, Maul, Bear Hug (held on a failed defense), Savage.
 
@@ -316,7 +318,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 ### Giant Scorpion
 
-**Threat 2 · Armour 3 · Guard 1 · Wounds 7 · Harm 3** (piercing) · **2 dice** · Larger · **Morale 11** · **Takes captives**.
+**Threat 2 · Armour 3 · Guard 1 · Wounds 11 · Harm 3** (piercing) · **3 dice** · Larger · **Morale 11** · **Takes captives**.
 
 | Act | Action |
 |---|---|
@@ -395,7 +397,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 ### Owlbear
 
-**Threat 3 · Armour 2 · Guard 0 · Wounds 9 · Harm 3** (slashing) · **2 dice** · Larger · **Morale 9** · **Takes captives**.
+**Threat 4** (one more than its HD gives: it's the top of the food chain) **· Armour 2 · Guard 0 · Wounds 14 · Harm 3** (slashing) · **3 dice** · Larger · **Morale 9** · **Takes captives**.
 
 | Act | Action |
 |---|---|

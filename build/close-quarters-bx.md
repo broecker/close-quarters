@@ -60,17 +60,17 @@ Then +1 for CON 13+, −1 for CON 8 or less (minimum 1), and +1 at levels 4, 7 a
 | BX stat | Becomes | Conversion |
 |---|---|---|
 | **HD** | **Threat**: snags on a PC's defense roll | **Threat = HD ÷ 2, rounded up.** Ignore pluses. Below 1 HD (½, 1−1) counts as 0. HD 1–2 is Threat 1, 3–4 is 2, 5–6 is 3. |
-| **HD** | **Wounds** | **2 × HD − 1** (minimum 1). A plus of +2 or more counts as one more HD (a wolf's 2+2 counts as 3). Leaders get +1. |
+| **HD** | **Wounds** | **2 × HD − 1** (minimum 1), or **3 × HD − 1** for a monster larger than a human. A plus of +2 or more counts as one more HD (a wolf's 2+2 counts as 3). Leaders get +1. |
 | **AC** | **Armour**: snags on a PC's attack roll | **Armour = (9 − AC) ÷ 2, rounded up** (or (AAC − 10) ÷ 2). AC 9 = 0, AC 8–7 = 1, AC 6–5 = 2, AC 4–3 = 3, AC 2–1 = 4. |
 | **Damage** | **Harm** + damage type | Take the monster's biggest attack: an average of 3.5 or less (d6 and below) is **Harm 1**, 4–6 (d8, d10, 2d4) is **Harm 2**, 7 or more (2d6, 2d8) is **Harm 3**. Add **+1** if it makes several attacks a round **or** is larger than a human (only once, and Harm 3 at most). Tag it bludgeoning, slashing or piercing for injuries. |
 | — | **Guard** (0–3): a pool that soaks harm before Wounds | Reckless brutes 0 · trained fighters and skittish creatures 1 · agile, flying or incorporeal creatures 2 · masters 3. Leaders get +1. |
-| **Size** | **Larger** | Larger than a human: its heavy attacks cause d6 injuries, and it gets **1 action die per 3 HD**, rounded up (an ogre has 2). |
+| **Size** | **Larger** | Larger than a human: its heavy attacks cause d6 injuries, it has 3 × HD − 1 Wounds, and it gets **1 action die per 3 HD**, rounded up (an ogre has 2), **+1 if it makes three or more attacks a round** (a bear's claw, claw and bite: 3 dice). |
 | **Morale** | Morale | Unchanged. Rolled in the Retreat phase. **Never** (undead, constructs) means it never checks. |
 | **Intelligence** | Smart or not | **Smart** enemies roll 2d6 for their act in solo play and pick the one that fits best. Beasts and mindless monsters roll 1d6. |
 
 **Leaders:** 2 action dice, +1 Guard, +1 Wound and the **Command** ability (core rules, §8).
 
-> *Example:* a BX orc has HD 1, AC 6, a d6 weapon and morale 8. That becomes **Threat 1, Armour 2, Guard 0, Wounds 1, Harm 1** (slashing), morale 8. An ogre (HD 4+1, AC 5, club d10, morale 10) becomes **Threat 2, Armour 2, Guard 1, Wounds 7, Harm 3** (d10 is Harm 2, +1 for being larger), 2 action dice, larger, morale 10.
+> *Example:* a BX orc has HD 1, AC 6, a d6 weapon and morale 8. That becomes **Threat 1, Armour 2, Guard 0, Wounds 1, Harm 1** (slashing), morale 8. An ogre (HD 4+1, AC 5, club d10, morale 10) becomes **Threat 2, Armour 2, Guard 1, Wounds 11, Harm 3** (3 × 4 − 1 Wounds and +1 Harm for being larger; d10 alone is Harm 2), 2 action dice, larger, morale 10.
 
 For action blocks, see the [bestiary](bestiary-bx.md): it explains how to build one and has 21 ready-made monsters.
 
@@ -371,11 +371,12 @@ These were modelled in the simulator:
 - **Captive.** If the fight ends with you taken, surrendered, or Down while captors stand, you wake as their prisoner with 1 Wound. People bind your wounds, so dying becomes stable; beasts don't, so a dying PC still flips at dawn. The captor's entry in the bestiary says where you wake, what you lose and how long you have.
 - **Getting out.** Each try at escape (slipping your bonds, picking the lock, a bribe, waiting for the guard to doze) is a check. **Success:** you're out. **At a cost:** you're out, but without your gear or with the alarm raised. **Failure:** the captor's **clock** ticks down 1. When the clock runs out, the captor's **fate** comes: not death by itself, but a scene to survive, such as a trial, the fighting pit or the young waking up.
 
-> *Example of play: Brakka vs. an ogre.* Brakka is a level 1 fighter with STR 14, DEX 12 and CON 13 (bonuses +2, +1 and +1), carrying a sword, chain and shield (Armour 3). She has Footing 4 and Wounds 4. The ogre has Wounds 7, Guard 1, Armour 2, Threat 2, Harm 3 and 2 action dice. They fight on open ground. She attacks at 2d6 + 2 − 2 (Armour) and defends at 2d6 + 2 + 3 − 2 (Armour against Threat): 2d6 + 0 and 2d6 + 3.
-> - **Round 1:** The ogre rolls 2 and 5, and its footwork roll means it **crowds in** (Guard 2). It tries to **Grab** her in Act 2; she breaks free. She flanks it. In Act 5 the ogre acts first: its **Smash** comes in at disadvantage, and she still blocks it. Her Heavy Strike (2d6 + 1 with the flank, advantage) comes up 5, 2 and 1: a total of 8, one over 7, for 3 harm. Guard soaks 2. *Ogre: 6 Wounds.*
+> *Example of play: Brakka vs. an ogre.* Brakka is a level 1 fighter with STR 14, DEX 12 and CON 13 (bonuses +2, +1 and +1), carrying a sword, chain and shield (Armour 3). She has Footing 4 and Wounds 4. The ogre has Wounds 11, Guard 1, Armour 2, Threat 2, Harm 3 and 2 action dice. They fight on open ground. She attacks at 2d6 + 2 − 2 (Armour) and defends at 2d6 + 2 + 3 − 2 (Armour against Threat): 2d6 + 0 and 2d6 + 3.
+> - **Round 1:** The ogre rolls 2 and 5, and its footwork roll means it **crowds in** (Guard 2). It tries to **Grab** her in Act 2; she breaks free. She flanks it. In Act 5 the ogre acts first: its **Smash** comes in at disadvantage, and she still blocks it. Her Heavy Strike (2d6 + 1 with the flank, advantage) comes up 5, 2 and 1: a total of 8, one over 7, for 3 harm. Guard soaks 2. *Ogre: 10 Wounds.*
 > - **Round 2:** The ogre's dice show 4 and 5: a Club and a Smash. She blocks the Club. Against the Smash she keeps a 2 and a 1: 6, at a cost. She **takes the Wager: tails**, a failure, for 4 harm: 3 Footing and 1 Wound. The d6 injury is a broken arm and a death roll, and she rolls double 6: *Second wind.* *Brakka: 3 Wounds, 0 Footing, and In Debt: no more Wagers until her next failure.*
-> - **Round 3:** Off balance, she **Recovers** (whole round, Footing back to 4). The ogre's Act 3 Backhand meets a perfect parry, a double 6 and a **riposte** for 2 harm. Because it was hurt before Act 6, its second swing is **disrupted**. *Ogre: 4 Wounds.*
-> - **Round 4:** She turns two Backhands aside. In Act 5 she **Presses** 1 Footing and makes a Heavy Strike at 2d6 + 1 with advantage, keeping a 6 and a 4: 11, four over 7. That's 6 harm, and **the ogre falls.** *4 rounds; Brakka ends on 3 Wounds and is still In Debt: her next failure, even in the next fight, forces the flip.*
+> - **Round 3:** Off balance, she **Recovers** (whole round, Footing back to 4). The ogre's Act 3 Backhand meets a perfect parry, a double 6 and a **riposte** for 2 harm. Because it was hurt before Act 6, its second swing is **disrupted**. *Ogre: 8 Wounds.*
+> - **Round 4:** She turns two Backhands aside. In Act 5 she **Presses** 1 Footing and makes a Heavy Strike at 2d6 + 1 with advantage, keeping a 6 and a 4: 11, four over 7. That's 6 harm. *Ogre: 2 Wounds.* Down below half its Wounds, it checks morale: 2d6 against 10 comes up 6, and it fights on.
+> - **Round 5:** The ogre rolls 1 and 6: a Roar, then a finisher. The Roar puts a snag on her next defense, but her Standard Strike in Act 4 comes first: 2d6 + 0 shows 5 and 4, a 9, for 4 harm, and **the ogre falls** before its last swing. *5 rounds; Brakka ends on 3 Wounds and is still In Debt: her next failure, even in the next fight, forces the flip.*
 
 ---
 

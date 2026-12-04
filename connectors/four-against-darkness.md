@@ -113,7 +113,7 @@ Footing refills after every fight. Wounds carry over between fights like 4AD lif
 The monsters in the [bestiary](../bestiary.md) are written for one hero on their own. A 4AD party is three or four characters, so use them like this:
 
 - **Groups** (goblins, bandits, orcs, guards, skeletons, skeleton archers, wolves, boars, giant rats, giant bats, ghouls, giant spiders, harpies) work as written: treat them as vermin or minions, in squads (rules, §8). A party handles about **twice as many** as a lone hero; the table below has the numbers.
-- **Monsters that fight alone** (the ogre, black bear, grizzly bear, giant scorpion, owlbear and wraith) are **bosses** for a party: multiply their **Wounds by the number of characters** (3 or 4) and give them **+2 action dice**. Against four characters an ogre has 28 Wounds and 4 dice; against three, 21 Wounds and 4 dice. That puts them about level with a 4AD level 5 boss.
+- **Monsters that fight alone** (the ogre, black bear, grizzly bear, giant scorpion, owlbear and wraith) are **bosses** for a party: multiply their **Wounds by one less than the number of characters** (× 3 against four, × 2 against three) and give them **+2 action dice, up to 4**. Against four characters an ogre has 33 Wounds and 4 dice, and an owlbear 42 Wounds and 4 dice; against three, 22 and 28. That puts most of them about level with a 4AD level 5 boss. The grizzly and the giant scorpion are a little worse, and the owlbear is the worst thing a level 1 party can meet.
 - **Rolls:** where a monster makes the PC roll STR, DEX or CON, roll 2d6 + the attack, defense or death bonus.
 - **Morale:** use the morale scores with the core rule (2d6 over the score, they flee), or 4AD's own morale roll if you prefer. *Never* still means never.
 - **4AD's own monsters** convert with the tables in the rules' §0; borrow a bestiary action block for any of them.
@@ -126,25 +126,25 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-4ad-party) ran eac
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | PC deaths per fight, level 1 |
 |---|---|---|---|---|
-| Giant rat | 8 / 10 | 12+ / 12+ | 12+ / 12+ | 10 rats: 0.15 / 0.08 |
-| Goblin | 8 / 8 | 9 / 10 | 12+ / 12+ | 8 goblins: 0.10 / 0.04 |
-| Bandit | 8 / 9 | 10 / 12+ | 11 / 12+ | 6 bandits: 0.05 / 0.04 |
-| Skeleton archer | 7 / 8 | 9 / 10 | 12+ / 12+ | 5 archers: 0.04 / 0.02 |
-| Giant bat | 6 / 8 | 10 / 12+ | 12+ / 12+ | 5 bats: 0.04 / 0.02 |
-| Skeleton | 6 / 8 | 8 / 10 | 10 / 12+ | 6 skeletons: 0.09 / 0.04 |
-| Giant spider | 6 / 7 | 8 / 10 | 10 / 12+ | 3 spiders: 0.02 / 0.02 |
-| Ghoul | 5 / 6 | 7 / 9 | 9 / 10 | 4 ghouls: 0.03 / 0.02 |
-| Wolf | 4 / 6 | 6 / 8 | 8 / 9 | 4 wolves: 0.03 / 0.02 |
-| Harpy | 4 / 6 | 6 / 8 | 8 / 10 | 3 harpies: 0.07 / 0.04 |
-| Orc (with a captain) | 3 / 6 | 7 / 11 | 9 / 12+ | 5 orcs + captain: 0.13 / 0.07 |
-| Guard (with a captain) | 4 / 6 | 6 / 9 | 8 / 12+ | 4 guards + captain: 0.11 / 0.04 |
-| Boar | 4 / 5 | 6 / 6 | 7 / 8 | 3 boars: 0.10 / 0.05 |
-| Black bear (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 bear: 0.15 / 0.09 |
-| Ogre (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 ogre: 0.16 / 0.08 |
-| Grizzly bear (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 grizzly: 0.34 / 0.19 |
-| Giant scorpion (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 scorpion: 0.31 / 0.16 |
-| Wraith (boss, silver weapons) | 0 / 0 | 1 / 1 | 1 / 1 | 1 wraith: 0.26 / 0.09 |
-| Owlbear (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 owlbear: 0.45 / 0.22 |
+| Giant rat | 8 / 9 | 12+ / 12+ | 12+ / 12+ | 10 rats: 0.15 / 0.08 |
+| Goblin | 8 / 9 | 9 / 12+ | 12+ / 12+ | 8 goblins: 0.10 / 0.06 |
+| Bandit | 7 / 10 | 10 / 12+ | 12+ / 12+ | 6 bandits: 0.04 / 0.03 |
+| Skeleton archer | 7 / 7 | 9 / 11 | 11 / 12+ | 5 archers: 0.03 / 0.03 |
+| Giant spider | 6 / 8 | 8 / 10 | 10 / 12+ | 3 spiders: 0.03 / 0.02 |
+| Giant bat | 6 / 7 | 8 / 12+ | 12+ / 12+ | 5 bats: 0.06 / 0.03 |
+| Skeleton | 6 / 7 | 8 / 10 | 10 / 12+ | 6 skeletons: 0.07 / 0.05 |
+| Ghoul | 6 / 6 | 6 / 8 | 9 / 10 | 4 ghouls: 0.03 / 0.02 |
+| Guard (with a captain) | 4 / 7 | 6 / 9 | 8 / 12+ | 4 guards + captain: 0.10 / 0.04 |
+| Wolf | 4 / 6 | 6 / 8 | 8 / 10 | 4 wolves: 0.03 / 0.02 |
+| Harpy | 4 / 6 | 6 / 8 | 8 / 10 | 3 harpies: 0.08 / 0.04 |
+| Boar | 4 / 5 | 6 / 6 | 6 / 8 | 3 boars: 0.08 / 0.04 |
+| Orc (with a captain) | 3 / 5 | 6 / 9 | 11 / 12+ | 5 orcs + captain: 0.14 / 0.07 |
+| Black bear (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 bear: 0.12 / 0.10 |
+| Wraith (boss, silver weapons) | 0 / 1 | 1 / 1 | 1 / 1 | 1 wraith: 0.13 / 0.08 |
+| Ogre (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 ogre: 0.15 / 0.12 |
+| Giant scorpion (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 scorpion: 0.38 / 0.20 |
+| Grizzly bear (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 grizzly: 0.38 / 0.21 |
+| Owlbear (boss) | 0 / 0 | 0 / 1 | 0 / 1 | 1 owlbear: 0.66 / 0.44 |
 
 ---
 
