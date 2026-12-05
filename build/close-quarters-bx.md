@@ -10,8 +10,6 @@ These rules replace combat in B/X D&D and its descendants (Old-School Essentials
 
 In a fight, **every attack, defense and death roll is 2d6 + a bonus**, read against 7, as in the core rules. The bonus comes from an ability score, the same way BX's own modifiers do. BX's to-hit tables, damage dice and hit points aren't used: harm and Wounds replace them. BX's own dice stay for everything else: reactions, surprise, morale, saving throws called for by spells and monsters, and treasure.
 
-How these numbers were tuned, and how fights come out with them: [simulation notes](../simulation-notes.md#bx-connector).
-
 ---
 
 ## 0. Characters and monsters
@@ -43,8 +41,6 @@ How these numbers were tuned, and how fights come out with them: [simulation not
 
 Then +1 in light armour or none, −1 in plate (plus the core +1 for a solo hero).
 
-> *Optional, by class:* fighters reach each tier one level earlier. Magic-users reach each tier one level later.
-
 **Starting Footing:** your maximum, −1 if your DEX is 8 or less, +1 if it's 13 or more (the extra point lasts only for the first round).
 
 **Wounds:**
@@ -60,7 +56,7 @@ Then +1 for CON 13+, −1 for CON 8 or less (minimum 1), and +1 at levels 4, 7 a
 | BX stat | Becomes | Conversion |
 |---|---|---|
 | **HD** | **Threat**: snags on a PC's defense roll | **Threat = HD ÷ 2, rounded up.** Ignore pluses. Below 1 HD (½, 1−1) counts as 0. HD 1–2 is Threat 1, 3–4 is 2, 5–6 is 3. |
-| **HD** | **Wounds** | **2 × HD − 1** (minimum 1), or **3 × HD − 1** for a monster larger than a human. A plus of +2 or more counts as one more HD (a wolf's 2+2 counts as 3). Leaders get +1. |
+| **HD** | **Wounds** | **2 × HD − 1** (minimum 1), or **3 × HD − 1** for a monster larger than a human. A plus of +2 or more counts as one more HD (a wolf's 2+2 counts as 3). Leaders get +1, to a maximum of 3. |
 | **AC** | **Armour**: snags on a PC's attack roll | **Armour = (9 − AC) ÷ 2, rounded up** (or (AAC − 10) ÷ 2). AC 9 = 0, AC 8–7 = 1, AC 6–5 = 2, AC 4–3 = 3, AC 2–1 = 4. |
 | **Damage** | **Harm** + damage type | Take the monster's biggest attack: an average of 3.5 or less (d6 and below) is **Harm 1**, 4–6 (d8, d10, 2d4) is **Harm 2**, 7 or more (2d6, 2d8) is **Harm 3**. Add **+1** if it makes several attacks a round **or** is larger than a human (only once, and Harm 3 at most). Tag it bludgeoning, slashing or piercing for injuries. |
 | — | **Guard** (0–3): a pool that soaks harm before Wounds | Reckless brutes 0 · trained fighters and skittish creatures 1 · agile, flying or incorporeal creatures 2 · masters 3. Leaders get +1. |
@@ -136,7 +132,7 @@ Think of your dice as a ladder of **steps**: disadvantage → normal → advanta
 
 After any roll you may **take the Wager**: flip a coin. **Heads** moves the result one step **up**, and **tails** moves it one step **down**:
 
-> Critical failure ← Failure ← Success at a cost ← Success ← Critical
+> Critical failure ↔ Failure ↔ Success at a cost ↔ Success ↔ Critical success
 
 - Tails on a failure makes it a **critical failure**.
 - Heads that turns a success into a critical, or that you flip on a natural critical, gives a **coin critical**. In an attack, that is a Coup de grâce (§3).

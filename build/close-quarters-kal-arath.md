@@ -108,7 +108,7 @@ Think of your dice as a ladder of **steps**: disadvantage → normal → advanta
 
 After any roll you may **take the Wager**: flip a coin. **Heads** moves the result one step **up**, and **tails** moves it one step **down**:
 
-> Critical failure ← Failure ← Success at a cost ← Success ← Critical
+> Critical failure ↔ Failure ↔ Success at a cost ↔ Success ↔ Critical success
 
 - Tails on a failure makes it a **critical failure**.
 - Heads that turns a success into a critical, or that you flip on a natural critical, gives a **coin critical**. In an attack, that is a Coup de grâce (§3).
