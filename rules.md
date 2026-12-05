@@ -7,6 +7,7 @@
 - **After the fight** (§11) says what a fight leaves behind, and that experience and treasure come from your game.
 - **Taken alive** (§10) is an optional rule for monsters that take prisoners instead of killing.
 - **The bestiary's Tactics lines** are left out of the printed books; `build.py --tactics` makes a GM copy with them.
+- **Action dice:** a PC always keeps at least 1, whatever injuries and poison take (§2).
 - **The bestiary's "or" options** are now listed separately in their act: rolled on a d6, or picked by the situation (in reach or at range).
 - **Big monsters are tougher.** In the B/X conversion, a monster larger than a human has 3 × HD − 1 Wounds, and one more action die if it makes three or more attacks a round. The black bear, grizzly bear, giant scorpion and owlbear get 3 dice, and the owlbear Threat 4: a solo level 1 fighter now beats it about a third of the time. Lone monsters against a 4AD party get Wounds × (characters − 1) and at most 4 dice.
 
@@ -137,7 +138,7 @@ The Wager is always optional. It's a gamble, and on a failed defense tails can t
 
 ## 2. The combat round
 
-**Action dice:** a PC has 2 (minus any lost), a monster 1, a leader 2, and a big monster as many as its stat line says (§0).
+**Action dice:** a PC has 2, a monster 1, a leader 2, and a big monster as many as its stat line says (§0). A PC can lose dice, to an injury they survive by resisting death (§6) or to poison, but **a PC always keeps at least 1**: losses beyond that have no further effect until the lost dice come back.
 
 | Phase | What happens |
 |---|---|
@@ -278,7 +279,7 @@ Against **monsters**, Footing losses come off their Guard instead, and "resist d
 
 **Resisting death from an injury:** roll 2d6 + your <!-- slot:death-bonus -->**death bonus** (in BX, CON)<!-- /slot -->, with disadvantage if you've already rolled against death since dawn.
 - **Critical:** *Second wind*, get back a lost action die.
-- **Success:** *Not today*, lose one action die until you rest.
+- **Success:** *Not today*, lose one action die until you rest (but never your last one, §2).
 - **Success at a cost:** as *Not today*, and death rolls take 1 snag until dawn.
 - **Failure:** you're **Down** and dying (see below).
 - **Critical failure:** you die.

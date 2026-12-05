@@ -137,7 +137,7 @@ The Wager is always optional. It's a gamble, and on a failed defense tails can t
 
 ## 2. The combat round
 
-**Action dice:** a PC has 2 (minus any lost), a monster 1, a leader 2, and a big monster as many as its stat line says (§0).
+**Action dice:** a PC has 2, a monster 1, a leader 2, and a big monster as many as its stat line says (§0). A PC can lose dice, to an injury they survive by resisting death (§6) or to poison, but **a PC always keeps at least 1**: losses beyond that have no further effect until the lost dice come back.
 
 | Phase | What happens |
 |---|---|
@@ -272,7 +272,7 @@ Against **monsters**, Footing losses come off their Guard instead, and "resist d
 
 **Resisting death from an injury:** roll 2d6 + your **death bonus** of +1, with disadvantage if you've already rolled against death since dawn.
 - **Critical:** *Second wind*, get back a lost action die.
-- **Success:** *Not today*, lose one action die until you rest.
+- **Success:** *Not today*, lose one action die until you rest (but never your last one, §2).
 - **Success at a cost:** as *Not today*, and death rolls take 1 snag until dawn.
 - **Failure:** you're **Down** and dying (see below).
 - **Critical failure:** you die.
