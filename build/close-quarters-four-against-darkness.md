@@ -95,6 +95,8 @@ How often each result comes up, by bonus (successes include criticals, failures 
 | **Other actions** (Hasty, Standard or Focused Actions, and rolls a monster forces on you) | Lose 1 Footing, **or** accept a cost from the situation: you drop something, an enemy closes in, or you can't take your free move. |
 | **Retreat** | You escape, but drop something or take a graze (§7). |
 
+> *Example:* Wren swings her sword at a wolf. After the wolf's Armour, her bonus is +1. She rolls 3 and 2: a total of 6, a success at a cost. Her blade grazes it for 1 harm (the wolf's Guard soaks it), and she overreaches and loses 1 Footing. When the wolf bites back, she rolls a 6 again on her defense: another graze, and this time she takes the 1 harm, which her Footing soaks (§5).
+
 ### Edges and snags
 
 Count the **edges** (in your favour) and **snags** (against you). Each net point adds or subtracts **1**, up to a maximum of **±3**.
@@ -313,6 +315,8 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 - **Leaders** have 2 dice and +1 Guard. **Command:** in any act, a leader can spend a die to have one squad act again on that number. If the leader is taken out before that act comes up, the extra action is lost.
 - **Big monsters** (larger than a human) often get extra action dice (an ogre has 2). Their heavy hits cause d6 injuries.
 - **Morale:** while the leader stands, the group uses the leader's morale. When the leader falls, the group checks at −2.
+
+> *Example:* Brakka faces an orc captain and two squads of orcs. The squads roll 2 and 4, and the captain rolls 1 and 4. He keeps the 1 for his own block, **Close Ranks** (every orc gains +1 Guard), and spends the 4 on a **Command**. In Act 2 the first squad Shoves. In Act 4 the second squad **Chops**, and then, on the captain's command, the first squad Chops too: two standard attacks in the same act. If Brakka takes the captain out before Act 4, the extra Chop never comes, which makes him her first target.
 
 ---
 
