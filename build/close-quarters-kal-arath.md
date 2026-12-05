@@ -164,7 +164,7 @@ You're **knocked out of position** when you fall prone, when you're shoved, or w
 
 The scene decides what's on offer. In solo play, roll a d6 the first time you Reposition in a fight: **1–2** open ground (flank only), **3–4** one feature (your choice of high ground or a wall), **5–6** both.
 
-**Monsters reposition with their actions.** A monster's action block says when it moves on you, usually in Acts 1–2. A **Flank** puts 1 snag on your defense against its side for the rest of the round (a wall cancels it); a **Crowd**, which only swarms and big monsters do, knocks you out of position and gives it +1 Guard. The bestiary's toolbox has these and the other tricks.
+**Monsters reposition with their actions.** A monster's action block says when it moves on you, usually in Acts 1–2. A **Flank** puts 1 snag on your defense against its side for the rest of the round (a wall cancels it); a **Crowd**, which only packs of small creatures and big monsters do, knocks you out of position and gives it +1 Guard. The bestiary's toolbox has these and the other tricks.
 
 ---
 
@@ -315,6 +315,10 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 - **Cut through:** when your hit takes out a member of a squad, any harm left over carries to the next member of the same squad (its Guard soaks first, as usual). It keeps fights against hordes of 1-Wound monsters quick.
 - **Leaders** have 2 dice and +1 Guard. **Command:** in any act, a leader can spend a die to have one squad act again on that number. If the leader is taken out before that act comes up, the extra action is lost.
 - **Big monsters** (larger than a human) often get extra action dice (an ogre has 2). Their heavy hits cause d6 injuries.
+- **Swarms** (rats, bats, insects: creatures too small to fight one at a time) are **one monster** for the whole mass, with Wounds 3, or Wounds 6 and one more action die for a large swarm that fills a room.
+    - **Weapons barely hurt it:** a weapon hit, a riposte or a critical deals **1 harm**, whatever the margin. Fire does better: a torch counts as a standard weapon (2 harm, plus the margin), and area spells and anything else that hits everything around you deal their full harm.
+    - **It's all over you:** you can't hold a position against it (high ground, back to the wall), and you defend against it with **1 snag**. Its attacks never cause injuries. To cast a spell while it's on you, first roll 2d6 + your death bonus; on a failure the spell is lost.
+    - **It scatters, it doesn't rout:** a swarm never checks morale. Once it has taken half its Wounds (2 of 3, or 3 of 6), it breaks up and is gone.
 - **Morale:** while the leader stands, the group uses the leader's morale. When the leader falls, the group checks at −2.
 
 > *Example:* Brakka faces an orc captain and two squads of orcs. The squads roll 2 and 4, and the captain rolls 1 and 4. He keeps the 1 for his own block, **Close Ranks** (every orc gains +1 Guard), and spends the 4 on a **Command**. In Act 2 the first squad Shoves. In Act 4 the second squad **Chops**, and then, on the captain's command, the first squad Chops too: two standard attacks in the same act. If Brakka takes the captain out before Act 4, the extra Chop never comes, which makes him her first target.

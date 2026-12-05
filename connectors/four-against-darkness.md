@@ -114,6 +114,7 @@ The monsters in the [bestiary](../bestiary.md) are written for one hero on their
 
 - **Groups** (goblins, bandits, orcs, guards, skeletons, skeleton archers, wolves, boars, giant rats, giant bats, ghouls, giant spiders, harpies) work as written: treat them as vermin or minions, in squads (rules, §8). A party handles about **twice as many** as a lone hero; the table below has the numbers.
 - **Monsters that fight alone** (the ogre, black bear, grizzly bear, giant scorpion, owlbear and wraith) are **bosses** for a party: multiply their **Wounds by one less than the number of characters** (× 3 against four, × 2 against three) and give them **+2 action dice, up to 4**. Against four characters an ogre has 33 Wounds and 4 dice, and an owlbear 42 Wounds and 4 dice; against three, 22 and 28. That puts most of them about level with a 4AD level 5 boss. The grizzly is a little worse, and the owlbear is the worst thing a level 1 party can meet.
+- **Swarms** (rats, bats, insects) work as written: they're 4AD vermin, one monster per swarm. Use a large swarm against a party.
 - **Rolls:** where a monster makes the PC roll STR, DEX or CON, roll 2d6 + the attack, defense or death bonus.
 - **Morale:** use the morale scores with the core rule (2d6 over the score, they flee), or 4AD's own morale roll if you prefer. *Never* still means never.
 - **4AD's own monsters** convert with the tables in the rules' §0; borrow a bestiary action block for any of them.

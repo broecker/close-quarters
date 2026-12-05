@@ -20,6 +20,7 @@ The monsters in the [bestiary](bestiary-four-against-darkness.md) are written fo
 
 - **Groups** (goblins, bandits, orcs, guards, skeletons, skeleton archers, wolves, boars, giant rats, giant bats, ghouls, giant spiders, harpies) work as written: treat them as vermin or minions, in squads (rules, §8). A party handles about **twice as many** as a lone hero; the table below has the numbers.
 - **Monsters that fight alone** (the ogre, black bear, grizzly bear, giant scorpion, owlbear and wraith) are **bosses** for a party: multiply their **Wounds by one less than the number of characters** (× 3 against four, × 2 against three) and give them **+2 action dice, up to 4**. Against four characters an ogre has 33 Wounds and 4 dice, and an owlbear 42 Wounds and 4 dice; against three, 22 and 28. That puts most of them about level with a 4AD level 5 boss. The grizzly is a little worse, and the owlbear is the worst thing a level 1 party can meet.
+- **Swarms** (rats, bats, insects) work as written: they're 4AD vermin, one monster per swarm. Use a large swarm against a party.
 - **Rolls:** where a monster makes the PC roll STR, DEX or CON, roll 2d6 + the attack, defense or death bonus.
 - **Morale:** use the morale scores with the core rule (2d6 over the score, they flee), or 4AD's own morale roll if you prefer. *Never* still means never.
 - **4AD's own monsters** convert with the tables in the rules' §0; borrow a bestiary action block for any of them.
@@ -48,7 +49,7 @@ Where an option has a condition (for example "only against a prone PC"), say wha
 |---|---|
 | **Gain Guard** | +1 Guard (up to 3). |
 | **Flank** | Groups and packs. The PC is knocked out of position, and for the rest of the round defends against every one of them with 1 snag (a wall cancels the snag). |
-| **Crowd** | Swarms and big monsters only. +1 Guard, and the PC is knocked out of position. |
+| **Crowd** | Packs of small creatures and big monsters only. +1 Guard, and the PC is knocked out of position. |
 | **Roar** | The next defense roll against this monster's side this round takes 1 snag. |
 | **Shove** | The PC rolls 2d6 + their attack bonus. Failure: lose 1 Footing and get knocked out of position (prone if already at 0). Cost: lose 1 Footing. |
 | **Slam** | As Shove, but a failure knocks the PC **prone**. Big monsters only. |
@@ -327,6 +328,51 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **4** | **Claws:** standard attack. |
 | **5** | **Sting:** heavy attack. **Poison:** if it gives a Wound, the PC rolls 2d6 + their death bonus with 1 snag. Failure: poisoned; lose an action die until the poison is treated or you rest. |
 | **6** | **Sting the Helpless:** a finisher. Otherwise the Sting. |
+
+---
+
+## Swarms
+
+Swarms follow the rules' swarm rule (§8): one monster for the whole mass, 1 harm from any weapon hit (a torch deals 2, plus the margin), no positions against it, 1 snag on your defense, no injuries from its attacks, a roll before casting, and gone once it has taken half its Wounds. A **large swarm** fills a room: Wounds 6 and one more action die.
+
+### Rat Swarm
+
+**Threat 0 · Armour 0 · Guard 0 · Wounds 3** (large: 6) **· Harm 1** (piercing) · 1 die (large: 2) · Swarm · **Filth**, as the giant rat.
+
+| Act | Action |
+|---|---|
+| **1** | **Swarm Up:** they pour up the PC's legs. The PC rolls 2d6 + their defense bonus. Failure: lose 2 Footing. Cost: lose 1 Footing. |
+| **2** | **Underfoot:** a Shove. |
+| **3** | **Nibble:** light attack. |
+| **4** | **Bite:** standard attack. |
+| **5** | **Engulf:** heavy attack. |
+| **6** | **Feast:** heavy attack against a prone or off-balance PC. Otherwise a Bite. |
+
+### Bat Swarm
+
+**Threat 0 · Armour 0 · Guard 0 · Wounds 3** (large: 6) **· Harm 0:** a failed defense against it costs 1 Footing, never harm · 1 die (large: 2) · Swarm · Flies.
+
+| Act | Action |
+|---|---|
+| **1** | **Whirl:** +1 Guard. |
+| **2** | **Confusion:** the PC rolls 2d6 + their defense bonus. Failure: lose 2 Footing. Cost: lose 1 Footing. |
+| **3** | **Flutter:** a Harry. |
+| **4** | **In the Face:** a Harry. |
+| **5** | **Blinding Cloud:** as Confusion. |
+| **6** | **Into the Dark:** if it has taken a Wound, the swarm flies off. Otherwise a Harry. |
+
+### Insect Swarm
+
+**Threat 1 · Armour 0 · Guard 0 · Wounds 3** (large: 6) **· Harm 1** (piercing) · 1 die (large: 2) · Swarm · Flies · **Smoke:** a PC standing in thick smoke can't be attacked by it.
+
+| Act | Action |
+|---|---|
+| **1** | **Cloud:** +1 Guard. |
+| **2** | **Into the Eyes:** the PC rolls 2d6 + their defense bonus. Failure: lose 2 Footing. Cost: lose 1 Footing. |
+| **3** | **Sting:** light attack. |
+| **4** | **Stings:** standard attack. |
+| **5** | **Under the Armour:** standard attack; the PC's Armour doesn't count. |
+| **6** | **Maddening:** heavy attack against a prone or off-balance PC. Otherwise Stings. |
 
 ---
 

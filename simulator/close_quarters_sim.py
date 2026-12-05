@@ -18,7 +18,7 @@ Against Darkness and Kal-Arath connectors. simulation-notes.md has what it found
 
 Monsters (--enemy): wolves, orcs (+ captain), ogres, goblins, bandits, bear, grizzly, boars,
 rats, bats, spiders, scorpions, skeletons, archers (skeleton archers), ghouls, wraith,
-owlbear, harpies, guards (+ captain).
+owlbear, harpies, guards (+ captain), ratswarm, batswarm, insectswarm (--count 2 = a large swarm).
 
 PC policies (--policy):
   random  Random acts, options, targets, Press and Wager flips.
@@ -481,6 +481,8 @@ class Fight:
     def weapon_harm(self, pc, g, maximum=False, margin=0):
         backstab = pc.cls == "thief" and (pc.flank_target is g or g.unaware)
         base = self.WHARM[pc.weapon.wclass] * (2 if backstab else 1) * (2 if maximum else 1)
+        if "swarm" in g.special:                 # a weapon hit deals 1 harm to a swarm, whatever the margin
+            return 1, False
         return base + (0 if maximum else margin // 3), backstab
 
     def pc_strike(self, pc, kind, focus=False):
@@ -650,6 +652,12 @@ class Fight:
             extra_snags += 1
         if pc.position == "wall":
             attackers, extra_snags = 1, 0
+        swarm = "swarm" in g.special
+        if swarm:                                 # it's all over you: 1 snag, and no position holds
+            extra_snags += 1
+            self.lose_position(pc, f"{g.name} is all over you")
+        if g.harm == 0:                           # a swarm that does no harm (bats) only costs Footing
+            harry = True
         pile = min(2, attackers - 1)
         step = base_step - (1 if pc.footing == 0 else 0)
         cry = 0
@@ -677,7 +685,8 @@ class Fight:
         if res == CRIT:
             if not pc.disarmed:
                 self.mark_hit(g.alive_units[0])
-                self.hurt_unit(g.alive_units[0], self.WHARM[pc.weapon.wclass], f"{pc.name}'s riposte")
+                self.hurt_unit(g.alive_units[0], 1 if "swarm" in g.special else self.WHARM[pc.weapon.wclass],
+                               f"{pc.name}'s riposte")
             return res
         if res == SUCC:
             return res
@@ -697,7 +706,7 @@ class Fight:
         wounds = self.harm_pc(pc, harm, label)
         if on_fail and not pc.out:
             on_fail(pc)
-        if pc.out or not wounds:
+        if pc.out or not wounds or swarm:
             return res
         if res == CF:
             self.pc_injury(pc, 6, g.dtype)
@@ -1158,6 +1167,12 @@ class Fight:
 
     # ---------- morale & retreat ----------
     def morale(self):
+        for g in self.groups:                     # swarms don't check morale: they scatter at half their Wounds
+            if g.active and "swarm" in g.special:
+                for u in g.alive_units:
+                    if u.max_hp - u.hp >= -(-u.max_hp // 2):
+                        g.fled = True
+                        self.log(f"  {g.name} SCATTERS")
         alive_groups = [g for g in self.groups if g.active]
         if not alive_groups:
             return
@@ -1408,6 +1423,13 @@ def make_pc(rng, key, policy, name="PC", spell=None, level=1):
 
 # name: (threat, armour, guard, hit dice, harm, dice, larger, dtype, morale, smart, special, block)
 MONSTERS = {
+    # swarms: one monster for the whole mass, Wounds 3; a large swarm (--count 2) has Wounds 6 and one more die
+    "ratswarm": (0, 0, 0, 2, 1, 1, False, "piercing", 12, False, ("swarm",),
+                 {1: ("web",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy",), 6: ("prey",)}),
+    "batswarm": (0, 0, 0, 2, 0, 1, False, "piercing", 12, False, ("swarm",),
+                 {1: ("guard",), 2: ("web",), 3: ("harry",), 4: ("harry",), 5: ("web",), 6: ("flee_if_hurt",)}),
+    "insectswarm": (1, 0, 0, 2, 1, 1, False, "piercing", 12, False, ("swarm",),
+                    {1: ("guard",), 2: ("web",), 3: ("light",), 4: ("std",), 5: ("std",), 6: ("prey",)}),
     "goblins": (0, 2, 1, 1, 1, 1, False, "slashing", 7, False, (),
                 {1: ("guard",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)}),
     "bandits": (1, 2, 1, 1, 1, 1, False, "slashing", 8, True, (),
@@ -1447,6 +1469,12 @@ MONSTERS = {
 
 def make_generic(rng, enemy, n):
     t, ar, gd, whd, harm, dice, larger, dtype, ml, smart, special, block = MONSTERS[enemy]
+    if "swarm" in special:                        # one monster for the whole mass; count 2+ = a large swarm
+        u = Unit(enemy.replace("swarm", " swarm").capitalize(), 1, hd=whd)
+        u.fixed_wounds = 3 if n <= 1 else 6
+        return [Group("gen", u.name, [u], threat=t, armour=ar, guard=gd, dtype=dtype, harm=harm,
+                      dice=dice + (1 if n > 1 else 0), block=block, morale_score=ml, smart_enemy=smart,
+                      special=frozenset(special))]
     base = enemy.rstrip("s").capitalize()
     units = [Unit(f"{base}{i + 1}", 1, hd=whd) for i in range(n)]
     size = 1 if n <= 3 else 2

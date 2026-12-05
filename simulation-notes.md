@@ -116,6 +116,24 @@ These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quar
 
 ---
 
+### Swarms
+
+A swarm is one monster for the whole mass (rules §8): Wounds 3 (a large swarm: 6, with one more die), 1 harm from any weapon hit, 1 snag on the PC's defense, no positions against it, no injuries from its attacks, and it scatters once it has taken half its Wounds. 2,000 fights per cell (`--enemy ratswarm`, `batswarm` or `insectswarm`; `--count 2` for a large swarm), level 1; win rate, PC deaths per fight, rounds:
+
+| Swarm | BX fighter, chain + shield | BX magic-user, no spells | Kal-Arath warrior |
+|---|---|---|---|
+| Rat swarm | 100%, 0.00, 2.2 | 95%, 0.04, 2.5 | 97%, 0.02, 2.2 |
+| Large rat swarm | 98%, 0.01, 3.4 | 79%, 0.16, 3.6 | 79%, 0.14, 3.2 |
+| Bat swarm | 100%, 0.00, 2.6 | 100%, 0.00, 3.3 | 100%, 0.00, 2.5 |
+| Large bat swarm | 100%, 0.00, 4.5 | 99%, 0.00, 6.3 | 100%, 0.00, 4.5 |
+| Insect swarm | 100%, 0.00, 2.6 | 91%, 0.07, 3.1 | 94%, 0.04, 2.7 |
+| Large insect swarm | 96%, 0.03, 5.1 | 60%, 0.30, 5.1 | 59%, 0.30, 4.5 |
+
+- **For an armoured fighter, swarms are an annoyance:** a few rounds, almost never a Wound. They're dangerous to the lightly armoured: a large insect swarm kills a magic-user or a Kal-Arath warrior who stands and fights 0.30 times per fight.
+- **Bats can't kill anyone** (Harm 0), but a large flock keeps a magic-user busy for 6 rounds.
+- **First versions were tuned down:** with 2 dice for insects and a finisher that kills downed PCs, a large insect swarm killed a magic-user 0.47 times per fight; with Armour 1 and Guard 1, a large bat swarm lasted 11 rounds against a magic-user.
+- **Not simulated:** torches and fire (2 harm, plus the margin), smoke, the insects' Under the Armour, the roll before casting, and running away, which is usually the right answer.
+
 ### Taken alive (optional rule)
 
 With `--captives`, the monsters marked **Takes captives** pull their blows: a failed going-Down roll leaves the PC dying instead of dead, and a lost fight ends in capture. People (goblins, bandits, orcs, guards) bind a dying prisoner's wounds; beasts leave it to the flip at dawn, which counts as half a death. The same fights as the table above (seed 21, 1,000 fights per cell); PC deaths per fight at level 1, without and with the rule:
