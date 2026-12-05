@@ -41,7 +41,7 @@ Every connector answers the same questions ([core rules, §0](../rules.md#0-char
 | d6 + bonus (4AD) | 1 edge for one-off bonuses; level bonuses at half value, so high levels stay in danger | Base +1, + half the class bonus |
 | d100 | 1 per 10 points above or below 50 | A stat of 60 is +1 |
 
-Armour and Threat are on the same scale: each point is a snag, and a whole ±3 is a big swing (from 58% to 92% or 17%). Most monsters have 0–3 of each.
+Armour and Threat are on the same scale: each point is a snag, and 3 points is a big swing (from 58% to 92% or 17%). Most monsters have 0–3 of each.
 
 **3. Convert life to Wounds.** Close Quarters hits deal 1–4 harm, and Footing soaks the first few. When the host's damage per hit is roughly twice Close Quarters harm (d6-based games), **PC Wounds = half the host's HP or life, rounded up**. Monster Wounds should take about as many hits to drop as in the host game: count hits-to-kill there and multiply by the 2–3 harm a typical Close Quarters hit deals.
 

@@ -89,17 +89,17 @@ The [simulator](simulation-notes.md#the-bestiary-against-a-bx-fighter) ran each 
 | Skeleton | 6 | 7 | 8+ | 4 skeletons: 95%, 3.9 rounds |
 | Ghoul | 6 | 6 | 8+ | 2 ghouls: 97%, 3.3 rounds |
 | Orc | 5 (with a captain) | 8+ | 8+ | 3 orcs + captain: 85%, 2.9 rounds |
-| Giant bat | 5 | 7 | 8+ | 2 bats: 97%, 3.6 rounds |
+| Giant bat | 5 | 7 | 8+ | 2 bats: 97%, 3.7 rounds |
 | Wolf | 4 | 5 | 8+ | 2 wolves: 96%, 3.5 rounds |
-| Harpy | 2 | 4 | 7 | 2 harpies: 92%, 3.6 rounds |
+| Harpy | 2 | 4 | 7 | 2 harpies: 92%, 3.5 rounds |
 | Boar | 2 | 4 | 6 | 1 boar: 99%, 1.9 rounds |
 | Guard | 2 (with a captain) | 3 | 8+ | 2 guards + captain: 80%, 4.3 rounds |
 | Wraith (silver weapon) | 1 | 1 | 3 | 1 wraith: 92%, 4.8 rounds |
 | Ogre | 1 | 1 | 2 | 1 ogre: 85%, 5.5 rounds |
 | Black bear | 0 | 1 | 2 | 1 bear: 80%, 4.1 rounds |
 | Giant scorpion | 0 | 0 | 1 | 1 scorpion: 68%, 5.8 rounds |
-| Grizzly bear | 0 | 0 | 1 | 1 grizzly: 56%, 4.5 rounds |
-| Owlbear | 0 | 0 | 0 | 1 owlbear: 28%, 4.2 rounds |
+| Grizzly bear | 0 | 0 | 1 | 1 grizzly: 55%, 4.5 rounds |
+| Owlbear | 0 | 0 | 0 | 1 owlbear: 25%, 4.1 rounds |
 
 The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
 <!-- /slot -->

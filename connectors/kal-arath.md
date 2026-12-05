@@ -107,27 +107,27 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-kal-arath-warrior)
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | Typical fight (level 1) |
 |---|---|---|---|---|
-| Giant rat | 4 | 6 | 8+ | 6 rats: 62%, 3.2 rounds |
+| Giant rat | 4 | 6 | 8+ | 6 rats: 61%, 3.2 rounds |
 | Goblin | 4 | 6 | 6 | 4 goblins: 82%, 2.4 rounds |
-| Skeleton archer | 2 | 4 | 6 | 3 archers: 67%, 3.5 rounds |
-| Skeleton | 2 | 4 | 5 | 4 skeletons: 72%, 3.5 rounds |
+| Skeleton archer | 2 | 5 | 6 | 3 archers: 66%, 3.5 rounds |
+| Skeleton | 2 | 4 | 6 | 4 skeletons: 72%, 3.5 rounds |
 | Bandit | 2 | 4 | 5 | 3 bandits: 67%, 2.9 rounds |
-| Giant spider | 2 | 4 | 4 | 2 spiders: 82%, 2.2 rounds |
-| Ghoul | 2 | 4 | 4 | 2 ghouls: 78%, 3.1 rounds |
+| Giant spider | 2 | 2 | 5 | 2 spiders: 82%, 2.2 rounds |
+| Ghoul | 1 | 2 | 4 | 2 ghouls: 78%, 3.1 rounds |
 | Giant bat | 1 | 2 | 4 | 2 bats: 76%, 3.4 rounds |
-| Boar | 1 | 2 | 2 | 1 boar: 96%, 1.9 rounds |
-| Wolf | 1 | 2 | 2 | 2 wolves: 72%, 3.6 rounds |
-| Harpy | 1 | 1 | 2 | 2 harpies: 53%, 3.5 rounds |
-| Orc | 0 (with a captain) | 1 | 2 | 3 orcs + captain: 50%, 2.2 rounds |
+| Boar | 1 | 2 | 2 | 1 boar: 94%, 1.8 rounds |
+| Wolf | 1 | 2 | 2 | 2 wolves: 71%, 3.6 rounds |
+| Harpy | 1 | 1 | 2 | 2 harpies: 54%, 3.4 rounds |
+| Orc | 0 (with a captain) | 1 | 2 | 3 orcs + captain: 49%, 2.3 rounds |
 | Wraith (silver weapon) | 0 | 1 | 1 | 1 wraith: 69%, 4.5 rounds |
-| Ogre | 0 | 0 | 0 | 1 ogre: 40%, 4.2 rounds |
+| Ogre | 0 | 0 | 1 | 1 ogre: 41%, 4.2 rounds |
 | Black bear | 0 | 0 | 0 | 1 bear: 30%, 2.9 rounds |
-| Guard | 0 (with a captain) | 0 | 0 | 2 guards + captain: 23%, 2.7 rounds |
-| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 18%, 2.7 rounds |
-| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 14%, 3.0 rounds |
-| Owlbear | 0 | 0 | 0 | 1 owlbear: 7%, 2.6 rounds |
+| Guard | 0 (with a captain) | 0 | 0 | 2 guards + captain: 22%, 2.7 rounds |
+| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 15%, 2.8 rounds |
+| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 13%, 3.0 rounds |
+| Owlbear | 0 | 0 | 0 | 1 owlbear: 6%, 2.3 rounds |
 
-The bears, the giant scorpion and the owlbear are beyond a lone warrior at any of these levels (an owlbear wins more than 80% of the time even against level 5): meet them with companions, or run.
+The bears, the giant scorpion and the owlbear are beyond a lone warrior at any of these levels (an owlbear wins nine times in ten even against level 5): meet them with companions, or run.
 
 The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
 
@@ -141,7 +141,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-A
 - **intro:** These rules replace combat in *Kal-Arath*. Keep everything else from Kal-Arath (character creation, skills, pacts and spells, travel, foraging, settlements, the oracle and its bestiary) and fight with these rules. You need your own copy of Kal-Arath for its stat blocks and tables.
 - **base-bonus:** Your bonus is the stat Kal-Arath would roll, minus 1 (§0)
 - **armour-threat:** Your armour adds to Footing instead (§0), so your own **Armour** is 0. A monster's **Armour** is half its Kal-Arath armour, and its **Threat** is half its number of HP dice, both rounded down (§0).
-- **level-bonus:** **Level bonus.** Kal-Arath has none, unless you use its optional level modifier: each level you're above or below an enemy is ±1 on your rolls against it. Every other +1 that Kal-Arath would add to a 2d6 roll (a skill, say) adds 1 here too. Neither counts toward the ±3 limit.
+- **level-bonus:** **Level bonus.** Kal-Arath has none, unless you use its optional level modifier: each level you're above or below an enemy is ±1 on your rolls against it. Every other +1 that Kal-Arath would add to a 2d6 roll (a skill, say) adds 1 here too.
 - **attack-bonus:** **STR** − 1 (melee) or **AGI** − 1 (missiles)
 - **defense-bonus:** **AGI** − 1 (you dodge; there's no blocking)
 - **max-footing:** is 3 at levels 1–3, 4 at 4–6 and 5 at 7–9, plus your armour value ({{armour-values}})
@@ -159,7 +159,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-A
 - **example-attack:** > *Example:* Brakka, a level 1 warrior with STR +2 and a sword, makes a Heavy Strike against a beast with 4d6 HP and armour 1 (Armour 0, Guard 1, Wounds 12) that she flanked earlier in the round, and Presses 1 Footing. Her roll adds up like this:
   > - **Attack bonus:** +1, her STR +2 minus 1.
   > - **Edges and snags:** 1 edge for the flank; the beast's Armour 0 gives no snags: a net of +1.
-  > - **Press:** +1 for the 1 Footing she spends, outside the ±3 limit.
+  > - **Press:** +1 for the 1 Footing she spends.
   > - **Level bonus:** none, unless you use Kal-Arath's optional level modifier.
   > - **Step:** a Heavy Strike rolls with advantage (3d6, keep the best two), and costs 1 more Footing.
   >

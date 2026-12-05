@@ -504,7 +504,7 @@ class Fight:
         edges = (1 if g.prone else 0) + (1 if pc.position == "high" else 0) + (1 if g.unaware else 0)
         if pc.flank_target is g:
             edges += 1
-        bonus = self.nb(pc, "atk") + clamp(edges - g.armour, -3, 3) + self.level_bonus(pc)
+        bonus = self.nb(pc, "atk") + (edges - g.armour) + self.level_bonus(pc)
         press = min(pc.plan_press, pc.footing)
         if press:
             pc.footing -= press
@@ -657,7 +657,7 @@ class Fight:
             cry, self.war_cry = self.war_cry, 0
         snags = g.threat + extra_snags + pile + (1 if pc.prone else 0) + cry
         edges = pc.armour + (1 if pc.position == "high" else 0)
-        bonus = self.nb(pc, "def") + clamp(edges - snags, -3, 3) + self.level_bonus(pc)
+        bonus = self.nb(pc, "def") + (edges - snags) + self.level_bonus(pc)
         step = self.use_aid(pc, step, heavy)
         res, txt, over = self.roll(bonus, step)
         self.log(f"    {g.name} {label}{f' x{attackers}' if attackers > 1 else ''} -> {pc.name}: "
@@ -711,7 +711,7 @@ class Fight:
         """A STR roll against a monster's trick (Shove, Grab, Web, ...)."""
         if pc.position == "wall":
             attackers = 1
-        bonus = self.nb(pc, "atk") + clamp(-(g.threat + min(2, attackers - 1)), -3, 3)
+        bonus = self.nb(pc, "atk") + -(g.threat + min(2, attackers - 1))
         res, txt = self.check(bonus, 0)
         self.log(f"    {g.name} {label} -> {pc.name}: STR bonus {bonus:+d}, {txt} -> {NAMES[res]}")
         if res == FAIL and pc.debt:

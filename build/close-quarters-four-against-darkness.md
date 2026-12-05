@@ -80,11 +80,11 @@ Roll **2d6** and add your **bonus**. Every bonus starts at +1, plus half your cl
 
 How often each result comes up, by bonus (successes include criticals, failures include critical failures):
 
-| Bonus | −3 | −2 | −1 | 0 | +1 | +2 | +3 |
-|---|---|---|---|---|---|---|---|
-| **Success** | 17% | 28% | 42% | 58% | 72% | 83% | 92% |
-| **At a cost** | 11% | 14% | 17% | 14% | 11% | 8% | 6% |
-| **Failure** | 72% | 58% | 42% | 28% | 17% | 8% | 3% |
+| Bonus | −6 or less | −5 | −4 | −3 | −2 | −1 | 0 | +1 | +2 | +3 | +4 or more |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Success** | 3% | 3% | 8% | 17% | 28% | 42% | 58% | 72% | 83% | 92% | 97% |
+| **At a cost** | 0% | 6% | 8% | 11% | 14% | 17% | 14% | 11% | 8% | 6% | 0% |
+| **Failure** | 97% | 92% | 83% | 72% | 58% | 42% | 28% | 17% | 8% | 3% | 3% |
 
 **Costs.** The costs are fixed, so nobody has to invent one in the middle of a fight:
 
@@ -99,14 +99,14 @@ How often each result comes up, by bonus (successes include criticals, failures 
 
 ### Edges and snags
 
-Count the **edges** (in your favour) and **snags** (against you). Each net point adds or subtracts **1**, up to a maximum of **±3**.
+Count the **edges** (in your favour) and **snags** (against you). Each net point adds or subtracts **1**. There's no limit: a pile of snags can make a roll very hard, though a double 6 always succeeds, and Pressing Footing (§3) can claw some of it back.
 
 - **Edges:** your Armour when defending, a position you hold (§2), flanking, a target that is unaware or prone, a useful background, the right tool.
 - **Snags:** the enemy's Armour when you attack, its Threat when you defend, a larger foe, bad terrain, darkness.
 
 Your **Armour** comes from what you wear (light 1, heavy 2, a shield +1). A monster's **Armour** is half its level, rounded up; its **Threat** is half its level for weird monsters and bosses, and half of its level − 3 for vermin and minions, both rounded up (§0).
 
-**Level bonus.** In 4AD terms, your level bonus for a roll is half (rounded up) of whatever your class adds to it, usually your level: a warrior's goes on attacks, a rogue's on defense, and so on. Add it to that roll; it doesn't count toward the ±3 limit. Any other +1 that 4AD gives counts as 1 edge.
+**Level bonus.** In 4AD terms, your level bonus for a roll is half (rounded up) of whatever your class adds to it, usually your level: a warrior's goes on attacks, a rogue's on defense, and so on. Add it to that roll. Any other +1 that 4AD gives counts as 1 edge.
 
 > *Example:* Wren, a level 1 warrior, attacks a level 3 minion (Armour 2) from higher ground. Her bonus is +1, and her class bonus (half her level, rounded up) adds 1 more. She has 1 edge and 2 snags, a net of −1, so she rolls 2d6 + 1 + 1 − 1 = 2d6 + 1. At level 3 her class bonus would be +2, making it 2d6 + 2.
 
@@ -186,7 +186,7 @@ The scene decides what's on offer. In solo play, roll a d6 the first time you Re
 
 Roll 2d6 + your **attack bonus** of +1, plus your level bonus, plus edges minus snags. The target's **Armour** counts as snags.
 
-**Press.** Before you roll, you may spend Footing: each point adds **+1** to the roll, outside the ±3 limit. Pressing makes a hit more likely and, through the margin, a bigger one, but it uses up the Footing that keeps you standing.
+**Press.** Before you roll, you may spend Footing: each point adds **+1** to the roll. Pressing makes a hit more likely and, through the margin, a bigger one, but it uses up the Footing that keeps you standing.
 
 **Harm.** There are no damage dice. A hit deals the weapon's harm:
 - **Improvised:** 1, and can't cause injuries.
@@ -207,9 +207,9 @@ Add **+1 harm for every point your total is over 7.** A monster's **Guard** soak
 
 > *Example:* Brakka, a level 1 warrior with a hand weapon, makes a Heavy Strike against a level 5 boss (Armour 3, Guard 2, Wounds 24) that she flanked earlier in the round, and Presses 1 Footing. Her roll adds up like this:
 > - **Attack bonus:** +1, like every 4AD character's.
-> - **Class bonus:** +1, half her level (1), rounded up; warriors add it to attacks. Like a level bonus, it doesn't count toward the ±3 limit.
+> - **Class bonus:** +1, half her level (1), rounded up; warriors add it to attacks.
 > - **Edges and snags:** 1 edge for the flank, 3 snags for the boss's Armour 3: a net of −2.
-> - **Press:** +1 for the 1 Footing she spends, outside the ±3 limit.
+> - **Press:** +1 for the 1 Footing she spends.
 > - **Step:** a Heavy Strike rolls with advantage (3d6, keep the best two), and costs 1 more Footing.
 >
 > So she rolls 2d6 + 1 (attack bonus) + 1 (class bonus) − 2 (edges and snags) + 1 (Press) = 2d6 + 1, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 10, three over 7. That's 2 harm for the hand weapon plus 3 for the margin: 5 harm. The boss's Guard soaks 2, and 3 Wounds come off, most of one 4AD life (4 Wounds). The strike cost her 2 Footing in all.
@@ -364,7 +364,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 **Optional: taken alive.** In solo play a lost fight usually ends the story. With this rule, many monsters would rather take a beaten PC than kill them: the watch makes arrests, orcs and bandits take captives, and some beasts drag their prey home to their young. The bestiary marks these monsters **Takes captives** and says what happens to their prisoners.
 - **Pulled blows.** When a captor puts you Down, a failure on the going-Down roll leaves you dying instead of dead. A critical failure still kills.
 - **Taken, not finished off.** A captor's finisher against a downed PC doesn't kill. It binds, webs or drags them off, out of the fight. Friends who win the fight can still get them back.
-- **Surrender.** In the Retreat phase, a PC facing only people who take captives can surrender instead of retreating. Beasts don't take surrender.
+- **Surrender.** In the Retreat phase, a PC facing only people who take captives can surrender instead of retreating. Beasts don't take prisoners.
 - **Captive.** If the fight ends with you taken, surrendered, or Down while captors stand, you wake as their prisoner with 1 Wound. People bind your wounds, so dying becomes stable; beasts don't, so a dying PC still flips at dawn. The captor's entry in the bestiary says where you wake, what you lose and how long you have.
 - **Getting out.** Each try at escape (slipping your bonds, picking the lock, a bribe, waiting for the guard to doze) is a check. **Success:** you're out. **At a cost:** you're out, but without your gear or with the alarm raised. **Failure:** the captor's **clock** ticks down 1. When the clock runs out, the captor's **fate** comes: not death by itself, but a scene to survive, such as a trial, the fighting pit or the young waking up.
 

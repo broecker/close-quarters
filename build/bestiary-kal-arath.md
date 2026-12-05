@@ -81,27 +81,27 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-kal-arath-warrior)
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | Typical fight (level 1) |
 |---|---|---|---|---|
-| Giant rat | 4 | 6 | 8+ | 6 rats: 62%, 3.2 rounds |
+| Giant rat | 4 | 6 | 8+ | 6 rats: 61%, 3.2 rounds |
 | Goblin | 4 | 6 | 6 | 4 goblins: 82%, 2.4 rounds |
-| Skeleton archer | 2 | 4 | 6 | 3 archers: 67%, 3.5 rounds |
-| Skeleton | 2 | 4 | 5 | 4 skeletons: 72%, 3.5 rounds |
+| Skeleton archer | 2 | 5 | 6 | 3 archers: 66%, 3.5 rounds |
+| Skeleton | 2 | 4 | 6 | 4 skeletons: 72%, 3.5 rounds |
 | Bandit | 2 | 4 | 5 | 3 bandits: 67%, 2.9 rounds |
-| Giant spider | 2 | 4 | 4 | 2 spiders: 82%, 2.2 rounds |
-| Ghoul | 2 | 4 | 4 | 2 ghouls: 78%, 3.1 rounds |
+| Giant spider | 2 | 2 | 5 | 2 spiders: 82%, 2.2 rounds |
+| Ghoul | 1 | 2 | 4 | 2 ghouls: 78%, 3.1 rounds |
 | Giant bat | 1 | 2 | 4 | 2 bats: 76%, 3.4 rounds |
-| Boar | 1 | 2 | 2 | 1 boar: 96%, 1.9 rounds |
-| Wolf | 1 | 2 | 2 | 2 wolves: 72%, 3.6 rounds |
-| Harpy | 1 | 1 | 2 | 2 harpies: 53%, 3.5 rounds |
-| Orc | 0 (with a captain) | 1 | 2 | 3 orcs + captain: 50%, 2.2 rounds |
+| Boar | 1 | 2 | 2 | 1 boar: 94%, 1.8 rounds |
+| Wolf | 1 | 2 | 2 | 2 wolves: 71%, 3.6 rounds |
+| Harpy | 1 | 1 | 2 | 2 harpies: 54%, 3.4 rounds |
+| Orc | 0 (with a captain) | 1 | 2 | 3 orcs + captain: 49%, 2.3 rounds |
 | Wraith (silver weapon) | 0 | 1 | 1 | 1 wraith: 69%, 4.5 rounds |
-| Ogre | 0 | 0 | 0 | 1 ogre: 40%, 4.2 rounds |
+| Ogre | 0 | 0 | 1 | 1 ogre: 41%, 4.2 rounds |
 | Black bear | 0 | 0 | 0 | 1 bear: 30%, 2.9 rounds |
-| Guard | 0 (with a captain) | 0 | 0 | 2 guards + captain: 23%, 2.7 rounds |
-| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 18%, 2.7 rounds |
-| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 14%, 3.0 rounds |
-| Owlbear | 0 | 0 | 0 | 1 owlbear: 7%, 2.6 rounds |
+| Guard | 0 (with a captain) | 0 | 0 | 2 guards + captain: 22%, 2.7 rounds |
+| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 15%, 2.8 rounds |
+| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 13%, 3.0 rounds |
+| Owlbear | 0 | 0 | 0 | 1 owlbear: 6%, 2.3 rounds |
 
-The bears, the giant scorpion and the owlbear are beyond a lone warrior at any of these levels (an owlbear wins more than 80% of the time even against level 5): meet them with companions, or run.
+The bears, the giant scorpion and the owlbear are beyond a lone warrior at any of these levels (an owlbear wins nine times in ten even against level 5): meet them with companions, or run.
 
 The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
 

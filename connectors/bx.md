@@ -27,7 +27,7 @@ In a fight, **every attack, defense and death roll is 2d6 + a bonus**, read agai
 
 {{ability-table}}
 
-**Level bonus** (added to attack and defense rolls, outside the ±3 limit): {{level-steps}}. A fighter has +1 at level 5 and +2 at level 9.
+**Level bonus** (added to attack and defense rolls): {{level-steps}}. A fighter has +1 at level 5 and +2 at level 9.
 
 **Maximum Footing:**
 
@@ -98,7 +98,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the BX ru
 - **intro:** These rules replace combat in B/X D&D and its descendants (Old-School Essentials, Black Sword Hack, White Hack). Keep your game's character creation, equipment, spells and adventure procedures, and fight with these rules. The [bestiary](../bestiary.md) has 21 ready-made monsters with action blocks.
 - **base-bonus:** Your bonus usually comes from one of your ability scores (§0)
 - **armour-threat:** **Armour** comes from what you wear ({{armour-values}}), and a monster's **Threat** is half its HD, rounded up (§0).
-- **level-bonus:** **Level bonus.** Add your class's level bonus (§0) to your attack and defense rolls, on top of edges and snags. It doesn't count toward the ±3 limit.
+- **level-bonus:** **Level bonus.** Add your class's level bonus (§0) to your attack and defense rolls, on top of edges and snags.
 - **attack-bonus:** your **STR** bonus for melee or your **DEX** bonus for missile attacks
 - **defense-bonus:** your **DEX** bonus to dodge, or your **STR** bonus to block or parry
 - **max-footing:** comes from your level (§0); {{footing-mods}}

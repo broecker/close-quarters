@@ -126,25 +126,25 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-4ad-party) ran eac
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | PC deaths per fight, level 1 |
 |---|---|---|---|---|
-| Giant rat | 9 / 12+ | 11 / 12+ | 12+ / 12+ | 10 rats: 0.12 / 0.06 |
-| Giant bat | 8 / 9 | 10 / 12+ | 12+ / 12+ | 5 bats: 0.03 / 0.02 |
+| Giant rat | 9 / 11 | 12+ / 12+ | 12+ / 12+ | 10 rats: 0.13 / 0.06 |
 | Goblin | 8 / 9 | 10 / 12+ | 12+ / 12+ | 8 goblins: 0.08 / 0.06 |
 | Bandit | 8 / 8 | 10 / 12+ | 12+ / 12+ | 6 bandits: 0.03 / 0.02 |
-| Skeleton archer | 7 / 8 | 10 / 12+ | 12+ / 12+ | 5 archers: 0.03 / 0.02 |
-| Skeleton | 7 / 7 | 9 / 10 | 10 / 12+ | 6 skeletons: 0.05 / 0.04 |
-| Giant spider | 6 / 8 | 8 / 10 | 11 / 12+ | 3 spiders: 0.02 / 0.01 |
-| Wolf | 5 / 6 | 6 / 8 | 8 / 10 | 4 wolves: 0.03 / 0.01 |
-| Harpy | 5 / 6 | 6 / 8 | 8 / 10 | 3 harpies: 0.05 / 0.04 |
-| Ghoul | 4 / 6 | 8 / 8 | 8 / 11 | 4 ghouls: 0.04 / 0.01 |
-| Guard (with a captain) | 4 / 6 | 6 / 9 | 8 / 12+ | 4 guards + captain: 0.08 / 0.04 |
-| Boar | 4 / 5 | 6 / 7 | 8 / 9 | 3 boars: 0.07 / 0.05 |
-| Orc (with a captain) | 3 / 7 | 9 / 12+ | 12+ / 12+ | 5 orcs + captain: 0.10 / 0.06 |
+| Skeleton archer | 7 / 8 | 9 / 12+ | 12+ / 12+ | 5 archers: 0.02 / 0.02 |
+| Giant bat | 6 / 8 | 10 / 12+ | 12+ / 12+ | 5 bats: 0.03 / 0.02 |
+| Giant spider | 6 / 8 | 9 / 10 | 10 / 12+ | 3 spiders: 0.02 / 0.01 |
+| Skeleton | 6 / 8 | 8 / 10 | 10 / 12+ | 6 skeletons: 0.05 / 0.04 |
+| Ghoul | 6 / 6 | 8 / 9 | 9 / 12+ | 4 ghouls: 0.04 / 0.01 |
+| Wolf | 5 / 6 | 6 / 8 | 9 / 10 | 4 wolves: 0.03 / 0.01 |
+| Harpy | 4 / 6 | 6 / 8 | 8 / 10 | 3 harpies: 0.06 / 0.03 |
+| Guard (with a captain) | 4 / 6 | 6 / 9 | 8 / 12+ | 4 guards + captain: 0.08 / 0.03 |
+| Boar | 4 / 5 | 6 / 8 | 7 / 8 | 3 boars: 0.06 / 0.05 |
+| Orc (with a captain) | 3 / 6 | 9 / 12+ | 10 / 12+ | 5 orcs + captain: 0.11 / 0.06 |
+| Wraith (boss, silver weapons) | 1 / 1 | 1 / 1 | 1 / 1 | 1 wraith: 0.10 / 0.08 |
 | Black bear (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 bear: 0.16 / 0.08 |
-| Ogre (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 ogre: 0.19 / 0.09 |
-| Wraith (boss, silver weapons) | 0 / 0 | 1 / 1 | 1 / 1 | 1 wraith: 0.10 / 0.08 |
-| Giant scorpion (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 scorpion: 0.19 / 0.11 |
-| Grizzly bear (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 grizzly: 0.41 / 0.24 |
-| Owlbear (boss) | 0 / 0 | 0 / 0 | 0 / 1 | 1 owlbear: 0.71 / 0.45 |
+| Ogre (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 ogre: 0.18 / 0.10 |
+| Giant scorpion (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 scorpion: 0.18 / 0.12 |
+| Grizzly bear (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 grizzly: 0.40 / 0.23 |
+| Owlbear (boss) | 0 / 0 | 0 / 0 | 0 / 1 | 1 owlbear: 0.81 / 0.60 |
 
 ---
 
@@ -156,7 +156,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the 4AD r
 - **intro:** These rules replace combat in *Four Against Darkness*. Keep everything else from 4AD (dungeon generation, room contents, reactions, treasure, traps, quests, spells and levelling) and fight with these rules whenever 4AD says *fight*. You need your own copy of 4AD for its tables and monster stats.
 - **base-bonus:** Every bonus starts at {{base}}, plus half your class's 4AD bonus for that roll (§0)
 - **armour-threat:** Your **Armour** comes from what you wear ({{armour-values}}). A monster's **Armour** is half its level, rounded up; its **Threat** is half its level for weird monsters and bosses, and half of its level − 3 for vermin and minions, both rounded up (§0).
-- **level-bonus:** **Level bonus.** In 4AD terms, your level bonus for a roll is half (rounded up) of whatever your class adds to it, usually your level: a warrior's goes on attacks, a rogue's on defense, and so on. Add it to that roll; it doesn't count toward the ±3 limit. Any other +1 that 4AD gives counts as 1 edge.
+- **level-bonus:** **Level bonus.** In 4AD terms, your level bonus for a roll is half (rounded up) of whatever your class adds to it, usually your level: a warrior's goes on attacks, a rogue's on defense, and so on. Add it to that roll. Any other +1 that 4AD gives counts as 1 edge.
 - **attack-bonus:** your **attack bonus** of {{base}}
 - **defense-bonus:** your **defense bonus** of {{base}}
 - **max-footing:** is 3 at 4AD levels 1–2, 4 at 3–4 and 5 at level 5; +1 in light armour or none
@@ -172,9 +172,9 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the 4AD r
 - **example-bonus:** > *Example:* Wren, a level 1 warrior, attacks a level 3 minion (Armour 2) from higher ground. Her bonus is +1, and her class bonus (half her level, rounded up) adds 1 more. She has 1 edge and 2 snags, a net of −1, so she rolls 2d6 + 1 + 1 − 1 = 2d6 + 1. At level 3 her class bonus would be +2, making it 2d6 + 2.
 - **example-attack:** > *Example:* Brakka, a level 1 warrior with a hand weapon, makes a Heavy Strike against a level 5 boss (Armour 3, Guard 2, Wounds 24) that she flanked earlier in the round, and Presses 1 Footing. Her roll adds up like this:
   > - **Attack bonus:** +1, like every 4AD character's.
-  > - **Class bonus:** +1, half her level (1), rounded up; warriors add it to attacks. Like a level bonus, it doesn't count toward the ±3 limit.
+  > - **Class bonus:** +1, half her level (1), rounded up; warriors add it to attacks.
   > - **Edges and snags:** 1 edge for the flank, 3 snags for the boss's Armour 3: a net of −2.
-  > - **Press:** +1 for the 1 Footing she spends, outside the ±3 limit.
+  > - **Press:** +1 for the 1 Footing she spends.
   > - **Step:** a Heavy Strike rolls with advantage (3d6, keep the best two), and costs 1 more Footing.
   >
   > So she rolls 2d6 + 1 (attack bonus) + 1 (class bonus) − 2 (edges and snags) + 1 (Press) = 2d6 + 1, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 10, three over 7. That's 2 harm for the hand weapon plus 3 for the margin: 5 harm. The boss's Guard soaks 2, and 3 Wounds come off, most of one 4AD life (4 Wounds). The strike cost her 2 Footing in all.

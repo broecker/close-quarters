@@ -7,6 +7,7 @@
 - **After the fight** (§11) says what a fight leaves behind, and that experience and treasure come from your game.
 - **Taken alive** (§10) is an optional rule for monsters that take prisoners instead of killing.
 - **The bestiary's Tactics lines** are left out of the printed books; `build.py --tactics` makes a GM copy with them.
+- **No limit on edges and snags:** the ±3 cap is gone (§1). It changed fewer than 2% of rolls.
 - **Monster footwork is gone:** monsters reposition only through their action blocks, with the new **Flank** and **Crowd** tricks (§2). Big monsters Roar and Crowd in Act 1.
 - **Recover** only restores Footing: binding a wound mid-fight is gone, and any action (yours or an ally's) stops Bleeding.
 - **Action dice:** a PC always keeps at least 1, whatever injuries and poison take (§2).
@@ -14,7 +15,7 @@
 - **Big monsters are tougher.** In the B/X conversion, a monster larger than a human has 3 × HD − 1 Wounds, and one more action die if it makes three or more attacks a round. The black bear, grizzly bear, giant scorpion and owlbear get 3 dice, and the owlbear Threat 4: a solo level 1 fighter now beats it about one time in four. Lone monsters against a 4AD party get Wounds × (characters − 1) and at most 4 dice.
 
 **What's new in v0.6:**
-- **A 2d6 core.** The d20 roll-under is gone. Every roll is now **2d6 + a bonus**, read against 7 (§1), so results bunch up in the middle and each edge or snag counts for more. Armour, Threat and most edges and snags are about half their old size, and the limit on them is ±3.
+- **A 2d6 core.** The d20 roll-under is gone. Every roll is now **2d6 + a bonus**, read against 7 (§1), so results bunch up in the middle and each edge or snag counts for more. Armour, Threat and most edges and snags are about half their old size.
 - **Connectors.** These core rules no longer assume BX. A connector turns a game's characters and monsters into Close Quarters numbers, and each game gets its own rulebook, bestiary and play aid: B/X, Four Against Darkness and Kal-Arath so far.
 - **Mobs, squads and Cut through** are all in §8, and **casting rolls** come from your game (§9).
 - **The bestiary** has 21 monsters, and the design notes and open questions moved out of the rules into their own documents.
@@ -81,11 +82,11 @@ Roll **2d6** and add your **bonus**. <!-- slot:base-bonus -->Your connector says
 
 How often each result comes up, by bonus (successes include criticals, failures include critical failures):
 
-| Bonus | −3 | −2 | −1 | 0 | +1 | +2 | +3 |
-|---|---|---|---|---|---|---|---|
-| **Success** | 17% | 28% | 42% | 58% | 72% | 83% | 92% |
-| **At a cost** | 11% | 14% | 17% | 14% | 11% | 8% | 6% |
-| **Failure** | 72% | 58% | 42% | 28% | 17% | 8% | 3% |
+| Bonus | −6 or less | −5 | −4 | −3 | −2 | −1 | 0 | +1 | +2 | +3 | +4 or more |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Success** | 3% | 3% | 8% | 17% | 28% | 42% | 58% | 72% | 83% | 92% | 97% |
+| **At a cost** | 0% | 6% | 8% | 11% | 14% | 17% | 14% | 11% | 8% | 6% | 0% |
+| **Failure** | 97% | 92% | 83% | 72% | 58% | 42% | 28% | 17% | 8% | 3% | 3% |
 
 **Costs.** The costs are fixed, so nobody has to invent one in the middle of a fight:
 
@@ -100,14 +101,14 @@ How often each result comes up, by bonus (successes include criticals, failures 
 
 ### Edges and snags
 
-Count the **edges** (in your favour) and **snags** (against you). Each net point adds or subtracts **1**, up to a maximum of **±3**.
+Count the **edges** (in your favour) and **snags** (against you). Each net point adds or subtracts **1**. There's no limit: a pile of snags can make a roll very hard, though a double 6 always succeeds, and Pressing Footing (§3) can claw some of it back.
 
 - **Edges:** your Armour when defending, a position you hold (§2), flanking, a target that is unaware or prone, a useful background, the right tool.
 - **Snags:** the enemy's Armour when you attack, its Threat when you defend, a larger foe, bad terrain, darkness.
 
 <!-- slot:armour-threat -->**Armour** is how hard someone is to hit, and **Threat** is how dangerous a monster is; your connector gives both (in BX, Armour runs from 1 for leather to 3 for plate, and Threat is half the monster's HD).<!-- /slot -->
 
-<!-- slot:level-bonus -->**Level bonus.** If your connector gives a level bonus, add it to the rolls it names, on top of edges and snags. It doesn't count toward the ±3 limit.<!-- /slot -->
+<!-- slot:level-bonus -->**Level bonus.** If your connector gives a level bonus, add it to the rolls it names, on top of edges and snags.<!-- /slot -->
 
 <!-- slot:example-bonus -->
 > *Example<!-- slot:core-only --> (BX)<!-- /slot -->:* Wren (STR 14, a +2 bonus) attacks an orc (Armour 2) from higher ground. She has 1 edge and 2 snags, a net of −1, so she rolls 2d6 + 1. At level 5 her level bonus would make it 2d6 + 2.
@@ -189,7 +190,7 @@ The scene decides what's on offer. In solo play, roll a d6 the first time you Re
 
 Roll 2d6 + <!-- slot:attack-bonus -->your **attack bonus** (melee or ranged)<!-- /slot -->, plus your level bonus, plus edges minus snags. The target's **Armour** counts as snags.
 
-**Press.** Before you roll, you may spend Footing: each point adds **+1** to the roll, outside the ±3 limit. Pressing makes a hit more likely and, through the margin, a bigger one, but it uses up the Footing that keeps you standing.
+**Press.** Before you roll, you may spend Footing: each point adds **+1** to the roll. Pressing makes a hit more likely and, through the margin, a bigger one, but it uses up the Footing that keeps you standing.
 
 **Harm.** There are no damage dice. A hit deals the weapon's harm:
 - **Improvised:** 1, and can't cause injuries.
@@ -212,7 +213,7 @@ Add **+1 harm for every point your total is over 7.** A monster's **Guard** soak
 > *Example<!-- slot:core-only --> (BX)<!-- /slot -->:* Brakka, a level 1 fighter with STR 14 and a sword, makes a Heavy Strike against an ogre (Armour 2, Guard 1) that she flanked earlier in the round, and Presses 1 Footing. Her roll adds up like this:
 > - **Attack bonus:** +2 for STR 14.
 > - **Edges and snags:** 1 edge for the flank, 2 snags for the ogre's Armour 2: a net of −1.
-> - **Press:** +1 for the 1 Footing she spends, outside the ±3 limit.
+> - **Press:** +1 for the 1 Footing she spends.
 > - **Level bonus:** none at level 1.
 > - **Step:** a Heavy Strike rolls with advantage (3d6, keep the best two), and costs 1 more Footing.
 >
@@ -371,7 +372,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 **Optional: taken alive.** In solo play a lost fight usually ends the story. With this rule, many monsters would rather take a beaten PC than kill them: the watch makes arrests, orcs and bandits take captives, and some beasts drag their prey home to their young. The bestiary marks these monsters **Takes captives** and says what happens to their prisoners.
 - **Pulled blows.** When a captor puts you Down, a failure on the going-Down roll leaves you dying instead of dead. A critical failure still kills.
 - **Taken, not finished off.** A captor's finisher against a downed PC doesn't kill. It binds, webs or drags them off, out of the fight. Friends who win the fight can still get them back.
-- **Surrender.** In the Retreat phase, a PC facing only people who take captives can surrender instead of retreating. Beasts don't take surrender.
+- **Surrender.** In the Retreat phase, a PC facing only people who take captives can surrender instead of retreating. Beasts don't take prisoners.
 - **Captive.** If the fight ends with you taken, surrendered, or Down while captors stand, you wake as their prisoner with 1 Wound. People bind your wounds, so dying becomes stable; beasts don't, so a dying PC still flips at dawn. The captor's entry in the bestiary says where you wake, what you lose and how long you have.
 - **Getting out.** Each try at escape (slipping your bonds, picking the lock, a bribe, waiting for the guard to doze) is a check. **Success:** you're out. **At a cost:** you're out, but without your gear or with the alarm raised. **Failure:** the captor's **clock** ticks down 1. When the clock runs out, the captor's **fate** comes: not death by itself, but a scene to survive, such as a trial, the fighting pit or the young waking up.
 

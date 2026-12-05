@@ -9,7 +9,7 @@ What the simulator found, for the core rules, the bestiary and each connector. E
 The simulator ([`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py)) runs these rules (the 2d6 core, with Cut through). These findings come from simulated BX characters; the sections below have the numbers for each connector and for the bestiary.
 
 - **Why 2d6.** A d20 gives every result the same chance, so a +1 is worth the same 5% everywhere. On 2d6 most rolls land near 7: a +1 is worth 14–17% in the middle and much less at the edges, so a good fighter is reliable and a long shot stays a long shot. A total of 6 (the cost band) comes up about one roll in seven, close to the d20's three in twenty.
-- **The conversion.** The 2d6 numbers were tuned so that fights come out about as they did on the d20. An ability score of 10–11 gives +0, and each 2 points more give +1. Armour, Threat, edges and snags are about half their d20 size (rounded up), and the limit is ±3. Press and flanking are worth 1 each, and harm grows by 1 for every point over 7. A solo level 1 fighter in chain and shield wins 95% against 2 wolves, 81% against 3 orcs and a captain, 89% against an ogre and 49% against two ogres (on the d20: 95%, 82%, 82% and 40%). Since v0.61, larger monsters have more Wounds and monsters only reposition through their action blocks; the numbers are now 96%, 84%, 84% and 40%. Level bonuses come more slowly than on the d20 (see the BX connector), because a +1 on 2d6 is worth more.
+- **The conversion.** The 2d6 numbers were tuned so that fights come out about as they did on the d20. An ability score of 10–11 gives +0, and each 2 points more give +1. Armour, Threat, edges and snags are about half their d20 size (rounded up); since v0.61 there's no limit on their total. Press and flanking are worth 1 each, and harm grows by 1 for every point over 7. A solo level 1 fighter in chain and shield wins 95% against 2 wolves, 81% against 3 orcs and a captain, 89% against an ogre and 49% against two ogres (on the d20: 95%, 82%, 82% and 40%). Since v0.61, larger monsters have more Wounds and monsters only reposition through their action blocks; the numbers are now 96%, 84%, 84% and 40%. Level bonuses come more slowly than on the d20 (see the BX connector), because a +1 on 2d6 is worth more.
 - **Fights last about 3–5 rounds**, as before.
 - **Skill counts a little more.** Smart play beats simple play by about 9 points against 3 orcs and a captain, against about 3 on the d20: edges and snags, and so positioning and Press, matter more on a curve.
 - **Criticals are rarer and fixed.** Double 6 and double 1 each come up once in 36 rolls (about once in 14 with advantage), whatever the bonus. On the d20, a critical meant rolling exactly the TN.
@@ -52,6 +52,10 @@ These come from the d20 version, which the simulator no longer plays: to re-run 
 
 In v0.6, Recover could bind a wound instead (+1 Wound, stop Bleeding), and the smart PC did so when down to its last Wound. v0.61 drops that option; Bleeding now stops when anyone spends an action on it, and the smart PC spends its second die on that. With the same seeds, the BX level spread (2,000 fights per cell) and the BX, 4AD and Kal-Arath bestiary checks (600–1,000 per cell) all moved by no more than run-to-run noise (a few points at most), so the other tables in these notes stand.
 
+### The ±3 limit on edges and snags (removed in v0.61)
+
+Up to v0.6, edges minus snags counted for at most ±3, with Press and level bonuses added on top. The limit rarely did anything: with the same seeds, it changed 0% of the rolls in the BX level spread and the Kal-Arath connector study, 0.3% in the 4AD connector study, 1.5% in the BX bestiary check, 1.9% in the 4AD bestiary check and 5.7% in the Kal-Arath bestiary check (a warrior with Armour 0 against Threat 4 and a Roar). Without it, every result stayed within a point or two except the most lopsided fights: the owlbear against a level 7 BX fighter (69% to 65% win) and against a level 5 Kal-Arath warrior (16% to 10%). A fighter in plate against goblins hits the old limit on a third of their defense rolls, but wins exactly as often either way: at +3 or more, only a double 1 fails.
+
 ### Monster footwork (removed in v0.61)
 
 Up to v0.6, every monster also rolled a d6 for **footwork** each round: on a 5 it flanked (1 snag on the PC's defense), on a 6 it crowded in (+1 Guard, the PC out of position). v0.61 drops the roll; monsters reposition only through their action blocks, with **Flank** and **Crowd** as toolbox tricks, and big monsters Roar and Crowd in Act 1. With the same seeds (1,000 fights per cell), a solo level 1 fighter now wins a few points more often against groups (3 orcs and a captain 85% instead of 82%, 2 guards and a captain 80% instead of 77%, 4 skeletons 95% instead of 92%), and the encounter budgets for groups grow by one or two (orcs with a captain from 3 to 5 at level 1). Lone big monsters come out about the same or a little harder, because their Crowd now comes every time they roll a 1. Groups are the place to look if the bestiary now feels too easy.
@@ -90,17 +94,17 @@ These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quar
 | 4 skeletons | 95%, 3.9 | 97%, 3.7 | 100%, 2.9 |
 | 2 ghouls | 97%, 3.3 | 99%, 3.1 | 99%, 2.6 |
 | 1 wraith (silver) | 92%, 4.8 | 97%, 4.5 | 100%, 3.2 |
-| 1 owlbear | 28%, 4.2 | 38%, 4.7 | 68%, 5.1 |
-| 2 harpies | 92%, 3.6 | 96%, 3.4 | 100%, 2.8 |
-| 2 guards + captain | 80%, 4.3 | 90%, 4.4 | 98%, 3.3 |
-| 6 giant rats | 92%, 4.2 | 97%, 4.0 | 99%, 3.3 |
-| 2 giant bats | 97%, 3.6 | 98%, 3.5 | 100%, 2.8 |
-| 3 skeleton archers | 96%, 4.2 | 99%, 3.9 | 100%, 3.5 |
+| 1 owlbear | 25%, 4.1 | 34%, 4.8 | 64%, 5.6 |
+| 2 harpies | 92%, 3.5 | 96%, 3.4 | 100%, 2.9 |
+| 2 guards + captain | 80%, 4.3 | 90%, 4.3 | 98%, 3.3 |
+| 6 giant rats | 92%, 4.2 | 97%, 3.9 | 99%, 3.3 |
+| 2 giant bats | 97%, 3.7 | 98%, 3.6 | 100%, 2.7 |
+| 3 skeleton archers | 96%, 4.2 | 98%, 3.9 | 100%, 3.4 |
 | 1 boar | 99%, 1.9 | 100%, 1.8 | 100%, 1.6 |
-| 1 giant scorpion | 68%, 5.8 | 73%, 6.0 | 94%, 4.9 |
-| 1 grizzly bear | 56%, 4.5 | 65%, 5.0 | 94%, 4.3 |
+| 1 giant scorpion | 68%, 5.8 | 73%, 6.0 | 95%, 4.9 |
+| 1 grizzly bear | 55%, 4.5 | 66%, 5.0 | 94%, 4.2 |
 
-- **Big monsters (v0.61).** In v0.6, a monster larger than a human converted like any other, and a solo level 1 fighter beat an owlbear 76% of the time (95% at level 7), a grizzly 82% and a giant scorpion 80%; in plain BX, a rough duel model gives the same fighter about 2% against an owlbear (12% at level 4, 41% at level 7). Now larger monsters have **3 × HD − 1 Wounds** and **one more action die if they make three or more attacks a round**, and the owlbear has **Threat 4**. The fighter now beats the owlbear 28% / 38% / 68% at levels 1 / 4 / 7, the grizzly 56% / 65% / 94%, the giant scorpion 68% / 73% / 94%, the black bear 80% / 86% / 97% (was 94% / 96% / 99%) and the ogre 85% / 90% / 98% (was 88% / 94% / 98%), with monster footwork gone (below). Tested alternatives: the extra die alone left the owlbear at 55% / 68% / 87%; both rules without Threat 4, at 45% / 53% / 82%.
+- **Big monsters (v0.61).** In v0.6, a monster larger than a human converted like any other, and a solo level 1 fighter beat an owlbear 76% of the time (95% at level 7), a grizzly 82% and a giant scorpion 80%; in plain BX, a rough duel model gives the same fighter about 2% against an owlbear (12% at level 4, 41% at level 7). Now larger monsters have **3 × HD − 1 Wounds** and **one more action die if they make three or more attacks a round**, and the owlbear has **Threat 4**. The fighter now beats the owlbear 25% / 34% / 64% at levels 1 / 4 / 7, the grizzly 55% / 66% / 94%, the giant scorpion 68% / 73% / 95%, the black bear 80% / 86% / 97% (was 94% / 96% / 99%) and the ogre 85% / 90% / 98% (was 88% / 94% / 98%), with monster footwork and the ±3 limit gone (below). Tested alternatives: the extra die alone left the owlbear at 55% / 68% / 87%; both rules without Threat 4, at 45% / 53% / 82%.
 - **Compared with the d20 version**, most fights come out within a few points. At level 1, orcs with a captain and harpies are a little harder. At level 4 most fights are a few points harder than they were, because level bonuses now come more slowly.
 - **Undead fights run long** because they never break: the wraith takes 4.8 rounds, and 4 skeletons 3.9. The big monsters run a little long too (the ogre 5.5 rounds, the giant scorpion 5.8). Everything else lands in the 3–5 round target, or under it for fodder.
 - **Guards and their captain** are about as dangerous as orcs with a captain, but the fights run longer (4.3 rounds at level 1): the captain's Guard and Shields Up soak a lot. Her reinforcements arrive in fewer than one fight in three, because she's often hurt before her call or down before help comes.
@@ -118,9 +122,9 @@ With `--captives`, the monsters marked **Takes captives** pull their blows: a fa
 
 | Encounter | Without | With | | Encounter | Without | With |
 |---|---|---|---|---|---|---|
-| 3 orcs + captain | 0.10 | 0.04 | | 1 grizzly | 0.35 | 0.20 |
-| 2 guards + captain | 0.14 | 0.05 | | 1 owlbear | 0.56 | 0.30 |
-| 1 ogre | 0.11 | 0.06 | | 1 giant scorpion | 0.28 | 0.13 |
+| 3 orcs + captain | 0.10 | 0.04 | | 1 grizzly | 0.36 | 0.20 |
+| 2 guards + captain | 0.14 | 0.05 | | 1 owlbear | 0.56 | 0.28 |
+| 1 ogre | 0.11 | 0.06 | | 1 giant scorpion | 0.27 | 0.13 |
 | 3 bandits | 0.03 | 0.02 | | 2 harpies | 0.06 | 0.04 |
 
 Win rates don't move, since the rule only starts once the PC is Down: about two thirds of what were deaths against people become captures, and about half against beasts. Undead, bears, boars and bats don't take captives, so their numbers are unchanged. **Not simulated:** escapes, clocks and fates, and surrender.
@@ -178,28 +182,28 @@ These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quar
 |---|---|---|---|---|---|---|
 | 8 goblins | 100% / 0.08 / 2.4 | 100% / 0.06 / 2.0 | 100% / 0.04 / 2.0 | 100% / 0.03 / 1.7 | 100% / 0.03 / 1.9 | 100% / 0.01 / 1.7 |
 | 6 bandits | 100% / 0.03 / 2.1 | 100% / 0.02 / 1.8 | 100% / 0.03 / 1.8 | 100% / 0.01 / 1.6 | 100% / 0.01 / 1.7 | 100% / 0.00 / 1.6 |
-| 5 orcs + captain | 100% / 0.10 / 1.8 | 100% / 0.06 / 1.6 | 100% / 0.05 / 1.6 | 100% / 0.02 / 1.5 | 100% / 0.04 / 1.6 | 100% / 0.01 / 1.4 |
-| 1 ogre (boss) | 96% / 0.19 / 3.9 | 99% / 0.09 / 4.0 | 100% / 0.05 / 2.9 | 100% / 0.03 / 3.2 | 100% / 0.02 / 2.6 | 100% / 0.02 / 2.9 |
+| 5 orcs + captain | 100% / 0.11 / 1.8 | 100% / 0.06 / 1.6 | 100% / 0.05 / 1.6 | 100% / 0.02 / 1.5 | 100% / 0.03 / 1.6 | 100% / 0.01 / 1.4 |
+| 1 ogre (boss) | 96% / 0.18 / 3.9 | 99% / 0.10 / 4.0 | 100% / 0.06 / 2.9 | 100% / 0.03 / 3.2 | 100% / 0.02 / 2.6 | 100% / 0.02 / 2.9 |
 | 4 wolves | 100% / 0.03 / 2.8 | 100% / 0.01 / 2.3 | 100% / 0.01 / 2.4 | 100% / 0.00 / 2.1 | 100% / 0.01 / 2.3 | 100% / 0.00 / 2.1 |
-| 1 black bear (boss) | 97% / 0.16 / 3.1 | 100% / 0.08 / 3.1 | 100% / 0.04 / 2.4 | 100% / 0.03 / 2.6 | 100% / 0.03 / 2.2 | 100% / 0.02 / 2.5 |
+| 1 black bear (boss) | 97% / 0.16 / 3.1 | 100% / 0.08 / 3.2 | 100% / 0.04 / 2.4 | 100% / 0.02 / 2.6 | 100% / 0.03 / 2.2 | 100% / 0.02 / 2.5 |
 | 3 giant spiders | 100% / 0.02 / 1.7 | 100% / 0.01 / 1.5 | 100% / 0.01 / 1.6 | 100% / 0.01 / 1.4 | 100% / 0.01 / 1.6 | 100% / 0.01 / 1.4 |
-| 6 skeletons | 100% / 0.05 / 2.4 | 100% / 0.04 / 1.9 | 100% / 0.03 / 2.1 | 100% / 0.01 / 1.8 | 100% / 0.02 / 2.0 | 100% / 0.01 / 1.7 |
-| 4 ghouls | 100% / 0.04 / 2.5 | 100% / 0.01 / 2.0 | 100% / 0.01 / 2.1 | 100% / 0.01 / 1.9 | 100% / 0.01 / 1.9 | 100% / 0.01 / 1.9 |
-| 1 wraith (boss, silver) | 98% / 0.10 / 3.1 | 100% / 0.08 / 3.3 | 100% / 0.03 / 2.5 | 100% / 0.02 / 2.6 | 100% / 0.01 / 2.2 | 100% / 0.01 / 2.5 |
-| 1 owlbear (boss) | 74% / 0.71 / 4.9 | 90% / 0.45 / 4.8 | 93% / 0.27 / 3.7 | 98% / 0.15 / 4.0 | 98% / 0.12 / 3.2 | 100% / 0.05 / 3.4 |
-| 3 harpies | 100% / 0.05 / 2.3 | 100% / 0.04 / 2.0 | 100% / 0.02 / 2.0 | 100% / 0.01 / 1.8 | 100% / 0.01 / 2.0 | 100% / 0.01 / 1.8 |
-| 4 guards + captain | 99% / 0.08 / 2.4 | 100% / 0.04 / 1.9 | 100% / 0.04 / 2.0 | 100% / 0.01 / 1.7 | 100% / 0.02 / 1.9 | 100% / 0.01 / 1.7 |
-| 10 giant rats | 100% / 0.12 / 2.9 | 100% / 0.06 / 2.3 | 100% / 0.04 / 2.5 | 100% / 0.03 / 2.1 | 100% / 0.02 / 2.4 | 100% / 0.01 / 1.9 |
-| 5 giant bats | 100% / 0.03 / 3.5 | 100% / 0.02 / 2.8 | 100% / 0.01 / 2.8 | 100% / 0.01 / 2.4 | 100% / 0.00 / 2.6 | 100% / 0.00 / 2.4 |
-| 5 skeleton archers | 100% / 0.03 / 2.1 | 100% / 0.02 / 1.7 | 100% / 0.01 / 1.9 | 100% / 0.01 / 1.5 | 100% / 0.01 / 1.8 | 100% / 0.01 / 1.5 |
-| 3 boars | 100% / 0.07 / 2.4 | 100% / 0.05 / 2.0 | 100% / 0.02 / 2.0 | 100% / 0.01 / 1.8 | 100% / 0.01 / 2.0 | 100% / 0.01 / 1.7 |
-| 1 giant scorpion (boss) | 96% / 0.19 / 4.0 | 98% / 0.11 / 4.1 | 100% / 0.05 / 3.0 | 100% / 0.04 / 3.2 | 100% / 0.03 / 2.6 | 100% / 0.01 / 2.9 |
-| 1 grizzly bear (boss) | 88% / 0.41 / 4.1 | 97% / 0.24 / 4.1 | 99% / 0.11 / 3.0 | 100% / 0.07 / 3.3 | 100% / 0.05 / 2.8 | 100% / 0.04 / 3.0 |
+| 6 skeletons | 100% / 0.05 / 2.4 | 100% / 0.04 / 1.9 | 100% / 0.03 / 2.1 | 100% / 0.01 / 1.8 | 100% / 0.02 / 2.1 | 100% / 0.01 / 1.7 |
+| 4 ghouls | 100% / 0.04 / 2.5 | 100% / 0.01 / 2.0 | 100% / 0.01 / 2.1 | 100% / 0.01 / 1.9 | 100% / 0.01 / 2.0 | 100% / 0.01 / 1.9 |
+| 1 wraith (boss, silver) | 98% / 0.10 / 3.1 | 100% / 0.08 / 3.3 | 100% / 0.04 / 2.5 | 100% / 0.02 / 2.6 | 100% / 0.01 / 2.2 | 100% / 0.01 / 2.5 |
+| 1 owlbear (boss) | 69% / 0.81 / 4.7 | 86% / 0.60 / 5.1 | 88% / 0.39 / 4.0 | 97% / 0.21 / 4.1 | 97% / 0.16 / 3.4 | 100% / 0.09 / 3.5 |
+| 3 harpies | 100% / 0.06 / 2.3 | 100% / 0.03 / 2.0 | 100% / 0.02 / 2.0 | 100% / 0.01 / 1.8 | 100% / 0.01 / 2.0 | 100% / 0.01 / 1.8 |
+| 4 guards + captain | 99% / 0.08 / 2.4 | 100% / 0.03 / 1.9 | 100% / 0.04 / 2.0 | 100% / 0.01 / 1.7 | 100% / 0.02 / 2.0 | 100% / 0.00 / 1.7 |
+| 10 giant rats | 100% / 0.13 / 2.9 | 100% / 0.06 / 2.3 | 100% / 0.05 / 2.5 | 100% / 0.03 / 2.1 | 100% / 0.02 / 2.4 | 100% / 0.01 / 1.9 |
+| 5 giant bats | 100% / 0.03 / 3.5 | 100% / 0.02 / 2.8 | 100% / 0.01 / 2.7 | 100% / 0.01 / 2.4 | 100% / 0.00 / 2.6 | 100% / 0.00 / 2.3 |
+| 5 skeleton archers | 100% / 0.02 / 2.1 | 100% / 0.02 / 1.7 | 100% / 0.01 / 1.9 | 100% / 0.01 / 1.5 | 100% / 0.01 / 1.8 | 100% / 0.00 / 1.5 |
+| 3 boars | 100% / 0.06 / 2.4 | 100% / 0.05 / 2.0 | 100% / 0.03 / 2.1 | 100% / 0.01 / 1.8 | 100% / 0.02 / 2.0 | 100% / 0.01 / 1.7 |
+| 1 giant scorpion (boss) | 96% / 0.18 / 4.0 | 98% / 0.12 / 4.0 | 99% / 0.06 / 3.0 | 100% / 0.03 / 3.2 | 100% / 0.03 / 2.6 | 100% / 0.01 / 2.9 |
+| 1 grizzly bear (boss) | 89% / 0.40 / 4.0 | 97% / 0.23 / 4.1 | 98% / 0.12 / 3.0 | 100% / 0.08 / 3.4 | 99% / 0.07 / 2.8 | 100% / 0.04 / 3.0 |
 
 - **Groups play like 4AD minions:** quick fights (1.5–3 rounds) with a small risk to one character.
-- **The boss rule.** Unscaled, a lone ogre or owlbear lasts barely more than a round against four characters, and kills almost nobody. A lone monster gets **Wounds × (characters − 1)** and **+2 action dice, up to 4** (switch `--party-boss n-1:2:4`). Against four level 1 characters the ogre, black bear, wraith and giant scorpion kill 0.08–0.11 PCs per fight, the grizzly 0.24, and the owlbear 0.45, in 3–5 rounds; a 4AD level 5 boss kills 0.11–0.19 (previous section).
+- **The boss rule.** Unscaled, a lone ogre or owlbear lasts barely more than a round against four characters, and kills almost nobody. A lone monster gets **Wounds × (characters − 1)** and **+2 action dice, up to 4** (switch `--party-boss n-1:2:4`). Against four level 1 characters the ogre, black bear, wraith and giant scorpion kill 0.08–0.12 PCs per fight, the grizzly 0.23, and the owlbear 0.60, in 3–5 rounds; a 4AD level 5 boss kills 0.11–0.19 (previous section).
 - **Why × (characters − 1).** In v0.6 the rule was Wounds × characters and +2 dice, tuned when larger monsters had 2 × HD − 1 Wounds and at most 2 dice of their own. With v0.61's tougher big monsters that made the owlbear kill 0.92 PCs per fight against four characters, and the grizzly and scorpion about 0.45 (fights of 5–7 rounds). Capping the dice at 4 alone wasn't enough (owlbear 0.69); × 2 Wounds against four made bosses too easy again (0.09–0.15, owlbear 0.31).
-- **Three characters** have a harder time, as they do in plain 4AD: bosses (× 2 Wounds) kill 0.10–0.19 PCs per fight at level 1, the grizzly 0.41, and the owlbear 0.71. In plain 4AD, three characters lose 0.23–0.81 PCs per fight to the bosses in the previous section.
+- **Three characters** have a harder time, as they do in plain 4AD: bosses (× 2 Wounds) kill 0.10–0.18 PCs per fight at level 1, the grizzly 0.40, and the owlbear 0.81. In plain 4AD, three characters lose 0.23–0.81 PCs per fight to the bosses in the previous section.
 - **Not modelled:** spells (Sleep would end most group fights at once), magic items, corridors, ambush, flight, and weapons that can't hurt a monster.
 
 ---
@@ -236,27 +240,27 @@ These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quar
 |---|---|---|---|
 | 4 goblins | 82%, 2.4 rounds | 96%, 2.7 | 97%, 2.6 |
 | 3 bandits | 67%, 2.9 | 88%, 3.7 | 94%, 3.4 |
-| 3 orcs + captain | 50%, 2.2 | 65%, 3.2 | 76%, 3.5 |
-| 1 ogre | 40%, 4.2 | 61%, 5.8 | 76%, 6.6 |
-| 2 wolves | 72%, 3.6 | 92%, 4.4 | 98%, 4.4 |
-| 1 black bear | 30%, 2.9 | 43%, 4.4 | 55%, 5.1 |
+| 3 orcs + captain | 49%, 2.3 | 63%, 3.2 | 75%, 3.5 |
+| 1 ogre | 41%, 4.2 | 60%, 5.8 | 76%, 6.6 |
+| 2 wolves | 71%, 3.6 | 92%, 4.4 | 98%, 4.4 |
+| 1 black bear | 30%, 2.9 | 42%, 4.4 | 55%, 5.1 |
 | 2 giant spiders | 82%, 2.2 | 96%, 2.6 | 99%, 2.5 |
 | 4 skeletons | 72%, 3.5 | 91%, 4.2 | 96%, 4.1 |
-| 2 ghouls | 78%, 3.1 | 96%, 3.7 | 99%, 3.5 |
-| 1 wraith (silver) | 69%, 4.5 | 81%, 5.3 | 88%, 5.2 |
-| 1 owlbear | 7%, 2.6 | 9%, 4.0 | 16%, 5.2 |
-| 2 harpies | 53%, 3.5 | 75%, 4.5 | 89%, 5.0 |
-| 2 guards + captain | 23%, 2.7 | 36%, 4.2 | 49%, 5.2 |
-| 6 giant rats | 62%, 3.2 | 85%, 4.2 | 94%, 4.7 |
-| 2 giant bats | 76%, 3.4 | 95%, 4.1 | 99%, 3.8 |
-| 3 skeleton archers | 67%, 3.5 | 94%, 4.3 | 97%, 4.3 |
-| 1 boar | 96%, 1.9 | 100%, 2.1 | 100%, 2.0 |
-| 1 giant scorpion | 14%, 3.0 | 22%, 4.6 | 34%, 6.1 |
-| 1 grizzly bear | 18%, 2.7 | 24%, 4.2 | 28%, 5.5 |
+| 2 ghouls | 78%, 3.1 | 97%, 3.7 | 99%, 3.5 |
+| 1 wraith (silver) | 69%, 4.5 | 81%, 5.4 | 89%, 5.2 |
+| 1 owlbear | 6%, 2.3 | 6%, 3.6 | 10%, 4.5 |
+| 2 harpies | 54%, 3.4 | 75%, 4.5 | 89%, 4.9 |
+| 2 guards + captain | 22%, 2.7 | 33%, 4.3 | 51%, 5.2 |
+| 6 giant rats | 61%, 3.2 | 86%, 4.2 | 94%, 4.6 |
+| 2 giant bats | 76%, 3.4 | 95%, 4.1 | 99%, 3.9 |
+| 3 skeleton archers | 66%, 3.5 | 93%, 4.4 | 98%, 4.3 |
+| 1 boar | 94%, 1.8 | 100%, 2.0 | 100%, 1.9 |
+| 1 giant scorpion | 13%, 3.0 | 22%, 4.6 | 32%, 6.1 |
+| 1 grizzly bear | 15%, 2.8 | 19%, 4.3 | 27%, 5.4 |
 
 - **Level 1 is lethal**, as in Kal-Arath: most of these are encounters a BX fighter in chain and shield wins 75–98% of the time. The Kal-Arath warrior has no shield, fewer Wounds and no Armour (their armour adds to Footing instead).
-- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain and the ogre stay dangerous, and the town guard is still a bad bet (49% at level 5).
-- **The big beasts are deadly at any level** since v0.61 (Wounds 3 × HD − 1 for larger monsters, an extra die for three attacks, Threat 4 for the owlbear): a level 5 warrior beats a black bear 55% of the time, a grizzly 28%, a giant scorpion 34% and an owlbear 16% (v0.6: 90%, 79%, 76% and 67%). They're monsters for a band of heroes, or for running from.
+- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain and the ogre stay dangerous, and the town guard is still a bad bet (51% at level 5).
+- **The big beasts are deadly at any level** since v0.61 (Wounds 3 × HD − 1 for larger monsters, an extra die for three attacks, Threat 4 for the owlbear): a level 5 warrior beats a black bear 55% of the time, a grizzly 27%, a giant scorpion 32% and an owlbear 10% (v0.6: 90%, 79%, 76% and 67%). They're monsters for a band of heroes, or for running from.
 - **Not modelled:** skills, fate points, spells, shields, ambush, flight, and weapons that can't hurt a monster.
 
 ---

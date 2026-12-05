@@ -66,11 +66,11 @@ Roll **2d6** and add your **bonus**. Your bonus is the stat Kal-Arath would roll
 
 How often each result comes up, by bonus (successes include criticals, failures include critical failures):
 
-| Bonus | −3 | −2 | −1 | 0 | +1 | +2 | +3 |
-|---|---|---|---|---|---|---|---|
-| **Success** | 17% | 28% | 42% | 58% | 72% | 83% | 92% |
-| **At a cost** | 11% | 14% | 17% | 14% | 11% | 8% | 6% |
-| **Failure** | 72% | 58% | 42% | 28% | 17% | 8% | 3% |
+| Bonus | −6 or less | −5 | −4 | −3 | −2 | −1 | 0 | +1 | +2 | +3 | +4 or more |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Success** | 3% | 3% | 8% | 17% | 28% | 42% | 58% | 72% | 83% | 92% | 97% |
+| **At a cost** | 0% | 6% | 8% | 11% | 14% | 17% | 14% | 11% | 8% | 6% | 0% |
+| **Failure** | 97% | 92% | 83% | 72% | 58% | 42% | 28% | 17% | 8% | 3% | 3% |
 
 **Costs.** The costs are fixed, so nobody has to invent one in the middle of a fight:
 
@@ -85,14 +85,14 @@ How often each result comes up, by bonus (successes include criticals, failures 
 
 ### Edges and snags
 
-Count the **edges** (in your favour) and **snags** (against you). Each net point adds or subtracts **1**, up to a maximum of **±3**.
+Count the **edges** (in your favour) and **snags** (against you). Each net point adds or subtracts **1**. There's no limit: a pile of snags can make a roll very hard, though a double 6 always succeeds, and Pressing Footing (§3) can claw some of it back.
 
 - **Edges:** your Armour when defending, a position you hold (§2), flanking, a target that is unaware or prone, a useful background, the right tool.
 - **Snags:** the enemy's Armour when you attack, its Threat when you defend, a larger foe, bad terrain, darkness.
 
 Your armour adds to Footing instead (§0), so your own **Armour** is 0. A monster's **Armour** is half its Kal-Arath armour, and its **Threat** is half its number of HP dice, both rounded down (§0).
 
-**Level bonus.** Kal-Arath has none, unless you use its optional level modifier: each level you're above or below an enemy is ±1 on your rolls against it. Every other +1 that Kal-Arath would add to a 2d6 roll (a skill, say) adds 1 here too. Neither counts toward the ±3 limit.
+**Level bonus.** Kal-Arath has none, unless you use its optional level modifier: each level you're above or below an enemy is ±1 on your rolls against it. Every other +1 that Kal-Arath would add to a 2d6 roll (a skill, say) adds 1 here too.
 
 > *Example:* Wren (STR +2, a +1 bonus) attacks a raider in heavy armour (Armour 1) from higher ground. She has 1 edge and 1 snag, a net of 0, so she rolls 2d6 + 1. With Kal-Arath's optional level modifier, if she were two levels above the raider she'd roll 2d6 + 3.
 
@@ -172,7 +172,7 @@ The scene decides what's on offer. In solo play, roll a d6 the first time you Re
 
 Roll 2d6 + **STR** − 1 (melee) or **AGI** − 1 (missiles), plus your level bonus, plus edges minus snags. The target's **Armour** counts as snags.
 
-**Press.** Before you roll, you may spend Footing: each point adds **+1** to the roll, outside the ±3 limit. Pressing makes a hit more likely and, through the margin, a bigger one, but it uses up the Footing that keeps you standing.
+**Press.** Before you roll, you may spend Footing: each point adds **+1** to the roll. Pressing makes a hit more likely and, through the margin, a bigger one, but it uses up the Footing that keeps you standing.
 
 **Harm.** There are no damage dice. A hit deals the weapon's harm:
 - **Improvised:** 1, and can't cause injuries.
@@ -194,7 +194,7 @@ Add **+1 harm for every point your total is over 7.** A monster's **Guard** soak
 > *Example:* Brakka, a level 1 warrior with STR +2 and a sword, makes a Heavy Strike against a beast with 4d6 HP and armour 1 (Armour 0, Guard 1, Wounds 12) that she flanked earlier in the round, and Presses 1 Footing. Her roll adds up like this:
 > - **Attack bonus:** +1, her STR +2 minus 1.
 > - **Edges and snags:** 1 edge for the flank; the beast's Armour 0 gives no snags: a net of +1.
-> - **Press:** +1 for the 1 Footing she spends, outside the ±3 limit.
+> - **Press:** +1 for the 1 Footing she spends.
 > - **Level bonus:** none, unless you use Kal-Arath's optional level modifier.
 > - **Step:** a Heavy Strike rolls with advantage (3d6, keep the best two), and costs 1 more Footing.
 >
@@ -350,7 +350,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 **Optional: taken alive.** In solo play a lost fight usually ends the story. With this rule, many monsters would rather take a beaten PC than kill them: the watch makes arrests, orcs and bandits take captives, and some beasts drag their prey home to their young. The bestiary marks these monsters **Takes captives** and says what happens to their prisoners.
 - **Pulled blows.** When a captor puts you Down, a failure on the going-Down roll leaves you dying instead of dead. A critical failure still kills.
 - **Taken, not finished off.** A captor's finisher against a downed PC doesn't kill. It binds, webs or drags them off, out of the fight. Friends who win the fight can still get them back.
-- **Surrender.** In the Retreat phase, a PC facing only people who take captives can surrender instead of retreating. Beasts don't take surrender.
+- **Surrender.** In the Retreat phase, a PC facing only people who take captives can surrender instead of retreating. Beasts don't take prisoners.
 - **Captive.** If the fight ends with you taken, surrendered, or Down while captors stand, you wake as their prisoner with 1 Wound. People bind your wounds, so dying becomes stable; beasts don't, so a dying PC still flips at dawn. The captor's entry in the bestiary says where you wake, what you lose and how long you have.
 - **Getting out.** Each try at escape (slipping your bonds, picking the lock, a bribe, waiting for the guard to doze) is a check. **Success:** you're out. **At a cost:** you're out, but without your gear or with the alarm raised. **Failure:** the captor's **clock** ticks down 1. When the clock runs out, the captor's **fate** comes: not death by itself, but a scene to survive, such as a trial, the fighting pit or the young waking up.
 

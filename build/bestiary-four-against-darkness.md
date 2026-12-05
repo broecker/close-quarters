@@ -82,25 +82,25 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-4ad-party) ran eac
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | PC deaths per fight, level 1 |
 |---|---|---|---|---|
-| Giant rat | 9 / 12+ | 11 / 12+ | 12+ / 12+ | 10 rats: 0.12 / 0.06 |
-| Giant bat | 8 / 9 | 10 / 12+ | 12+ / 12+ | 5 bats: 0.03 / 0.02 |
+| Giant rat | 9 / 11 | 12+ / 12+ | 12+ / 12+ | 10 rats: 0.13 / 0.06 |
 | Goblin | 8 / 9 | 10 / 12+ | 12+ / 12+ | 8 goblins: 0.08 / 0.06 |
 | Bandit | 8 / 8 | 10 / 12+ | 12+ / 12+ | 6 bandits: 0.03 / 0.02 |
-| Skeleton archer | 7 / 8 | 10 / 12+ | 12+ / 12+ | 5 archers: 0.03 / 0.02 |
-| Skeleton | 7 / 7 | 9 / 10 | 10 / 12+ | 6 skeletons: 0.05 / 0.04 |
-| Giant spider | 6 / 8 | 8 / 10 | 11 / 12+ | 3 spiders: 0.02 / 0.01 |
-| Wolf | 5 / 6 | 6 / 8 | 8 / 10 | 4 wolves: 0.03 / 0.01 |
-| Harpy | 5 / 6 | 6 / 8 | 8 / 10 | 3 harpies: 0.05 / 0.04 |
-| Ghoul | 4 / 6 | 8 / 8 | 8 / 11 | 4 ghouls: 0.04 / 0.01 |
-| Guard (with a captain) | 4 / 6 | 6 / 9 | 8 / 12+ | 4 guards + captain: 0.08 / 0.04 |
-| Boar | 4 / 5 | 6 / 7 | 8 / 9 | 3 boars: 0.07 / 0.05 |
-| Orc (with a captain) | 3 / 7 | 9 / 12+ | 12+ / 12+ | 5 orcs + captain: 0.10 / 0.06 |
+| Skeleton archer | 7 / 8 | 9 / 12+ | 12+ / 12+ | 5 archers: 0.02 / 0.02 |
+| Giant bat | 6 / 8 | 10 / 12+ | 12+ / 12+ | 5 bats: 0.03 / 0.02 |
+| Giant spider | 6 / 8 | 9 / 10 | 10 / 12+ | 3 spiders: 0.02 / 0.01 |
+| Skeleton | 6 / 8 | 8 / 10 | 10 / 12+ | 6 skeletons: 0.05 / 0.04 |
+| Ghoul | 6 / 6 | 8 / 9 | 9 / 12+ | 4 ghouls: 0.04 / 0.01 |
+| Wolf | 5 / 6 | 6 / 8 | 9 / 10 | 4 wolves: 0.03 / 0.01 |
+| Harpy | 4 / 6 | 6 / 8 | 8 / 10 | 3 harpies: 0.06 / 0.03 |
+| Guard (with a captain) | 4 / 6 | 6 / 9 | 8 / 12+ | 4 guards + captain: 0.08 / 0.03 |
+| Boar | 4 / 5 | 6 / 8 | 7 / 8 | 3 boars: 0.06 / 0.05 |
+| Orc (with a captain) | 3 / 6 | 9 / 12+ | 10 / 12+ | 5 orcs + captain: 0.11 / 0.06 |
+| Wraith (boss, silver weapons) | 1 / 1 | 1 / 1 | 1 / 1 | 1 wraith: 0.10 / 0.08 |
 | Black bear (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 bear: 0.16 / 0.08 |
-| Ogre (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 ogre: 0.19 / 0.09 |
-| Wraith (boss, silver weapons) | 0 / 0 | 1 / 1 | 1 / 1 | 1 wraith: 0.10 / 0.08 |
-| Giant scorpion (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 scorpion: 0.19 / 0.11 |
-| Grizzly bear (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 grizzly: 0.41 / 0.24 |
-| Owlbear (boss) | 0 / 0 | 0 / 0 | 0 / 1 | 1 owlbear: 0.71 / 0.45 |
+| Ogre (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 ogre: 0.18 / 0.10 |
+| Giant scorpion (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 scorpion: 0.18 / 0.12 |
+| Grizzly bear (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 grizzly: 0.40 / 0.23 |
+| Owlbear (boss) | 0 / 0 | 0 / 0 | 0 / 1 | 1 owlbear: 0.81 / 0.60 |
 
 ---
 
