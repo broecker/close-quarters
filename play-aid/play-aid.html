@@ -153,16 +153,16 @@ li{margin:0 0 1px}
 <section>
 <h2 class="h">Wounds</h2>
 <!-- slot:aid-wounds -->
-<p>Wounds come from your game's connector.</p>
+<p>Your Wounds score (how many you can take) comes from your game's connector.</p>
 <!-- /slot -->
 <p><b>Bleeding:</b> any action (yours or an ally's) stops it</p>
 </section>
 <section>
-<h2 class="h">Down: out of Wounds, 2d6 + <!-- slot:death-bonus -->death bonus<!-- /slot --></h2>
+<h2 class="h">Down: all Wounds taken, 2d6 + <!-- slot:death-bonus -->death bonus<!-- /slot --></h2>
 <table class="t">
-<tr><td>Critical</td><td><b>Second wind:</b> back up with 1 Wound and 0 Footing</td></tr>
+<tr><td>Critical</td><td><b>Second wind:</b> heal 1 Wound, back up at 0 Footing</td></tr>
 <tr><td>Success</td><td>Unconscious but stable</td></tr>
-<tr><td>Cost</td><td>Dying: flip a coin at dawn. Heads: wake with 1 Wound. Tails: dead</td></tr>
+<tr><td>Cost</td><td>Dying: flip a coin at dawn. Heads: wake, heal 1 Wound. Tails: dead</td></tr>
 <tr><td>Failure</td><td>Dead</td></tr>
 </table>
 </section>
@@ -191,7 +191,7 @@ li{margin:0 0 1px}
 </section>
 <section>
 <h2 class="h">Morale &amp; retreat</h2>
-<p><b>Monsters:</b> 2d6 over morale = flee or surrender. Check at first death, half down (lone: half Wounds), leader falls (−2). <i>Never</i>: no check.</p>
+<p><b>Monsters:</b> 2d6 over morale = flee or surrender. Check at first death, half down (lone: half its Wounds taken), leader falls (−2). <i>Never</i>: no check.</p>
 <p><b>PCs</b> roll 2d6 + <!-- slot:retreat-bonus -->defense bonus<!-- /slot --> (adv. with Withdraw). Success: escape. Cost: escape, but drop something or take a graze. Failure: caught.</p>
 </section>
 </div>
@@ -203,7 +203,7 @@ li{margin:0 0 1px}
 </div>
 <section>
 <h2 class="h">Injury table: d3, or d6</h2>
-<p>Roll when a heavy attack or a crit fail costs you a Wound, or when you crit a monster. <b>d6</b> for heavy strikes, larger attackers and crit fails.</p>
+<p>Roll when a heavy attack or a crit fail gives you a Wound, or when you crit a monster. <b>d6</b> for heavy strikes, larger attackers and crit fails.</p>
 <table class="t i">
 <tr><th class="n">d6</th><th>Bludgeoning</th><th>Slashing</th><th>Piercing</th></tr>
 <tr><td class="n">1</td><td>Staggered: −2 Footing</td><td>Bleeding</td><td>Pricked: −1 Footing</td></tr>
@@ -231,7 +231,7 @@ li{margin:0 0 1px}
 <h2 class="h"><!-- slot:aid-abilities-title -->Spells &amp; surprise<!-- /slot --></h2>
 <table class="t">
 <!-- slot:aid-abilities -->
-<tr><td>Spells</td><td>Casting is an action; lost if you lose a Wound earlier in the round</td></tr>
+<tr><td>Spells</td><td>Casting is an action; lost if you take a Wound earlier in the round</td></tr>
 <!-- /slot -->
 <tr><td>Surprise</td><td>d6 each side, 1–2 surprised. Surprised PC starts at 0 Footing; surprised monsters give each PC a free action</td></tr>
 </table>

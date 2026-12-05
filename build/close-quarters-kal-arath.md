@@ -26,7 +26,7 @@ How this connector compares with plain Kal-Arath, encounter by encounter: [simul
 | TOU for death and endurance | **Death bonus** = TOU − 1. |
 | Any other +1 or −1 on a 2d6 roll (a skill, the optional level modifier, outnumbered) | **±1 on the roll**, as in Kal-Arath. |
 | Advantage / disadvantage | Advantage / disadvantage (3d6, keep the best or worst two). |
-| HP | You have half your Kal-Arath HP in Wounds, rounded up. |
+| HP | You can take half your Kal-Arath HP in Wounds, rounded up. |
 | Armour: light 1, medium 2, heavy 3 | **Adds to max Footing**, not to Armour: it soaks hits the way Kal-Arath armour does. Your Armour (for defense) is 0. |
 | Shield | As in Kal-Arath: sacrifice it to turn one failed defense into a success. |
 | Light weapon (d6, roll twice and take the worse) / normal weapon / heavy weapon (roll twice and take the better) / missile | **Light (1) / standard (2) / heavy (3)** harm. Missile weapons are standard. |
@@ -180,7 +180,7 @@ Roll 2d6 + **STR** − 1 (melee) or **AGI** − 1 (missiles), plus your level bo
 - **Standard** (sword, mace, spear, bow): 2.
 - **Heavy** (two-handed weapons): 3. Can't make light strikes.
 
-Add **+1 harm for every point your total is over 7.** A monster's **Guard** soaks harm first; the rest removes its **Wounds**. A monster with no Wounds left is out of the fight. Against a squad, leftover harm carries on (**Cut through**, §8).
+Add **+1 harm for every point your total is over 7.** A monster's **Guard** soaks harm first; the rest becomes **Wounds** it takes. A monster that has taken all its Wounds is out of the fight. Against a squad, leftover harm carries on (**Cut through**, §8).
 
 | Result | Effect |
 |---|---|
@@ -198,7 +198,7 @@ Add **+1 harm for every point your total is over 7.** A monster's **Guard** soak
 > - **Level bonus:** none, unless you use Kal-Arath's optional level modifier.
 > - **Step:** a Heavy Strike rolls with advantage (3d6, keep the best two), and costs 1 more Footing.
 >
-> So she rolls 2d6 + 1 (STR) + 1 (edges and snags) + 1 (Press) = 2d6 + 3, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 12, five over 7. That's 2 harm for the sword plus 5 for the margin: 7 harm. The beast's Guard soaks 1, and 6 Wounds come off: half of it. The strike cost her 2 Footing in all.
+> So she rolls 2d6 + 1 (STR) + 1 (edges and snags) + 1 (Press) = 2d6 + 3, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 12, five over 7. That's 2 harm for the sword plus 5 for the margin: 7 harm. The beast's Guard soaks 1, and it takes 6 Wounds: half of what it can take. The strike cost her 2 Footing in all.
 
 ---
 
@@ -215,20 +215,20 @@ The monster's timing sets your starting step: against a **light** attack you rol
 | **Critical** | **Riposte:** you avoid the attack and deal your weapon's harm to the attacker. |
 | **Success** | You avoid the attack. |
 | **Success at a cost** | **Graze:** take 1 harm. |
-| **Failure** | Take the monster's harm (below). If it was a **heavy** attack and you lose a Wound, roll an injury: d3, or d6 if the attacker is larger than you. |
-| **Critical failure** | Take the monster's harm **+2**, and roll a d6 injury if you lose a Wound. |
+| **Failure** | Take the monster's harm (below). If it was a **heavy** attack and you take a Wound, roll an injury: d3, or d6 if the attacker is larger than you. |
+| **Critical failure** | Take the monster's harm **+2**, and roll a d6 injury if you take a Wound. |
 
 **Monster harm** = the monster's Harm (on its stat line: 1 for most, 2 for a captain, 3 for an ogre), **+1** for a heavy attack, **+1** for each extra attacker in a pile-on, and **+1 for every 2 points** your total was below 5. **No single attack deals more than 4 harm.**
 
 **Pile-on:** when a squad attacks you, make **one** defense roll. Each attacker after the first adds 1 snag (up to 2) and +1 harm. A PC with their **back to the wall** faces only one attacker.
 
-> *Example:* A champion with a heavy blade and 5d6 HP (Threat 2, Harm 2) makes a heavy attack on Brakka, so she dodges with disadvantage. Her bonus is AGI +1 − 1 = 0, her Armour is 0 (her armour went into Footing), and its Threat 2 gives 2 snags: 2d6 − 2. She rolls 6, 6 and 2, keeps the 6 and 2, and totals 6: a success at a cost. She takes the Wager, hoping for a clean dodge. Tails: a failure. That's 2 + 1 for the heavy attack = 3 harm. Her last 1 Footing soaks 1, and she loses 2 Wounds. A heavy hit cost her a Wound, so she rolls a d3 injury (the champion is no bigger than she is): a 1, and she's **Bleeding**. She's now In Debt, so she can't take the Wager again until the debt comes due.
+> *Example:* A champion with a heavy blade and 5d6 HP (Threat 2, Harm 2) makes a heavy attack on Brakka, so she dodges with disadvantage. Her bonus is AGI +1 − 1 = 0, her Armour is 0 (her armour went into Footing), and its Threat 2 gives 2 snags: 2d6 − 2. She rolls 6, 6 and 2, keeps the 6 and 2, and totals 6: a success at a cost. She takes the Wager, hoping for a clean dodge. Tails: a failure. That's 2 + 1 for the heavy attack = 3 harm. Her last 1 Footing soaks 1, and she takes 2 Wounds. A heavy hit wounded her, so she rolls a d3 injury (the champion is no bigger than she is): a 1, and she's **Bleeding**. She's now In Debt, so she can't take the Wager again until the debt comes due.
 
 ---
 
 ## 5. Footing and Wounds
 
-**Footing** is your balance and your guard. **It soaks harm first:** every point of harm you take removes 1 Footing, and only what's left over becomes Wounds.
+**Footing** is your balance and your guard. **It soaks harm first:** every point of harm you take removes 1 Footing, and only what's left over becomes **Wounds** you take.
 
 **Maximum Footing** is 3 at levels 1–3, 4 at 4–6 and 5 at 7–9, plus your armour value (light 1, medium 2, heavy 3). Add **+1 in solo play** (one hero on their own, not a solo player running a party).
 
@@ -242,15 +242,15 @@ The monster's timing sets your starting step: against a **light** attack you rol
 - **Regain:** Recover, which takes your whole round and restores your Footing to its maximum. After the fight, Footing refills to its maximum.
 - **At 0 Footing:** you are **off balance**. Harm goes straight to Wounds, your defense rolls start one step lower, and you can't make heavy strikes.
 
-**Wounds** replace hit points. You have half your Kal-Arath HP in Wounds, rounded up.
+**Wounds** replace hit points, counted the other way: you **take** Wounds, and your Wounds score is how many you can take. You can take half your Kal-Arath HP in Wounds, rounded up. Tick one off each time you take a Wound; when you've taken as many as your score, you're **Down** (§6). Healing a Wound clears a tick. Monsters work the same way: an ogre with Wounds 11 is out when it has taken 11.
 
-> *Example:* Wren is a level 1 warrior with 7 HP and medium armour, on her own. Her maximum Footing is 3 + 2 for the armour + 1 solo = 6, and she has 4 Wounds, half her HP. A blow that gets through takes Footing first, the way her armour would soak it in Kal-Arath; she doesn't lose a Wound until her Footing is gone.
+> *Example:* Wren is a level 1 warrior with 7 HP and medium armour, on her own. Her maximum Footing is 3 + 2 for the armour + 1 solo = 6, and she can take 4 Wounds, half her HP. A blow that gets through takes Footing first, the way her armour would soak it in Kal-Arath; she doesn't take a Wound until her Footing is gone.
 
 ---
 
 ## 6. Injuries, going Down, and death
 
-**Injuries.** You roll an injury when a **heavy** attack costs you a Wound, when a critical failure on defense costs you a Wound, or when you score a natural critical on an attack (the monster rolls on your weapon's table). Roll **d3** for light and standard attacks, and **d6** for heavy strikes, larger attackers and critical failures.
+**Injuries.** You roll an injury when a **heavy** attack gives you a Wound, when a critical failure on defense gives you a Wound, or when you score a natural critical on an attack (the monster rolls on your weapon's table). Roll **d3** for light and standard attacks, and **d6** for heavy strikes, larger attackers and critical failures.
 
 | d6 | Bludgeoning | Slashing | Piercing |
 |---|---|---|---|
@@ -270,13 +270,13 @@ Against **monsters**, Footing losses come off their Guard instead, and "resist d
 - **Failure:** you're **Down** and dying (see below).
 - **Critical failure:** you die.
 
-**Going Down.** When your Wounds run out, you're **Down**: out of the fight. Roll 2d6 + your **TOU** − 1 (with disadvantage if you've already rolled against death since dawn):
+**Going Down.** When you've taken all your Wounds, you're **Down**: out of the fight. Roll 2d6 + your **TOU** − 1 (with disadvantage if you've already rolled against death since dawn):
 
 | Result | Effect |
 |---|---|
-| **Critical** | *Second wind:* you get back up with 1 Wound and 0 Footing. |
+| **Critical** | *Second wind:* heal 1 Wound and get back up, with 0 Footing. |
 | **Success** | Unconscious but stable. |
-| **Success at a cost** | Dying. At dawn, flip a coin: heads means you wake with 1 Wound, tails means you die. |
+| **Success at a cost** | Dying. At dawn, flip a coin: heads means you wake, healed of 1 Wound; tails means you die. |
 | **Failure** or worse | Dead. |
 
 Monsters that are still standing may finish off a downed PC (see the Act 6 finishers in the bestiary), unless they take captives (optional, §10).
@@ -285,7 +285,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 - **Off balance:** at 0 Footing (see §5).
 - **Prone:** your Footing is 0 and can't be regained until you stand up, which uses your free move (or your Recover). Falling prone also knocks you out of position.
 - **Held:** prone and at 0 Footing, and you can't move until you spend an action breaking free.
-- **Bleeding:** take 1 harm at the end of each round, until you or an ally spends an action pressing on the wound (a Hasty, Standard or Focused Action, no roll needed). Lost Wounds only come back after the fight.
+- **Bleeding:** take 1 harm at the end of each round, until you or an ally spends an action pressing on the wound (a Hasty, Standard or Focused Action, no roll needed). Wounds you've taken only heal after the fight.
 - **Pinned:** you can't move until you spend an action breaking free.
 - **Ill-fitting armour:** the armour's value is halved (round down) until it's refitted.
 - **In Debt:** you can't take the Wager by choice until the debt comes due (§1).
@@ -294,7 +294,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 
 ## 7. Retreat and morale
 
-**Monsters** check morale in the Retreat phase: roll 2d6 against the monster's morale score, and on a roll above it they flee or surrender. Check after the first death on their side, when half the group is down or a lone monster is at half its Wounds, and when their leader falls (−2 to morale). Monsters with morale *never* (undead, constructs) don't check.
+**Monsters** check morale in the Retreat phase: roll 2d6 against the monster's morale score, and on a roll above it they flee or surrender. Check after the first death on their side, when half the group is down or a lone monster has taken half its Wounds, and when their leader falls (−2 to morale). Monsters with morale *never* (undead, constructs) don't check.
 
 **PCs** can retreat in the Retreat phase: roll 2d6 + AGI − 1, with advantage if they have a Withdraw die readied. On a success you escape. On a success at a cost you escape, but drop something or take a graze. On a failure you're caught and stay in the fight. If every PC retreats, combat ends, though the enemies may come after you later.
 
@@ -306,7 +306,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 - **Threat:** snags on a PC's defense.
 - **Armour:** snags on a PC's attack.
 - **Guard** (0–3) is a **pool**: it soaks harm before Wounds. It goes back up through the monster's own actions (Circle, Close Ranks, a Crowd).
-- **Wounds:** how much harm it takes to drop it. Leaders get +1.
+- **Wounds:** how many Wounds it can take before it drops. Leaders get +1.
 - **Harm:** 1, 2 or 3, what a failed defense against it costs.
 - **Action dice:** 1, unless the stat line gives more.
 
@@ -324,7 +324,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 ## 9. Surprise, spells and class abilities
 
 - **Surprise:** each side rolls a d6, and 1–2 means surprised (unless your game has its own surprise rule). A surprised PC starts at 0 Footing. If only the monsters are surprised, each PC gets one free action against unaware enemies.
-- **Spells:** casting is an action, and **if you lose a Wound earlier in the round, the spell is lost.**
+- **Spells:** casting is an action, and **if you take a Wound earlier in the round, the spell is lost.**
 - **Casting rolls:** roll 2d6 + **INT** − 1, the same odds as Kal-Arath's own casting roll. A total of 6 works, at a cost: the caster loses 1 Footing. A failure has whatever consequence Kal-Arath gives a failed casting.
 
 ### Abilities
@@ -351,12 +351,12 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 - **Pulled blows.** When a captor puts you Down, a failure on the going-Down roll leaves you dying instead of dead. A critical failure still kills.
 - **Taken, not finished off.** A captor's finisher against a downed PC doesn't kill. It binds, webs or drags them off, out of the fight. Friends who win the fight can still get them back.
 - **Surrender.** In the Retreat phase, a PC facing only people who take captives can surrender instead of retreating. Beasts don't take prisoners.
-- **Captive.** If the fight ends with you taken, surrendered, or Down while captors stand, you wake as their prisoner with 1 Wound. People bind your wounds, so dying becomes stable; beasts don't, so a dying PC still flips at dawn. The captor's entry in the bestiary says where you wake, what you lose and how long you have.
+- **Captive.** If the fight ends with you taken, surrendered, or Down while captors stand, you wake as their prisoner, healed of 1 Wound. People bind your wounds, so dying becomes stable; beasts don't, so a dying PC still flips at dawn. The captor's entry in the bestiary says where you wake, what you lose and how long you have.
 - **Getting out.** Each try at escape (slipping your bonds, picking the lock, a bribe, waiting for the guard to doze) is a check. **Success:** you're out. **At a cost:** you're out, but without your gear or with the alarm raised. **Failure:** the captor's **clock** ticks down 1. When the clock runs out, the captor's **fate** comes: not death by itself, but a scene to survive, such as a trial, the fighting pit or the young waking up.
 
 > *Example of play: Brakka vs. a cave lion.* Brakka is a level 1 warrior with STR +2, AGI +1 and TOU +1, a sword and medium armour, on her own: attack bonus +1, defense bonus 0, Armour 0, Footing 3 + 2 + 1 = 6 and Wounds 4. The cave lion has 4d6 HP, armour 1, one bite and morale 8: **Threat 2, Armour 0, Guard 1, Wounds 12, Harm 1, 3 action dice**, with the wolf's block from the bestiary. She attacks at 2d6 + 1 and dodges at 2d6 − 2.
-> - **Round 1:** The lion rolls 1, 4 and 5. In Act 1 it **circles** her: +1 Guard, now 2. In Act 4 it **bites** first: she totals 6, a graze, and 1 Footing absorbs it. Her Standard Strike comes right after: 4 and 3 + 1 = 8, one over 7, for 3 harm. Guard soaks 2 and 1 Wound comes off. It's been hurt, so its Act 5 **Drag Down is disrupted.** *Lion: 11 Wounds, Guard 0. Brakka: Footing 5.*
-> - **Round 2:** The lion rolls 2, 3 and 5. Brakka sets her strike in Act 4 again, to hit before its Act 5. It **harries** her in Act 2 (she dodges with advantage: 8) and **snaps** in Act 3: advantage again, but she keeps a 3 and a 2, 3 after her −2, a failure. That's its Harm 1, +1 for being 2 under 5: 2 Footing. In Act 4 she rolls 6 and 5 + 1 = 12, five over 7: 7 harm, and with its Guard gone, 7 Wounds. Its Act 5 Drag Down is disrupted again. More than half its HP to one hit is Kal-Arath's own morale trigger: in the Retreat phase, 2d6 against 8 comes up 9, and **the lion bolts.** *2 rounds; Brakka ends on 3 Footing and all 4 Wounds.*
+> - **Round 1:** The lion rolls 1, 4 and 5. In Act 1 it **circles** her: +1 Guard, now 2. In Act 4 it **bites** first: she totals 6, a graze, and 1 Footing absorbs it. Her Standard Strike comes right after: 4 and 3 + 1 = 8, one over 7, for 3 harm. Guard soaks 2 and it takes 1 Wound. It's been hurt, so its Act 5 **Drag Down is disrupted.** *Lion: 1 of 12 Wounds taken, Guard 0. Brakka: Footing 5.*
+> - **Round 2:** The lion rolls 2, 3 and 5. Brakka sets her strike in Act 4 again, to hit before its Act 5. It **harries** her in Act 2 (she dodges with advantage: 8) and **snaps** in Act 3: advantage again, but she keeps a 3 and a 2, 3 after her −2, a failure. That's its Harm 1, +1 for being 2 under 5: 2 Footing. In Act 4 she rolls 6 and 5 + 1 = 12, five over 7: 7 harm, and with its Guard gone, it takes 7 Wounds (8 of 12). Its Act 5 Drag Down is disrupted again. More than half its HP to one hit is Kal-Arath's own morale trigger: in the Retreat phase, 2d6 against 8 comes up 9, and **the lion bolts.** *2 rounds; Brakka ends on 3 Footing, without a Wound.*
 
 ---
 
@@ -366,7 +366,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 
 1. **No initiative roll:** action dice replace it.
 2. **Fight** with the Close Quarters round. Kal-Arath's backstab and ambush rules work as surprise: unaware enemies give each PC a free action.
-3. **Down:** when your Wounds run out, use the Close Quarters Down roll with your death bonus, or Kal-Arath's own Death and Wounding table if you prefer its injuries.
+3. **Down:** when you've taken all your Wounds, use the Close Quarters Down roll with your death bonus, or Kal-Arath's own Death and Wounding table if you prefer its injuries.
 
 ### After the fight
 
@@ -383,7 +383,7 @@ Keep Kal-Arath's experience and treasure rules unchanged: a fight earns what the
 
 ### Between fights
 
-Footing refills after every fight. Wounds carry over. Kal-Arath's recovery after a fight, and its healing, restore half as many Wounds as they would restore HP (rounded up).
+Footing refills after every fight. Wounds carry over. Kal-Arath's recovery after a fight, and its healing, heal half as many Wounds as they would restore HP (rounded up).
 
 ---
 

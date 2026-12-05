@@ -35,7 +35,7 @@ How this connector compares with plain 4AD, encounter by encounter: [simulation 
 | Class bonus to a roll (usually the character's level) | **Add half of it, rounded up**, to that roll's bonus. A level 1 warrior attacks at +2; a level 3 rogue defends at +3; and so on, for every roll 4AD gives a class bonus. This replaces the Close Quarters level bonus. |
 | Any other +1 on a 4AD roll (an item, a racial bonus against certain foes) | **+1 edge** on the 2d6 roll. |
 | Roll several dice and keep the best, or a reroll | **Advantage** (roll 3d6, keep the best two), or reroll the 2d6. |
-| Life points | {{wounds}} A level 1 warrior with 7 life has 4 Wounds. Recalculate when life goes up. |
+| Life points | {{wounds}} A level 1 warrior with 7 life can take 4 Wounds. Recalculate when life goes up. |
 | One action per character each turn | **2 action dice**, as for every Close Quarters PC (rules, §2). That isn't two attacks: each weapon attacks once a round, so the second die goes on moving, Aid, Recover, Set Up or Withdraw. |
 | Level | **Max Footing** {{max-footing}}. No solo bonus: you're running a party. |
 | Light weapon / hand weapon / two-handed weapon | **Light (1) / standard (2) / heavy (3)** harm. Bows and slings: standard. |
@@ -56,7 +56,7 @@ How this connector compares with plain 4AD, encounter by encounter: [simulation 
 | **Wounds** | 1 each | **4 × life** |
 | **Harm** | 1 | 2; **+1** if it's bigger than a human (trolls, ogres, giants, dragons); **+1** if 4AD says its hits cost extra life. Harm 3 at most. |
 | **Action dice** | One die per squad (up to 3 monsters each get their own die; group more into squads of 2) | **4AD attacks + 1**, and **+1** more if it's bigger than a human |
-| **Morale** | 4AD's own: once, when more than half are gone, d6 1–3 they flee | 4AD's own: once, when it has lost more than half its Wounds, d6 1–3 it flees |
+| **Morale** | 4AD's own: once, when more than half are gone, d6 1–3 they flee | 4AD's own: once, when it has taken more than half its Wounds, d6 1–3 it flees |
 
 - **Fight to the death:** never checks morale.
 - **Special rules** (gaze attacks, poison, regeneration, breath weapons) work as 4AD describes. Where a special rule calls for a save, use 4AD's save as written, on a d6. Where it triggers "on its turn", use its Act 6.
@@ -161,7 +161,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the 4AD r
 - **defense-bonus:** your **defense bonus** of {{base}}
 - **max-footing:** is 3 at 4AD levels 1–2, 4 at 3–4 and 5 at level 5; +1 in light armour or none
 - **starting-footing:** —
-- **wounds:** You have half your 4AD life in Wounds, rounded up.
+- **wounds:** You can take half your 4AD life in Wounds, rounded up.
 - **death-bonus:** **death bonus** of {{base}}
 - **casting:** where 4AD has a spellcaster roll for a spell, make it a Close Quarters roll at {{base}} plus half the caster's level (rounded up); against a monster, its Armour counts as snags. A spell that simply works in 4AD works here too
 - **bestiary-title:** Close Quarters for Four Against Darkness — Bestiary
@@ -177,13 +177,13 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the 4AD r
   > - **Press:** +1 for the 1 Footing she spends.
   > - **Step:** a Heavy Strike rolls with advantage (3d6, keep the best two), and costs 1 more Footing.
   >
-  > So she rolls 2d6 + 1 (attack bonus) + 1 (class bonus) − 2 (edges and snags) + 1 (Press) = 2d6 + 1, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 10, three over 7. That's 2 harm for the hand weapon plus 3 for the margin: 5 harm. The boss's Guard soaks 2, and 3 Wounds come off, most of one 4AD life (4 Wounds). The strike cost her 2 Footing in all.
-- **example-defense:** > *Example:* The same boss is an ogre-sized brute (Threat 3, Harm 3), and it makes a heavy attack on Brakka, so she defends with disadvantage. Her bonus is +1, and her Armour 2 (light armour and a shield) against its Threat 3 nets 1 snag: 2d6 + 0. She rolls 6, 4 and 2, keeps the 4 and 2, and totals 6: a success at a cost. She takes the Wager, hoping for a clean block. Tails: a failure. That's 3 + 1 for the heavy attack = 4 harm. Her last 2 Footing soak 2, and she loses 2 Wounds. A heavy hit from a larger attacker cost her a Wound, so she rolls a d6 injury, and gets a broken arm. She's now In Debt, so she can't take the Wager again until the debt comes due.
-- **example-footing:** > *Example:* Wren is a level 1 rogue in light armour with 4 life. Her maximum Footing is 3 + 1 for light armour = 4, with no solo bonus since she's in a party, and she has 2 Wounds, half her life. A goblin's stab that gets through takes 1 Footing; she doesn't lose a Wound until her Footing is gone.
+  > So she rolls 2d6 + 1 (attack bonus) + 1 (class bonus) − 2 (edges and snags) + 1 (Press) = 2d6 + 1, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 10, three over 7. That's 2 harm for the hand weapon plus 3 for the margin: 5 harm. The boss's Guard soaks 2, and it takes 3 Wounds, most of one 4AD life (4 Wounds). The strike cost her 2 Footing in all.
+- **example-defense:** > *Example:* The same boss is an ogre-sized brute (Threat 3, Harm 3), and it makes a heavy attack on Brakka, so she defends with disadvantage. Her bonus is +1, and her Armour 2 (light armour and a shield) against its Threat 3 nets 1 snag: 2d6 + 0. She rolls 6, 4 and 2, keeps the 4 and 2, and totals 6: a success at a cost. She takes the Wager, hoping for a clean block. Tails: a failure. That's 3 + 1 for the heavy attack = 4 harm. Her last 2 Footing soak 2, and she takes 2 Wounds. A heavy hit from a larger attacker wounded her, so she rolls a d6 injury, and gets a broken arm. She's now In Debt, so she can't take the Wager again until the debt comes due.
+- **example-footing:** > *Example:* Wren is a level 1 rogue in light armour with 4 life. Her maximum Footing is 3 + 1 for light armour = 4, with no solo bonus since she's in a party, and she can take 2 Wounds, half her life. A goblin's stab that gets through takes 1 Footing; she doesn't take a Wound until her Footing is gone.
 - **example-of-play:** > *Example of play: the party vs. a boss.* A level 1 party meets a level 5 boss, an ogre-sized brute with 6 life and 2 attacks: **Threat 3, Armour 3, Guard 2, Wounds 24, Harm 3, 4 action dice**, with the Brute block (§0). Brakka the warrior (hand weapon, light armour and a shield: Armour 2, Footing 4, Wounds 4) attacks at 2d6 + 1 + 1 − 3 = 2d6 − 1 and defends at 2d6 + 1 + 2 − 3 = 2d6 + 0. Wren the rogue (light weapon, light armour: Armour 1, Footing 4, Wounds 2) attacks at 2d6 + 1 − 3 = 2d6 − 2 and defends at 2d6 + 1 + 1 + 1 − 3 = 2d6 + 0. A cleric and a wizard make up the party.
-  > - **Round 1:** The boss rolls 1, 3, 5 and 5. In Act 1 it **roars and crowds in** (Guard 3), and the Roar puts a snag on the party's next defense. Its Act 3 light attack goes at Wren: advantage for the light attack, a snag for the Roar, and she keeps 6 and 3 for an 8: dodged. In Act 4 Brakka's Standard Strike totals 7, for 2 harm, all soaked by its Guard. Even so, the boss was hurt before Act 5, so both its **heavy attacks are disrupted**. In the same act, the wizard casts an attack spell at 2d6 + 1 + 1 − 3 = 2d6 − 1 and totals 7; a spell that takes 1 life deals 4 harm, and its last point of Guard soaks 1. *Boss: 21 Wounds, Guard 0.*
-  > - **Round 2:** The boss rolls 2, 4, 4 and 6. The cleric readies **Aid**. In Act 2 the boss **Slams** Brakka; she rolls 2d6 + 2 and keeps her feet. In Act 4 it swings at both of them. Wren dodges. For Brakka, the cleric spends her Aid: one step up, so Brakka defends with advantage, keeps 4 and 2, and totals 6, at a cost. The graze costs her 1 Footing. Then Wren's Standard Strike comes up 6 and 5, 9 after her −2: two over 7, so 1 + 2 = 3 harm, and Brakka's 7 adds 2 more. Hurt again before Act 6, the boss loses its finisher. *Boss: 16 Wounds. Brakka: Footing 3.*
-  > - **Round 3:** The boss rolls 5, 5, 6 and 6: everything heavy. The party has to hurt it first. Wren's Light Strike in Act 3 misses (she loses 1 Footing), but Brakka's Standard Strike in Act 4 shows 6 and 5, a 10: 5 harm, and all four heavy attacks are lost. *Boss: 11 Wounds,* less than half of its 24, so in the Retreat phase it checks 4AD's morale: a 2 on the d6, and **it flees.** *3 rounds, nobody hurt beyond Footing and a graze; the boss counts as beaten (§11).*
+  > - **Round 1:** The boss rolls 1, 3, 5 and 5. In Act 1 it **roars and crowds in** (Guard 3), and the Roar puts a snag on the party's next defense. Its Act 3 light attack goes at Wren: advantage for the light attack, a snag for the Roar, and she keeps 6 and 3 for an 8: dodged. In Act 4 Brakka's Standard Strike totals 7, for 2 harm, all soaked by its Guard. Even so, the boss was hurt before Act 5, so both its **heavy attacks are disrupted**. In the same act, the wizard casts an attack spell at 2d6 + 1 + 1 − 3 = 2d6 − 1 and totals 7; a spell that takes 1 life deals 4 harm, and its last point of Guard soaks 1. *Boss: 3 of 24 Wounds taken, Guard 0.*
+  > - **Round 2:** The boss rolls 2, 4, 4 and 6. The cleric readies **Aid**. In Act 2 the boss **Slams** Brakka; she rolls 2d6 + 2 and keeps her feet. In Act 4 it swings at both of them. Wren dodges. For Brakka, the cleric spends her Aid: one step up, so Brakka defends with advantage, keeps 4 and 2, and totals 6, at a cost. The graze costs her 1 Footing. Then Wren's Standard Strike comes up 6 and 5, 9 after her −2: two over 7, so 1 + 2 = 3 harm, and Brakka's 7 adds 2 more. Hurt again before Act 6, the boss loses its finisher. *Boss: 8 of 24 Wounds taken. Brakka: Footing 3.*
+  > - **Round 3:** The boss rolls 5, 5, 6 and 6: everything heavy. The party has to hurt it first. Wren's Light Strike in Act 3 misses (she loses 1 Footing), but Brakka's Standard Strike in Act 4 shows 6 and 5, a 10: 5 harm, and all four heavy attacks are lost. *Boss: 13 of 24 Wounds taken,* more than half, so in the Retreat phase it checks 4AD's morale: a 2 on the d6, and **it flees.** *3 rounds, nobody hurt beyond Footing and a graze; the boss counts as beaten (§11).*
 
 **Numbers used in several places** (the build puts them in wherever `{{name}}` appears above):
 
@@ -201,7 +201,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the 4AD r
 - **aid-footing:** **Max Footing** {{max-footing}} · no solo bonus (you're a party) · surprised 0
 - **aid-wounds:** {{wounds}} Healing: {{healing}}. Against weird monsters and bosses, {{boss-life}}.
 - **aid-abilities-title:** Spells & surprise
-- **aid-abilities:** | Spells | Keep their 4AD effects. Casting is an action; lost if you lose a Wound earlier in the round. Against weird monsters and bosses, {{boss-life}} |
+- **aid-abilities:** | Spells | Keep their 4AD effects. Casting is an action; lost if you take a Wound earlier in the round. Against weird monsters and bosses, {{boss-life}} |
   | Casting rolls | {{casting}} |
 
 ---

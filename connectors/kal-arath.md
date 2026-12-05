@@ -66,7 +66,7 @@ How this connector compares with plain Kal-Arath, encounter by encounter: [simul
 
 1. **No initiative roll:** action dice replace it.
 2. **Fight** with the Close Quarters round. Kal-Arath's backstab and ambush rules work as surprise: unaware enemies give each PC a free action.
-3. **Down:** when your Wounds run out, use the Close Quarters Down roll with your death bonus, or Kal-Arath's own Death and Wounding table if you prefer its injuries.
+3. **Down:** when you've taken all your Wounds, use the Close Quarters Down roll with your death bonus, or Kal-Arath's own Death and Wounding table if you prefer its injuries.
 
 ---
 
@@ -86,7 +86,7 @@ Keep Kal-Arath's experience and treasure rules unchanged: a fight earns what the
 
 ## Between fights
 
-Footing refills after every fight. Wounds carry over. Kal-Arath's recovery after a fight, and its healing, restore half as many Wounds as they would restore HP (rounded up).
+Footing refills after every fight. Wounds carry over. Kal-Arath's recovery after a fight, and its healing, heal half as many Wounds as they would restore HP (rounded up).
 
 ---
 
@@ -146,7 +146,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-A
 - **defense-bonus:** **AGI** − 1 (you dodge; there's no blocking)
 - **max-footing:** is 3 at levels 1–3, 4 at 4–6 and 5 at 7–9, plus your armour value ({{armour-values}})
 - **starting-footing:** —
-- **wounds:** You have half your Kal-Arath HP in Wounds, rounded up.
+- **wounds:** You can take half your Kal-Arath HP in Wounds, rounded up.
 - **death-bonus:** **TOU** − 1
 - **casting:** roll 2d6 + **INT** − 1, the same odds as Kal-Arath's own casting roll. A total of 6 works, at a cost: the caster loses 1 Footing. A failure has whatever consequence Kal-Arath gives a failed casting
 - **retreat-bonus:** AGI − 1
@@ -163,12 +163,12 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-A
   > - **Level bonus:** none, unless you use Kal-Arath's optional level modifier.
   > - **Step:** a Heavy Strike rolls with advantage (3d6, keep the best two), and costs 1 more Footing.
   >
-  > So she rolls 2d6 + 1 (STR) + 1 (edges and snags) + 1 (Press) = 2d6 + 3, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 12, five over 7. That's 2 harm for the sword plus 5 for the margin: 7 harm. The beast's Guard soaks 1, and 6 Wounds come off: half of it. The strike cost her 2 Footing in all.
-- **example-defense:** > *Example:* A champion with a heavy blade and 5d6 HP (Threat 2, Harm 2) makes a heavy attack on Brakka, so she dodges with disadvantage. Her bonus is AGI +1 − 1 = 0, her Armour is 0 (her armour went into Footing), and its Threat 2 gives 2 snags: 2d6 − 2. She rolls 6, 6 and 2, keeps the 6 and 2, and totals 6: a success at a cost. She takes the Wager, hoping for a clean dodge. Tails: a failure. That's 2 + 1 for the heavy attack = 3 harm. Her last 1 Footing soaks 1, and she loses 2 Wounds. A heavy hit cost her a Wound, so she rolls a d3 injury (the champion is no bigger than she is): a 1, and she's **Bleeding**. She's now In Debt, so she can't take the Wager again until the debt comes due.
-- **example-footing:** > *Example:* Wren is a level 1 warrior with 7 HP and medium armour, on her own. Her maximum Footing is 3 + 2 for the armour + 1 solo = 6, and she has 4 Wounds, half her HP. A blow that gets through takes Footing first, the way her armour would soak it in Kal-Arath; she doesn't lose a Wound until her Footing is gone.
+  > So she rolls 2d6 + 1 (STR) + 1 (edges and snags) + 1 (Press) = 2d6 + 3, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 12, five over 7. That's 2 harm for the sword plus 5 for the margin: 7 harm. The beast's Guard soaks 1, and it takes 6 Wounds: half of what it can take. The strike cost her 2 Footing in all.
+- **example-defense:** > *Example:* A champion with a heavy blade and 5d6 HP (Threat 2, Harm 2) makes a heavy attack on Brakka, so she dodges with disadvantage. Her bonus is AGI +1 − 1 = 0, her Armour is 0 (her armour went into Footing), and its Threat 2 gives 2 snags: 2d6 − 2. She rolls 6, 6 and 2, keeps the 6 and 2, and totals 6: a success at a cost. She takes the Wager, hoping for a clean dodge. Tails: a failure. That's 2 + 1 for the heavy attack = 3 harm. Her last 1 Footing soaks 1, and she takes 2 Wounds. A heavy hit wounded her, so she rolls a d3 injury (the champion is no bigger than she is): a 1, and she's **Bleeding**. She's now In Debt, so she can't take the Wager again until the debt comes due.
+- **example-footing:** > *Example:* Wren is a level 1 warrior with 7 HP and medium armour, on her own. Her maximum Footing is 3 + 2 for the armour + 1 solo = 6, and she can take 4 Wounds, half her HP. A blow that gets through takes Footing first, the way her armour would soak it in Kal-Arath; she doesn't take a Wound until her Footing is gone.
 - **example-of-play:** > *Example of play: Brakka vs. a cave lion.* Brakka is a level 1 warrior with STR +2, AGI +1 and TOU +1, a sword and medium armour, on her own: attack bonus +1, defense bonus 0, Armour 0, Footing 3 + 2 + 1 = 6 and Wounds 4. The cave lion has 4d6 HP, armour 1, one bite and morale 8: **Threat 2, Armour 0, Guard 1, Wounds 12, Harm 1, 3 action dice**, with the wolf's block from the bestiary. She attacks at 2d6 + 1 and dodges at 2d6 − 2.
-  > - **Round 1:** The lion rolls 1, 4 and 5. In Act 1 it **circles** her: +1 Guard, now 2. In Act 4 it **bites** first: she totals 6, a graze, and 1 Footing absorbs it. Her Standard Strike comes right after: 4 and 3 + 1 = 8, one over 7, for 3 harm. Guard soaks 2 and 1 Wound comes off. It's been hurt, so its Act 5 **Drag Down is disrupted.** *Lion: 11 Wounds, Guard 0. Brakka: Footing 5.*
-  > - **Round 2:** The lion rolls 2, 3 and 5. Brakka sets her strike in Act 4 again, to hit before its Act 5. It **harries** her in Act 2 (she dodges with advantage: 8) and **snaps** in Act 3: advantage again, but she keeps a 3 and a 2, 3 after her −2, a failure. That's its Harm 1, +1 for being 2 under 5: 2 Footing. In Act 4 she rolls 6 and 5 + 1 = 12, five over 7: 7 harm, and with its Guard gone, 7 Wounds. Its Act 5 Drag Down is disrupted again. More than half its HP to one hit is Kal-Arath's own morale trigger: in the Retreat phase, 2d6 against 8 comes up 9, and **the lion bolts.** *2 rounds; Brakka ends on 3 Footing and all 4 Wounds.*
+  > - **Round 1:** The lion rolls 1, 4 and 5. In Act 1 it **circles** her: +1 Guard, now 2. In Act 4 it **bites** first: she totals 6, a graze, and 1 Footing absorbs it. Her Standard Strike comes right after: 4 and 3 + 1 = 8, one over 7, for 3 harm. Guard soaks 2 and it takes 1 Wound. It's been hurt, so its Act 5 **Drag Down is disrupted.** *Lion: 1 of 12 Wounds taken, Guard 0. Brakka: Footing 5.*
+  > - **Round 2:** The lion rolls 2, 3 and 5. Brakka sets her strike in Act 4 again, to hit before its Act 5. It **harries** her in Act 2 (she dodges with advantage: 8) and **snaps** in Act 3: advantage again, but she keeps a 3 and a 2, 3 after her −2, a failure. That's its Harm 1, +1 for being 2 under 5: 2 Footing. In Act 4 she rolls 6 and 5 + 1 = 12, five over 7: 7 harm, and with its Guard gone, it takes 7 Wounds (8 of 12). Its Act 5 Drag Down is disrupted again. More than half its HP to one hit is Kal-Arath's own morale trigger: in the Retreat phase, 2d6 against 8 comes up 9, and **the lion bolts.** *2 rounds; Brakka ends on 3 Footing, without a Wound.*
 
 **Numbers used in several places** (the build puts them in wherever `{{name}}` appears above):
 
@@ -184,7 +184,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-A
 - **aid-footing:** **Max Footing** {{max-footing}} · +1 solo · surprised 0
 - **aid-wounds:** {{wounds}}
 - **aid-abilities-title:** Sorcery, fate & surprise
-- **aid-abilities:** | Spells | Casting is an action: {{casting}}. Lost if you lose a Wound earlier in the round |
+- **aid-abilities:** | Spells | Casting is an action: {{casting}}. Lost if you take a Wound earlier in the round |
   | Fate point | Reroll any one roll, once per session |
 
 ---

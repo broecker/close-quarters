@@ -24,7 +24,7 @@ Every connector answers the same questions ([core rules, §0](../rules.md#0-char
 
 **For each monster:** Threat, Armour, Guard, Wounds, Harm, action dice, size, morale, smart or not, and an action block.
 
-**And a few rules of the road:** which of the host game's dice still get rolled, how its spells, healing and special abilities fit the round, and what happens at 0 Wounds.
+**And a few rules of the road:** which of the host game's dice still get rolled, how its spells, healing and special abilities fit the round, and what happens when a PC has taken all their Wounds.
 
 ---
 

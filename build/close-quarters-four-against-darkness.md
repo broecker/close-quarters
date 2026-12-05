@@ -24,7 +24,7 @@ How this connector compares with plain 4AD, encounter by encounter: [simulation 
 | Class bonus to a roll (usually the character's level) | **Add half of it, rounded up**, to that roll's bonus. A level 1 warrior attacks at +2; a level 3 rogue defends at +3; and so on, for every roll 4AD gives a class bonus. This replaces the Close Quarters level bonus. |
 | Any other +1 on a 4AD roll (an item, a racial bonus against certain foes) | **+1 edge** on the 2d6 roll. |
 | Roll several dice and keep the best, or a reroll | **Advantage** (roll 3d6, keep the best two), or reroll the 2d6. |
-| Life points | You have half your 4AD life in Wounds, rounded up. A level 1 warrior with 7 life has 4 Wounds. Recalculate when life goes up. |
+| Life points | You can take half your 4AD life in Wounds, rounded up. A level 1 warrior with 7 life can take 4 Wounds. Recalculate when life goes up. |
 | One action per character each turn | **2 action dice**, as for every Close Quarters PC (rules, §2). That isn't two attacks: each weapon attacks once a round, so the second die goes on moving, Aid, Recover, Set Up or Withdraw. |
 | Level | **Max Footing** is 3 at 4AD levels 1–2, 4 at 3–4 and 5 at level 5; +1 in light armour or none. No solo bonus: you're running a party. |
 | Light weapon / hand weapon / two-handed weapon | **Light (1) / standard (2) / heavy (3)** harm. Bows and slings: standard. |
@@ -43,7 +43,7 @@ How this connector compares with plain 4AD, encounter by encounter: [simulation 
 | **Wounds** | 1 each | **4 × life** |
 | **Harm** | 1 | 2; **+1** if it's bigger than a human (trolls, ogres, giants, dragons); **+1** if 4AD says its hits cost extra life. Harm 3 at most. |
 | **Action dice** | One die per squad (up to 3 monsters each get their own die; group more into squads of 2) | **4AD attacks + 1**, and **+1** more if it's bigger than a human |
-| **Morale** | 4AD's own: once, when more than half are gone, d6 1–3 they flee | 4AD's own: once, when it has lost more than half its Wounds, d6 1–3 it flees |
+| **Morale** | 4AD's own: once, when more than half are gone, d6 1–3 they flee | 4AD's own: once, when it has taken more than half its Wounds, d6 1–3 it flees |
 
 - **Fight to the death:** never checks morale.
 - **Special rules** (gaze attacks, poison, regeneration, breath weapons) work as 4AD describes. Where a special rule calls for a save, use 4AD's save as written, on a d6. Where it triggers "on its turn", use its Act 6.
@@ -194,7 +194,7 @@ Roll 2d6 + your **attack bonus** of +1, plus your level bonus, plus edges minus 
 - **Standard** (sword, mace, spear, bow): 2.
 - **Heavy** (two-handed weapons): 3. Can't make light strikes.
 
-Add **+1 harm for every point your total is over 7.** A monster's **Guard** soaks harm first; the rest removes its **Wounds**. A monster with no Wounds left is out of the fight. Against a squad, leftover harm carries on (**Cut through**, §8).
+Add **+1 harm for every point your total is over 7.** A monster's **Guard** soaks harm first; the rest becomes **Wounds** it takes. A monster that has taken all its Wounds is out of the fight. Against a squad, leftover harm carries on (**Cut through**, §8).
 
 | Result | Effect |
 |---|---|
@@ -212,7 +212,7 @@ Add **+1 harm for every point your total is over 7.** A monster's **Guard** soak
 > - **Press:** +1 for the 1 Footing she spends.
 > - **Step:** a Heavy Strike rolls with advantage (3d6, keep the best two), and costs 1 more Footing.
 >
-> So she rolls 2d6 + 1 (attack bonus) + 1 (class bonus) − 2 (edges and snags) + 1 (Press) = 2d6 + 1, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 10, three over 7. That's 2 harm for the hand weapon plus 3 for the margin: 5 harm. The boss's Guard soaks 2, and 3 Wounds come off, most of one 4AD life (4 Wounds). The strike cost her 2 Footing in all.
+> So she rolls 2d6 + 1 (attack bonus) + 1 (class bonus) − 2 (edges and snags) + 1 (Press) = 2d6 + 1, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 10, three over 7. That's 2 harm for the hand weapon plus 3 for the margin: 5 harm. The boss's Guard soaks 2, and it takes 3 Wounds, most of one 4AD life (4 Wounds). The strike cost her 2 Footing in all.
 
 ---
 
@@ -229,20 +229,20 @@ The monster's timing sets your starting step: against a **light** attack you rol
 | **Critical** | **Riposte:** you avoid the attack and deal your weapon's harm to the attacker. |
 | **Success** | You avoid the attack. |
 | **Success at a cost** | **Graze:** take 1 harm. |
-| **Failure** | Take the monster's harm (below). If it was a **heavy** attack and you lose a Wound, roll an injury: d3, or d6 if the attacker is larger than you. |
-| **Critical failure** | Take the monster's harm **+2**, and roll a d6 injury if you lose a Wound. |
+| **Failure** | Take the monster's harm (below). If it was a **heavy** attack and you take a Wound, roll an injury: d3, or d6 if the attacker is larger than you. |
+| **Critical failure** | Take the monster's harm **+2**, and roll a d6 injury if you take a Wound. |
 
 **Monster harm** = the monster's Harm (on its stat line: 1 for most, 2 for a captain, 3 for an ogre), **+1** for a heavy attack, **+1** for each extra attacker in a pile-on, and **+1 for every 2 points** your total was below 5. **No single attack deals more than 4 harm.**
 
 **Pile-on:** when a squad attacks you, make **one** defense roll. Each attacker after the first adds 1 snag (up to 2) and +1 harm. A PC with their **back to the wall** faces only one attacker.
 
-> *Example:* The same boss is an ogre-sized brute (Threat 3, Harm 3), and it makes a heavy attack on Brakka, so she defends with disadvantage. Her bonus is +1, and her Armour 2 (light armour and a shield) against its Threat 3 nets 1 snag: 2d6 + 0. She rolls 6, 4 and 2, keeps the 4 and 2, and totals 6: a success at a cost. She takes the Wager, hoping for a clean block. Tails: a failure. That's 3 + 1 for the heavy attack = 4 harm. Her last 2 Footing soak 2, and she loses 2 Wounds. A heavy hit from a larger attacker cost her a Wound, so she rolls a d6 injury, and gets a broken arm. She's now In Debt, so she can't take the Wager again until the debt comes due.
+> *Example:* The same boss is an ogre-sized brute (Threat 3, Harm 3), and it makes a heavy attack on Brakka, so she defends with disadvantage. Her bonus is +1, and her Armour 2 (light armour and a shield) against its Threat 3 nets 1 snag: 2d6 + 0. She rolls 6, 4 and 2, keeps the 4 and 2, and totals 6: a success at a cost. She takes the Wager, hoping for a clean block. Tails: a failure. That's 3 + 1 for the heavy attack = 4 harm. Her last 2 Footing soak 2, and she takes 2 Wounds. A heavy hit from a larger attacker wounded her, so she rolls a d6 injury, and gets a broken arm. She's now In Debt, so she can't take the Wager again until the debt comes due.
 
 ---
 
 ## 5. Footing and Wounds
 
-**Footing** is your balance and your guard. **It soaks harm first:** every point of harm you take removes 1 Footing, and only what's left over becomes Wounds.
+**Footing** is your balance and your guard. **It soaks harm first:** every point of harm you take removes 1 Footing, and only what's left over becomes **Wounds** you take.
 
 **Maximum Footing** is 3 at 4AD levels 1–2, 4 at 3–4 and 5 at level 5; +1 in light armour or none. Add **+1 in solo play** (one hero on their own, not a solo player running a party).
 
@@ -256,15 +256,15 @@ The monster's timing sets your starting step: against a **light** attack you rol
 - **Regain:** Recover, which takes your whole round and restores your Footing to its maximum. After the fight, Footing refills to its maximum.
 - **At 0 Footing:** you are **off balance**. Harm goes straight to Wounds, your defense rolls start one step lower, and you can't make heavy strikes.
 
-**Wounds** replace hit points. You have half your 4AD life in Wounds, rounded up.
+**Wounds** replace hit points, counted the other way: you **take** Wounds, and your Wounds score is how many you can take. You can take half your 4AD life in Wounds, rounded up. Tick one off each time you take a Wound; when you've taken as many as your score, you're **Down** (§6). Healing a Wound clears a tick. Monsters work the same way: an ogre with Wounds 11 is out when it has taken 11.
 
-> *Example:* Wren is a level 1 rogue in light armour with 4 life. Her maximum Footing is 3 + 1 for light armour = 4, with no solo bonus since she's in a party, and she has 2 Wounds, half her life. A goblin's stab that gets through takes 1 Footing; she doesn't lose a Wound until her Footing is gone.
+> *Example:* Wren is a level 1 rogue in light armour with 4 life. Her maximum Footing is 3 + 1 for light armour = 4, with no solo bonus since she's in a party, and she can take 2 Wounds, half her life. A goblin's stab that gets through takes 1 Footing; she doesn't take a Wound until her Footing is gone.
 
 ---
 
 ## 6. Injuries, going Down, and death
 
-**Injuries.** You roll an injury when a **heavy** attack costs you a Wound, when a critical failure on defense costs you a Wound, or when you score a natural critical on an attack (the monster rolls on your weapon's table). Roll **d3** for light and standard attacks, and **d6** for heavy strikes, larger attackers and critical failures.
+**Injuries.** You roll an injury when a **heavy** attack gives you a Wound, when a critical failure on defense gives you a Wound, or when you score a natural critical on an attack (the monster rolls on your weapon's table). Roll **d3** for light and standard attacks, and **d6** for heavy strikes, larger attackers and critical failures.
 
 | d6 | Bludgeoning | Slashing | Piercing |
 |---|---|---|---|
@@ -284,13 +284,13 @@ Against **monsters**, Footing losses come off their Guard instead, and "resist d
 - **Failure:** you're **Down** and dying (see below).
 - **Critical failure:** you die.
 
-**Going Down.** When your Wounds run out, you're **Down**: out of the fight. Roll 2d6 + your **death bonus** of +1 (with disadvantage if you've already rolled against death since dawn):
+**Going Down.** When you've taken all your Wounds, you're **Down**: out of the fight. Roll 2d6 + your **death bonus** of +1 (with disadvantage if you've already rolled against death since dawn):
 
 | Result | Effect |
 |---|---|
-| **Critical** | *Second wind:* you get back up with 1 Wound and 0 Footing. |
+| **Critical** | *Second wind:* heal 1 Wound and get back up, with 0 Footing. |
 | **Success** | Unconscious but stable. |
-| **Success at a cost** | Dying. At dawn, flip a coin: heads means you wake with 1 Wound, tails means you die. |
+| **Success at a cost** | Dying. At dawn, flip a coin: heads means you wake, healed of 1 Wound; tails means you die. |
 | **Failure** or worse | Dead. |
 
 Monsters that are still standing may finish off a downed PC (see the Act 6 finishers in the bestiary), unless they take captives (optional, §10).
@@ -299,7 +299,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 - **Off balance:** at 0 Footing (see §5).
 - **Prone:** your Footing is 0 and can't be regained until you stand up, which uses your free move (or your Recover). Falling prone also knocks you out of position.
 - **Held:** prone and at 0 Footing, and you can't move until you spend an action breaking free.
-- **Bleeding:** take 1 harm at the end of each round, until you or an ally spends an action pressing on the wound (a Hasty, Standard or Focused Action, no roll needed). Lost Wounds only come back after the fight.
+- **Bleeding:** take 1 harm at the end of each round, until you or an ally spends an action pressing on the wound (a Hasty, Standard or Focused Action, no roll needed). Wounds you've taken only heal after the fight.
 - **Pinned:** you can't move until you spend an action breaking free.
 - **Ill-fitting armour:** the armour's value is halved (round down) until it's refitted.
 - **In Debt:** you can't take the Wager by choice until the debt comes due (§1).
@@ -308,7 +308,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 
 ## 7. Retreat and morale
 
-**Monsters** check morale in the Retreat phase: roll 2d6 against the monster's morale score, and on a roll above it they flee or surrender. Check after the first death on their side, when half the group is down or a lone monster is at half its Wounds, and when their leader falls (−2 to morale). Monsters with morale *never* (undead, constructs) don't check.
+**Monsters** check morale in the Retreat phase: roll 2d6 against the monster's morale score, and on a roll above it they flee or surrender. Check after the first death on their side, when half the group is down or a lone monster has taken half its Wounds, and when their leader falls (−2 to morale). Monsters with morale *never* (undead, constructs) don't check.
 
 **PCs** can retreat in the Retreat phase: roll 2d6 + your defense bonus, with advantage if they have a Withdraw die readied. On a success you escape. On a success at a cost you escape, but drop something or take a graze. On a failure you're caught and stay in the fight. If every PC retreats, combat ends, though the enemies may come after you later.
 
@@ -320,7 +320,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 - **Threat:** snags on a PC's defense.
 - **Armour:** snags on a PC's attack.
 - **Guard** (0–3) is a **pool**: it soaks harm before Wounds. It goes back up through the monster's own actions (Circle, Close Ranks, a Crowd).
-- **Wounds:** how much harm it takes to drop it. Leaders get +1.
+- **Wounds:** how many Wounds it can take before it drops. Leaders get +1.
 - **Harm:** 1, 2 or 3, what a failed defense against it costs.
 - **Action dice:** 1, unless the stat line gives more.
 
@@ -338,7 +338,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 ## 9. Surprise, spells and class abilities
 
 - **Surprise:** each side rolls a d6, and 1–2 means surprised (unless your game has its own surprise rule). A surprised PC starts at 0 Footing. If only the monsters are surprised, each PC gets one free action against unaware enemies.
-- **Spells:** casting is an action, and **if you lose a Wound earlier in the round, the spell is lost.**
+- **Spells:** casting is an action, and **if you take a Wound earlier in the round, the spell is lost.**
 - **Casting rolls:** where 4AD has a spellcaster roll for a spell, make it a Close Quarters roll at +1 plus half the caster's level (rounded up); against a monster, its Armour counts as snags. A spell that simply works in 4AD works here too.
 
 ### Abilities
@@ -365,13 +365,13 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 - **Pulled blows.** When a captor puts you Down, a failure on the going-Down roll leaves you dying instead of dead. A critical failure still kills.
 - **Taken, not finished off.** A captor's finisher against a downed PC doesn't kill. It binds, webs or drags them off, out of the fight. Friends who win the fight can still get them back.
 - **Surrender.** In the Retreat phase, a PC facing only people who take captives can surrender instead of retreating. Beasts don't take prisoners.
-- **Captive.** If the fight ends with you taken, surrendered, or Down while captors stand, you wake as their prisoner with 1 Wound. People bind your wounds, so dying becomes stable; beasts don't, so a dying PC still flips at dawn. The captor's entry in the bestiary says where you wake, what you lose and how long you have.
+- **Captive.** If the fight ends with you taken, surrendered, or Down while captors stand, you wake as their prisoner, healed of 1 Wound. People bind your wounds, so dying becomes stable; beasts don't, so a dying PC still flips at dawn. The captor's entry in the bestiary says where you wake, what you lose and how long you have.
 - **Getting out.** Each try at escape (slipping your bonds, picking the lock, a bribe, waiting for the guard to doze) is a check. **Success:** you're out. **At a cost:** you're out, but without your gear or with the alarm raised. **Failure:** the captor's **clock** ticks down 1. When the clock runs out, the captor's **fate** comes: not death by itself, but a scene to survive, such as a trial, the fighting pit or the young waking up.
 
 > *Example of play: the party vs. a boss.* A level 1 party meets a level 5 boss, an ogre-sized brute with 6 life and 2 attacks: **Threat 3, Armour 3, Guard 2, Wounds 24, Harm 3, 4 action dice**, with the Brute block (§0). Brakka the warrior (hand weapon, light armour and a shield: Armour 2, Footing 4, Wounds 4) attacks at 2d6 + 1 + 1 − 3 = 2d6 − 1 and defends at 2d6 + 1 + 2 − 3 = 2d6 + 0. Wren the rogue (light weapon, light armour: Armour 1, Footing 4, Wounds 2) attacks at 2d6 + 1 − 3 = 2d6 − 2 and defends at 2d6 + 1 + 1 + 1 − 3 = 2d6 + 0. A cleric and a wizard make up the party.
-> - **Round 1:** The boss rolls 1, 3, 5 and 5. In Act 1 it **roars and crowds in** (Guard 3), and the Roar puts a snag on the party's next defense. Its Act 3 light attack goes at Wren: advantage for the light attack, a snag for the Roar, and she keeps 6 and 3 for an 8: dodged. In Act 4 Brakka's Standard Strike totals 7, for 2 harm, all soaked by its Guard. Even so, the boss was hurt before Act 5, so both its **heavy attacks are disrupted**. In the same act, the wizard casts an attack spell at 2d6 + 1 + 1 − 3 = 2d6 − 1 and totals 7; a spell that takes 1 life deals 4 harm, and its last point of Guard soaks 1. *Boss: 21 Wounds, Guard 0.*
-> - **Round 2:** The boss rolls 2, 4, 4 and 6. The cleric readies **Aid**. In Act 2 the boss **Slams** Brakka; she rolls 2d6 + 2 and keeps her feet. In Act 4 it swings at both of them. Wren dodges. For Brakka, the cleric spends her Aid: one step up, so Brakka defends with advantage, keeps 4 and 2, and totals 6, at a cost. The graze costs her 1 Footing. Then Wren's Standard Strike comes up 6 and 5, 9 after her −2: two over 7, so 1 + 2 = 3 harm, and Brakka's 7 adds 2 more. Hurt again before Act 6, the boss loses its finisher. *Boss: 16 Wounds. Brakka: Footing 3.*
-> - **Round 3:** The boss rolls 5, 5, 6 and 6: everything heavy. The party has to hurt it first. Wren's Light Strike in Act 3 misses (she loses 1 Footing), but Brakka's Standard Strike in Act 4 shows 6 and 5, a 10: 5 harm, and all four heavy attacks are lost. *Boss: 11 Wounds,* less than half of its 24, so in the Retreat phase it checks 4AD's morale: a 2 on the d6, and **it flees.** *3 rounds, nobody hurt beyond Footing and a graze; the boss counts as beaten (§11).*
+> - **Round 1:** The boss rolls 1, 3, 5 and 5. In Act 1 it **roars and crowds in** (Guard 3), and the Roar puts a snag on the party's next defense. Its Act 3 light attack goes at Wren: advantage for the light attack, a snag for the Roar, and she keeps 6 and 3 for an 8: dodged. In Act 4 Brakka's Standard Strike totals 7, for 2 harm, all soaked by its Guard. Even so, the boss was hurt before Act 5, so both its **heavy attacks are disrupted**. In the same act, the wizard casts an attack spell at 2d6 + 1 + 1 − 3 = 2d6 − 1 and totals 7; a spell that takes 1 life deals 4 harm, and its last point of Guard soaks 1. *Boss: 3 of 24 Wounds taken, Guard 0.*
+> - **Round 2:** The boss rolls 2, 4, 4 and 6. The cleric readies **Aid**. In Act 2 the boss **Slams** Brakka; she rolls 2d6 + 2 and keeps her feet. In Act 4 it swings at both of them. Wren dodges. For Brakka, the cleric spends her Aid: one step up, so Brakka defends with advantage, keeps 4 and 2, and totals 6, at a cost. The graze costs her 1 Footing. Then Wren's Standard Strike comes up 6 and 5, 9 after her −2: two over 7, so 1 + 2 = 3 harm, and Brakka's 7 adds 2 more. Hurt again before Act 6, the boss loses its finisher. *Boss: 8 of 24 Wounds taken. Brakka: Footing 3.*
+> - **Round 3:** The boss rolls 5, 5, 6 and 6: everything heavy. The party has to hurt it first. Wren's Light Strike in Act 3 misses (she loses 1 Footing), but Brakka's Standard Strike in Act 4 shows 6 and 5, a 10: 5 harm, and all four heavy attacks are lost. *Boss: 13 of 24 Wounds taken,* more than half, so in the Retreat phase it checks 4AD's morale: a 2 on the d6, and **it flees.** *3 rounds, nobody hurt beyond Footing and a graze; the boss counts as beaten (§11).*
 
 ---
 

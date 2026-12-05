@@ -37,7 +37,7 @@ Then {{footing-mods}} (plus the core +1 for a solo hero).
 
 **Starting Footing:** your maximum, {{start-mods}} (the extra point lasts only for the first round).
 
-**Wounds:**
+**Wounds** (how many you can take):
 
 {{wounds-table}}
 
@@ -49,7 +49,7 @@ Then {{wounds-mods}}.
 
 These were modelled in the simulator:
 - **Thief, backstab:** {{backstab}}.
-- **Magic-user, spells:** casting is an action on any act. Cast early (Act 2) and nothing can stop it; if you lose a Wound earlier in the round, the spell is lost. {{spell-notes}}
+- **Magic-user, spells:** casting is an action on any act. Cast early (Act 2) and nothing can stop it; if you take a Wound earlier in the round, the spell is lost. {{spell-notes}}
 
 ---
 
@@ -66,7 +66,7 @@ These were modelled in the simulator:
 | **Morale** | Morale | Unchanged. Rolled in the Retreat phase. **Never** (undead, constructs) means it never checks. |
 | **Intelligence** | Smart or not | **Smart** enemies roll 2d6 for their act in solo play and pick the one that fits best. Beasts and mindless monsters roll 1d6. |
 
-**Leaders:** 2 action dice, +1 Guard, +1 Wound and the **Command** ability (core rules, §8).
+**Leaders:** 2 action dice, +1 Guard, +1 to their Wounds score and the **Command** ability (core rules, §8).
 
 > *Example:* a BX orc has HD 1, AC 6, a d6 weapon and morale 8. That becomes **Threat 1, Armour 2, Guard 0, Wounds 1, Harm 1** (slashing), morale 8. An ogre (HD 4+1, AC 5, club d10, morale 10) becomes **Threat 2, Armour 2, Guard 1, Wounds 11, Harm 3** (3 × 4 − 1 Wounds and +1 Harm for being larger; d10 alone is Harm 2), 2 action dice, larger, morale 10.
 
@@ -103,7 +103,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the BX ru
 - **defense-bonus:** your **DEX** bonus to dodge, or your **STR** bonus to block or parry
 - **max-footing:** comes from your level (§0); {{footing-mods}}
 - **starting-footing:** , {{start-mods}}
-- **wounds:** Your class gives you 2 or 3 (§0); {{wounds-mods}}.
+- **wounds:** You can take 2 or 3, by class (§0); {{wounds-mods}}.
 - **death-bonus:** **CON** bonus
 - **retreat-bonus:** your DEX bonus
 - **casting:** B/X has **no casting roll**: a memorized spell simply works, and INT doesn't affect it. Targets still make their B/X saving throws where the spell allows one. If your game adds a casting roll (some B/X descendants do), make it as a Close Quarters roll with the bonus of the ability it names, usually INT
@@ -145,7 +145,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the BX ru
   {{wounds-mods}}
 - **aid-abilities-title:** Class abilities & surprise
 - **aid-abilities:** | Thief | **Backstab:** {{backstab}} |
-  | Magic-user | Casting is an action, with no roll; lost if you lose a Wound earlier in the round. {{spell-notes}} |
+  | Magic-user | Casting is an action, with no roll; lost if you take a Wound earlier in the round. {{spell-notes}} |
 
 ---
 

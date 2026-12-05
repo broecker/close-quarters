@@ -309,7 +309,7 @@ class Fight:
         pc.hp = max(0, pc.hp - dmg)
         if dmg > 0:
             pc.hurt = True
-        self.log(f"      {pc.name} loses {dmg} Wound(s) ({why}) -> {pc.hp} left")
+        self.log(f"      {pc.name} takes {dmg} Wound(s) ({why}) -> {pc.max_hp - pc.hp} of {pc.max_hp} taken")
         if pc.hp == 0 and dmg > 0:
             self.go_down(pc)
 
@@ -420,7 +420,7 @@ class Fight:
                 self.log(f"      {u.name}'s Guard soaks {soak}")
         before = u.hp
         u.hp -= dmg
-        self.log(f"      {u.name} takes {dmg} ({why}) -> {max(u.hp, 0)} Wounds")
+        self.log(f"      {u.name} takes {dmg} ({why}) -> {min(u.max_hp, u.max_hp - u.hp)} of {u.max_hp} Wounds taken")
         if u.hp <= 0 and u.alive:
             self.kill(u, "0 Wounds")
             left = dmg - max(0, before)

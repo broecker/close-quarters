@@ -29,7 +29,7 @@ Every monster gets six acts. Following the same pattern for all of them keeps th
 | **1–2** | Positioning, tricks and setting up. A good place for moves that **knock the PC out of position**, drain **Footing**, or regain **Guard**. |
 | **3** | **Light attack.** The PC defends with advantage. |
 | **4** | **Standard attack.** |
-| **5** | **Heavy or signature attack.** The PC defends with disadvantage, the attack deals +1 harm, and it causes an injury if it costs a Wound. A monster that's been hurt this round loses its Act 5–6 attack (disruption). |
+| **5** | **Heavy or signature attack.** The PC defends with disadvantage, the attack deals +1 harm, and it causes an injury if it gives the PC a Wound. A monster that's been hurt this round loses its Act 5–6 attack (disruption). |
 | **6** | A finisher, a desperate move, or a morale or retreat option. |
 
 Attacks don't list damage: a failed defense deals the monster's **Harm**, as in the rules (§4). An action block only lists what's special: extra effects on a failed defense, conditions, and Guard or Footing changes.
@@ -108,7 +108,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ## Taken alive (optional)
 
-With the optional **taken alive** rule (rules §10), monsters marked **Takes captives** don't kill a beaten PC: they take them. **People** (goblins, bandits, orcs, guards) bind a prisoner's wounds; **beasts** don't. You wake with 1 Wound. **Clock** is how many failed escape tries you get before the **fate** comes.
+With the optional **taken alive** rule (rules §10), monsters marked **Takes captives** don't kill a beaten PC: they take them. **People** (goblins, bandits, orcs, guards) bind a prisoner's wounds; **beasts** don't. You wake healed of 1 Wound. **Clock** is how many failed escape tries you get before the **fate** comes.
 
 | Captor | Where you wake | What you lose | Clock | Fate |
 |---|---|---|---|---|
@@ -236,7 +236,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **2** | **Grab:** a Slam. It hauls the PC off their feet and throws them down. |
 | **3** | **Backhand:** light attack. |
 | **4** | **Club:** standard attack. |
-| **5** | **Smash:** heavy attack (d6 injury if it costs a Wound). |
+| **5** | **Smash:** heavy attack (d6 injury if it gives a Wound). |
 | **6** | **Stomp:** a finisher, against prone or downed PCs. Otherwise a Smash. |
 
 <!-- slot:tactics -->*Tactics:* two dice and Harm 3 make every round dangerous. Hurt it early in the round to spoil its Smash, keep your back to something solid, and don't stay prone.<!-- /slot -->
@@ -302,7 +302,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 <!-- slot:only-bx -->*(BX: HD ½, AC 7, bite d3 + disease, morale 8)*<!-- /slot -->
 **Threat 0 · Armour 1 · Guard 1 · Wounds 1 · Harm 1** (piercing) · 1 die per squad · **Morale 8** · **Takes captives** · Packs of 3–18.
 
-**Filth:** after a fight in which a rat cost them a Wound, the PC <!-- slot:roll-con -->rolls CON<!-- /slot -->. Failure: fever; −1 max Footing until they've rested a full day. *Not simulated.*
+**Filth:** after a fight in which a rat gave them a Wound, the PC <!-- slot:roll-con -->rolls CON<!-- /slot -->. Failure: fever; −1 max Footing until they've rested a full day. *Not simulated.*
 
 | Act | Action |
 |---|---|
@@ -340,7 +340,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **2** | **Web:** the PC <!-- slot:roll-dex -->rolls DEX<!-- /slot -->. Failure: they're stuck, lose 2 Footing, are knocked out of position, and can't move or Dash until they spend an action breaking free. Cost: lose 1 Footing. |
 | **3** | **Leg Rake:** light attack. |
 | **4** | **Bite:** standard attack. |
-| **5** | **Venom Bite:** heavy attack. **Poison:** if it costs a Wound, the PC <!-- slot:roll-con -->rolls CON<!-- /slot -->. Failure: poisoned; lose an action die until the poison is treated or you rest. |
+| **5** | **Venom Bite:** heavy attack. **Poison:** if it gives a Wound, the PC <!-- slot:roll-con -->rolls CON<!-- /slot -->. Failure: poisoned; lose an action die until the poison is treated or you rest. |
 | **6** | **Wrap Up:** a finisher. Otherwise a Venom Bite. |
 
 <!-- slot:tactics -->*Tactics:* the danger is the ambush and the poison, not the fight itself. A poisoned PC with one action die can't Recover and attack in the same fight.<!-- /slot -->
@@ -355,7 +355,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **2** | **Pincer Grab:** as a Slam, but a failure leaves the PC **held** in its claws. |
 | **3** | **Pincer:** light attack. |
 | **4** | **Claws:** standard attack. |
-| **5** | **Sting:** heavy attack. **Poison:** if it costs a Wound, the PC <!-- slot:roll-con -->rolls CON<!-- /slot --> with 1 snag. Failure: poisoned; lose an action die until the poison is treated or you rest. |
+| **5** | **Sting:** heavy attack. **Poison:** if it gives a Wound, the PC <!-- slot:roll-con -->rolls CON<!-- /slot --> with 1 snag. Failure: poisoned; lose an action die until the poison is treated or you rest. |
 | **6** | **Sting the Helpless:** a finisher. Otherwise the Sting. |
 
 <!-- slot:tactics -->*Tactics:* a thick shell and two claws that hold a PC still for the Sting. Fights with it run long, so Press, flank and heavy strikes are the way in. *Deadlier:* in BX the sting is save-or-die. To match that, a failed poison roll puts the PC **Down**.<!-- /slot -->
@@ -373,7 +373,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | Act | Action |
 |---|---|
 | **1** | **Shield Wall:** +1 Guard. |
-| **2** | **Reassemble:** once per squad, a fallen skeleton rises again with 1 Wound, unless bludgeoning harm took it out. If none can, Shield Wall. |
+| **2** | **Reassemble:** once per squad, a fallen skeleton rises again, its Wound healed, unless bludgeoning harm took it out. If none can, Shield Wall. |
 | **3** | **Jab:** light attack. |
 | **4** | **Hack:** standard attack. |
 | **5** | **Relentless Blow:** heavy attack. |
