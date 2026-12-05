@@ -1,6 +1,6 @@
 # Close Quarters
 
-A fast, player-facing combat system for old-school fantasy games, built around stances, positioning and quick fights. The core rules work with any game through a **connector**: so far B/X D&D, *Four Against Darkness* and *Kal-Arath*.
+A fast, player-facing combat system for old-school fantasy games, built around stances, positioning and quick fights. The core rules work with any game through a **connector**: so far B/X D&D, *Four Against Darkness*, *Kal-Arath* and *Shadowdark RPG*.
 
 - **No initiative roll.** You set your two action dice on a six-act block each round; the act you pick is your timing.
 - **2d6 + a bonus**, read against 7: a bell curve with a success-at-a-cost band (a total of 6), criticals on doubles, and edges and snags worth ±1 each.
@@ -14,16 +14,17 @@ A fast, player-facing combat system for old-school fantasy games, built around s
 | File | What it is |
 |---|---|
 | [rules.md](rules.md) | The core combat rules (draft v0.61, 2d6), independent of any one game |
-| [build/](build/) | **Ready-to-play books** for each game, a rulebook, a bestiary and a play aid, as Markdown and as print-ready PDFs: B/X ([rules](build/close-quarters-bx.md), [PDF](build/close-quarters-bx.pdf); [bestiary](build/bestiary-bx.md), [PDF](build/bestiary-bx.pdf)), Four Against Darkness ([rules](build/close-quarters-four-against-darkness.md), [PDF](build/close-quarters-four-against-darkness.pdf); [bestiary](build/bestiary-four-against-darkness.md), [PDF](build/bestiary-four-against-darkness.pdf)), Kal-Arath ([rules](build/close-quarters-kal-arath.md), [PDF](build/close-quarters-kal-arath.pdf); [bestiary](build/bestiary-kal-arath.md), [PDF](build/bestiary-kal-arath.pdf)). Generated; don't edit |
+| [build/](build/) | **Ready-to-play books** for each game, a rulebook, a bestiary and a play aid, as Markdown and as print-ready PDFs: B/X ([rules](build/close-quarters-bx.md), [PDF](build/close-quarters-bx.pdf); [bestiary](build/bestiary-bx.md), [PDF](build/bestiary-bx.pdf)), Four Against Darkness ([rules](build/close-quarters-four-against-darkness.md), [PDF](build/close-quarters-four-against-darkness.pdf); [bestiary](build/bestiary-four-against-darkness.md), [PDF](build/bestiary-four-against-darkness.pdf)), Kal-Arath ([rules](build/close-quarters-kal-arath.md), [PDF](build/close-quarters-kal-arath.pdf); [bestiary](build/bestiary-kal-arath.md), [PDF](build/bestiary-kal-arath.pdf)), Shadowdark ([rules](build/close-quarters-shadowdark.md), [PDF](build/close-quarters-shadowdark.pdf); [bestiary](build/bestiary-shadowdark.md), [PDF](build/bestiary-shadowdark.pdf)). Generated; don't edit |
 | [BUILD.md](BUILD.md) | How the core and a connector combine into a rulebook, and how to keep the simulator in step when a rule changes |
 | [connectors/](connectors/README.md) | How to use Close Quarters with a particular game, and how to write a new connector |
 | [connectors/bx.md](connectors/bx.md) | B/X D&D and its descendants (the reference connector) |
 | [connectors/four-against-darkness.md](connectors/four-against-darkness.md) | *Four Against Darkness* (draft) |
 | [connectors/kal-arath.md](connectors/kal-arath.md) | *Kal-Arath* (draft) |
+| [connectors/shadowdark.md](connectors/shadowdark.md) | *Shadowdark RPG* (draft, not yet simulated) |
 | [bestiary.md](bestiary.md) | How to build an action block, plus 21 ready-made monsters (written for BX; each connector says how to use them in its game) |
 | [simulation-notes.md](simulation-notes.md) | Design notes and every simulated result: core rules, bestiary, each connector |
 | [open-questions.md](open-questions.md) | What's still undecided |
-| [play-aid/](play-aid/play-aid.html) | The template for the two-sided, foldable play aid (US Letter, landscape). Each game's play aid is built from it: B/X ([PDF](build/play-aid-bx.pdf)), Four Against Darkness ([PDF](build/play-aid-four-against-darkness.pdf)), Kal-Arath ([PDF](build/play-aid-kal-arath.pdf)) |
+| [play-aid/](play-aid/play-aid.html) | The template for the two-sided, foldable play aid (US Letter, landscape). Each game's play aid is built from it: B/X ([PDF](build/play-aid-bx.pdf)), Four Against Darkness ([PDF](build/play-aid-four-against-darkness.pdf)), Kal-Arath ([PDF](build/play-aid-kal-arath.pdf)), Shadowdark ([PDF](build/play-aid-shadowdark.pdf)) |
 | [simulator/](simulator/) | The Python simulator used to balance the rules and the connectors |
 
 ## The simulator
