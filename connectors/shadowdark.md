@@ -45,7 +45,9 @@ Then {{footing-mods}} (plus the core +1 for a solo hero).
 
 Then {{wounds-mods}}.
 
-**Luck tokens** work as in Shadowdark: spend one to reroll any 2d6 roll.
+**Luck tokens** work as in Shadowdark, with two uses:
+- **Reroll** any 2d6 roll. Reroll first, then decide whether to take the Wager on the new result; a result the coin has already moved can't be rerolled. When the debt comes due on a failure, you may reroll before the forced flip, and flip only if it's still a failure.
+- **Clear the debt:** spend a luck token at any time to stop being In Debt (core rules, §1), without flipping. You can take the Wager by choice again.
 
 > *Example:* a level 1 fighter with STR 14, DEX 12 and CON 13, a longsword, chainmail and a shield becomes **attack bonus +2, defense bonus +2 (STR to block), death bonus +1, Armour 3, Footing 3 (start 4), Wounds 4, standard weapon (2 harm)**. A level 1 wizard with INT 16 and no armour becomes **every bonus from its stat, Armour 0, Footing 4, Wounds 2**, and casts at +3.
 
@@ -171,7 +173,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Shado
 - **aid-abilities-title:** Class abilities, spells & luck
 - **aid-abilities:** | Thief | **Backstab:** {{backstab}} |
   | Spells | {{casting}}. Lost if you take a Wound earlier in the round |
-  | Luck token | Reroll any 2d6 roll |
+  | Luck token | Reroll any 2d6 roll (before the Wager), **or** clear your debt without flipping |
 
 ---
 
