@@ -94,6 +94,8 @@ Your armour adds to Footing instead (§0), so your own **Armour** is 0. A monste
 
 **Level bonus.** Kal-Arath has none, unless you use its optional level modifier: each level you're above or below an enemy is ±1 on your rolls against it. Every other +1 that Kal-Arath would add to a 2d6 roll (a skill, say) adds 1 here too. Neither counts toward the ±3 limit.
 
+> *Example:* Wren (STR +2, a +1 bonus) attacks a raider in heavy armour (Armour 1) from higher ground. She has 1 edge and 1 snag, a net of 0, so she rolls 2d6 + 1. With Kal-Arath's optional level modifier, if she were two levels above the raider she'd roll 2d6 + 3.
+
 ### Advantage and disadvantage
 
 Roll **3d6** and keep two of them.
@@ -189,6 +191,8 @@ Add **+1 harm for every point your total is over 7.** A monster's **Guard** soak
 | **Failure** | **Off balance:** lose 1 Footing, but not below 1. |
 | **Critical failure** | **Fumble:** drop or break your weapon, fall prone, or hit the wrong target. |
 
+> *Example:* Brakka (STR +2, a +1 bonus, sword) makes a Heavy Strike against a beast with 4d6 HP and armour 1 (Armour 0, Guard 1, Wounds 12), flanking it (1 edge), and Presses 1 Footing (+1). She rolls 2d6 + 1 + 1 + 1 = 2d6 + 3, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 12, five over 7. That's 2 harm for the sword plus 5 for the margin: 7 harm. The beast's Guard soaks 1, and 6 Wounds come off: half of it.
+
 ---
 
 ## 4. Defending
@@ -211,6 +215,8 @@ The monster's timing sets your starting step: against a **light** attack you rol
 
 **Pile-on:** when a squad attacks you, make **one** defense roll. Each attacker after the first adds 1 snag (up to 2) and +1 harm. A PC with their **back to the wall** faces only one attacker.
 
+> *Example:* A champion with a heavy blade and 5d6 HP (Threat 2, Harm 2) makes a heavy attack on Brakka, so she dodges with disadvantage. Her bonus is AGI +1 − 1 = 0, her Armour is 0 (her armour went into Footing), and its Threat 2 gives 2 snags: 2d6 − 2. She rolls 6, 6 and 2, keeps the 6 and 2, and totals 6: a success at a cost. She takes the Wager, hoping for a clean dodge. Tails: a failure. That's 2 + 1 for the heavy attack = 3 harm. Her last 1 Footing soaks 1, and she loses 2 Wounds. A heavy hit cost her a Wound, so she rolls a d3 injury (the champion is no bigger than she is): a 1, and she's **Bleeding**. She's now In Debt, so she can't take the Wager again until the debt comes due.
+
 ---
 
 ## 5. Footing and Wounds
@@ -230,6 +236,8 @@ The monster's timing sets your starting step: against a **light** attack you rol
 - **At 0 Footing:** you are **off balance**. Harm goes straight to Wounds, your defense rolls start one step lower, and you can't make heavy strikes.
 
 **Wounds** replace hit points. You have half your Kal-Arath HP in Wounds, rounded up.
+
+> *Example:* Wren is a level 1 warrior with 7 HP and medium armour, on her own. Her maximum Footing is 3 + 2 for the armour + 1 solo = 6, and she has 4 Wounds, half her HP. A blow that gets through takes Footing first, the way her armour would soak it in Kal-Arath; she doesn't lose a Wound until her Footing is gone.
 
 ---
 
@@ -338,6 +346,10 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 - **Surrender.** In the Retreat phase, a PC facing only people who take captives can surrender instead of retreating. Beasts don't take surrender.
 - **Captive.** If the fight ends with you taken, surrendered, or Down while captors stand, you wake as their prisoner with 1 Wound. People bind your wounds, so dying becomes stable; beasts don't, so a dying PC still flips at dawn. The captor's entry in the bestiary says where you wake, what you lose and how long you have.
 - **Getting out.** Each try at escape (slipping your bonds, picking the lock, a bribe, waiting for the guard to doze) is a check. **Success:** you're out. **At a cost:** you're out, but without your gear or with the alarm raised. **Failure:** the captor's **clock** ticks down 1. When the clock runs out, the captor's **fate** comes: not death by itself, but a scene to survive, such as a trial, the fighting pit or the young waking up.
+
+> *Example of play: Brakka vs. a cave lion.* Brakka is a level 1 warrior with STR +2, AGI +1 and TOU +1, a sword and medium armour, on her own: attack bonus +1, defense bonus 0, Armour 0, Footing 3 + 2 + 1 = 6 and Wounds 4. The cave lion has 4d6 HP, armour 1, one bite and morale 8: **Threat 2, Armour 0, Guard 1, Wounds 12, Harm 1, 3 action dice**, with the wolf's block from the bestiary. She attacks at 2d6 + 1 and dodges at 2d6 − 2.
+> - **Round 1:** The lion rolls 1, 4 and 5. In Act 1 it **circles** her: +1 Guard, now 2. In Act 4 it **bites** first: she totals 6, a graze, and 1 Footing absorbs it. Her Standard Strike comes right after: 4 and 3 + 1 = 8, one over 7, for 3 harm. Guard soaks 2 and 1 Wound comes off. It's been hurt, so its Act 5 **Drag Down is disrupted.** *Lion: 11 Wounds, Guard 0. Brakka: Footing 5.*
+> - **Round 2:** The lion rolls 2, 3 and 5. Brakka sets her strike in Act 4 again, to hit before its Act 5. It **harries** her in Act 2 (she dodges with advantage: 8) and **snaps** in Act 3: advantage again, but she keeps a 3 and a 2, 3 after her −2, a failure. That's its Harm 1, +1 for being 2 under 5: 2 Footing. In Act 4 she rolls 6 and 5 + 1 = 12, five over 7: 7 harm, and with its Guard gone, 7 Wounds. Its Act 5 Drag Down is disrupted again. More than half its HP to one hit is Kal-Arath's own morale trigger: in the Retreat phase, 2d6 against 8 comes up 9, and **the lion bolts.** *2 rounds; Brakka ends on 3 Footing and all 4 Wounds.*
 
 ---
 

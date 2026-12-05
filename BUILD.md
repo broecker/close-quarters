@@ -51,7 +51,7 @@ Read on GitHub, the core rules show the default text. In a built book, the slot 
 - A slot can be a few words inside a sentence, or whole paragraphs. Slots can contain other slots.
 - `<!-- slot:core-only -->…<!-- /slot -->` is **always left out** of built books. Use it for text that only makes sense in the stand-alone core ("your connector says…", the changelog).
 - `<!-- slot:only-bx -->…<!-- /slot -->` is **kept only in that connector's books** (here, BX's). The bestiary uses it for the BX source line of each monster.
-- Slots named `example-…` are **left out** of built books unless the connector's Fills say `- **examples:** keep` (the core's examples use BX numbers).
+- Slots named `example-…` hold worked examples with BX numbers. A connector fills each one with the same example in its own game's numbers (4AD and Kal-Arath do), or says `- **examples:** keep` to use the core's (BX does). A slot it does neither for is **left out** of its book.
 - `<!-- slot:tactics -->…<!-- /slot -->` wraps a monster's *Tactics* line in the bestiary. It's left out of the books, so players don't get the monsters' playbook; `python3 build.py --tactics` also writes a GM copy, `build/bestiary-<game>-tactics.md` (and its PDF with `--pdf`), with every Tactics line in. The GM copies aren't committed. Give every new monster a Tactics line in this slot.
 - A block slot can set the heading level of what fills it: `<!-- slot:which-dice level=2 -->`. Without it, a filling section sits one level below the heading it's under.
 
@@ -69,7 +69,7 @@ Read on GitHub, the core rules show the default text. In a built book, the slot 
 | `retreat-bonus` | §7 | The bonus for retreating |
 | `surprise`, `abilities` | §9 | Surprise, spells and class abilities |
 | `the-encounter`, `experience-and-treasure`, `between-fights` | §11 | How fights start, what a fight is worth in the game's own experience and treasure rules, and healing between fights |
-| `example-check`, `example-bonus`, `example-attack`, `example-defense`, `example-footing`, `example-of-play` | throughout | Worked examples |
+| `example-bonus`, `example-attack`, `example-defense`, `example-footing`, `example-of-play` | throughout | Worked examples, each rewritten in the game's own numbers (a fill starts with `> *Example:*`; continuation lines of the example of play are indented two spaces) |
 
 **Slots in `bestiary.md`:**
 
