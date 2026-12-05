@@ -205,7 +205,14 @@ Add **+1 harm for every point your total is over 7.** A monster's **Guard** soak
 | **Failure** | **Off balance:** lose 1 Footing, but not below 1. |
 | **Critical failure** | **Fumble:** drop or break your weapon, fall prone, or hit the wrong target. |
 
-> *Example:* Brakka, a level 1 warrior with a hand weapon (attack bonus +1, class bonus +1), makes a Heavy Strike against a level 5 boss (Armour 3, Guard 2, Wounds 24), flanking it (1 edge), and Presses 1 Footing (+1). Her edges and snags net −2, so she rolls 2d6 + 1 + 1 − 2 + 1 = 2d6 + 1, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 10, three over 7. That's 2 harm for the hand weapon plus 3 for the margin: 5 harm. The boss's Guard soaks 2, and 3 Wounds come off, most of one 4AD life (4 Wounds).
+> *Example:* Brakka, a level 1 warrior with a hand weapon, makes a Heavy Strike against a level 5 boss (Armour 3, Guard 2, Wounds 24) that she flanked earlier in the round, and Presses 1 Footing. Her roll adds up like this:
+> - **Attack bonus:** +1, like every 4AD character's.
+> - **Class bonus:** +1, half her level (1), rounded up; warriors add it to attacks. Like a level bonus, it doesn't count toward the ±3 limit.
+> - **Edges and snags:** 1 edge for the flank, 3 snags for the boss's Armour 3: a net of −2.
+> - **Press:** +1 for the 1 Footing she spends, outside the ±3 limit.
+> - **Step:** a Heavy Strike rolls with advantage (3d6, keep the best two), and costs 1 more Footing.
+>
+> So she rolls 2d6 + 1 + 1 − 2 + 1 = 2d6 + 1, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 10, three over 7. That's 2 harm for the hand weapon plus 3 for the margin: 5 harm. The boss's Guard soaks 2, and 3 Wounds come off, most of one 4AD life (4 Wounds). The strike cost her 2 Footing in all.
 
 ---
 

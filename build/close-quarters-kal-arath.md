@@ -191,7 +191,14 @@ Add **+1 harm for every point your total is over 7.** A monster's **Guard** soak
 | **Failure** | **Off balance:** lose 1 Footing, but not below 1. |
 | **Critical failure** | **Fumble:** drop or break your weapon, fall prone, or hit the wrong target. |
 
-> *Example:* Brakka (STR +2, a +1 bonus, sword) makes a Heavy Strike against a beast with 4d6 HP and armour 1 (Armour 0, Guard 1, Wounds 12), flanking it (1 edge), and Presses 1 Footing (+1). She rolls 2d6 + 1 + 1 + 1 = 2d6 + 3, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 12, five over 7. That's 2 harm for the sword plus 5 for the margin: 7 harm. The beast's Guard soaks 1, and 6 Wounds come off: half of it.
+> *Example:* Brakka, a level 1 warrior with STR +2 and a sword, makes a Heavy Strike against a beast with 4d6 HP and armour 1 (Armour 0, Guard 1, Wounds 12) that she flanked earlier in the round, and Presses 1 Footing. Her roll adds up like this:
+> - **Attack bonus:** +1, her STR +2 minus 1.
+> - **Edges and snags:** 1 edge for the flank; the beast's Armour 0 gives no snags: a net of +1.
+> - **Press:** +1 for the 1 Footing she spends, outside the ±3 limit.
+> - **Level bonus:** none, unless you use Kal-Arath's optional level modifier.
+> - **Step:** a Heavy Strike rolls with advantage (3d6, keep the best two), and costs 1 more Footing.
+>
+> So she rolls 2d6 + 1 + 1 + 1 = 2d6 + 3, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 12, five over 7. That's 2 harm for the sword plus 5 for the margin: 7 harm. The beast's Guard soaks 1, and 6 Wounds come off: half of it. The strike cost her 2 Footing in all.
 
 ---
 

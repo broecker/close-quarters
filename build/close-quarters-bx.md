@@ -211,7 +211,14 @@ Add **+1 harm for every point your total is over 7.** A monster's **Guard** soak
 | **Failure** | **Off balance:** lose 1 Footing, but not below 1. |
 | **Critical failure** | **Fumble:** drop or break your weapon, fall prone, or hit the wrong target. |
 
-> *Example:* Brakka (STR 14, a +2 bonus, sword) makes a Heavy Strike against an ogre (Armour 2, Guard 1), flanking it (1 edge), and Presses 1 Footing (+1). Her edges and snags net −1, so she rolls 2d6 + 2 − 1 + 1 = 2d6 + 2, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 11, four over 7. That's 2 harm for the sword plus 4 for the margin: 6 harm. The ogre's Guard soaks 1, and 5 Wounds come off.
+> *Example:* Brakka, a level 1 fighter with STR 14 and a sword, makes a Heavy Strike against an ogre (Armour 2, Guard 1) that she flanked earlier in the round, and Presses 1 Footing. Her roll adds up like this:
+> - **Attack bonus:** +2 for STR 14.
+> - **Edges and snags:** 1 edge for the flank, 2 snags for the ogre's Armour 2: a net of −1.
+> - **Press:** +1 for the 1 Footing she spends, outside the ±3 limit.
+> - **Level bonus:** none at level 1.
+> - **Step:** a Heavy Strike rolls with advantage (3d6, keep the best two), and costs 1 more Footing.
+>
+> So she rolls 2d6 + 2 − 1 + 1 = 2d6 + 2, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 11, four over 7. That's 2 harm for the sword plus 4 for the margin: 6 harm. The ogre's Guard soaks 1, and 5 Wounds come off. The strike cost her 2 Footing in all.
 
 ---
 
