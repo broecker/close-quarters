@@ -333,8 +333,6 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 ## Ghosts and undead
 
-Important: 
-
 **Undead** are immune to sleep and charm magic, don't bleed, and never check morale.
 
 ### Skeleton
