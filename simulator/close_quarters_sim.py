@@ -96,7 +96,6 @@ class PC:
     withdraw: bool = False
     cleave: int = 0
     plan_press: int = 0
-    plan_bind: bool = False
 
     def setup(self, solo):
         self.max_hp = self.hp
@@ -589,7 +588,7 @@ class Fight:
             pc.prone = False
         if action == "draw":
             pc.disarmed = False
-        elif action == "bind":
+        elif action == "staunch":                 # any action can stop your Bleeding
             pc.bleeding = False
         elif action == "aid":
             self.aid_dice.append(pc)
@@ -598,13 +597,8 @@ class Fight:
         elif action == "withdraw":
             pc.withdraw = True
         elif action == "recover":
-            # Recover: back to max Footing, or bind a wound (+1 Wound, stop Bleeding)
+            # Recover: back to max Footing
             pc.prone = False
-            if pc.plan_bind and pc.hp < pc.max_hp:
-                pc.hp += 1
-                pc.bleeding = False
-                self.log(f"    {pc.name} RECOVERS: binds a wound -> {pc.hp} Wounds left")
-                return
             pc.footing = max(pc.footing, pc.max_footing)
             self.log(f"    {pc.name} RECOVERS -> Footing {pc.footing}")
         elif action == "reposition":
@@ -1110,9 +1104,8 @@ class Fight:
         threat = sum(u.hp for g in self.enemies() for u in g.alive_units)
         return pc.hp <= 1 and pc.footing == 0 and threat >= 3
 
-    def option_plan(self, pc, kind, press, bind=False):
+    def option_plan(self, pc, kind, press):
         pc.plan_press = press
-        pc.plan_bind = bind
         if kind == "recover":
             plan = [(3, "recover")]
             if pc.disarmed:
@@ -1122,7 +1115,10 @@ class Fight:
         plan.append((5, "strike_heavy") if kind == "heavy" else (3, "strike_light") if kind == "light"
                     else (4, "strike_standard"))
         if len(plan) < pc.dice:
-            plan.append((2, "reposition") if pc.policy == "smart" else (2, "dash"))
+            if pc.bleeding and pc.policy == "smart":
+                plan.append((2, "staunch"))
+            else:
+                plan.append((2, "reposition") if pc.policy == "smart" else (2, "dash"))
         return plan[:pc.dice]
 
     def plan_pc(self, pc):
@@ -1143,10 +1139,8 @@ class Fight:
             if f == 0 or pc.prone:
                 return self.option_plan(pc, "recover", 0)
             return self.option_plan(pc, "heavy" if heavy_ok else "standard", 0)
-        # smart: bind a wound when nearly out, Recover at 0 Footing, Heavy Strikes with 2+ Footing,
+        # smart: Recover at 0 Footing, staunch Bleeding with the second die, Heavy Strikes with 2+ Footing,
         # and Press 1 to finish off a target (or when attacking the leader with Footing to spare)
-        if pc.hp <= 1 and pc.max_hp > 1 and f >= 2 and not pc.prone:
-            return self.option_plan(pc, "recover", 0, bind=True)
         if f == 0 or pc.prone:
             return self.option_plan(pc, "recover", 0)
         tg, tu = self.choose_target(pc)

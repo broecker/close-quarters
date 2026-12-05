@@ -48,6 +48,10 @@ These come from the d20 version, which the simulator no longer plays: to re-run 
 
 ---
 
+### Recover without binding a wound
+
+In v0.6, Recover could bind a wound instead (+1 Wound, stop Bleeding), and the smart PC did so when down to its last Wound. v0.61 drops that option; Bleeding now stops when anyone spends an action on it, and the smart PC spends its second die on that. With the same seeds, the BX level spread (2,000 fights per cell) and the BX, 4AD and Kal-Arath bestiary checks (600–1,000 per cell) all moved by no more than run-to-run noise (a few points at most), so the other tables in these notes stand.
+
 ### Success on 7 or on 8
 
 Switch `--d6-target 8`: success on 8+, exactly 7 at a cost, everything else unchanged (seed 32, 1,000 fights per cell; same smart solo fighter as the bestiary section, before the v0.61 changes to big monsters). Win rate, then PC deaths per fight:

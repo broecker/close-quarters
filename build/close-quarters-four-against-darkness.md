@@ -157,7 +157,7 @@ There is **no initiative roll**. The act you pick *is* your initiative: earlier 
 |---|---|---|
 | **1** | **Aid:** ready the die. Spend it at any point this round to move an ally's roll one step up. | **Draw:** draw or stow two ready items, or grab one nearby item. |
 | **2** | **Dash:** move an extra short distance, or **Reposition** (see below). | **Hasty Action:** any non-attack action, rolled with **disadvantage**. |
-| **3** | **Light Strike:** attack with **disadvantage**. Not possible with heavy weapons. | **Recover:** takes your whole round, and your other die can only Draw or stow. **Choose one:** restore your Footing to its maximum, **or** bind a wound (regain 1 Wound and stop Bleeding). |
+| **3** | **Light Strike:** attack with **disadvantage**. Not possible with heavy weapons. | **Recover:** takes your whole round, and your other die can only Draw or stow. Restore your Footing to its maximum. |
 | **4** | **Standard Strike:** a normal attack. | **Standard Action:** any action, rolled normally. |
 | **5** | **Heavy Strike:** attack with **advantage**. Costs 1 Footing. Not possible with light weapons, or while off balance. | **Set Up:** ready the die and name a trigger. When the trigger happens, spend the die on a free Act 4 action. |
 | **6** | **Focused Action:** any action, rolled with **advantage**. | **Withdraw:** ready the die. Spend it in the Retreat phase to retreat with advantage. |
@@ -246,7 +246,7 @@ The monster's timing sets your starting step: against a **light** attack you rol
 - **Press:** +1 per point on an attack roll (§3).
 - **Heavy Strike:** costs 1.
 - **Lose:** 1 on a graze you deal, and 1 on a failed attack (but not below 1). Some injuries take more.
-- **Regain:** Recover, which takes your whole round and restores your Footing to its maximum (unless you choose to bind a wound instead). After the fight, Footing refills to its maximum.
+- **Regain:** Recover, which takes your whole round and restores your Footing to its maximum. After the fight, Footing refills to its maximum.
 - **At 0 Footing:** you are **off balance**. Harm goes straight to Wounds, your defense rolls start one step lower, and you can't make heavy strikes.
 
 **Wounds** replace hit points. You have half your 4AD life in Wounds, rounded up.
@@ -292,7 +292,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 - **Off balance:** at 0 Footing (see §5).
 - **Prone:** your Footing is 0 and can't be regained until you stand up, which uses your free move (or your Recover). Falling prone also knocks you out of position.
 - **Held:** prone and at 0 Footing, and you can't move until you spend an action breaking free.
-- **Bleeding:** take 1 harm at the end of each round, until you bind the wound (Recover) or someone spends an action on it.
+- **Bleeding:** take 1 harm at the end of each round, until you or an ally spends an action pressing on the wound (a Hasty, Standard or Focused Action, no roll needed). Lost Wounds only come back after the fight.
 - **Pinned:** you can't move until you spend an action breaking free.
 - **Ill-fitting armour:** the armour's value is halved (round down) until it's refitted.
 - **In Debt:** you can't take the Wager by choice until the debt comes due (§1).
