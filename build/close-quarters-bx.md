@@ -330,6 +330,8 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 - **Big monsters** (larger than a human) often get extra action dice (an ogre has 2). Their heavy hits cause d6 injuries.
 - **Morale:** while the leader stands, the group uses the leader's morale. When the leader falls, the group checks at −2.
 
+> *Example:* Brakka faces an orc captain and two squads of orcs. The squads roll 2 and 4, and the captain rolls 1 and 4. He keeps the 1 for his own block, **Close Ranks** (every orc gains +1 Guard), and spends the 4 on a **Command**. In Act 2 the first squad Shoves. In Act 4 the second squad **Chops**, and then, on the captain's command, the first squad Chops too: two standard attacks in the same act. If Brakka takes the captain out before Act 4, the extra Chop never comes, which makes him her first target.
+
 ---
 
 ## 9. Surprise, spells and class abilities
