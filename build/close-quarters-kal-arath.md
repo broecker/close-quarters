@@ -198,7 +198,7 @@ Add **+1 harm for every point your total is over 7.** A monster's **Guard** soak
 > - **Level bonus:** none, unless you use Kal-Arath's optional level modifier.
 > - **Step:** a Heavy Strike rolls with advantage (3d6, keep the best two), and costs 1 more Footing.
 >
-> So she rolls 2d6 + 1 + 1 + 1 = 2d6 + 3, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 12, five over 7. That's 2 harm for the sword plus 5 for the margin: 7 harm. The beast's Guard soaks 1, and 6 Wounds come off: half of it. The strike cost her 2 Footing in all.
+> So she rolls 2d6 + 1 (STR) + 1 (edges and snags) + 1 (Press) = 2d6 + 3, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 12, five over 7. That's 2 harm for the sword plus 5 for the margin: 7 harm. The beast's Guard soaks 1, and 6 Wounds come off: half of it. The strike cost her 2 Footing in all.
 
 ---
 

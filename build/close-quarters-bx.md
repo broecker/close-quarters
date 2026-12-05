@@ -218,7 +218,7 @@ Add **+1 harm for every point your total is over 7.** A monster's **Guard** soak
 > - **Level bonus:** none at level 1.
 > - **Step:** a Heavy Strike rolls with advantage (3d6, keep the best two), and costs 1 more Footing.
 >
-> So she rolls 2d6 + 2 − 1 + 1 = 2d6 + 2, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 11, four over 7. That's 2 harm for the sword plus 4 for the margin: 6 harm. The ogre's Guard soaks 1, and 5 Wounds come off. The strike cost her 2 Footing in all.
+> So she rolls 2d6 + 2 (STR) − 1 (edges and snags) + 1 (Press) = 2d6 + 2, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 11, four over 7. That's 2 harm for the sword plus 4 for the margin: 6 harm. The ogre's Guard soaks 1, and 5 Wounds come off. The strike cost her 2 Footing in all.
 
 ---
 
