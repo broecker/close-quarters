@@ -166,7 +166,7 @@ The simulator only knows the current rules: every number in it is the one the do
 | Monsters: stats, Guard, Wounds, Cut through, injuries | `Group`, `Unit`, `Fight.__init__` (starting Wounds), `Fight.hurt_unit`, `Fight.enemy_injury` |
 | Monster action blocks | `Fight.wolf_act`, `orc_act`, `captain_act`, `ogre_act`, `warden_act` (guard captain, with `arrive_reinforcements`); everything else through `Fight.gen_act` and the `MONSTERS` table |
 | Morale, retreat, surprise | `Fight.morale`, `Fight.pc_retreat`, `Fight.surprise` |
-| Solo play: smart enemies' 2d6, footwork | `Fight.enemy_dice` |
+| Solo play: smart enemies' 2d6 | `Fight.enemy_dice` |
 | BX characters: ability bonuses, level bonuses | `WEAPONS`, `BUILDS`, `make_pc`, `Fight.nb`, `Fight.level_bonus` |
 | Four Against Darkness | `FAD_*`, `fad_party`, `fad_convert`, `fad_native` (plain 4AD) |
 | Kal-Arath | `KAL_*`, `kal_party`, `kal_convert`, `kal_native` (plain Kal-Arath) |

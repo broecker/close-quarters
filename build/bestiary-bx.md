@@ -36,7 +36,9 @@ Where an option has a condition (for example "only against a prone PC"), say wha
 
 | Trick | Effect |
 |---|---|
-| **Gain Guard** | +1 Guard (up to 3). Often with "the PC is knocked out of position." |
+| **Gain Guard** | +1 Guard (up to 3). |
+| **Flank** | Groups and packs. The PC is knocked out of position, and for the rest of the round defends against every one of them with 1 snag (a wall cancels the snag). |
+| **Crowd** | Swarms and big monsters only. +1 Guard, and the PC is knocked out of position. |
 | **Roar** | The next defense roll against this monster's side this round takes 1 snag. |
 | **Shove** | The PC rolls STR. Failure: lose 1 Footing and get knocked out of position (prone if already at 0). Cost: lose 1 Footing. |
 | **Slam** | As Shove, but a failure knocks the PC **prone**. Big monsters only. |
@@ -70,25 +72,25 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-bx-fighter) ran ea
 
 | Monster | Solo budget, level 1 | Level 4 | Level 7 | Typical fight (level 1) |
 |---|---|---|---|---|
-| Giant rat | 8+ | 8+ | 8+ | 6 rats: 90%, 4.4 rounds |
-| Goblin | 6 | 8+ | 8+ | 4 goblins: 97%, 2.9 rounds |
-| Bandit | 6 | 7 | 8+ | 3 bandits: 96%, 3.5 rounds |
-| Skeleton archer | 6 | 7 | 8+ | 3 archers: 95%, 4.5 rounds |
-| Skeleton | 5 | 7 | 8+ | 4 skeletons: 92%, 4.2 rounds |
-| Giant spider | 4 | 6 | 8+ | 2 spiders: 98%, 2.5 rounds |
-| Ghoul | 4 | 6 | 8+ | 2 ghouls: 96%, 3.7 rounds |
-| Giant bat | 4 | 6 | 8+ | 2 bats: 96%, 4.0 rounds |
-| Wolf | 4 | 4 | 8+ | 2 wolves: 95%, 3.8 rounds |
-| Orc | 3 (with a captain) | 5 | 8+ | 3 orcs + captain: 80%, 3.4 rounds |
-| Harpy | 2 | 4 | 6 | 2 harpies: 89%, 3.9 rounds |
-| Guard | 2 (with a captain) | 2 | 8+ | 2 guards + captain: 75%, 4.7 rounds |
-| Boar | 2 | 2 | 6 | 1 boar: 98%, 1.9 rounds |
-| Black bear | 1 | 1 | 2 | 1 bear: 80%, 3.8 rounds |
-| Ogre | 1 | 1 | 2 | 1 ogre: 84%, 5.4 rounds |
-| Wraith (silver weapon) | 1 | 1 | 2 | 1 wraith: 90%, 5.6 rounds |
-| Giant scorpion | 0 | 0 | 1 | 1 scorpion: 59%, 6.1 rounds |
-| Grizzly bear | 0 | 0 | 1 | 1 grizzly: 58%, 4.3 rounds |
-| Owlbear | 0 | 0 | 0 | 1 owlbear: 31%, 3.8 rounds |
+| Goblin | 8+ | 8+ | 8+ | 4 goblins: 97%, 2.8 rounds |
+| Giant rat | 8+ | 8+ | 8+ | 6 rats: 92%, 4.2 rounds |
+| Bandit | 7 | 8+ | 8+ | 3 bandits: 96%, 3.3 rounds |
+| Giant spider | 6 | 8+ | 8+ | 2 spiders: 98%, 2.2 rounds |
+| Skeleton archer | 6 | 8+ | 8+ | 3 archers: 96%, 4.2 rounds |
+| Skeleton | 6 | 7 | 8+ | 4 skeletons: 95%, 3.9 rounds |
+| Ghoul | 6 | 6 | 8+ | 2 ghouls: 97%, 3.3 rounds |
+| Orc | 5 (with a captain) | 8+ | 8+ | 3 orcs + captain: 85%, 2.9 rounds |
+| Giant bat | 5 | 7 | 8+ | 2 bats: 97%, 3.6 rounds |
+| Wolf | 4 | 5 | 8+ | 2 wolves: 96%, 3.5 rounds |
+| Harpy | 2 | 4 | 7 | 2 harpies: 92%, 3.6 rounds |
+| Boar | 2 | 4 | 6 | 1 boar: 99%, 1.9 rounds |
+| Guard | 2 (with a captain) | 3 | 8+ | 2 guards + captain: 80%, 4.3 rounds |
+| Wraith (silver weapon) | 1 | 1 | 3 | 1 wraith: 92%, 4.8 rounds |
+| Ogre | 1 | 1 | 2 | 1 ogre: 85%, 5.5 rounds |
+| Black bear | 0 | 1 | 2 | 1 bear: 80%, 4.1 rounds |
+| Giant scorpion | 0 | 0 | 1 | 1 scorpion: 68%, 5.8 rounds |
+| Grizzly bear | 0 | 0 | 1 | 1 grizzly: 56%, 4.5 rounds |
+| Owlbear | 0 | 0 | 0 | 1 owlbear: 28%, 4.2 rounds |
 
 The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
 
@@ -208,7 +210,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 | Act | Action |
 |---|---|
-| **1** | **Roar.** |
+| **1** | **Roar and Loom:** a Roar and a Crowd. |
 | **2** | **Grab:** a Slam. It hauls the PC off their feet and throws them down. |
 | **3** | **Backhand:** light attack. |
 | **4** | **Club:** standard attack. |
@@ -238,7 +240,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 | Act | Action |
 |---|---|
-| **1** | **Rear Up:** a Roar. |
+| **1** | **Rear Up:** a Roar and a Crowd. |
 | **2** | **Swat:** a Shove. |
 | **3** | **Claw:** light attack. |
 | **4** | **Maul:** standard attack. |
@@ -307,11 +309,11 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 ### Giant Scorpion
 *(BX: HD 4, AC 2, claw d10 / claw d10 / sting d4 + poison, morale 11)*
-**Threat 2 · Armour 3 · Guard 1 · Wounds 11 · Harm 3** (piercing) · **3 dice** · Larger · **Morale 11** · **Takes captives**.
+**Threat 2 · Armour 2 · Guard 2** (its claws parry) **· Wounds 11 · Harm 3** (piercing) · **3 dice** · Larger · **Morale 11** · **Takes captives**.
 
 | Act | Action |
 |---|---|
-| **1** | **Raise the Tail:** a Roar. |
+| **1** | **Raise the Tail:** a Roar and a Crowd. |
 | **2** | **Pincer Grab:** as a Slam, but a failure leaves the PC **held** in its claws. |
 | **3** | **Pincer:** light attack. |
 | **4** | **Claws:** standard attack. |
@@ -392,7 +394,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 | Act | Action |
 |---|---|
-| **1** | **Screech:** a Roar. |
+| **1** | **Screech:** a Roar and a Crowd. |
 | **2** | **Barrel In:** a Slam. |
 | **3** | **Rake:** light attack. |
 | **4** | **Claws:** standard attack. |

@@ -21,7 +21,7 @@ The monsters in the [bestiary](bestiary-kal-arath.md) work in Kal-Arath as writt
 - **Rolls:** where a monster makes the PC roll STR, DEX or CON, roll **STR**, **AGI** or **TOU** (each − 1, as usual).
 - **Morale** works as in Kal-Arath: 2d6 over the monster's morale score, it flees.
 - **Sleep and charm magic** means Kal-Arath's sorcery that puts minds to sleep or bends them; undead shrug it off.
-- **They're as deadly as Kal-Arath's own enemies.** A level 1 hero wins about two fights in three against a pair of wolves or four skeletons, and fewer than half against an orc war band or an owlbear. Pick fights, use the terrain, and run. Never pick a fight with the town guard: two guards and their captain beat a level 1 hero more than four times in five. Talk, bribe, or flee before the whistle blows.
+- **They're as deadly as Kal-Arath's own enemies.** A level 1 hero wins about two fights in three against a pair of wolves or four skeletons, about half against an orc war band, and almost never against an owlbear. Pick fights, use the terrain, and run. Never pick a fight with the town guard: two guards and their captain beat a level 1 hero more than three times in four. Talk, bribe, or flee before the whistle blows.
 
 ---
 
@@ -45,7 +45,9 @@ Where an option has a condition (for example "only against a prone PC"), say wha
 
 | Trick | Effect |
 |---|---|
-| **Gain Guard** | +1 Guard (up to 3). Often with "the PC is knocked out of position." |
+| **Gain Guard** | +1 Guard (up to 3). |
+| **Flank** | Groups and packs. The PC is knocked out of position, and for the rest of the round defends against every one of them with 1 snag (a wall cancels the snag). |
+| **Crowd** | Swarms and big monsters only. +1 Guard, and the PC is knocked out of position. |
 | **Roar** | The next defense roll against this monster's side this round takes 1 snag. |
 | **Shove** | The PC rolls STR. Failure: lose 1 Footing and get knocked out of position (prone if already at 0). Cost: lose 1 Footing. |
 | **Slam** | As Shove, but a failure knocks the PC **prone**. Big monsters only. |
@@ -79,27 +81,27 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-kal-arath-warrior)
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | Typical fight (level 1) |
 |---|---|---|---|---|
-| Goblin | 2 | 5 | 6 | 4 goblins: 82%, 2.7 rounds |
-| Giant rat | 2 | 5 | 6 | 6 rats: 56%, 3.4 rounds |
-| Skeleton archer | 2 | 4 | 6 | 3 archers: 65%, 3.7 rounds |
-| Bandit | 2 | 4 | 5 | 3 bandits: 65%, 3.1 rounds |
-| Skeleton | 2 | 4 | 4 | 4 skeletons: 67%, 3.7 rounds |
-| Giant spider | 1 | 2 | 4 | 2 spiders: 79%, 2.3 rounds |
-| Ghoul | 1 | 2 | 4 | 2 ghouls: 75%, 3.4 rounds |
-| Giant bat | 1 | 2 | 4 | 2 bats: 74%, 3.6 rounds |
-| Wolf | 1 | 2 | 2 | 2 wolves: 68%, 4.0 rounds |
-| Boar | 1 | 1 | 2 | 1 boar: 92%, 2.1 rounds |
-| Harpy | 1 | 1 | 2 | 2 harpies: 48%, 3.6 rounds |
-| Wraith (silver weapon) | 0 | 0 | 1 | 1 wraith: 63%, 5.1 rounds |
-| Orc | 0 (with a captain) | 0 | 1 | 3 orcs + captain: 40%, 2.3 rounds |
-| Ogre | 0 | 0 | 0 | 1 ogre: 39%, 4.2 rounds |
-| Black bear | 0 | 0 | 0 | 1 bear: 31%, 2.9 rounds |
-| Guard | 0 (with a captain) | 0 | 0 | 2 guards + captain: 16%, 2.8 rounds |
-| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 16%, 2.7 rounds |
-| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 11%, 3.0 rounds |
-| Owlbear | 0 | 0 | 0 | 1 owlbear: 9%, 2.5 rounds |
+| Giant rat | 4 | 6 | 8+ | 6 rats: 62%, 3.2 rounds |
+| Goblin | 4 | 6 | 6 | 4 goblins: 82%, 2.4 rounds |
+| Skeleton archer | 2 | 4 | 6 | 3 archers: 67%, 3.5 rounds |
+| Skeleton | 2 | 4 | 5 | 4 skeletons: 72%, 3.5 rounds |
+| Bandit | 2 | 4 | 5 | 3 bandits: 67%, 2.9 rounds |
+| Giant spider | 2 | 4 | 4 | 2 spiders: 82%, 2.2 rounds |
+| Ghoul | 2 | 4 | 4 | 2 ghouls: 78%, 3.1 rounds |
+| Giant bat | 1 | 2 | 4 | 2 bats: 76%, 3.4 rounds |
+| Boar | 1 | 2 | 2 | 1 boar: 96%, 1.9 rounds |
+| Wolf | 1 | 2 | 2 | 2 wolves: 72%, 3.6 rounds |
+| Harpy | 1 | 1 | 2 | 2 harpies: 53%, 3.5 rounds |
+| Orc | 0 (with a captain) | 1 | 2 | 3 orcs + captain: 50%, 2.2 rounds |
+| Wraith (silver weapon) | 0 | 1 | 1 | 1 wraith: 69%, 4.5 rounds |
+| Ogre | 0 | 0 | 0 | 1 ogre: 40%, 4.2 rounds |
+| Black bear | 0 | 0 | 0 | 1 bear: 30%, 2.9 rounds |
+| Guard | 0 (with a captain) | 0 | 0 | 2 guards + captain: 23%, 2.7 rounds |
+| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 18%, 2.7 rounds |
+| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 14%, 3.0 rounds |
+| Owlbear | 0 | 0 | 0 | 1 owlbear: 7%, 2.6 rounds |
 
-The bears, the giant scorpion and the owlbear are beyond a lone warrior at any of these levels (an owlbear wins 80% of the time even against level 5): meet them with companions, or run.
+The bears, the giant scorpion and the owlbear are beyond a lone warrior at any of these levels (an owlbear wins more than 80% of the time even against level 5): meet them with companions, or run.
 
 The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
 
@@ -219,7 +221,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 | Act | Action |
 |---|---|
-| **1** | **Roar.** |
+| **1** | **Roar and Loom:** a Roar and a Crowd. |
 | **2** | **Grab:** a Slam. It hauls the PC off their feet and throws them down. |
 | **3** | **Backhand:** light attack. |
 | **4** | **Club:** standard attack. |
@@ -249,7 +251,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 | Act | Action |
 |---|---|
-| **1** | **Rear Up:** a Roar. |
+| **1** | **Rear Up:** a Roar and a Crowd. |
 | **2** | **Swat:** a Shove. |
 | **3** | **Claw:** light attack. |
 | **4** | **Maul:** standard attack. |
@@ -318,11 +320,11 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 ### Giant Scorpion
 
-**Threat 2 · Armour 3 · Guard 1 · Wounds 11 · Harm 3** (piercing) · **3 dice** · Larger · **Morale 11** · **Takes captives**.
+**Threat 2 · Armour 2 · Guard 2** (its claws parry) **· Wounds 11 · Harm 3** (piercing) · **3 dice** · Larger · **Morale 11** · **Takes captives**.
 
 | Act | Action |
 |---|---|
-| **1** | **Raise the Tail:** a Roar. |
+| **1** | **Raise the Tail:** a Roar and a Crowd. |
 | **2** | **Pincer Grab:** as a Slam, but a failure leaves the PC **held** in its claws. |
 | **3** | **Pincer:** light attack. |
 | **4** | **Claws:** standard attack. |
@@ -403,7 +405,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 | Act | Action |
 |---|---|
-| **1** | **Screech:** a Roar. |
+| **1** | **Screech:** a Roar and a Crowd. |
 | **2** | **Barrel In:** a Slam. |
 | **3** | **Rake:** light attack. |
 | **4** | **Claws:** standard attack. |

@@ -19,7 +19,7 @@ Every monster here is already in Close Quarters numbers (Threat, Armour, Guard, 
 The monsters in the [bestiary](bestiary-four-against-darkness.md) are written for one hero on their own. A 4AD party is three or four characters, so use them like this:
 
 - **Groups** (goblins, bandits, orcs, guards, skeletons, skeleton archers, wolves, boars, giant rats, giant bats, ghouls, giant spiders, harpies) work as written: treat them as vermin or minions, in squads (rules, §8). A party handles about **twice as many** as a lone hero; the table below has the numbers.
-- **Monsters that fight alone** (the ogre, black bear, grizzly bear, giant scorpion, owlbear and wraith) are **bosses** for a party: multiply their **Wounds by one less than the number of characters** (× 3 against four, × 2 against three) and give them **+2 action dice, up to 4**. Against four characters an ogre has 33 Wounds and 4 dice, and an owlbear 42 Wounds and 4 dice; against three, 22 and 28. That puts most of them about level with a 4AD level 5 boss. The grizzly and the giant scorpion are a little worse, and the owlbear is the worst thing a level 1 party can meet.
+- **Monsters that fight alone** (the ogre, black bear, grizzly bear, giant scorpion, owlbear and wraith) are **bosses** for a party: multiply their **Wounds by one less than the number of characters** (× 3 against four, × 2 against three) and give them **+2 action dice, up to 4**. Against four characters an ogre has 33 Wounds and 4 dice, and an owlbear 42 Wounds and 4 dice; against three, 22 and 28. That puts most of them about level with a 4AD level 5 boss. The grizzly is a little worse, and the owlbear is the worst thing a level 1 party can meet.
 - **Rolls:** where a monster makes the PC roll STR, DEX or CON, roll 2d6 + the attack, defense or death bonus.
 - **Morale:** use the morale scores with the core rule (2d6 over the score, they flee), or 4AD's own morale roll if you prefer. *Never* still means never.
 - **4AD's own monsters** convert with the tables in the rules' §0; borrow a bestiary action block for any of them.
@@ -46,7 +46,9 @@ Where an option has a condition (for example "only against a prone PC"), say wha
 
 | Trick | Effect |
 |---|---|
-| **Gain Guard** | +1 Guard (up to 3). Often with "the PC is knocked out of position." |
+| **Gain Guard** | +1 Guard (up to 3). |
+| **Flank** | Groups and packs. The PC is knocked out of position, and for the rest of the round defends against every one of them with 1 snag (a wall cancels the snag). |
+| **Crowd** | Swarms and big monsters only. +1 Guard, and the PC is knocked out of position. |
 | **Roar** | The next defense roll against this monster's side this round takes 1 snag. |
 | **Shove** | The PC rolls 2d6 + their attack bonus. Failure: lose 1 Footing and get knocked out of position (prone if already at 0). Cost: lose 1 Footing. |
 | **Slam** | As Shove, but a failure knocks the PC **prone**. Big monsters only. |
@@ -80,25 +82,25 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-4ad-party) ran eac
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | PC deaths per fight, level 1 |
 |---|---|---|---|---|
-| Giant rat | 8 / 9 | 12+ / 12+ | 12+ / 12+ | 10 rats: 0.15 / 0.08 |
-| Goblin | 8 / 9 | 9 / 12+ | 12+ / 12+ | 8 goblins: 0.10 / 0.06 |
-| Bandit | 7 / 10 | 10 / 12+ | 12+ / 12+ | 6 bandits: 0.04 / 0.03 |
-| Skeleton archer | 7 / 7 | 9 / 11 | 11 / 12+ | 5 archers: 0.03 / 0.03 |
-| Giant spider | 6 / 8 | 8 / 10 | 10 / 12+ | 3 spiders: 0.03 / 0.02 |
-| Giant bat | 6 / 7 | 8 / 12+ | 12+ / 12+ | 5 bats: 0.06 / 0.03 |
-| Skeleton | 6 / 7 | 8 / 10 | 10 / 12+ | 6 skeletons: 0.07 / 0.05 |
-| Ghoul | 6 / 6 | 6 / 8 | 9 / 10 | 4 ghouls: 0.03 / 0.02 |
-| Guard (with a captain) | 4 / 7 | 6 / 9 | 8 / 12+ | 4 guards + captain: 0.10 / 0.04 |
-| Wolf | 4 / 6 | 6 / 8 | 8 / 10 | 4 wolves: 0.03 / 0.02 |
-| Harpy | 4 / 6 | 6 / 8 | 8 / 10 | 3 harpies: 0.08 / 0.04 |
-| Boar | 4 / 5 | 6 / 6 | 6 / 8 | 3 boars: 0.08 / 0.04 |
-| Orc (with a captain) | 3 / 5 | 6 / 9 | 11 / 12+ | 5 orcs + captain: 0.14 / 0.07 |
-| Black bear (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 bear: 0.12 / 0.10 |
-| Wraith (boss, silver weapons) | 0 / 1 | 1 / 1 | 1 / 1 | 1 wraith: 0.13 / 0.08 |
-| Ogre (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 ogre: 0.15 / 0.12 |
-| Giant scorpion (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 scorpion: 0.38 / 0.20 |
-| Grizzly bear (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 grizzly: 0.38 / 0.21 |
-| Owlbear (boss) | 0 / 0 | 0 / 1 | 0 / 1 | 1 owlbear: 0.66 / 0.44 |
+| Giant rat | 9 / 12+ | 11 / 12+ | 12+ / 12+ | 10 rats: 0.12 / 0.06 |
+| Giant bat | 8 / 9 | 10 / 12+ | 12+ / 12+ | 5 bats: 0.03 / 0.02 |
+| Goblin | 8 / 9 | 10 / 12+ | 12+ / 12+ | 8 goblins: 0.08 / 0.06 |
+| Bandit | 8 / 8 | 10 / 12+ | 12+ / 12+ | 6 bandits: 0.03 / 0.02 |
+| Skeleton archer | 7 / 8 | 10 / 12+ | 12+ / 12+ | 5 archers: 0.03 / 0.02 |
+| Skeleton | 7 / 7 | 9 / 10 | 10 / 12+ | 6 skeletons: 0.05 / 0.04 |
+| Giant spider | 6 / 8 | 8 / 10 | 11 / 12+ | 3 spiders: 0.02 / 0.01 |
+| Wolf | 5 / 6 | 6 / 8 | 8 / 10 | 4 wolves: 0.03 / 0.01 |
+| Harpy | 5 / 6 | 6 / 8 | 8 / 10 | 3 harpies: 0.05 / 0.04 |
+| Ghoul | 4 / 6 | 8 / 8 | 8 / 11 | 4 ghouls: 0.04 / 0.01 |
+| Guard (with a captain) | 4 / 6 | 6 / 9 | 8 / 12+ | 4 guards + captain: 0.08 / 0.04 |
+| Boar | 4 / 5 | 6 / 7 | 8 / 9 | 3 boars: 0.07 / 0.05 |
+| Orc (with a captain) | 3 / 7 | 9 / 12+ | 12+ / 12+ | 5 orcs + captain: 0.10 / 0.06 |
+| Black bear (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 bear: 0.16 / 0.08 |
+| Ogre (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 ogre: 0.19 / 0.09 |
+| Wraith (boss, silver weapons) | 0 / 0 | 1 / 1 | 1 / 1 | 1 wraith: 0.10 / 0.08 |
+| Giant scorpion (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 scorpion: 0.19 / 0.11 |
+| Grizzly bear (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 grizzly: 0.41 / 0.24 |
+| Owlbear (boss) | 0 / 0 | 0 / 0 | 0 / 1 | 1 owlbear: 0.71 / 0.45 |
 
 ---
 
@@ -216,7 +218,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 | Act | Action |
 |---|---|
-| **1** | **Roar.** |
+| **1** | **Roar and Loom:** a Roar and a Crowd. |
 | **2** | **Grab:** a Slam. It hauls the PC off their feet and throws them down. |
 | **3** | **Backhand:** light attack. |
 | **4** | **Club:** standard attack. |
@@ -246,7 +248,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 | Act | Action |
 |---|---|
-| **1** | **Rear Up:** a Roar. |
+| **1** | **Rear Up:** a Roar and a Crowd. |
 | **2** | **Swat:** a Shove. |
 | **3** | **Claw:** light attack. |
 | **4** | **Maul:** standard attack. |
@@ -315,11 +317,11 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 ### Giant Scorpion
 
-**Threat 2 · Armour 3 · Guard 1 · Wounds 11 · Harm 3** (piercing) · **3 dice** · Larger · **Morale 11** · **Takes captives**.
+**Threat 2 · Armour 2 · Guard 2** (its claws parry) **· Wounds 11 · Harm 3** (piercing) · **3 dice** · Larger · **Morale 11** · **Takes captives**.
 
 | Act | Action |
 |---|---|
-| **1** | **Raise the Tail:** a Roar. |
+| **1** | **Raise the Tail:** a Roar and a Crowd. |
 | **2** | **Pincer Grab:** as a Slam, but a failure leaves the PC **held** in its claws. |
 | **3** | **Pincer:** light attack. |
 | **4** | **Claws:** standard attack. |
@@ -400,7 +402,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 | Act | Action |
 |---|---|
-| **1** | **Screech:** a Roar. |
+| **1** | **Screech:** a Roar and a Crowd. |
 | **2** | **Barrel In:** a Slam. |
 | **3** | **Rake:** light attack. |
 | **4** | **Claws:** standard attack. |

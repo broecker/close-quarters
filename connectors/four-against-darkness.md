@@ -66,11 +66,11 @@ How this connector compares with plain 4AD, encounter by encounter: [simulation 
 
 ### Action blocks
 
-Use the block of the closest monster in the [bestiary](../bestiary.md) (wolf for pack animals, skeleton for skeletons, ogre for big brutes, and so on). For everything else, use one of these four templates. The tricks (Gain Guard, Harry, Shove, Slam, Roar, Held, Finisher) are defined in the bestiary's toolbox.
+Use the block of the closest monster in the [bestiary](../bestiary.md) (wolf for pack animals, skeleton for skeletons, ogre for big brutes, and so on). For everything else, use one of these four templates. The tricks (Gain Guard, Crowd, Harry, Shove, Slam, Roar, Held, Finisher) are defined in the bestiary's toolbox.
 
 | Act | Vermin | Minion | Monster | Brute (bigger than a human) |
 |---|---|---|---|---|
-| **1** | Gain Guard | Gain Guard | Gain Guard; you're knocked out of position | Roar |
+| **1** | Crowd | Gain Guard | Gain Guard; you're knocked out of position | Roar and Crowd |
 | **2** | Harry | Shove | Shove | Slam |
 | **3** | Light attack | Light attack | Light attack | Light attack |
 | **4** | Standard attack | Standard attack | Standard attack | Standard attack |
@@ -113,7 +113,7 @@ Footing refills after every fight. Wounds carry over between fights like 4AD lif
 The monsters in the [bestiary](../bestiary.md) are written for one hero on their own. A 4AD party is three or four characters, so use them like this:
 
 - **Groups** (goblins, bandits, orcs, guards, skeletons, skeleton archers, wolves, boars, giant rats, giant bats, ghouls, giant spiders, harpies) work as written: treat them as vermin or minions, in squads (rules, §8). A party handles about **twice as many** as a lone hero; the table below has the numbers.
-- **Monsters that fight alone** (the ogre, black bear, grizzly bear, giant scorpion, owlbear and wraith) are **bosses** for a party: multiply their **Wounds by one less than the number of characters** (× 3 against four, × 2 against three) and give them **+2 action dice, up to 4**. Against four characters an ogre has 33 Wounds and 4 dice, and an owlbear 42 Wounds and 4 dice; against three, 22 and 28. That puts most of them about level with a 4AD level 5 boss. The grizzly and the giant scorpion are a little worse, and the owlbear is the worst thing a level 1 party can meet.
+- **Monsters that fight alone** (the ogre, black bear, grizzly bear, giant scorpion, owlbear and wraith) are **bosses** for a party: multiply their **Wounds by one less than the number of characters** (× 3 against four, × 2 against three) and give them **+2 action dice, up to 4**. Against four characters an ogre has 33 Wounds and 4 dice, and an owlbear 42 Wounds and 4 dice; against three, 22 and 28. That puts most of them about level with a 4AD level 5 boss. The grizzly is a little worse, and the owlbear is the worst thing a level 1 party can meet.
 - **Rolls:** where a monster makes the PC roll STR, DEX or CON, roll 2d6 + the attack, defense or death bonus.
 - **Morale:** use the morale scores with the core rule (2d6 over the score, they flee), or 4AD's own morale roll if you prefer. *Never* still means never.
 - **4AD's own monsters** convert with the tables in the rules' §0; borrow a bestiary action block for any of them.
@@ -126,25 +126,25 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-4ad-party) ran eac
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | PC deaths per fight, level 1 |
 |---|---|---|---|---|
-| Giant rat | 8 / 9 | 12+ / 12+ | 12+ / 12+ | 10 rats: 0.15 / 0.08 |
-| Goblin | 8 / 9 | 9 / 12+ | 12+ / 12+ | 8 goblins: 0.10 / 0.06 |
-| Bandit | 7 / 10 | 10 / 12+ | 12+ / 12+ | 6 bandits: 0.04 / 0.03 |
-| Skeleton archer | 7 / 7 | 9 / 11 | 11 / 12+ | 5 archers: 0.03 / 0.03 |
-| Giant spider | 6 / 8 | 8 / 10 | 10 / 12+ | 3 spiders: 0.03 / 0.02 |
-| Giant bat | 6 / 7 | 8 / 12+ | 12+ / 12+ | 5 bats: 0.06 / 0.03 |
-| Skeleton | 6 / 7 | 8 / 10 | 10 / 12+ | 6 skeletons: 0.07 / 0.05 |
-| Ghoul | 6 / 6 | 6 / 8 | 9 / 10 | 4 ghouls: 0.03 / 0.02 |
-| Guard (with a captain) | 4 / 7 | 6 / 9 | 8 / 12+ | 4 guards + captain: 0.10 / 0.04 |
-| Wolf | 4 / 6 | 6 / 8 | 8 / 10 | 4 wolves: 0.03 / 0.02 |
-| Harpy | 4 / 6 | 6 / 8 | 8 / 10 | 3 harpies: 0.08 / 0.04 |
-| Boar | 4 / 5 | 6 / 6 | 6 / 8 | 3 boars: 0.08 / 0.04 |
-| Orc (with a captain) | 3 / 5 | 6 / 9 | 11 / 12+ | 5 orcs + captain: 0.14 / 0.07 |
-| Black bear (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 bear: 0.12 / 0.10 |
-| Wraith (boss, silver weapons) | 0 / 1 | 1 / 1 | 1 / 1 | 1 wraith: 0.13 / 0.08 |
-| Ogre (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 ogre: 0.15 / 0.12 |
-| Giant scorpion (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 scorpion: 0.38 / 0.20 |
-| Grizzly bear (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 grizzly: 0.38 / 0.21 |
-| Owlbear (boss) | 0 / 0 | 0 / 1 | 0 / 1 | 1 owlbear: 0.66 / 0.44 |
+| Giant rat | 9 / 12+ | 11 / 12+ | 12+ / 12+ | 10 rats: 0.12 / 0.06 |
+| Giant bat | 8 / 9 | 10 / 12+ | 12+ / 12+ | 5 bats: 0.03 / 0.02 |
+| Goblin | 8 / 9 | 10 / 12+ | 12+ / 12+ | 8 goblins: 0.08 / 0.06 |
+| Bandit | 8 / 8 | 10 / 12+ | 12+ / 12+ | 6 bandits: 0.03 / 0.02 |
+| Skeleton archer | 7 / 8 | 10 / 12+ | 12+ / 12+ | 5 archers: 0.03 / 0.02 |
+| Skeleton | 7 / 7 | 9 / 10 | 10 / 12+ | 6 skeletons: 0.05 / 0.04 |
+| Giant spider | 6 / 8 | 8 / 10 | 11 / 12+ | 3 spiders: 0.02 / 0.01 |
+| Wolf | 5 / 6 | 6 / 8 | 8 / 10 | 4 wolves: 0.03 / 0.01 |
+| Harpy | 5 / 6 | 6 / 8 | 8 / 10 | 3 harpies: 0.05 / 0.04 |
+| Ghoul | 4 / 6 | 8 / 8 | 8 / 11 | 4 ghouls: 0.04 / 0.01 |
+| Guard (with a captain) | 4 / 6 | 6 / 9 | 8 / 12+ | 4 guards + captain: 0.08 / 0.04 |
+| Boar | 4 / 5 | 6 / 7 | 8 / 9 | 3 boars: 0.07 / 0.05 |
+| Orc (with a captain) | 3 / 7 | 9 / 12+ | 12+ / 12+ | 5 orcs + captain: 0.10 / 0.06 |
+| Black bear (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 bear: 0.16 / 0.08 |
+| Ogre (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 ogre: 0.19 / 0.09 |
+| Wraith (boss, silver weapons) | 0 / 0 | 1 / 1 | 1 / 1 | 1 wraith: 0.10 / 0.08 |
+| Giant scorpion (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 scorpion: 0.19 / 0.11 |
+| Grizzly bear (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 grizzly: 0.41 / 0.24 |
+| Owlbear (boss) | 0 / 0 | 0 / 0 | 0 / 1 | 1 owlbear: 0.71 / 0.45 |
 
 ---
 
@@ -174,9 +174,9 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the 4AD r
 - **example-defense:** > *Example:* The same boss is an ogre-sized brute (Threat 3, Harm 3), and it makes a heavy attack on Brakka, so she defends with disadvantage. Her bonus is +1, and her Armour 2 (light armour and a shield) against its Threat 3 nets 1 snag: 2d6 + 0. She rolls 6, 4 and 2, keeps the 4 and 2, and totals 6: a success at a cost. She takes the Wager, hoping for a clean block. Tails: a failure. That's 3 + 1 for the heavy attack = 4 harm. Her last 2 Footing soak 2, and she loses 2 Wounds. A heavy hit from a larger attacker cost her a Wound, so she rolls a d6 injury, and gets a broken arm. She's now In Debt, so she can't take the Wager again until the debt comes due.
 - **example-footing:** > *Example:* Wren is a level 1 rogue in light armour with 4 life. Her maximum Footing is 3 + 1 for light armour = 4, with no solo bonus since she's in a party, and she has 2 Wounds, half her life. A goblin's stab that gets through takes 1 Footing; she doesn't lose a Wound until her Footing is gone.
 - **example-of-play:** > *Example of play: the party vs. a boss.* A level 1 party meets a level 5 boss, an ogre-sized brute with 6 life and 2 attacks: **Threat 3, Armour 3, Guard 2, Wounds 24, Harm 3, 4 action dice**, with the Brute block (§0). Brakka the warrior (hand weapon, light armour and a shield: Armour 2, Footing 4, Wounds 4) attacks at 2d6 + 1 + 1 − 3 = 2d6 − 1 and defends at 2d6 + 1 + 2 − 3 = 2d6 + 0. Wren the rogue (light weapon, light armour: Armour 1, Footing 4, Wounds 2) attacks at 2d6 + 1 − 3 = 2d6 − 2 and defends at 2d6 + 1 + 1 + 1 − 3 = 2d6 + 0. A cleric and a wizard make up the party.
-  > - **Round 1:** The boss rolls 1, 3, 5 and 5. Its Act 1 **Roar** puts a snag on the party's next defense. Its Act 3 light attack goes at Wren: advantage for the light attack, a snag for the Roar, and she keeps 6 and 3 for an 8: dodged. In Act 4 Brakka's Standard Strike totals 7, for 2 harm, all soaked by its Guard. Even so, the boss was hurt before Act 5, so both its **heavy attacks are disrupted**. In the same act, the wizard casts an attack spell at 2d6 + 1 + 1 − 3 = 2d6 − 1 and totals 7; a spell that takes 1 life deals 4 harm. *Boss: 20 Wounds, Guard 0.*
-  > - **Round 2:** The boss rolls 2, 4, 4 and 6. The cleric readies **Aid**. In Act 2 the boss **Slams** Brakka; she rolls 2d6 + 2 and keeps her feet. In Act 4 it swings at both of them. Wren dodges. For Brakka, the cleric spends her Aid: one step up, so Brakka defends with advantage, keeps 4 and 2, and totals 6, at a cost. The graze costs her 1 Footing. Then Wren's Standard Strike comes up 6 and 5, 9 after her −2: two over 7, so 1 + 2 = 3 harm, and Brakka's 7 adds 2 more. Hurt again before Act 6, the boss loses its finisher. *Boss: 15 Wounds. Brakka: Footing 3.*
-  > - **Round 3:** The boss rolls 5, 5, 6 and 6: everything heavy. The party has to hurt it first. Wren's Light Strike in Act 3 misses (she loses 1 Footing), but Brakka's Standard Strike in Act 4 shows 5 and 5, a 9: 4 harm, and all four heavy attacks are lost. *Boss: 11 Wounds,* less than half of its 24, so in the Retreat phase it checks 4AD's morale: a 2 on the d6, and **it flees.** *3 rounds, nobody hurt beyond Footing and a graze; the boss counts as beaten (§11).*
+  > - **Round 1:** The boss rolls 1, 3, 5 and 5. In Act 1 it **roars and crowds in** (Guard 3), and the Roar puts a snag on the party's next defense. Its Act 3 light attack goes at Wren: advantage for the light attack, a snag for the Roar, and she keeps 6 and 3 for an 8: dodged. In Act 4 Brakka's Standard Strike totals 7, for 2 harm, all soaked by its Guard. Even so, the boss was hurt before Act 5, so both its **heavy attacks are disrupted**. In the same act, the wizard casts an attack spell at 2d6 + 1 + 1 − 3 = 2d6 − 1 and totals 7; a spell that takes 1 life deals 4 harm, and its last point of Guard soaks 1. *Boss: 21 Wounds, Guard 0.*
+  > - **Round 2:** The boss rolls 2, 4, 4 and 6. The cleric readies **Aid**. In Act 2 the boss **Slams** Brakka; she rolls 2d6 + 2 and keeps her feet. In Act 4 it swings at both of them. Wren dodges. For Brakka, the cleric spends her Aid: one step up, so Brakka defends with advantage, keeps 4 and 2, and totals 6, at a cost. The graze costs her 1 Footing. Then Wren's Standard Strike comes up 6 and 5, 9 after her −2: two over 7, so 1 + 2 = 3 harm, and Brakka's 7 adds 2 more. Hurt again before Act 6, the boss loses its finisher. *Boss: 16 Wounds. Brakka: Footing 3.*
+  > - **Round 3:** The boss rolls 5, 5, 6 and 6: everything heavy. The party has to hurt it first. Wren's Light Strike in Act 3 misses (she loses 1 Footing), but Brakka's Standard Strike in Act 4 shows 6 and 5, a 10: 5 harm, and all four heavy attacks are lost. *Boss: 11 Wounds,* less than half of its 24, so in the Retreat phase it checks 4AD's morale: a 2 on the d6, and **it flees.** *3 rounds, nobody hurt beyond Footing and a graze; the boss counts as beaten (§11).*
 
 **Numbers used in several places** (the build puts them in wherever `{{name}}` appears above):
 

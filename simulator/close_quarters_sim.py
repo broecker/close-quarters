@@ -912,6 +912,7 @@ class Fight:
             return
         if act == 1:
             self.war_cry = 1
+            self.crowd(g, pc)
             self.log(f"    {g.name} ROARS")
         elif act == 2:
             res = self.forced_check(pc, g, "Grab")
@@ -950,6 +951,12 @@ class Fight:
             pc.max_footing = max(1, pc.max_footing - n)
             pc.footing = min(pc.footing, pc.max_footing)
             self.log(f"      {pc.name}'s max Footing drained to {pc.max_footing}")
+
+    def crowd(self, g, pc):
+        """Crowd: +1 Guard, and the PC is knocked out of position."""
+        for u in g.alive_units:
+            u.gpool = min(3, u.gpool + 1)
+        self.lose_position(pc, f"{g.name} crowds in")
 
     def gen_act(self, g, act):
         """Bestiary monsters: each act of the block is a primitive (see MONSTERS)."""
@@ -990,7 +997,9 @@ class Fight:
             if arg == "pos":
                 self.lose_position(pc, f"{g.name} moves around")
             self.log(f"    {g.name} gains Guard")
-        elif op == "cry":
+        elif op in ("cry", "cry_crowd"):
+            if op == "cry_crowd":
+                self.crowd(g, pc)
             self.war_cry = 1
             self.log(f"    {g.name} ROARS")
         elif op == "flank":
@@ -1046,14 +1055,6 @@ class Fight:
                 (self.gen_act if sq.kind == "gen" else self.orc_act)(sq, act)
             return
         g.prone = False
-        if g.footwork == "crowd":
-            g.footwork = ""
-            g.guard = min(3, g.guard + 1)
-            if g.alive_units:
-                g.alive_units[0].gpool = min(3, g.alive_units[0].gpool + 1)
-            for pc in self.standing_pcs():
-                self.lose_position(pc, f"{g.name} crowds in")
-            self.log(f"    {g.name} crowds in: Guard {g.guard}")
         if g.hit and act >= 5:
             self.log(f"    {g.name} is DISRUPTED: heavy attack lost")
             return
@@ -1061,14 +1062,11 @@ class Fight:
          "ogre": self.ogre_act, "gen": self.gen_act}[g.kind](g, act)
 
     def enemy_dice(self):
-        """Roll monster footwork (5 flank, 6 crowd), then their action dice."""
+        """Roll the monsters' action dice. (A Flank lasts for the round it's made in.)"""
         pref = [6, 2, 1, 3, 4, 5]
         out = []
         for g in self.groups:
             g.footwork = ""
-            if g.active:
-                r = self.d(6)
-                g.footwork = "flank" if r == 5 else "crowd" if r == 6 else ""
         for g in self.groups:
             if not g.active:
                 continue
@@ -1415,7 +1413,7 @@ MONSTERS = {
     "bandits": (1, 2, 1, 1, 1, 1, False, "slashing", 8, True, (),
                 {1: ("guard",), 2: ("flank",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("flee_if_hurt",)}),
     "bear": (2, 2, 0, 4, 2, 3, True, "slashing", 7, False, (),
-             {1: ("cry",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
+             {1: ("cry_crowd",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
     "spiders": (1, 1, 1, 2, 2, 1, False, "piercing", 7, False, (),
                 {1: ("guard",), 2: ("web",), 3: ("light",), 4: ("std",), 5: ("heavy", "poison"), 6: ("finisher",)}),
     "skeletons": (1, 1, 1, 1, 1, 1, False, "slashing", 12, False, ("undead",),
@@ -1427,7 +1425,7 @@ MONSTERS = {
                {1: ("guard", "pos"), 2: ("dread",), 3: ("light", "drain1"), 4: ("std", "drain1"),
                 5: ("heavy", "drain2"), 6: ("finisher",)}),
     "owlbear": (4, 2, 0, 5, 3, 3, True, "slashing", 9, False, (),
-                {1: ("cry",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
+                {1: ("cry_crowd",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
     "rats": (0, 1, 1, 1, 1, 1, False, "piercing", 8, False, (),
              {1: ("guard", "pos"), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)}),
     "bats": (1, 2, 2, 2, 1, 1, False, "piercing", 8, False, (),
@@ -1436,10 +1434,10 @@ MONSTERS = {
                 {1: ("guard",), 2: ("web",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)}),
     "boars": (2, 1, 0, 3, 2, 1, False, "piercing", 9, False, (),
               {1: ("cry",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "bleed"), 6: ("finisher",)}),
-    "scorpions": (2, 3, 1, 4, 3, 3, True, "piercing", 11, False, (),
-                  {1: ("cry",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "poison"), 6: ("finisher",)}),
+    "scorpions": (2, 2, 2, 4, 3, 3, True, "piercing", 11, False, (),
+                  {1: ("cry_crowd",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "poison"), 6: ("finisher",)}),
     "grizzly": (3, 2, 0, 5, 3, 3, True, "slashing", 8, False, (),
-                {1: ("cry",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
+                {1: ("cry_crowd",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
     "guards": (1, 2, 1, 1, 1, 1, False, "piercing", 8, True, ("guard",),
                {1: ("guard",), 2: ("flank",), 3: ("light",), 4: ("std",), 5: ("pack", "held"), 6: ("standfast",)}),
     "harpies": (2, 1, 2, 3, 2, 1, False, "slashing", 7, True, (),
@@ -1578,10 +1576,10 @@ FAD_CLASSES = {
 }
 FAD_PARTY = list(FAD_CLASSES)      # who's in the party: --fad-party
 FAD_TEMPLATES = {
-    "vermin": {1: ("guard",), 2: ("harry",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)},
+    "vermin": {1: ("guard", "pos"), 2: ("harry",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)},
     "minion": {1: ("guard",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)},
     "monster": {1: ("guard", "pos"), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy",), 6: ("finisher",)},
-    "big": {1: ("cry",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)},
+    "big": {1: ("cry_crowd",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)},
 }
 # Encounters a level-1 party meets: (label, kind, L, count or life, attacks, larger, extra harm)
 FAD_ENCOUNTERS = [

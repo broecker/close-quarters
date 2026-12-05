@@ -148,7 +148,7 @@ The Wager is always optional. It's a gamble, and on a failed defense tails can t
 | Phase | What happens |
 |---|---|
 | **1. Begin** | Everyone takes their action dice. |
-| **2. Set** | The GM secretly sets each monster's die to an act on its action block (or rolls it, in solo play) and rolls its **footwork** (see below). The players set their dice to acts on the PC action block. |
+| **2. Set** | The GM secretly sets each monster's die to an act on its action block (or rolls it, in solo play). The players set their dice to acts on the PC action block. |
 | **3. Acts 1–6** | Count up from 1. In each act, **monsters with a die on that number act first**, then the PCs (in any order they like). Before spending a die, you may move a short distance. If both your dice show the same number, you take both actions. |
 | **4. Retreat** | Monsters check morale or surrender, then PCs may retreat (§7). |
 | **5. End** | Timed effects tick down, Bleeding deals its harm, and any Footing above maximum drops back to the maximum. |
@@ -184,7 +184,7 @@ You're **knocked out of position** when you fall prone, when you're shoved, or w
 
 The scene decides what's on offer. In solo play, roll a d6 the first time you Reposition in a fight: **1–2** open ground (flank only), **3–4** one feature (your choice of high ground or a wall), **5–6** both.
 
-**Monster footwork.** When monster dice are set, also roll a d6 for each monster. On a **5** it **flanks** you: its attacks this round add 1 snag to your defense (a wall cancels this). On a **6** it **crowds** you: when it acts, you're knocked out of position and it gains +1 Guard (up to 3).
+**Monsters reposition with their actions.** A monster's action block says when it moves on you, usually in Acts 1–2. A **Flank** puts 1 snag on your defense against its side for the rest of the round (a wall cancels it); a **Crowd**, which only swarms and big monsters do, knocks you out of position and gives it +1 Guard. The bestiary's toolbox has these and the other tricks.
 
 ---
 
@@ -318,7 +318,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 **Monster stats** (§0):
 - **Threat:** snags on a PC's defense.
 - **Armour:** snags on a PC's attack.
-- **Guard** (0–3) is a **pool**: it soaks harm before Wounds. It goes back up through the monster's own actions (Circle, Close Ranks, footwork).
+- **Guard** (0–3) is a **pool**: it soaks harm before Wounds. It goes back up through the monster's own actions (Circle, Close Ranks, a Crowd).
 - **Wounds:** how much harm it takes to drop it. Leaders get +1.
 - **Harm:** 1, 2 or 3, what a failed defense against it costs.
 - **Action dice:** 1, unless the stat line gives more.
@@ -350,7 +350,7 @@ These were modelled in the simulator:
 
 ## 10. Solo play
 
-1. **Commit first.** Set your dice, *then* roll the enemies' dice and their footwork.
+1. **Commit first.** Set your dice, *then* roll the enemies' dice.
 2. **Up to 3 enemies** each get their own die. Group any more into squads.
 3. **Intent is checked when the act comes up.** If a monster's action is impossible or pointless at that point, it steps down to the nearest lower act's action (or up, if nothing lower works).
 4. **Smart enemies** roll 2d6 and use whichever result fits best. **Beasts and ordinary troops** roll 1d6.
@@ -368,11 +368,11 @@ These were modelled in the simulator:
 - **Getting out.** Each try at escape (slipping your bonds, picking the lock, a bribe, waiting for the guard to doze) is a check. **Success:** you're out. **At a cost:** you're out, but without your gear or with the alarm raised. **Failure:** the captor's **clock** ticks down 1. When the clock runs out, the captor's **fate** comes: not death by itself, but a scene to survive, such as a trial, the fighting pit or the young waking up.
 
 > *Example of play: Brakka vs. an ogre.* Brakka is a level 1 fighter with STR 14, DEX 12 and CON 13 (bonuses +2, +1 and +1), carrying a sword, chain and shield (Armour 3). She has Footing 4 and Wounds 4. The ogre has Wounds 11, Guard 1, Armour 2, Threat 2, Harm 3 and 2 action dice. They fight on open ground. She attacks at 2d6 + 2 − 2 (Armour) and defends at 2d6 + 2 + 3 − 2 (Armour against Threat): 2d6 + 0 and 2d6 + 3.
-> - **Round 1:** The ogre rolls 2 and 5, and its footwork roll means it **crowds in** (Guard 2). It tries to **Grab** her in Act 2; she breaks free. She flanks it. In Act 5 the ogre acts first: its **Smash** comes in at disadvantage, and she still blocks it. Her Heavy Strike (2d6 + 1 with the flank, advantage) comes up 5, 2 and 1: a total of 8, one over 7, for 3 harm. Guard soaks 2. *Ogre: 10 Wounds.*
+> - **Round 1:** The ogre rolls 1 and 5. In Act 1 it **roars and crowds in** (Guard 2), and the Roar puts a snag on her next defense. She flanks it in Act 2. In Act 5 the ogre acts first: its **Smash** comes in at disadvantage, with the Roar's snag, and she still blocks it. Her Heavy Strike (2d6 + 1 with the flank, advantage) comes up 5, 2 and 1: a total of 8, one over 7, for 3 harm. Guard soaks 2. *Ogre: 10 Wounds.*
 > - **Round 2:** The ogre's dice show 4 and 5: a Club and a Smash. She blocks the Club. Against the Smash she keeps a 2 and a 1: 6, at a cost. She **takes the Wager: tails**, a failure, for 4 harm: 3 Footing and 1 Wound. The d6 injury is a broken arm and a death roll, and she rolls double 6: *Second wind.* *Brakka: 3 Wounds, 0 Footing, and In Debt: no more Wagers until her next failure.*
 > - **Round 3:** Off balance, she **Recovers** (whole round, Footing back to 4). The ogre's Act 3 Backhand meets a perfect parry, a double 6 and a **riposte** for 2 harm. Because it was hurt before Act 6, its second swing is **disrupted**. *Ogre: 8 Wounds.*
 > - **Round 4:** She turns two Backhands aside. In Act 5 she **Presses** 1 Footing and makes a Heavy Strike at 2d6 + 1 with advantage, keeping a 6 and a 4: 11, four over 7. That's 6 harm. *Ogre: 2 Wounds.* Down below half its Wounds, it checks morale: 2d6 against 10 comes up 6, and it fights on.
-> - **Round 5:** The ogre rolls 1 and 6: a Roar, then a finisher. The Roar puts a snag on her next defense, but her Standard Strike in Act 4 comes first: 2d6 + 0 shows 5 and 4, a 9, for 4 harm, and **the ogre falls** before its last swing. *5 rounds; Brakka ends on 3 Wounds and is still In Debt: her next failure, even in the next fight, forces the flip.*
+> - **Round 5:** The ogre rolls 1 and 6: a Roar and a Crowd (Guard 1), then a finisher. The Roar puts a snag on her next defense, but her Standard Strike in Act 4 comes first: 2d6 + 0 shows 5 and 4, a 9, for 4 harm. Its Guard soaks 1, and **the ogre falls** before its last swing. *5 rounds; Brakka ends on 3 Wounds and is still In Debt: her next failure, even in the next fight, forces the flip.*
 
 ---
 

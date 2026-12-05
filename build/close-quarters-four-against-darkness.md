@@ -53,11 +53,11 @@ How this connector compares with plain 4AD, encounter by encounter: [simulation 
 
 #### Action blocks
 
-Use the block of the closest monster in the [bestiary](bestiary-four-against-darkness.md) (wolf for pack animals, skeleton for skeletons, ogre for big brutes, and so on). For everything else, use one of these four templates. The tricks (Gain Guard, Harry, Shove, Slam, Roar, Held, Finisher) are defined in the bestiary's toolbox.
+Use the block of the closest monster in the [bestiary](bestiary-four-against-darkness.md) (wolf for pack animals, skeleton for skeletons, ogre for big brutes, and so on). For everything else, use one of these four templates. The tricks (Gain Guard, Crowd, Harry, Shove, Slam, Roar, Held, Finisher) are defined in the bestiary's toolbox.
 
 | Act | Vermin | Minion | Monster | Brute (bigger than a human) |
 |---|---|---|---|---|
-| **1** | Gain Guard | Gain Guard | Gain Guard; you're knocked out of position | Roar |
+| **1** | Crowd | Gain Guard | Gain Guard; you're knocked out of position | Roar and Crowd |
 | **2** | Harry | Shove | Shove | Slam |
 | **3** | Light attack | Light attack | Light attack | Light attack |
 | **4** | Standard attack | Standard attack | Standard attack | Standard attack |
@@ -142,7 +142,7 @@ The Wager is always optional. It's a gamble, and on a failed defense tails can t
 | Phase | What happens |
 |---|---|
 | **1. Begin** | Everyone takes their action dice. |
-| **2. Set** | The GM secretly sets each monster's die to an act on its action block (or rolls it, in solo play) and rolls its **footwork** (see below). The players set their dice to acts on the PC action block. |
+| **2. Set** | The GM secretly sets each monster's die to an act on its action block (or rolls it, in solo play). The players set their dice to acts on the PC action block. |
 | **3. Acts 1–6** | Count up from 1. In each act, **monsters with a die on that number act first**, then the PCs (in any order they like). Before spending a die, you may move a short distance. If both your dice show the same number, you take both actions. |
 | **4. Retreat** | Monsters check morale or surrender, then PCs may retreat (§7). |
 | **5. End** | Timed effects tick down, Bleeding deals its harm, and any Footing above maximum drops back to the maximum. |
@@ -178,7 +178,7 @@ You're **knocked out of position** when you fall prone, when you're shoved, or w
 
 The scene decides what's on offer. In solo play, roll a d6 the first time you Reposition in a fight: **1–2** open ground (flank only), **3–4** one feature (your choice of high ground or a wall), **5–6** both.
 
-**Monster footwork.** When monster dice are set, also roll a d6 for each monster. On a **5** it **flanks** you: its attacks this round add 1 snag to your defense (a wall cancels this). On a **6** it **crowds** you: when it acts, you're knocked out of position and it gains +1 Guard (up to 3).
+**Monsters reposition with their actions.** A monster's action block says when it moves on you, usually in Acts 1–2. A **Flank** puts 1 snag on your defense against its side for the rest of the round (a wall cancels it); a **Crowd**, which only swarms and big monsters do, knocks you out of position and gives it +1 Guard. The bestiary's toolbox has these and the other tricks.
 
 ---
 
@@ -312,7 +312,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 **Monster stats** (§0):
 - **Threat:** snags on a PC's defense.
 - **Armour:** snags on a PC's attack.
-- **Guard** (0–3) is a **pool**: it soaks harm before Wounds. It goes back up through the monster's own actions (Circle, Close Ranks, footwork).
+- **Guard** (0–3) is a **pool**: it soaks harm before Wounds. It goes back up through the monster's own actions (Circle, Close Ranks, a Crowd).
 - **Wounds:** how much harm it takes to drop it. Leaders get +1.
 - **Harm:** 1, 2 or 3, what a failed defense against it costs.
 - **Action dice:** 1, unless the stat line gives more.
@@ -344,7 +344,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 
 ## 10. Solo play
 
-1. **Commit first.** Set your dice, *then* roll the enemies' dice and their footwork.
+1. **Commit first.** Set your dice, *then* roll the enemies' dice.
 2. **Up to 3 enemies** each get their own die. Group any more into squads.
 3. **Intent is checked when the act comes up.** If a monster's action is impossible or pointless at that point, it steps down to the nearest lower act's action (or up, if nothing lower works).
 4. **Smart enemies** roll 2d6 and use whichever result fits best. **Beasts and ordinary troops** roll 1d6.
@@ -362,9 +362,9 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 - **Getting out.** Each try at escape (slipping your bonds, picking the lock, a bribe, waiting for the guard to doze) is a check. **Success:** you're out. **At a cost:** you're out, but without your gear or with the alarm raised. **Failure:** the captor's **clock** ticks down 1. When the clock runs out, the captor's **fate** comes: not death by itself, but a scene to survive, such as a trial, the fighting pit or the young waking up.
 
 > *Example of play: the party vs. a boss.* A level 1 party meets a level 5 boss, an ogre-sized brute with 6 life and 2 attacks: **Threat 3, Armour 3, Guard 2, Wounds 24, Harm 3, 4 action dice**, with the Brute block (§0). Brakka the warrior (hand weapon, light armour and a shield: Armour 2, Footing 4, Wounds 4) attacks at 2d6 + 1 + 1 − 3 = 2d6 − 1 and defends at 2d6 + 1 + 2 − 3 = 2d6 + 0. Wren the rogue (light weapon, light armour: Armour 1, Footing 4, Wounds 2) attacks at 2d6 + 1 − 3 = 2d6 − 2 and defends at 2d6 + 1 + 1 + 1 − 3 = 2d6 + 0. A cleric and a wizard make up the party.
-> - **Round 1:** The boss rolls 1, 3, 5 and 5. Its Act 1 **Roar** puts a snag on the party's next defense. Its Act 3 light attack goes at Wren: advantage for the light attack, a snag for the Roar, and she keeps 6 and 3 for an 8: dodged. In Act 4 Brakka's Standard Strike totals 7, for 2 harm, all soaked by its Guard. Even so, the boss was hurt before Act 5, so both its **heavy attacks are disrupted**. In the same act, the wizard casts an attack spell at 2d6 + 1 + 1 − 3 = 2d6 − 1 and totals 7; a spell that takes 1 life deals 4 harm. *Boss: 20 Wounds, Guard 0.*
-> - **Round 2:** The boss rolls 2, 4, 4 and 6. The cleric readies **Aid**. In Act 2 the boss **Slams** Brakka; she rolls 2d6 + 2 and keeps her feet. In Act 4 it swings at both of them. Wren dodges. For Brakka, the cleric spends her Aid: one step up, so Brakka defends with advantage, keeps 4 and 2, and totals 6, at a cost. The graze costs her 1 Footing. Then Wren's Standard Strike comes up 6 and 5, 9 after her −2: two over 7, so 1 + 2 = 3 harm, and Brakka's 7 adds 2 more. Hurt again before Act 6, the boss loses its finisher. *Boss: 15 Wounds. Brakka: Footing 3.*
-> - **Round 3:** The boss rolls 5, 5, 6 and 6: everything heavy. The party has to hurt it first. Wren's Light Strike in Act 3 misses (she loses 1 Footing), but Brakka's Standard Strike in Act 4 shows 5 and 5, a 9: 4 harm, and all four heavy attacks are lost. *Boss: 11 Wounds,* less than half of its 24, so in the Retreat phase it checks 4AD's morale: a 2 on the d6, and **it flees.** *3 rounds, nobody hurt beyond Footing and a graze; the boss counts as beaten (§11).*
+> - **Round 1:** The boss rolls 1, 3, 5 and 5. In Act 1 it **roars and crowds in** (Guard 3), and the Roar puts a snag on the party's next defense. Its Act 3 light attack goes at Wren: advantage for the light attack, a snag for the Roar, and she keeps 6 and 3 for an 8: dodged. In Act 4 Brakka's Standard Strike totals 7, for 2 harm, all soaked by its Guard. Even so, the boss was hurt before Act 5, so both its **heavy attacks are disrupted**. In the same act, the wizard casts an attack spell at 2d6 + 1 + 1 − 3 = 2d6 − 1 and totals 7; a spell that takes 1 life deals 4 harm, and its last point of Guard soaks 1. *Boss: 21 Wounds, Guard 0.*
+> - **Round 2:** The boss rolls 2, 4, 4 and 6. The cleric readies **Aid**. In Act 2 the boss **Slams** Brakka; she rolls 2d6 + 2 and keeps her feet. In Act 4 it swings at both of them. Wren dodges. For Brakka, the cleric spends her Aid: one step up, so Brakka defends with advantage, keeps 4 and 2, and totals 6, at a cost. The graze costs her 1 Footing. Then Wren's Standard Strike comes up 6 and 5, 9 after her −2: two over 7, so 1 + 2 = 3 harm, and Brakka's 7 adds 2 more. Hurt again before Act 6, the boss loses its finisher. *Boss: 16 Wounds. Brakka: Footing 3.*
+> - **Round 3:** The boss rolls 5, 5, 6 and 6: everything heavy. The party has to hurt it first. Wren's Light Strike in Act 3 misses (she loses 1 Footing), but Brakka's Standard Strike in Act 4 shows 6 and 5, a 10: 5 harm, and all four heavy attacks are lost. *Boss: 11 Wounds,* less than half of its 24, so in the Retreat phase it checks 4AD's morale: a 2 on the d6, and **it flees.** *3 rounds, nobody hurt beyond Footing and a graze; the boss counts as beaten (§11).*
 
 ---
 

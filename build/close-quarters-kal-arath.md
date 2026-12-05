@@ -128,7 +128,7 @@ The Wager is always optional. It's a gamble, and on a failed defense tails can t
 | Phase | What happens |
 |---|---|
 | **1. Begin** | Everyone takes their action dice. |
-| **2. Set** | The GM secretly sets each monster's die to an act on its action block (or rolls it, in solo play) and rolls its **footwork** (see below). The players set their dice to acts on the PC action block. |
+| **2. Set** | The GM secretly sets each monster's die to an act on its action block (or rolls it, in solo play). The players set their dice to acts on the PC action block. |
 | **3. Acts 1–6** | Count up from 1. In each act, **monsters with a die on that number act first**, then the PCs (in any order they like). Before spending a die, you may move a short distance. If both your dice show the same number, you take both actions. |
 | **4. Retreat** | Monsters check morale or surrender, then PCs may retreat (§7). |
 | **5. End** | Timed effects tick down, Bleeding deals its harm, and any Footing above maximum drops back to the maximum. |
@@ -164,7 +164,7 @@ You're **knocked out of position** when you fall prone, when you're shoved, or w
 
 The scene decides what's on offer. In solo play, roll a d6 the first time you Reposition in a fight: **1–2** open ground (flank only), **3–4** one feature (your choice of high ground or a wall), **5–6** both.
 
-**Monster footwork.** When monster dice are set, also roll a d6 for each monster. On a **5** it **flanks** you: its attacks this round add 1 snag to your defense (a wall cancels this). On a **6** it **crowds** you: when it acts, you're knocked out of position and it gains +1 Guard (up to 3).
+**Monsters reposition with their actions.** A monster's action block says when it moves on you, usually in Acts 1–2. A **Flank** puts 1 snag on your defense against its side for the rest of the round (a wall cancels it); a **Crowd**, which only swarms and big monsters do, knocks you out of position and gives it +1 Guard. The bestiary's toolbox has these and the other tricks.
 
 ---
 
@@ -298,7 +298,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 **Monster stats** (§0):
 - **Threat:** snags on a PC's defense.
 - **Armour:** snags on a PC's attack.
-- **Guard** (0–3) is a **pool**: it soaks harm before Wounds. It goes back up through the monster's own actions (Circle, Close Ranks, footwork).
+- **Guard** (0–3) is a **pool**: it soaks harm before Wounds. It goes back up through the monster's own actions (Circle, Close Ranks, a Crowd).
 - **Wounds:** how much harm it takes to drop it. Leaders get +1.
 - **Harm:** 1, 2 or 3, what a failed defense against it costs.
 - **Action dice:** 1, unless the stat line gives more.
@@ -330,7 +330,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 
 ## 10. Solo play
 
-1. **Commit first.** Set your dice, *then* roll the enemies' dice and their footwork.
+1. **Commit first.** Set your dice, *then* roll the enemies' dice.
 2. **Up to 3 enemies** each get their own die. Group any more into squads.
 3. **Intent is checked when the act comes up.** If a monster's action is impossible or pointless at that point, it steps down to the nearest lower act's action (or up, if nothing lower works).
 4. **Smart enemies** roll 2d6 and use whichever result fits best. **Beasts and ordinary troops** roll 1d6.
