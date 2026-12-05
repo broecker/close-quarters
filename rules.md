@@ -84,9 +84,7 @@ How often each result comes up, by bonus (successes include criticals, failures 
 | **At a cost** | 11% | 14% | 17% | 14% | 11% | 8% | 6% |
 | **Failure** | 72% | 58% | 42% | 28% | 17% | 8% | 3% |
 
-**Costs.** Outside combat, the GM (or the oracle, in solo play) chooses the price: time, noise, a used-up resource, or a minor harm.
-
-In combat, the costs are fixed, so nobody has to invent one in the middle of a fight:
+**Costs.** The costs are fixed, so nobody has to invent one in the middle of a fight:
 
 | Roll at a cost | The cost |
 |---|---|
@@ -96,7 +94,7 @@ In combat, the costs are fixed, so nobody has to invent one in the middle of a f
 | **Retreat** | You escape, but drop something or take a graze (§7). |
 
 <!-- slot:example-check -->
-> *Example<!-- slot:core-only --> (BX)<!-- /slot -->:* Wren (DEX 12, a +1 bonus) leaps a ditch and rolls 3 and 2: a total of 6, a success at a cost. She makes it across, but drops her torch in the mud. If she'd made that leap mid-fight to escape a wolf, the default cost would instead be 1 Footing: she lands badly.
+> *Example<!-- slot:core-only --> (BX)<!-- /slot -->:* Wren swings her sword at a wolf. After the wolf's Armour, her bonus is +1. She rolls 3 and 2: a total of 6, a success at a cost. Her blade grazes it for 1 harm (the wolf's Guard soaks it), and she overreaches and loses 1 Footing. When the wolf bites back, she rolls a 6 again on her defense: another graze, and this time she takes the 1 harm, which her Footing soaks (§5).
 <!-- /slot -->
 
 ### Edges and snags

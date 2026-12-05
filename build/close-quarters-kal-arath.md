@@ -72,9 +72,7 @@ How often each result comes up, by bonus (successes include criticals, failures 
 | **At a cost** | 11% | 14% | 17% | 14% | 11% | 8% | 6% |
 | **Failure** | 72% | 58% | 42% | 28% | 17% | 8% | 3% |
 
-**Costs.** Outside combat, the GM (or the oracle, in solo play) chooses the price: time, noise, a used-up resource, or a minor harm.
-
-In combat, the costs are fixed, so nobody has to invent one in the middle of a fight:
+**Costs.** The costs are fixed, so nobody has to invent one in the middle of a fight:
 
 | Roll at a cost | The cost |
 |---|---|
