@@ -10,9 +10,9 @@ These are companion rules to the [Close Quarters combat rules](close-quarters-fo
 
 Every monster here is already in Close Quarters numbers (Threat, Armour, Guard, Wounds, Harm, action dice). Threat and Armour are on the 2d6 scale: each point is one snag on a PC's roll.
 
-**Monsters don't resist death.** At 0 Wounds, or when an injury says "resist death", they're out of the fight.
+**Two options for one act.** Where an act lists two options, roll a d6 for it when they show numbers (such as 1–3 and 4–6); otherwise each one says when it applies.
 
-**Undead** are immune to sleep and charm magic, don't bleed, and never check morale.
+**Monsters don't resist death.** At 0 Wounds, or when an injury says "resist death", they're out of the fight.
 
 ## Using the bestiary
 
@@ -149,12 +149,12 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 | Act | Action |
 |---|---|
-| **1** | **Your Purse or Your Life:** the bandit demands surrender. If a PC answers with an attack, the bandit gains +1 Guard. **Or Steady:** +1 Guard. |
-| **2** | **Flank:** the bandits spread out. The PC is knocked out of position, and for the rest of the round defends against every bandit with 1 snag. **Or Dirt in the Eyes:** the PC rolls 2d6 + their defense bonus, and on a failure their next roll is one step worse. |
+| **1** | *Roll a d6:*<br>• **1–3 Your Purse or Your Life:** the bandit demands surrender. If a PC answers with an attack, the bandit gains +1 Guard.<br>• **4–6 Steady:** +1 Guard. |
+| **2** | *Roll a d6:*<br>• **1–3 Flank:** the bandits spread out. The PC is knocked out of position, and for the rest of the round defends against every bandit with 1 snag.<br>• **4–6 Dirt in the Eyes:** the PC rolls 2d6 + their defense bonus, and on a failure their next roll is one step worse. |
 | **3** | **Quick Cut:** light attack. |
-| **4** | **Strike:** standard attack. **Or Loose Arrow:** standard ranged attack. |
-| **5** | **Gang Up:** heavy attack if another bandit is next to the same PC. Otherwise a Strike. **Or Grab:** on a failed defense, the PC is held instead of taking harm. |
-| **6** | **Cut and Run:** if any bandit is hurt or down, this one flees without checking morale. Otherwise a Quick Cut. **Or Hostage:** it grabs a helpless person nearby and makes demands. |
+| **4** | • **In reach, Strike:** standard attack.<br>• **At range, Loose Arrow:** standard ranged attack. |
+| **5** | *Roll a d6:*<br>• **1–4 Gang Up:** heavy attack if another bandit is next to the same PC. Otherwise a Strike.<br>• **5–6 Grab:** standard attack; on a failed defense, the PC is held instead of taking harm. |
+| **6** | • **Someone helpless nearby, Hostage:** the bandit grabs them and makes demands.<br>• **Otherwise, Cut and Run:** if any bandit is hurt or down, this one flees without checking morale. Otherwise a Quick Cut. |
 
 ### Orc
 
@@ -180,7 +180,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **3** | **Backhand:** light attack. |
 | **4** | **Cleave:** standard attack. If it hits, the next orc to attack that PC this round adds 1 snag to the defense. |
 | **5** | **Executioner's Blow:** heavy attack. Unlike ordinary orcs, he keeps his Guard. |
-| **6** | **Hold the Line!** The group automatically passes its next morale check. **Or** he calls a squad that has fled back into the fight. |
+| **6** | • **A squad has fled, Rally:** he calls it back into the fight.<br>• **Otherwise, Hold the Line!** The group automatically passes its next morale check. |
 | **Any** | **Command:** instead of using his own block, he has one squad act again at this act's number. |
 
 ### Guard
@@ -192,7 +192,7 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **1** | **Form Up:** +1 Guard. |
 | **2** | **Hem In:** the guards spread around the PC. The PC is knocked out of position, and for the rest of the round defends against every guard with 1 snag. |
 | **3** | **Spear Jab:** light attack. |
-| **4** | **Thrust:** standard attack. **Or Crossbow:** standard ranged attack. |
+| **4** | • **In reach, Thrust:** standard attack.<br>• **At range, Crossbow:** standard ranged attack. |
 | **5** | **Take Them Down:** heavy attack if another guard has already attacked this PC this round, or the squad has 2 or more guards. On a failed defense, the PC is also **held**: the guards want prisoners. Otherwise a Thrust. |
 | **6** | **Stand Fast:** while their captain stands, +1 Guard. Without a captain, a guard that's hurt, or whose squad has lost someone, **runs for help**: it leaves the fight, and may come back later with more. Otherwise a Spear Jab. |
 
@@ -329,6 +329,10 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 ---
 
 ## Ghosts and undead
+
+Important: 
+
+**Undead** are immune to sleep and charm magic, don't bleed, and never check morale.
 
 ### Skeleton
 

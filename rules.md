@@ -7,6 +7,7 @@
 - **After the fight** (§11) says what a fight leaves behind, and that experience and treasure come from your game.
 - **Taken alive** (§10) is an optional rule for monsters that take prisoners instead of killing.
 - **The bestiary's Tactics lines** are left out of the printed books; `build.py --tactics` makes a GM copy with them.
+- **The bestiary's "or" options** are now listed separately in their act: rolled on a d6, or picked by the situation (in reach or at range).
 - **Big monsters are tougher.** In the B/X conversion, a monster larger than a human has 3 × HD − 1 Wounds, and one more action die if it makes three or more attacks a round. The black bear, grizzly bear, giant scorpion and owlbear get 3 dice, and the owlbear Threat 4: a solo level 1 fighter now beats it about a third of the time. Lone monsters against a 4AD party get Wounds × (characters − 1) and at most 4 dice.
 
 **What's new in v0.6:**
