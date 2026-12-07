@@ -24,7 +24,8 @@ How this connector compares with plain Kal-Arath, encounter by encounter: [simul
 | Melee attack: STR · missile attack: AGI · spells: INT | **Attack bonus** from that stat. |
 | Dodge: AGI | **Defense bonus** = AGI − 1. There's no blocking with STR. |
 | TOU for death and endurance | **Death bonus** = TOU − 1. |
-| Any other +1 or −1 on a 2d6 roll (a skill, the optional level modifier, outnumbered) | **±1 on the roll**, as in Kal-Arath. |
+| Any other +1 or −1 on a 2d6 roll (a skill, outnumbered) | **±1 on the roll**, as in Kal-Arath. |
+| Kal-Arath's optional level modifier | **Not used.** Levels already raise your Footing and Wounds; a +1 per level on every attack and defense makes fights far too easy. |
 | Advantage / disadvantage | Advantage / disadvantage (3d6, keep the best or worst two). |
 | HP | You can take half your Kal-Arath HP in Wounds, rounded up. |
 | Armour: light 1, medium 2, heavy 3 | **Adds to max Footing**, not to Armour: it soaks hits the way Kal-Arath armour does. Your Armour (for defense) is 0. |
@@ -92,9 +93,9 @@ Count the **edges** (in your favour) and **snags** (against you). Each net point
 
 Your armour adds to Footing instead (§0), so your own **Armour** is 0. A monster's **Armour** is half its Kal-Arath armour, and its **Threat** is half its number of HP dice, both rounded down (§0).
 
-**Level bonus.** Kal-Arath has none, unless you use its optional level modifier: each level you're above or below an enemy is ±1 on your rolls against it. Every other +1 that Kal-Arath would add to a 2d6 roll (a skill, say) adds 1 here too.
+**Level bonus.** None. Don't use Kal-Arath's optional level modifier: your levels already show in your Footing and Wounds. Every other +1 that Kal-Arath would add to a 2d6 roll (a skill, say) adds 1 here too.
 
-> *Example:* Wren (STR +2, a +1 bonus) attacks a raider in heavy armour (Armour 1) from higher ground. She has 1 edge and 1 snag, a net of 0, so she rolls 2d6 + 1. With Kal-Arath's optional level modifier, if she were two levels above the raider she'd roll 2d6 + 3.
+> *Example:* Wren (STR +2, a +1 bonus) attacks a raider in heavy armour (Armour 1) from higher ground. She has 1 edge and 1 snag, a net of 0, so she rolls 2d6 + 1. Her level doesn't change the roll.
 
 ### Advantage and disadvantage
 
@@ -199,7 +200,7 @@ Add **+1 harm for every point your total is over 7.** A monster's **Guard** soak
 > - **Attack bonus:** +1, her STR +2 minus 1.
 > - **Edges and snags:** 1 edge for the flank; the beast's Armour 0 gives no snags: a net of +1.
 > - **Press:** +1 for the 1 Footing she spends.
-> - **Level bonus:** none, unless you use Kal-Arath's optional level modifier.
+> - **Level bonus:** none (Kal-Arath doesn't use one).
 > - **Step:** a Heavy Strike rolls with advantage (3d6, keep the best two), and costs 1 more Footing.
 >
 > So she rolls 2d6 + 1 (STR) + 1 (edges and snags) + 1 (Press) = 2d6 + 3, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 12, five over 7. That's 2 harm for the sword plus 5 for the margin: 7 harm. The beast's Guard soaks 1, and it takes 6 Wounds: half of what it can take. The strike cost her 2 Footing in all.
