@@ -19,7 +19,8 @@ Against Darkness and Kal-Arath connectors. simulation-notes.md has what it found
 Monsters (--enemy): wolves, orcs (+ captain), ogres, goblins, bandits, bear, grizzly, boars,
 rats, bats, spiders, scorpions, skeletons, archers (skeleton archers), ghouls, wraith,
 owlbear, harpies, guards (+ captain), ratswarm, batswarm, insectswarm (--count 2 = a large swarm),
-zombies, mummy, fishmen, cultists (+ priest), python, troll, jelly (ochre jelly), gargoyles.
+zombies, mummy, fishmen, cultists (+ priest), python, troll, jelly (ochre jelly), gargoyles;
+bosses: dragon, vampire, hydra (--count = heads).
 Mixed groups: --study "mix:skeletons*2+archers*2" (with --bestiary); --weapon torch fights with fire.
 
 PC policies (--policy):
@@ -89,6 +90,7 @@ class PC:
     position: str = ""
     cursed: frozenset = frozenset()   # mummy's Ancient Curse: 1 snag on rolls against these groups
     held_by: object = None           # a constrictor's coils: break free before anything else
+    setup_mode: str = ""             # 'aloft': a Set Up waiting for a flying boss to swoop
     flank_target: object = None
     focus: object = None   # simple policy: sticks to one enemy
     # per round
@@ -160,6 +162,11 @@ class Group:
     smart_enemy: bool = False
     special: frozenset = frozenset()
     burned: bool = False  # hurt by fire this round (stops a troll's regeneration)
+    phase2: dict = None   # bosses: what changes once it has taken half its Wounds
+    phased: bool = False
+    windup: str = ""      # bosses: a signature move announced in Act 1, landing at the end of Act 6
+    aloft: bool = False   # flying out of reach: melee only hits it in the act it attacks
+    reachable: bool = False
     captor: str = ""      # takes captives (optional rule): "people" bind their prisoners' wounds, "beast"s don't
 
     @property
@@ -173,6 +180,7 @@ class Group:
 
 class Fight:
     WHARM = {"light": 1, "standard": 2, "heavy": 3}
+    ATTACK_OPS = {"light", "std", "heavy", "pack", "prey", "finisher"}
     BLOCK = {1: ["aid", "draw"], 2: ["reposition", "hasty"], 3: ["strike_light", "recover"],
              4: ["strike_standard", "standard"], 5: ["strike_heavy", "setup"], 6: ["focused", "withdraw"]}
 
@@ -433,6 +441,8 @@ class Fight:
         before = u.hp
         u.hp -= dmg
         self.log(f"      {u.name} takes {dmg} ({why}) -> {min(u.max_hp, u.max_hp - u.hp)} of {u.max_hp} Wounds taken")
+        if g0 is not None and g0.phase2 and not g0.phased and u.hp > 0 and (u.max_hp - u.hp) * 2 >= u.max_hp:
+            self.switch_phase(g0, u)
         if u.hp <= 0 and u.alive:
             self.kill(u, "0 Wounds")
             left = dmg - max(0, before)
@@ -441,6 +451,46 @@ class Fight:
                 nxt = [x for x in g.alive_units] if g else []
                 if nxt:
                     self.hurt_unit(nxt[0], left, "overflow")
+
+    def switch_phase(self, g, u):
+        """Bosses: at half its Wounds it changes, and gets a new action block."""
+        g.phased = True
+        ph = dict(g.phase2)
+        wounds = ph.pop("wounds", None)
+        for k, v in ph.items():
+            setattr(g, k, frozenset(v) if k == "special" else v)
+        if wounds:                                 # a new body (a vampire's bats)
+            u.hp = u.max_hp = wounds
+            u.gpool = g.guard
+        g.windup = ""
+        self.war_cry = 1
+        self.log(f"    {g.name} CHANGES: phase 2" + (" (aloft)" if g.aloft else ""))
+
+    def signature(self, g):
+        """End of Act 6: the move announced in Act 1 lands, unless the boss was hurt this round."""
+        kind, g.windup = g.windup, ""
+        heads = [x for x in self.groups if "hydra" in x.special and x.active] if kind == "heads" else [g]
+        if any(x.hit for x in heads) or not g.active:
+            self.log(f"    {g.name}'s {kind} is SPOILED")
+            return
+        self.log(f"    {g.name} unleashes its {kind}")
+        if kind == "breath":
+            for pc in list(self.standing_pcs()):
+                self.defend(pc, g, -1, "fire breath", True, magic=True)
+        elif kind == "heads":
+            pc = self.pick_pc(g)
+            n = sum(len(x.alive_units) for x in heads)
+            if pc:
+                self.defend(pc, g, -1, "all heads strike", True, attackers=n)
+        elif kind == "gaze":
+            pc = self.pick_pc(g)
+            if pc:
+                res = self.forced_check(pc, g, "gaze")
+                if res <= FAIL:
+                    self.knock_prone(pc)
+                    self.log(f"      {pc.name} is ENTHRALLED: held")
+                elif res == COST:
+                    self.lose_f(pc, 2)
 
     def divide(self, g, u, dmg):
         """Ochre jelly: a weapon splits off a jelly with as many Wounds as the harm (at most 3)."""
@@ -480,6 +530,10 @@ class Fight:
             out = row in (3, 6)
         u.gpool = min(u.gpool, g.guard)
         self.log(f"      injury d{die}={row}{' -> out' if out else ''}")
+        if out and "boss" in g.special:
+            g.dice = max(1, g.dice - 1)
+            self.log(f"      {g.name} shrugs it off, but loses an action die ({g.dice} left)")
+            return
         if out and u.alive:
             self.kill(u, "injury")
 
@@ -515,6 +569,8 @@ class Fight:
             harm = -(-harm // 2)
         if "stone" in g.special and pc.weapon.dtype in ("slashing", "piercing"):
             harm = max(1, harm - 1)                  # gargoyle: blades deal 1 less
+        elif "stone" in g.special and pc.weapon.dtype == "bludgeoning" and self.o.stone_crush:
+            harm += 1                                # ... and crushing weapons 1 more
         return harm, backstab
 
     def pc_strike(self, pc, kind, focus=False):
@@ -526,6 +582,9 @@ class Fight:
                 if pc.focus in gg.units:
                     g, u = gg, pc.focus
         if not g:
+            return
+        if g.aloft and not g.reachable:
+            self.log(f"    {pc.name} can't reach {g.name} in the air")
             return
         if kind == "heavy" and (pc.footing == 0 or pc.weapon.wclass == "light"):
             return                                # can't Heavy Strike any more: the die is lost
@@ -985,6 +1044,10 @@ class Fight:
             self.knock_prone(pc)
             pc.held_by = g
             self.log(f"      {pc.name} is caught in {g.name}'s coils")
+        elif eff == "drink":
+            for u in g.alive_units:
+                u.hp = min(u.max_hp, u.hp + 2)
+            self.log(f"      {g.name} drinks: heals 2")
         elif eff == "acid":
             if pc.armour > 0:
                 pc.armour -= 1
@@ -1087,6 +1150,14 @@ class Fight:
                 self.log(f"    {g.name} turns to stone: +2 Guard")
                 return
             op = "heavy"
+        if op == "windup" and (g.windup or arg == "heads" and any(x.windup for x in self.groups if "hydra" in x.special)):
+            op = "cry"                                # the hydra rears up once a round; other heads hiss
+        if op == "windup":
+            g.windup = arg
+            self.log(f"    {g.name} readies its {arg}")
+            return
+        if op in self.ATTACK_OPS:
+            g.reachable = True
         pc = self.pick_pc(g)
         if not pc:
             return
@@ -1215,7 +1286,12 @@ class Fight:
                 out.append((max(self.d(6), self.d(6), key=pref.index), g, False))
                 out.append((max(self.d(6), self.d(6), key=pref.index), g, bool(self.squads_of(g))))
             else:
-                for _ in range(g.dice):
+                dice = g.dice
+                if "weary" in g.special and g.units and not self.o.no_weary:      # wears down: one die less at half its Wounds
+                    u = g.units[0]
+                    if (u.max_hp - max(0, u.hp)) * 2 >= u.max_hp:
+                        dice -= 1
+                for _ in range(max(1, dice)):
                     if g.smart_enemy:
                         out.append((max(self.d(6), self.d(6), key=[1, 3, 6, 2, 4, 5].index), g, False))
                     else:
@@ -1258,6 +1334,13 @@ class Fight:
 
     def plan_pc(self, pc):
         plan = self._plan_pc(pc)
+        pc.setup_mode = ""
+        if pc.policy == "smart" and any(g.aloft for g in self.enemies()):
+            strikes = [x for x in plan if x[1].startswith("strike_")]
+            if strikes:                                # it's in the air: wait for it to swoop
+                plan = [x for x in plan if x not in strikes] + [(5, "setup")]
+                pc.setup_ready, pc.setup_mode = True, "aloft"
+            return plan
         if self.o.setup != "off" and pc.policy == "smart" and not pc.spell:
             strikes = [x for x in plan if x[1].startswith("strike_")]
             if strikes and self.rng.random() < self.o.setup_share:
@@ -1270,12 +1353,16 @@ class Fight:
         if not g.active:
             return
         trig = self.o.setup == "any" or (self.o.setup == "heavy" and act >= 5)
+        attack = g.block.get(act, ("std",))[0] in self.ATTACK_OPS
         for pc in self.standing_pcs():
-            if pc.setup_ready and trig and g.alive_units:
+            t = (g.aloft and attack) if pc.setup_mode == "aloft" else trig
+            if pc.setup_ready and t and g.alive_units:
                 pc.setup_ready = False
                 old, pc.focus = pc.focus, g.alive_units[0]
                 self.log(f"    {pc.name}'s SET UP fires on {g.name} (act {act})")
+                was, g.reachable = g.reachable, True
                 self.pc_strike(pc, "standard", focus=True)
+                g.reachable = was
                 pc.focus = old
 
     def _plan_pc(self, pc):
@@ -1475,7 +1562,10 @@ class Fight:
         self.log(f"\n-- Round {self.round}: " + "; ".join(
             f"{p.name} W {p.hp} F {p.footing}{' ' + p.out if p.out else ''} {plans[p.name]}" for p in self.pcs)
             + " | enemies " + ", ".join(f"{g.name}{'(cmd)' if c else ''}:{a}" for a, g, c in edice))
+        lost_heads = [u for x in self.groups if "hydra" in x.special for u in x.units if not u.alive]
         for act in range(1, 7):
+            for g in self.groups:
+                g.reachable = False
             # monsters act first in each act; a ready Set Up strikes before its trigger resolves
             for a, g, cmd in edice:
                 if a == act and "slow" not in g.special:
@@ -1496,6 +1586,10 @@ class Fight:
                 if a == act and "slow" in g.special:
                     self.setup_fires(g, act)
                     self.enemy_act(g, act, cmd)
+            if act == 6:
+                for g in self.groups:
+                    if g.windup:
+                        self.signature(g)
             if not self.standing_pcs() or not self.any_enemy():
                 return False
         self.morale()
@@ -1504,6 +1598,13 @@ class Fight:
             for u in g.alive_units:
                 if u.bleeding and g.active:
                     self.hurt_unit(u, 1, "bleeding")
+            if "hydra" in g.special and g is next(x for x in self.groups if "hydra" in x.special):
+                heads = [x for x in self.groups if "hydra" in x.special]
+                new_dead = [u for x in heads for u in x.units if not u.alive and u not in lost_heads]
+                if len(new_dead) == 1 and any(x.alive_units for x in heads) and not any(x.burned for x in heads):
+                    u = new_dead[0]                    # one head cut off this round grows back; two don't
+                    u.alive, u.hp = True, u.max_hp
+                    self.log(f"  {u.name} GROWS BACK")
             if "regen" in g.special and g.active and not g.burned:   # troll: 2 Wounds back unless burned
                 for u in g.alive_units:
                     u.hp = min(u.max_hp, u.hp + 2)
@@ -1598,7 +1699,7 @@ MONSTERS = {
                 {1: ("guard",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)}),
     "bandits": (1, 2, 1, 1, 1, 1, False, "slashing", 8, True, (),
                 {1: ("guard",), 2: ("flank",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("flee_if_hurt",)}),
-    "bear": (2, 2, 0, 4, 2, 3, True, "slashing", 7, False, (),
+    "bear": (2, 2, 0, 4, 2, 3, True, "slashing", 7, False, ("weary",),
              {1: ("cry_crowd",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
     "spiders": (1, 1, 1, 2, 2, 1, False, "piercing", 7, False, (),
                 {1: ("guard",), 2: ("web",), 3: ("light",), 4: ("std",), 5: ("heavy", "poison"), 6: ("finisher",)}),
@@ -1610,7 +1711,7 @@ MONSTERS = {
     "wraith": (2, 3, 2, 4, 1, 1, False, "slashing", 12, True, ("undead",),
                {1: ("guard", "pos"), 2: ("dread",), 3: ("light", "drain1"), 4: ("std", "drain1"),
                 5: ("heavy", "drain2"), 6: ("finisher",)}),
-    "owlbear": (4, 2, 0, 5, 3, 3, True, "slashing", 9, False, (),
+    "owlbear": (4, 2, 0, 5, 3, 3, True, "slashing", 9, False, ("weary",),
                 {1: ("cry_crowd",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
     "rats": (0, 1, 1, 1, 1, 1, False, "piercing", 8, False, (),
              {1: ("guard", "pos"), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)}),
@@ -1620,9 +1721,9 @@ MONSTERS = {
                 {1: ("guard",), 2: ("web",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)}),
     "boars": (2, 1, 0, 3, 2, 1, False, "piercing", 9, False, (),
               {1: ("cry",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "bleed"), 6: ("finisher",)}),
-    "scorpions": (2, 2, 2, 4, 3, 3, True, "piercing", 11, False, (),
+    "scorpions": (2, 2, 2, 4, 3, 3, True, "piercing", 11, False, ("weary",),
                   {1: ("cry_crowd",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "poison"), 6: ("finisher",)}),
-    "grizzly": (3, 2, 0, 5, 3, 3, True, "slashing", 8, False, (),
+    "grizzly": (3, 2, 0, 5, 3, 3, True, "slashing", 8, False, ("weary",),
                 {1: ("cry_crowd",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
     "guards": (1, 2, 1, 1, 1, 1, False, "piercing", 8, True, ("guard",),
                {1: ("guard",), 2: ("flank",), 3: ("light",), 4: ("std",), 5: ("pack", "held"), 6: ("standfast",)}),
@@ -1635,7 +1736,7 @@ MONSTERS = {
                 {1: ("guard", "pos"), 2: ("net",), 3: ("light",), 4: ("std",), 5: ("prey",), 6: ("finisher",)}),
     "cultists": (1, 0, 0, 1, 1, 1, False, "piercing", 7, False, ("cultist",),
                  {1: ("cry",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("martyr",)}),
-    "python": (3, 2, 1, 5, 2, 2, True, "bludgeoning", 8, False, ("constrict",),
+    "python": (3, 2, 1, 5, 2, 2, True, "bludgeoning", 8, False, ("constrict", "weary"),
                {1: ("crowd",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "coil"), 6: ("finisher",)}),
     "troll": (3, 3, 0, 7, 3, 3, True, "slashing", 10, False, ("regen",),
               {1: ("lick",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
@@ -1644,6 +1745,9 @@ MONSTERS = {
                6: ("finisher",)}),
     "gargoyles": (2, 2, 2, 4, 2, 1, False, "piercing", 11, False, ("stone",),
                   {1: ("cry_guard",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy",), 6: ("statue",)}),
+    # bosses with body parts: each head is a squad member (count = heads)
+    "hydra": (3, 2, 1, 1, 2, 1, True, "piercing", 11, False, ("hydra",),
+              {1: ("windup", "heads"), 2: ("cry",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)}),
     "harpies": (2, 1, 2, 3, 2, 1, False, "slashing", 7, True, (),
                 {1: ("guard",), 2: ("song",), 3: ("light",), 4: ("std",), 5: ("heavy", "prone"), 6: ("flee_if_hurt",)}),
 }
@@ -1667,6 +1771,27 @@ def make_generic(rng, enemy, n):
                             dtype=dtype, harm=harm, dice=dice, larger=larger, block=block, morale_score=ml,
                             smart_enemy=smart, special=frozenset(special)))
     return groups
+
+DRAGON_GROUND = {1: ("windup", "breath"), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy",), 6: ("finisher",)}
+DRAGON_AIR = {1: ("windup", "breath"), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy", "prone"), 6: ("finisher",)}
+VAMPIRE = {1: ("windup", "gaze"), 2: ("guard", "pos"), 3: ("light",), 4: ("std",), 5: ("heavy", "drink"), 6: ("finisher",)}
+VAMPIRE_BATS = {1: ("guard",), 2: ("web",), 3: ("light", "drink"), 4: ("std", "drink"), 5: ("std", "drink"), 6: ("prey",)}
+
+
+def make_boss(rng, enemy):
+    if enemy == "dragon":
+        u = Unit("Dragon", 1, hd=7)
+        return [Group("gen", "Dragon", [u], threat=4, armour=3, guard=1, dtype="slashing", harm=3, dice=4,
+                      larger=True, block=DRAGON_GROUND, morale_score=10, smart_enemy=True,
+                      special=frozenset({"boss"}), phase2={"block": DRAGON_AIR, "dice": 3, "aloft": True})]
+    if enemy == "vampire":
+        u = Unit("Vampire", 1, hd=8)
+        return [Group("gen", "Vampire", [u], threat=4, armour=3, guard=2, dtype="piercing", harm=2, dice=3,
+                      block=VAMPIRE, morale_score=11, smart_enemy=True, special=frozenset({"boss", "undead"}),
+                      phase2={"block": VAMPIRE_BATS, "dice": 2, "threat": 1, "armour": 0, "guard": 0, "harm": 1,
+                              "special": {"swarm", "undead"}, "wounds": 6})]
+    raise ValueError(enemy)
+
 
 CULT_PRIEST = {1: ("ward",), 2: ("pain",), 3: ("light",), 4: ("std",), 5: ("bolt",), 6: ("raise",)}
 
@@ -1705,6 +1830,8 @@ def _make_enemies(rng, enemy, n):
         return groups
     if enemy == "cultists":
         return make_cult(rng, n)
+    if enemy in ("dragon", "vampire"):
+        return make_boss(rng, enemy)
     if enemy == "cultpriest":
         return make_cult(rng, 0)
     if enemy == "guards":
@@ -1721,7 +1848,8 @@ def _make_enemies(rng, enemy, n):
         return make_generic(rng, enemy, n)
     if enemy == "ogres":
         return [Group("ogre", f"Ogre{i + 1}", [Unit(f"Ogre{i + 1}", 1, hd=4)],
-                      threat=2, armour=2, guard=1, dtype="bludgeoning", harm=3, larger=True, dice=2)
+                      threat=2, armour=2, guard=1, dtype="bludgeoning", harm=3, larger=True, dice=2,
+                      special=frozenset({"weary"}))
                 for i in range(n)]
     if enemy == "wolves":
         size = 1 if n <= 3 else 2
@@ -1783,7 +1911,7 @@ def host_fight(rng, a, enemy, count, level):
     return {"outcome": outcome, "deaths": deaths, "rounds": f.round}
 
 
-LONE_MONSTERS = {"ogres", "bear", "owlbear", "wraith", "scorpions", "grizzly", "mummy", "python", "troll"}
+LONE_MONSTERS = {"ogres", "bear", "owlbear", "wraith", "scorpions", "grizzly", "mummy", "python", "troll", "vampire"}
 HOST_LEVELS = {"bx": (1, 4, 7), "fad": (1, 3, 5), "kal": (1, 3, 5)}
 HOST_ENCOUNTERS = {
     "bx": [("goblins", 4), ("bandits", 3), ("orcs", 3), ("ogres", 1), ("wolves", 2), ("bear", 1),
@@ -2024,7 +2152,7 @@ def main():
     ap.add_argument("--log", action="store_true", help="narrate one fight (--build vs --enemy)")
     ap.add_argument("--build", choices=list(BUILDS), default="fighter-leather")
     ap.add_argument("--policy", choices=["random", "simple", "smart"], default="smart")
-    ap.add_argument("--enemy", choices=["wolves", "orcs", "ogres"] + list(MONSTERS), default="wolves")
+    ap.add_argument("--enemy", choices=["wolves", "orcs", "ogres", "dragon", "vampire"] + list(MONSTERS), default="wolves")
     ap.add_argument("--count", type=int, default=None, help="how many monsters (default 2 wolves or 3 of anything else)")
     ap.add_argument("--level", type=int, default=1)
     ap.add_argument("--terrain", choices=["random", "none", "wall", "high", "both"], default="random")
@@ -2067,6 +2195,8 @@ def main():
                     help="4AD bestiary: a lone monster gets Wounds x M and +D action dice, at most C (M:D or M:D:C; M=n is the party size, n-1 one less)")
     ap.add_argument("--d6-fad", choices=["half", "full"], default="half", help="4AD class bonus halved or 1:1")
     ap.add_argument("--d6-fad-base", type=int, default=1, help="4AD base bonus")
+    ap.add_argument("--stone-crush", type=int, default=1, help="gargoyles take +1 harm from bludgeoning weapons (1/0)")
+    ap.add_argument("--no-weary", action="store_true", help="big monsters don't wear down (the pre-v0.62 rule)")
     ap.add_argument("--weapon", choices=["sword", "mace", "greatsword", "short sword", "dagger", "torch"], default=None,
                     help="bestiary studies: the solo PC's weapon (torch = fire)")
     ap.add_argument("--study", default="", help="comma-separated encounters for --bestiary instead of the "

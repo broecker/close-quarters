@@ -26,7 +26,7 @@ Everything else works as in v0.4: Footing soaking harm, Wounds, monsters winning
 <!-- /slot -->
 
 <!-- slot:intro -->
-These are the **core rules**. They talk only about bonuses, Armour, Threat, Footing, Wounds and harm. A **connector** turns a particular game's characters and monsters into those numbers: see [connectors/](connectors/README.md) for [BX](connectors/bx.md), [Four Against Darkness](connectors/four-against-darkness.md) and [Kal-Arath](connectors/kal-arath.md), and for how to write a new one. The examples in these rules use the BX connector. The [bestiary](bestiary.md) has 33 ready-made monsters with action blocks.
+These are the **core rules**. They talk only about bonuses, Armour, Threat, Footing, Wounds and harm. A **connector** turns a particular game's characters and monsters into those numbers: see [connectors/](connectors/README.md) for [BX](connectors/bx.md), [Four Against Darkness](connectors/four-against-darkness.md) and [Kal-Arath](connectors/kal-arath.md), and for how to write a new one. The examples in these rules use the BX connector. The [bestiary](bestiary.md) has 36 ready-made monsters with action blocks.
 <!-- /slot -->
 
 <!-- slot:which-dice level=2 --><!-- /slot -->
@@ -346,6 +346,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 - **Cut through:** when your hit takes out a member of a squad, any harm left over carries to **one more member of the same squad**, your choice among those you can reach. Every member has its own Guard pool, and that member's Guard soaks first, as usual. Harm carries on only once per hit, and never to another squad. It keeps fights against hordes of 1-Wound monsters quick. A swarm is one monster, so there's nothing to cut through.
 - **Leaders** have 2 dice and +1 Guard. **Command:** in any act, a leader can spend a die to have one squad act again on that number. If the leader is taken out before that act comes up, the extra action is lost.
 - **Big monsters** (larger than a human) often get extra action dice (an ogre has 2). Their heavy hits cause d6 injuries.
+    - **They wear down:** once a big monster has taken half its Wounds, it rolls one action die fewer (never fewer than 1), unless its entry says otherwise. A troll that regenerates doesn't; a boss changes phase instead (see the bestiary).
 - **Swarms** (rats, bats, insects: creatures too small to fight one at a time) are **one monster** for the whole mass, with Wounds 3, or Wounds 6 and one more action die for a large swarm that fills a room.
     - **Weapons barely hurt it:** a weapon hit, a riposte or a critical deals **1 harm**, whatever the margin. Fire does better: a torch counts as a standard weapon (2 harm, plus the margin), and area spells and anything else that hits everything around you deal their full harm.
     - **It's all over you:** you can't hold a position against it (high ground, back to the wall), and you defend against it with **1 snag**. Its attacks never cause injuries. To cast a spell while it's on you, first roll 2d6 + your death bonus; on a failure the spell is lost.

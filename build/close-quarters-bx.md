@@ -4,7 +4,7 @@
 
 **Close Quarters** is a fast combat system for old-school fantasy games, built on stances, positioning and quick fights. It puts **action-die initiative**, **the Wager** and **Footing** on a **2d6** core: roll two dice, add a bonus, and read the total against 7. The rules are **player-facing**: the players make every roll, and monsters never roll. Initiative is ordered through action selection, and enemies can select their actions randomly; this makes the system solo-friendly.
 
-These rules replace combat in B/X D&D and its descendants (Old-School Essentials, Black Sword Hack, White Hack). Keep your game's character creation, equipment, spells and adventure procedures, and fight with these rules. The [bestiary](bestiary-bx.md) has 33 ready-made monsters with action blocks.
+These rules replace combat in B/X D&D and its descendants (Old-School Essentials, Black Sword Hack, White Hack). Keep your game's character creation, equipment, spells and adventure procedures, and fight with these rules. The [bestiary](bestiary-bx.md) has 36 ready-made monsters with action blocks.
 
 ## Which dice?
 
@@ -60,7 +60,7 @@ Then +1 for CON 13+, −1 for CON 8 or less (minimum 1), and +1 at levels 4, 7 a
 | **AC** | **Armour**: snags on a PC's attack roll | **Armour = (9 − AC) ÷ 2, rounded up** (or (AAC − 10) ÷ 2). AC 9 = 0, AC 8–7 = 1, AC 6–5 = 2, AC 4–3 = 3, AC 2–1 = 4. |
 | **Damage** | **Harm** + damage type | Take the monster's biggest attack: an average of 3.5 or less (d6 and below) is **Harm 1**, 4–6 (d8, d10, 2d4) is **Harm 2**, 7 or more (2d6, 2d8) is **Harm 3**. Add **+1** if it makes several attacks a round **or** is larger than a human (only once, and Harm 3 at most). Tag it bludgeoning, slashing or piercing for injuries. |
 | — | **Guard** (0–3): a pool that soaks harm before Wounds | Reckless brutes 0 · trained fighters and skittish creatures 1 · agile, flying or incorporeal creatures 2 · masters 3. Leaders get +1, to a maximum of 3. |
-| **Size** | **Larger** | Larger than a human: its heavy attacks cause d6 injuries, it has 3 × HD − 1 Wounds, and it gets **1 action die per 3 HD**, rounded up (an ogre has 2), **+1 if it makes three or more attacks a round** (a bear's claw, claw and bite: 3 dice). |
+| **Size** | **Larger** | Larger than a human: its heavy attacks cause d6 injuries, it has 3 × HD − 1 Wounds, and it gets **1 action die per 3 HD**, rounded up (an ogre has 2), **+1 if it makes three or more attacks a round** (a bear's claw, claw and bite: 3 dice). It **wears down**: one die fewer once it has taken half its Wounds (rules, §8). |
 | **Morale** | Morale | Unchanged. Rolled in the Retreat phase. **Never** (undead, constructs) means it never checks. |
 | **Intelligence** | Smart or not | **Smart** enemies roll 2d6 for their act in solo play and pick the one that fits best. Beasts and mindless monsters roll 1d6. |
 
@@ -68,7 +68,7 @@ Then +1 for CON 13+, −1 for CON 8 or less (minimum 1), and +1 at levels 4, 7 a
 
 > *Example:* a BX orc has HD 1, AC 6, a d6 weapon and morale 8. That becomes **Threat 1, Armour 2, Guard 0, Wounds 1, Harm 1** (slashing), morale 8. An ogre (HD 4+1, AC 5, club d10, morale 10) becomes **Threat 2, Armour 2, Guard 1, Wounds 11, Harm 3** (3 × 4 − 1 Wounds and +1 Harm for being larger; d10 alone is Harm 2), 2 action dice, larger, morale 10.
 
-For action blocks, see the [bestiary](bestiary-bx.md): it explains how to build one and has 33 ready-made monsters.
+For action blocks, see the [bestiary](bestiary-bx.md): it explains how to build one and has 36 ready-made monsters.
 
 ---
 
@@ -340,6 +340,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 - **Cut through:** when your hit takes out a member of a squad, any harm left over carries to **one more member of the same squad**, your choice among those you can reach. Every member has its own Guard pool, and that member's Guard soaks first, as usual. Harm carries on only once per hit, and never to another squad. It keeps fights against hordes of 1-Wound monsters quick. A swarm is one monster, so there's nothing to cut through.
 - **Leaders** have 2 dice and +1 Guard. **Command:** in any act, a leader can spend a die to have one squad act again on that number. If the leader is taken out before that act comes up, the extra action is lost.
 - **Big monsters** (larger than a human) often get extra action dice (an ogre has 2). Their heavy hits cause d6 injuries.
+    - **They wear down:** once a big monster has taken half its Wounds, it rolls one action die fewer (never fewer than 1), unless its entry says otherwise. A troll that regenerates doesn't; a boss changes phase instead (see the bestiary).
 - **Swarms** (rats, bats, insects: creatures too small to fight one at a time) are **one monster** for the whole mass, with Wounds 3, or Wounds 6 and one more action die for a large swarm that fills a room.
     - **Weapons barely hurt it:** a weapon hit, a riposte or a critical deals **1 harm**, whatever the margin. Fire does better: a torch counts as a standard weapon (2 harm, plus the margin), and area spells and anything else that hits everything around you deal their full harm.
     - **It's all over you:** you can't hold a position against it (high ground, back to the wall), and you defend against it with **1 snag**. Its attacks never cause injuries. To cast a spell while it's on you, first roll 2d6 + your death bonus; on a failure the spell is lost.

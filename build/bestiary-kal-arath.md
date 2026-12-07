@@ -2,7 +2,7 @@
 
 # Close Quarters for Kal-Arath — Bestiary (draft v0.61)
 
-These are companion rules to the [Close Quarters combat rules](close-quarters-kal-arath.md): how to build an action block, and ready-made monsters in four groups: humanoids, animals, undead and mythical beasts.
+These are companion rules to the [Close Quarters combat rules](close-quarters-kal-arath.md): how to build an action block, and ready-made monsters in four groups (humanoids, animals, undead and mythical beasts), swarms, and three bosses.
 
 ---
 
@@ -81,35 +81,35 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-kal-arath-warrior)
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | Typical fight (level 1) |
 |---|---|---|---|---|
-| Giant rat | 4 | 6 | 8+ | 6 rats: 61%, 3.2 rounds |
+| Giant rat | 4 | 6 | 8+ | 6 rats: 62%, 3.2 rounds |
 | Goblin | 4 | 6 | 6 | 4 goblins: 82%, 2.4 rounds |
-| Skeleton archer | 2 | 5 | 6 | 3 archers: 66%, 3.5 rounds |
-| Skeleton | 2 | 4 | 6 | 4 skeletons: 72%, 3.5 rounds |
-| Zombie | 2 | 4 | 5 | 4 zombies: 70%, 4.4 rounds |
-| Bandit | 2 | 4 | 5 | 3 bandits: 67%, 2.9 rounds |
-| Giant spider | 2 | 2 | 5 | 2 spiders: 82%, 2.2 rounds |
-| Ghoul | 1 | 2 | 4 | 2 ghouls: 78%, 3.1 rounds |
+| Skeleton archer | 2 | 4 | 6 | 3 archers: 68%, 3.5 rounds |
+| Skeleton | 2 | 4 | 5 | 4 skeletons: 71%, 3.6 rounds |
+| Bandit | 2 | 4 | 5 | 3 bandits: 65%, 2.8 rounds |
+| Giant spider | 2 | 4 | 4 | 2 spiders: 84%, 2.2 rounds |
+| Zombie | 2 | 4 | 4 | 4 zombies: 67%, 4.4 rounds |
+| Ghoul | 1 | 3 | 4 | 2 ghouls: 80%, 3.1 rounds |
 | Giant bat | 1 | 2 | 4 | 2 bats: 76%, 3.4 rounds |
-| Fishman | 1 | 2 | 4 | 3 fishmen: 47%, 3.8 rounds |
-| Boar | 1 | 2 | 2 | 1 boar: 94%, 1.8 rounds |
-| Wolf | 1 | 2 | 2 | 2 wolves: 71%, 3.6 rounds |
-| Harpy | 1 | 1 | 2 | 2 harpies: 54%, 3.4 rounds |
-| Gargoyle | 1 | 1 | 1 | 2 gargoyles: 21%, 5.2 rounds |
-| Orc | 0 (with a captain) | 1 | 2 | 3 orcs + captain: 49%, 2.3 rounds |
-| Cultist | 0 (with a priest) | 1 | 2 | 3 cultists + priest: 25%, 2.4 rounds |
-| Wraith (silver weapon) | 0 | 1 | 1 | 1 wraith: 69%, 4.5 rounds |
-| Mummy | 0 | 1 | 1 | 1 mummy: 55%, 7.0 rounds |
-| Ogre | 0 | 0 | 1 | 1 ogre: 41%, 4.2 rounds |
-| Black bear | 0 | 0 | 0 | 1 bear: 30%, 2.9 rounds |
-| Guard | 0 (with a captain) | 0 | 0 | 2 guards + captain: 22%, 2.7 rounds |
-| Giant python | 0 | 0 | 0 | 1 python: 21%, 3.3 rounds |
-| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 15%, 2.8 rounds |
-| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 13%, 3.0 rounds |
-| Owlbear | 0 | 0 | 0 | 1 owlbear: 6%, 2.3 rounds |
-| Troll | 0 | 0 | 0 | 1 troll: 4%, 2.7 rounds |
+| Wolf | 1 | 2 | 4 | 2 wolves: 72%, 3.5 rounds |
+| Fishman | 1 | 2 | 4 | 3 fishmen: 44%, 3.7 rounds |
+| Boar | 1 | 1 | 2 | 1 boar: 94%, 1.8 rounds |
+| Harpy | 1 | 1 | 2 | 2 harpies: 55%, 3.5 rounds |
+| Gargoyle | 1 | 1 | 1 | 2 gargoyles: 24%, 5.3 rounds |
+| Wraith (silver weapon) | 0 | 1 | 1 | 1 wraith: 71%, 4.3 rounds |
+| Mummy | 0 | 1 | 1 | 1 mummy: 57%, 6.7 rounds |
+| Orc | 0 (with a captain) | 0 | 2 | 3 orcs + captain: 50%, 2.2 rounds |
+| Cultist | 0 (with a priest) | 0 | 2 | 3 cultists + priest: 27%, 2.4 rounds |
+| Ogre | 0 | 0 | 1 | 1 ogre: 51%, 4.2 rounds |
+| Black bear | 0 | 0 | 0 | 1 bear: 32%, 2.8 rounds |
+| Giant python | 0 | 0 | 0 | 1 python: 27%, 3.4 rounds |
+| Guard | 0 (with a captain) | 0 | 0 | 2 guards + captain: 20%, 2.8 rounds |
+| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 19%, 3.1 rounds |
+| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 18%, 2.9 rounds |
+| Owlbear | 0 | 0 | 0 | 1 owlbear: 9%, 2.3 rounds |
+| Troll | 0 | 0 | 0 | 1 troll: 5%, 2.6 rounds |
 | Ochre jelly | 0 | 0 | 0 | 1 ochre jelly: 4%, 4.7 rounds |
 
-The bears, the giant scorpion, the giant python, the troll, the ochre jelly and the owlbear are beyond a lone warrior at any of these levels (an owlbear or a troll wins nine times in ten even against level 5): meet them with companions, or run. A cult with its priest is worse than it looks, too: Word of Pain gets past Footing, and a level 1 warrior has only 4 Wounds.
+The bears, the giant scorpion, the giant python, the troll, the ochre jelly and the owlbear are beyond a lone warrior at any of these levels (an owlbear or a troll wins nine times in ten even against level 5): meet them with companions, or run. A cult with its priest is worse than it looks, too: Word of Pain gets past Footing, and a level 1 warrior has only 4 Wounds. The bosses (young dragon, hydra, vampire) are for a band of heroes: a lone warrior at level 5 beats the dragon almost never, the vampire 5% of the time and the hydra 19%.
 
 The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
 
@@ -578,7 +578,7 @@ Swarms follow the rules' swarm rule (§8): one monster for the whole mass, 1 har
 
 *Its HD would give Threat 4 and 4 dice. It's one step lower on both, because its regeneration already makes it tougher than its HD suggests.*
 
-**Regenerates:** at the end of each round it heals **2 Wounds**, unless fire or acid hurt it that round. Taken out, it isn't dead: it gets up again with 1 Wound after d6 rounds, unless its body is burned. A torch counts as a standard weapon.
+**Regenerates:** at the end of each round it heals **2 Wounds**, unless fire or acid hurt it that round. It doesn't wear down. Taken out, it isn't dead: it gets up again with 1 Wound after d6 rounds, unless its body is burned. A torch counts as a standard weapon.
 
 | Act | Action |
 |---|---|
@@ -593,7 +593,7 @@ Swarms follow the rules' swarm rule (§8): one monster for the whole mass, 1 har
 
 **Threat 2 · Armour 2 · Guard 2 · Wounds 7 · Harm 2** (piercing; d6, +1 for several attacks) · 1 die · **Morale 11** · Flies.
 
-**Stone hide:** slashing and piercing weapons deal 1 harm less (at least 1). Bludgeoning and magic weapons deal full harm. **Still as stone:** it waits among statues and carvings, and surprises PCs on a 1–4 instead of 1–2.
+**Stone hide:** slashing and piercing weapons deal 1 harm less (at least 1), and bludgeoning weapons, which crack stone, deal **1 harm more**. Magic blades deal full harm. **Still as stone:** it waits among statues and carvings, and surprises PCs on a 1–4 instead of 1–2.
 
 | Act | Action |
 |---|---|
@@ -620,6 +620,72 @@ Swarms follow the rules' swarm rule (§8): one monster for the whole mass, 1 har
 | **4** | **Acid Touch:** standard attack, with acid. |
 | **5** | **Envelop:** heavy attack, with acid. |
 | **6** | **Dissolve:** a finisher. Otherwise an Envelop. |
+
+## Bosses
+
+A boss is the fight at the end of an adventure: a big monster with more going on than extra dice and Wounds. Build one from these tools, as the three below do:
+
+- **Phases.** A boss has two action blocks. The moment it has taken half its Wounds, it changes: it Roars, and from then on its dice use the second block. That's when the fight turns, so a phase change is a good place for the boss to take to the air, change shape, or call for help. A boss changes phase instead of wearing down.
+- **A signature move.** An Act 1 option announces it ("it draws breath"), and it lands at the **end of Act 6**, after everyone has acted, unless the boss has been hurt by then this round: then it's spoiled, like a heavy attack (rules, §2). The PCs know it's coming and have five acts to stop it. A boss readies one signature move a round; a second 1 on its dice is a Roar.
+- **Body parts.** Heads, arms or tentacles fight as a squad of parts (rules, §8): each part has its own Wounds, each squad its own die, and Cut through carries harm from one part to the next. Every part cut off is one attack less, so the boss weakens as the fight goes on.
+- **Hard to finish.** An injury never takes a boss out. An injury that would costs it one action die for the rest of the fight instead (never fewer than 1).
+
+### Young Dragon (boss)
+
+**Threat 4 · Armour 3 · Guard 1 · Wounds 20 · Harm 3** (slashing) · **4 dice** (3 in the air) · Larger · **Morale 10** · Smart · Flies · Boss.
+
+*AC 2 would give Armour 4. Like the giant scorpion, it gets 3, or fights with it drag on.*
+
+**Fire Breath** (signature move): every PC in front of it defends against a heavy attack. It's fire: Armour doesn't count.
+
+**Phase 2, into the air:** at half its Wounds it takes wing. From then on it has **3 dice**, and melee only reaches it in an act in which it attacks: a PC who acts after it in that act, or who has a Set Up waiting ("when it swoops"), can hit it. Ranged attacks and reach weapons hit it as usual.
+
+| Act | On the ground | In the air |
+|---|---|---|
+| **1** | **Draw Breath:** Fire Breath at the end of Act 6. | **Draw Breath:** Fire Breath at the end of Act 6. |
+| **2** | **Tail Sweep:** a Slam. | **Wing Buffet:** a Shove. |
+| **3** | **Claw:** light attack. | **Rake:** light attack. |
+| **4** | **Bite:** standard attack. | **Dive:** standard attack. |
+| **5** | **Rend:** heavy attack. | **Snatch:** heavy attack. On a failed defense, the PC is carried up and dropped, and falls **prone**. |
+| **6** | **Pin and Devour:** a finisher. Otherwise a Rend. | **Stoop:** a finisher. Otherwise a Snatch. |
+
+### Hydra (boss)
+
+**Each head: Threat 3 · Armour 2 · Guard 1 · Wounds 2 · Harm 2** (piercing) · **5 heads**, in squads of 2, 2 and 1, 1 die per squad · Larger · **Morale 11** · Boss.
+
+**Heads:** the hydra is its heads. It dies when the last one falls, and Cut through carries harm from one head to the next in the same squad. A bigger hydra has more heads, and 1 Threat per 2 heads, rounded up.
+
+**Regrowth:** at the end of a round in which **exactly one** head was cut off, that head grows back, unless fire touched the hydra that round. Cut off two in one round, or burn the stump (a torch counts as a standard weapon), and they stay gone.
+
+**All Heads Strike** (signature move): every head strikes one PC at once: one heavy defense roll, with pile-on for every head after the first.
+
+| Act | Action (each squad of heads) |
+|---|---|
+| **1** | **Rear Up:** All Heads Strike at the end of Act 6. If another squad has already reared up this round, a Hiss. |
+| **2** | **Hiss:** a Roar. |
+| **3** | **Snap:** light attack. |
+| **4** | **Bite:** standard attack. |
+| **5** | **Many Mouths:** heavy attack if another head has already bitten this PC this round, or the squad has 2 heads. Otherwise a Bite. |
+| **6** | **Tear:** a finisher. Otherwise Many Mouths. |
+
+### Vampire (boss)
+
+**Threat 4 · Armour 3 · Guard 2 · Wounds 15 · Harm 2** (piercing) · **3 dice** · **Morale 11** · Smart · Undead · Boss.
+
+**Enthralling Gaze** (signature move): the PC it's watching rolls TOU. Failure: **enthralled**, and **held** where they stand. Cost: lose 2 Footing.
+
+**Drink:** when its bite gets through, it heals 2 Wounds.
+
+**Phase 2, a cloud of bats:** at half its Wounds it bursts into a **large swarm** of bats (rules, §8): weapons deal 1 harm to it, and it scatters once it has taken half its Wounds. As a swarm it has **Wounds 6** of its own, **Threat 1 · Armour 0 · Guard 0 · Harm 1**, 2 dice, and its bites still drink. When the swarm scatters, the vampire is gone: back to its coffin, where it rises again at the next dusk unless the PCs find it first. Ending it for good is an adventure, not a fight.
+
+| Act | The vampire | The bats |
+|---|---|---|
+| **1** | **Gaze:** the Enthralling Gaze at the end of Act 6. | **Flutter:** +1 Guard. |
+| **2** | **Mist Step:** +1 Guard, and the PC is knocked out of position. | **Blind:** the PC rolls AGI. Failure: lose 2 Footing and get knocked out of position. Cost: lose 1 Footing. |
+| **3** | **Claw:** light attack. | **Nip:** light attack, with Drink. |
+| **4** | **Strike:** standard attack. | **Bites:** standard attack, with Drink. |
+| **5** | **Bite:** heavy attack, with Drink. | **Swarm Over:** standard attack, with Drink. |
+| **6** | **Drink Deep:** a finisher. Otherwise a Bite. | **Feed:** heavy attack against a prone or off-balance PC. Otherwise Bites. |
 
 ---
 

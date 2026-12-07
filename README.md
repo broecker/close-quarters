@@ -21,7 +21,7 @@ A fast, player-facing combat system for old-school fantasy games, built around s
 | [connectors/four-against-darkness.md](connectors/four-against-darkness.md) | *Four Against Darkness* (draft) |
 | [connectors/kal-arath.md](connectors/kal-arath.md) | *Kal-Arath* (draft) |
 | [connectors/shadowdark.md](connectors/shadowdark.md) | *Shadowdark RPG* (draft, not yet simulated) |
-| [bestiary.md](bestiary.md) | How to build an action block, plus 33 ready-made monsters (written for BX; each connector says how to use them in its game) |
+| [bestiary.md](bestiary.md) | How to build an action block, plus 36 ready-made monsters (written for BX; each connector says how to use them in its game) |
 | [simulation-notes.md](simulation-notes.md) | Design notes and every simulated result: core rules, bestiary, each connector |
 | [open-questions.md](open-questions.md) | What's still undecided |
 | [play-aid/](play-aid/play-aid.html) | The template for the two-sided, foldable play aid (US Letter, landscape). Each game's play aid is built from it: B/X ([PDF](build/play-aid-bx.pdf)), Four Against Darkness ([PDF](build/play-aid-four-against-darkness.pdf)), Kal-Arath ([PDF](build/play-aid-kal-arath.pdf)), Shadowdark ([PDF](build/play-aid-shadowdark.pdf)) |
