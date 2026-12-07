@@ -85,23 +85,31 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-kal-arath-warrior)
 | Goblin | 4 | 6 | 6 | 4 goblins: 82%, 2.4 rounds |
 | Skeleton archer | 2 | 5 | 6 | 3 archers: 66%, 3.5 rounds |
 | Skeleton | 2 | 4 | 6 | 4 skeletons: 72%, 3.5 rounds |
+| Zombie | 2 | 4 | 5 | 4 zombies: 70%, 4.4 rounds |
 | Bandit | 2 | 4 | 5 | 3 bandits: 67%, 2.9 rounds |
 | Giant spider | 2 | 2 | 5 | 2 spiders: 82%, 2.2 rounds |
 | Ghoul | 1 | 2 | 4 | 2 ghouls: 78%, 3.1 rounds |
 | Giant bat | 1 | 2 | 4 | 2 bats: 76%, 3.4 rounds |
+| Fishman | 1 | 2 | 4 | 3 fishmen: 47%, 3.8 rounds |
 | Boar | 1 | 2 | 2 | 1 boar: 94%, 1.8 rounds |
 | Wolf | 1 | 2 | 2 | 2 wolves: 71%, 3.6 rounds |
 | Harpy | 1 | 1 | 2 | 2 harpies: 54%, 3.4 rounds |
+| Gargoyle | 1 | 1 | 1 | 2 gargoyles: 21%, 5.2 rounds |
 | Orc | 0 (with a captain) | 1 | 2 | 3 orcs + captain: 49%, 2.3 rounds |
+| Cultist | 0 (with a priest) | 1 | 2 | 3 cultists + priest: 25%, 2.4 rounds |
 | Wraith (silver weapon) | 0 | 1 | 1 | 1 wraith: 69%, 4.5 rounds |
+| Mummy | 0 | 1 | 1 | 1 mummy: 55%, 7.0 rounds |
 | Ogre | 0 | 0 | 1 | 1 ogre: 41%, 4.2 rounds |
 | Black bear | 0 | 0 | 0 | 1 bear: 30%, 2.9 rounds |
 | Guard | 0 (with a captain) | 0 | 0 | 2 guards + captain: 22%, 2.7 rounds |
+| Giant python | 0 | 0 | 0 | 1 python: 21%, 3.3 rounds |
 | Grizzly bear | 0 | 0 | 0 | 1 grizzly: 15%, 2.8 rounds |
 | Giant scorpion | 0 | 0 | 0 | 1 scorpion: 13%, 3.0 rounds |
 | Owlbear | 0 | 0 | 0 | 1 owlbear: 6%, 2.3 rounds |
+| Troll | 0 | 0 | 0 | 1 troll: 4%, 2.7 rounds |
+| Ochre jelly | 0 | 0 | 0 | 1 ochre jelly: 4%, 4.7 rounds |
 
-The bears, the giant scorpion and the owlbear are beyond a lone warrior at any of these levels (an owlbear wins nine times in ten even against level 5): meet them with companions, or run.
+The bears, the giant scorpion, the giant python, the troll, the ochre jelly and the owlbear are beyond a lone warrior at any of these levels (an owlbear or a troll wins nine times in ten even against level 5): meet them with companions, or run. A cult with its priest is worse than it looks, too: Word of Pain gets past Footing, and a level 1 warrior has only 4 Wounds.
 
 The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
 
@@ -124,10 +132,13 @@ With the optional **taken alive** rule (rules §10), monsters marked **Takes cap
 | Giant spider | Cocooned in its web | Nothing; your gear is wrapped up with you | 2 | **It comes to feed.** You start held. |
 | Giant scorpion | Its burrow | Your weapon, dropped where you fell | 2 | **The brood:** d6 young scorpions (giant rats with a Venom Bite). |
 | Ghoul | Its larder, among the dead | Nothing they care about | 3 | **The feast:** the ghoul and d3 more. |
+| Fishman | A sea cave below the tide line | Everything; it goes down to the deep | 3 | **The offering.** At low tide they bring you to the water's edge for the thing that lives below: fight a Giant Python, unarmed. |
+| Cultist | Chained beneath the altar | Weapons, armour and holy symbols | 3 | **The rite.** At midnight you're the sacrifice: break free from the priest and 2 cultists, at 0 Footing. |
+| Troll | Its cave, among the bones | Your weapon, dropped where you fell | 2 | **Supper.** It comes back hungry: fight it at 0 Footing. |
 | Owlbear | Its nest | Your weapon, dropped where you fell | 2 | **The cubs:** d2 cubs (wolves). |
 | Harpy | A nest on a crag | Your weapon, dropped where you fell | 2 | **The chicks:** d3 chicks (giant bats), on a narrow ledge. |
 
-Leaders take captives along with their troops: an Orc Captain or a Guard Captain counts as an orc or a guard. Use the closest row for monsters from other games, and write a row when you build a monster of your own.
+Leaders take captives along with their troops: an Orc Captain, a Guard Captain or a Cult Priest counts as an orc, a guard or a cultist. Use the closest row for monsters from other games, and write a row when you build a monster of your own.
 
 ---
 
@@ -213,6 +224,50 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **4** | **Cut:** standard attack. |
 | **5** | **Lunge:** heavy attack. |
 | **6** | **Call for Reinforcements!** A whistle or a horn: **2 guards** arrive at the start of the round after next, as a new squad (a call in round 1 brings them at the start of round 3). She can call **twice** per fight; after that, **Hold the Line!**: the group automatically passes its next morale check. Like a heavy attack, the call is **spoiled** if she has been hurt earlier in the round, and guards still on their way turn back if she falls before they arrive. |
+| **Any** | **Command:** instead of using her own block, she has one squad act again at this act's number. |
+
+### Fishman
+
+**Threat 1 · Armour 2** (scales) **· Guard 1 · Wounds 3 · Harm 2** (piercing) · 1 die per squad · **Morale 9** · **Takes captives** · Amphibious.
+
+**Slippery:** fishmen can't be held, pinned or knocked prone. **In the water:** a PC standing in water waist-deep or deeper defends against them with 1 snag.
+
+| Act | Action |
+|---|---|
+| **1** | **Slip Away:** +1 Guard, and the PC is knocked out of position. |
+| **2** | **Cast the Net:** the PC rolls AGI. Failure: **held** in the net. Cost: lose 1 Footing. |
+| **3** | **Trident Jab:** light attack. |
+| **4** | **Trident:** standard attack. |
+| **5** | **Spear the Netted:** heavy attack against a held, prone or off-balance PC. Otherwise a Trident. |
+| **6** | **Drag Under:** a finisher. A downed PC is dragged into the water and drowns at the end of the next round unless someone pulls them out. Otherwise a Spear the Netted. |
+
+### Cultist
+
+**Threat 1 · Armour 0 · Guard 0 · Wounds 1 · Harm 1** (piercing) · 1 die per squad · **Morale 7** · **Takes captives**.
+
+**Fanatics:** while their priest stands, cultists never check morale.
+
+| Act | Action |
+|---|---|
+| **1** | **Chant:** a Roar. |
+| **2** | **Lay Hands On:** a Shove. |
+| **3** | **Slash:** light attack. |
+| **4** | **Stab:** standard attack. |
+| **5** | **Many Knives:** heavy attack if another cultist has already attacked this PC this round, or the squad has 2 or more cultists. Otherwise a Stab. |
+| **6** | **Blood for the Master:** if their priest stands, one cultist cuts its own throat. It dies, and the priest gains +2 Guard (up to 3) and heals 1 Wound. Otherwise Many Knives. |
+
+### Cult Priest (leader)
+
+**Threat 2 · Armour 1 · Guard 1 · Wounds 6 · Harm 1** (bludgeoning) · **2 dice** · **Morale 9** · **Takes captives** · Smart.
+
+| Act | Action |
+|---|---|
+| **1** | **Dark Ward:** the priest and every cultist gain +1 Guard. |
+| **2** | **Word of Pain:** the PC rolls TOU. Failure: they take **1 Wound**, and Footing doesn't soak it. Cost: lose 1 Footing. |
+| **3** | **Backhand:** light attack. |
+| **4** | **Mace:** standard attack. |
+| **5** | **Unholy Fire:** heavy ranged attack. It's magic: the PC's Armour doesn't count. |
+| **6** | **Raise the Faithful:** once a fight, a fallen cultist gets up as a **Zombie** and joins the fight. If none has fallen, Unholy Fire. |
 | **Any** | **Command:** instead of using her own block, she has one squad act again at this act's number. |
 
 ### Ogre
@@ -331,6 +386,21 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **5** | **Sting:** heavy attack. **Poison:** if it gives a Wound, the PC rolls TOU with 1 snag. Failure: poisoned; lose an action die until the poison is treated or you rest. |
 | **6** | **Sting the Helpless:** a finisher. Otherwise the Sting. |
 
+### Giant Python
+
+**Threat 3 · Armour 2 · Guard 1 · Wounds 14 · Harm 2** (bludgeoning; the squeeze has its own rule) · **2 dice** · Larger · **Morale 8**.
+
+**Coils:** a PC caught in its coils is **held**, and each of the python's actions becomes a **Squeeze** instead: the PC takes **1 Wound**, with no roll, and stays at 0 Footing. To break free, the PC spends an action and rolls STR; the python's Threat doesn't count against it. Until then, that's all they can do.
+
+| Act | Action |
+|---|---|
+| **1** | **Coil:** a Crowd. |
+| **2** | **Lunge:** a Slam. |
+| **3** | **Snap:** light attack. |
+| **4** | **Strike:** standard attack. |
+| **5** | **Wrap:** heavy attack. On a failed defense, the PC is caught in its **coils**. |
+| **6** | **Swallow:** a finisher: it swallows a downed PC whole, and they die unless the python is killed within d6 rounds. Otherwise a Wrap. |
+
 ---
 
 ## Swarms
@@ -408,6 +478,21 @@ Swarms follow the rules' swarm rule (§8): one monster for the whole mass, 1 har
 | **5** | **Volley:** heavy ranged attack if another archer has already shot at this PC this round, or the squad has 2 or more archers. Otherwise Loose. |
 | **6** | **Point Blank:** a finisher. Otherwise a Volley. |
 
+### Zombie
+
+**Threat 1 · Armour 1 · Guard 0 · Wounds 3 · Harm 2** (bludgeoning) · 1 die per squad · **Morale never** · Undead.
+
+**Slow:** zombies act **after** the PCs in each act, not before. A PC who hurts one before its Act 5–6 attack spoils it, as usual.
+
+| Act | Action |
+|---|---|
+| **1** | **Shamble In:** +1 Guard. They press in, shoulder to shoulder. |
+| **2** | **Grasping Hands:** a Shove. On a failure, the PC is also **held**. |
+| **3** | **Claw:** light attack. |
+| **4** | **Bludgeon:** standard attack. |
+| **5** | **Pile On:** heavy attack if another zombie has already attacked this PC this round, or the squad has 2 or more zombies. Otherwise a Bludgeon. |
+| **6** | **Feed:** a finisher, also against a held PC. Otherwise a Pile On. |
+
 ### Ghoul
 
 **Threat 1 · Armour 2 · Guard 1 · Wounds 3 · Harm 2** (slashing; d3, +1 for several attacks) · 1 die · **Morale 9** · **Takes captives** · Undead.
@@ -440,6 +525,23 @@ Swarms follow the rules' swarm rule (§8): one monster for the whole mass, 1 har
 | **5** | **Draining Embrace:** heavy attack, with Drain 2. |
 | **6** | **Claim:** a finisher. Otherwise the Embrace. |
 
+### Mummy
+
+**Threat 3 · Armour 3 · Guard 1 · Wounds 9 · Harm 2** (bludgeoning) · 1 die · **Morale never** · Undead.
+
+**Wrappings of the dead:** ordinary weapons deal **half harm**, rounded up, before its Guard soaks. Fire (a torch counts as a standard weapon) and magic weapons deal full harm.
+
+**Mummy rot:** a Wound from a mummy doesn't heal by rest or magic until the PC is cured of the rot (a cure disease spell, or however your game handles disease).
+
+| Act | Action |
+|---|---|
+| **1** | **Ancient Curse:** the PC rolls TOU. Failure: **cursed**, with 1 snag on every roll against this mummy for the rest of the fight (a second curse adds nothing). Cost: lose 1 Footing. |
+| **2** | **Lurch:** a Shove. |
+| **3** | **Rotting Touch:** light attack, with rot. |
+| **4** | **Crushing Grip:** standard attack, with rot. |
+| **5** | **Strangle:** heavy attack, with rot. On a failed defense, the PC is also **held**. |
+| **6** | **Entomb:** a finisher, also against a held PC. Otherwise a Strangle. |
+
 ---
 
 ## Mythical beasts
@@ -469,6 +571,55 @@ Swarms follow the rules' swarm rule (§8): one monster for the whole mass, 1 har
 | **4** | **Dive:** standard attack. |
 | **5** | **Snatch:** heavy attack. On a failed defense, the PC is lifted and dropped, and falls **prone**. |
 | **6** | **Shriek and Scatter:** if any harpy is hurt or down, this one flies off. Otherwise Talons. |
+
+### Troll
+
+**Threat 3 · Armour 3 · Guard 0 · Wounds 20 · Harm 3** (slashing) · **3 dice** · Larger · **Morale 10** · **Takes captives**.
+
+*Its HD would give Threat 4 and 4 dice. It's one step lower on both, because its regeneration already makes it tougher than its HD suggests.*
+
+**Regenerates:** at the end of each round it heals **2 Wounds**, unless fire or acid hurt it that round. Taken out, it isn't dead: it gets up again with 1 Wound after d6 rounds, unless its body is burned. A torch counts as a standard weapon.
+
+| Act | Action |
+|---|---|
+| **1** | **Lick Its Wounds:** it heals 1 Wound (not if fire hurt it this round), then a Crowd. |
+| **2** | **Grab and Hurl:** a Slam. |
+| **3** | **Claw:** light attack. |
+| **4** | **Claw, Claw:** standard attack. |
+| **5** | **Crushing Bite:** heavy attack. On a failed defense, the PC is also **held**. |
+| **6** | **Tear Apart:** a finisher, also against a held PC. Otherwise a Crushing Bite. |
+
+### Gargoyle
+
+**Threat 2 · Armour 2 · Guard 2 · Wounds 7 · Harm 2** (piercing; d6, +1 for several attacks) · 1 die · **Morale 11** · Flies.
+
+**Stone hide:** slashing and piercing weapons deal 1 harm less (at least 1). Bludgeoning and magic weapons deal full harm. **Still as stone:** it waits among statues and carvings, and surprises PCs on a 1–4 instead of 1–2.
+
+| Act | Action |
+|---|---|
+| **1** | **Spread Wings:** a Roar, and +1 Guard. |
+| **2** | **Drop from Above:** a Shove. |
+| **3** | **Claw:** light attack. |
+| **4** | **Claws and Horn:** standard attack. |
+| **5** | **Rending Dive:** heavy attack. |
+| **6** | **Turn to Stone:** if it's been hurt this round, it freezes and gains +2 Guard (up to 3); this isn't an attack, so disruption doesn't stop it. Otherwise a Rending Dive. |
+
+### Ochre Jelly
+
+**Threat 3 · Armour 1 · Guard 0 · Wounds 9 · Harm 3** (acid; bludgeoning injuries) · 1 die · **Morale never** · Mindless.
+
+**Divides:** a weapon doesn't wound a jelly that can still take 3 or more Wounds. Instead, the harm that gets past its Guard splits off a **new jelly** with a Wounds score equal to that harm (at most 3), and the old jelly's Wounds score drops by as much (it can always take at least 1 more). The new jelly has the same stat line and its own die. A jelly that can take only 1 or 2 more Wounds doesn't divide: weapons wound it as usual. Fire and cold wound any jelly (a torch counts as a standard weapon).
+
+**Acid:** a failed defense against it eats the PC's armour: −1 Armour for the rest of the fight, down to 0 (in games where armour adds to Footing instead, −1 maximum Footing).
+
+| Act | Action |
+|---|---|
+| **1** | **Flow Around:** the PC is knocked out of position. |
+| **2** | **Engulf the Feet:** a Shove. On a failure, the PC is also **held**. |
+| **3** | **Lash:** light attack, with acid. |
+| **4** | **Acid Touch:** standard attack, with acid. |
+| **5** | **Envelop:** heavy attack, with acid. |
+| **6** | **Dissolve:** a finisher. Otherwise an Envelop. |
 
 ---
 

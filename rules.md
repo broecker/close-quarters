@@ -26,7 +26,7 @@ Everything else works as in v0.4: Footing soaking harm, Wounds, monsters winning
 <!-- /slot -->
 
 <!-- slot:intro -->
-These are the **core rules**. They talk only about bonuses, Armour, Threat, Footing, Wounds and harm. A **connector** turns a particular game's characters and monsters into those numbers: see [connectors/](connectors/README.md) for [BX](connectors/bx.md), [Four Against Darkness](connectors/four-against-darkness.md) and [Kal-Arath](connectors/kal-arath.md), and for how to write a new one. The examples in these rules use the BX connector. The [bestiary](bestiary.md) has 21 ready-made monsters with action blocks.
+These are the **core rules**. They talk only about bonuses, Armour, Threat, Footing, Wounds and harm. A **connector** turns a particular game's characters and monsters into those numbers: see [connectors/](connectors/README.md) for [BX](connectors/bx.md), [Four Against Darkness](connectors/four-against-darkness.md) and [Kal-Arath](connectors/kal-arath.md), and for how to write a new one. The examples in these rules use the BX connector. The [bestiary](bestiary.md) has 33 ready-made monsters with action blocks.
 <!-- /slot -->
 
 <!-- slot:which-dice level=2 --><!-- /slot -->

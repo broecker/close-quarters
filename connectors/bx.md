@@ -70,7 +70,7 @@ These were modelled in the simulator:
 
 > *Example:* a BX orc has HD 1, AC 6, a d6 weapon and morale 8. That becomes **Threat 1, Armour 2, Guard 0, Wounds 1, Harm 1** (slashing), morale 8. An ogre (HD 4+1, AC 5, club d10, morale 10) becomes **Threat 2, Armour 2, Guard 1, Wounds 11, Harm 3** (3 × 4 − 1 Wounds and +1 Harm for being larger; d10 alone is Harm 2), 2 action dice, larger, morale 10.
 
-For action blocks, see the [bestiary](../bestiary.md): it explains how to build one and has 21 ready-made monsters.
+For action blocks, see the [bestiary](../bestiary.md): it explains how to build one and has 33 ready-made monsters.
 
 ---
 
@@ -95,7 +95,7 @@ Footing refills after every fight. Wounds stay lost until they're healed:
 The [build](../BUILD.md) puts these into the core rules' slots to make the BX rulebook.
 
 - **title:** Close Quarters for B/X
-- **intro:** These rules replace combat in B/X D&D and its descendants (Old-School Essentials, Black Sword Hack, White Hack). Keep your game's character creation, equipment, spells and adventure procedures, and fight with these rules. The [bestiary](../bestiary.md) has 21 ready-made monsters with action blocks.
+- **intro:** These rules replace combat in B/X D&D and its descendants (Old-School Essentials, Black Sword Hack, White Hack). Keep your game's character creation, equipment, spells and adventure procedures, and fight with these rules. The [bestiary](../bestiary.md) has 33 ready-made monsters with action blocks.
 - **base-bonus:** Your bonus usually comes from one of your ability scores (§0)
 - **armour-threat:** **Armour** comes from what you wear ({{armour-values}}), and a monster's **Threat** is half its HD, rounded up (§0).
 - **level-bonus:** **Level bonus.** Add your class's level bonus (§0) to your attack and defense rolls, on top of edges and snags.

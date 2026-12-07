@@ -18,7 +18,9 @@ Against Darkness and Kal-Arath connectors. simulation-notes.md has what it found
 
 Monsters (--enemy): wolves, orcs (+ captain), ogres, goblins, bandits, bear, grizzly, boars,
 rats, bats, spiders, scorpions, skeletons, archers (skeleton archers), ghouls, wraith,
-owlbear, harpies, guards (+ captain), ratswarm, batswarm, insectswarm (--count 2 = a large swarm).
+owlbear, harpies, guards (+ captain), ratswarm, batswarm, insectswarm (--count 2 = a large swarm),
+zombies, mummy, fishmen, cultists (+ priest), python, troll, jelly (ochre jelly), gargoyles.
+Mixed groups: --study "mix:skeletons*2+archers*2" (with --bestiary); --weapon torch fights with fire.
 
 PC policies (--policy):
   random  Random acts, options, targets, Press and Wager flips.
@@ -85,6 +87,8 @@ class PC:
     taken: bool = False    # carried off by a captor
     out: str = ""          # "", "stable", "dying", "dead", "escaped"
     position: str = ""
+    cursed: frozenset = frozenset()   # mummy's Ancient Curse: 1 snag on rolls against these groups
+    held_by: object = None           # a constrictor's coils: break free before anything else
     flank_target: object = None
     focus: object = None   # simple policy: sticks to one enemy
     # per round
@@ -155,6 +159,7 @@ class Group:
     morale_score: int = 8
     smart_enemy: bool = False
     special: frozenset = frozenset()
+    burned: bool = False  # hurt by fire this round (stops a troll's regeneration)
     captor: str = ""      # takes captives (optional rule): "people" bind their prisoners' wounds, "beast"s don't
 
     @property
@@ -186,6 +191,8 @@ class Fight:
                 pc.spell, pc.spell_queue = "", []
         self.reinforcements = []                  # rounds at which called guards arrive
         self.calls_left = opts.reinforce_calls
+        self.raised = False                       # cult priest: Raise the Faithful, once a fight
+        self.striking = None                      # the weapon of the strike being resolved (jelly, troll)
         self.aid_dice = []
         for g in groups:
             for u in g.units:
@@ -418,6 +425,11 @@ class Fight:
             dmg -= soak
             if soak:
                 self.log(f"      {u.name}'s Guard soaks {soak}")
+        g0 = next((x for x in self.groups if u in x.units), None)
+        w = self.striking
+        if (dmg > 0 and g0 is not None and "splits" in g0.special and w is not None and w.dtype != "fire"
+                and u.hp > 2):
+            return self.divide(g0, u, dmg)
         before = u.hp
         u.hp -= dmg
         self.log(f"      {u.name} takes {dmg} ({why}) -> {min(u.max_hp, u.max_hp - u.hp)} of {u.max_hp} Wounds taken")
@@ -430,8 +442,22 @@ class Fight:
                 if nxt:
                     self.hurt_unit(nxt[0], left, "overflow")
 
+    def divide(self, g, u, dmg):
+        """Ochre jelly: a weapon splits off a jelly with as many Wounds as the harm (at most 3)."""
+        x = min(dmg, 3, u.hp - 1)
+        u.hp -= x
+        k = sum(1 for y in self.groups if "splits" in y.special) + 1
+        nu = Unit(f"Jelly{k}", 1, hd=1)
+        nu.hp = nu.max_hp = x
+        ng = Group("gen", nu.name, [nu], threat=g.threat, armour=g.armour, guard=0, dtype=g.dtype, harm=g.harm,
+                   dice=1, block=g.block, morale_score=g.morale_score, special=g.special)
+        self.groups.append(ng)
+        self.log(f"      {u.name} DIVIDES: {u.hp} Wounds left, and {nu.name} splits off with {x}")
+
     def enemy_injury(self, pc, g, u, die):
         dtype = pc.weapon.dtype
+        if dtype == "fire":
+            dtype = "bludgeoning"
         row = self.d(die)
         if dtype == "slashing":
             u.bleeding = (u.bleeding or row == 1) and "undead" not in g.special
@@ -442,7 +468,7 @@ class Fight:
             if row == 2:
                 g.armour //= 2
             if row == 6:
-                g.prone, g.guard, g.armour = True, 0, 0
+                g.prone, g.guard, g.armour = "slippery" not in g.special, 0, 0
             out = row in (3, 4, 5)
         else:
             if row == 2:
@@ -483,7 +509,13 @@ class Fight:
         base = self.WHARM[pc.weapon.wclass] * (2 if backstab else 1) * (2 if maximum else 1)
         if "swarm" in g.special:                 # a weapon hit deals 1 harm to a swarm, whatever the margin
             return 1, False
-        return base + (0 if maximum else margin // 3), backstab
+        harm = base + (0 if maximum else margin // 3)
+        fire = pc.weapon.dtype == "fire"
+        if "halfharm" in g.special and not fire:     # mummy: ordinary weapons deal half harm, rounded up
+            harm = -(-harm // 2)
+        if "stone" in g.special and pc.weapon.dtype in ("slashing", "piercing"):
+            harm = max(1, harm - 1)                  # gargoyle: blades deal 1 less
+        return harm, backstab
 
     def pc_strike(self, pc, kind, focus=False):
         if pc.struck or pc.disarmed or pc.out:
@@ -505,12 +537,15 @@ class Fight:
         edges = (1 if g.prone else 0) + (1 if pc.position == "high" else 0) + (1 if g.unaware else 0)
         if pc.flank_target is g:
             edges += 1
-        bonus = self.nb(pc, "atk") + (edges - g.armour) + self.level_bonus(pc)
+        bonus = self.nb(pc, "atk") + (edges - g.armour) + self.level_bonus(pc) - (1 if g.name in pc.cursed else 0)
         press = min(pc.plan_press, pc.footing)
         if press:
             pc.footing -= press
             bonus += press
             self.log(f"    {pc.name} PRESSES {press}")
+        self.striking = pc.weapon
+        if pc.weapon.dtype == "fire":
+            g.burned = True
         res, txt, margin = self.roll(bonus, {"light": -1, "standard": 0, "heavy": 1}[kind])
         self.log(f"    {pc.name} {kind} strike on {u.name}: bonus {bonus:+d}, {txt} -> {NAMES[res]}")
         coin_crit = False
@@ -549,6 +584,7 @@ class Fight:
                 self.knock_prone(pc)
         if pc.flank_target is g:
             pc.flank_target = None
+        self.striking = None
 
     def cast(self, pc):
         if not pc.spell:
@@ -646,7 +682,9 @@ class Fight:
         return step
 
     def defend(self, pc, g, base_step, label, heavy, extra_snags=0, attackers=1,
-               harry=False, injury_die=None, on_fail=None):
+               harry=False, injury_die=None, on_fail=None, magic=False):
+        if g.name in pc.cursed:
+            extra_snags += 1
         if g.footwork == "flank" and pc.position != "wall":
             extra_snags += 1
         if pc.position == "wall" and "missile" not in g.special:   # a wall doesn't stop missiles
@@ -663,7 +701,7 @@ class Fight:
         if g.kind in ("orc", "captain", "ogre", "gen"):
             cry, self.war_cry = self.war_cry, 0
         snags = g.threat + extra_snags + pile + (1 if pc.prone else 0) + cry
-        edges = pc.armour + (1 if pc.position == "high" else 0)
+        edges = (0 if magic else pc.armour) + (1 if pc.position == "high" else 0)
         bonus = self.nb(pc, "def") + (edges - snags) + self.level_bonus(pc)
         step = self.use_aid(pc, step, heavy)
         res, txt, over = self.roll(bonus, step)
@@ -783,6 +821,8 @@ class Fight:
 
     def squads_of(self, g):
         """The squads a leader commands: orc squads for an orc captain, guard squads for a guard captain."""
+        if "cult" in g.special:
+            return [x for x in self.groups if x.kind == "gen" and "cultist" in x.special and x.active]
         if "warden" in g.special:
             return [x for x in self.groups if x.kind == "gen" and "guard" in x.special and x.active]
         return [x for x in self.groups if x.kind == "orc" and x.active]
@@ -880,6 +920,8 @@ class Fight:
             pc.cleave = 0
 
     def captain_act(self, g, act):
+        if "cult" in g.special:
+            return self.gen_act(g, act)
         if "warden" in g.special:
             return self.warden_act(g, act)
         squad = next((x for x in self.groups if x.kind == "orc" and x.active), None)
@@ -939,7 +981,15 @@ class Fight:
     def gen_effect(self, pc, g, eff):
         if pc.out:
             return
-        if eff == "prone" or eff == "held":
+        if eff == "coil":
+            self.knock_prone(pc)
+            pc.held_by = g
+            self.log(f"      {pc.name} is caught in {g.name}'s coils")
+        elif eff == "acid":
+            if pc.armour > 0:
+                pc.armour -= 1
+                self.log(f"      acid eats {pc.name}'s armour: Armour {pc.armour}")
+        elif eff == "prone" or eff == "held":
             self.knock_prone(pc)
             self.log(f"      {pc.name} is {'held' if eff == 'held' else 'knocked down'}")
         elif eff in ("poison", "paralyse"):
@@ -995,11 +1045,90 @@ class Fight:
                 self.log(f"    {u.name} REASSEMBLES (1 Wound)")
                 return
             op = "guard"
+        held = [p for p in self.standing_pcs() if p.held_by is g]
+        if held:                                  # constrictor: every action is a Squeeze on the held PC
+            pc = held[0]
+            pc.prone, pc.footing = True, 0
+            self.hurt_pc(pc, 1, f"{g.name} squeezes")
+            return
+        if op == "martyr":
+            priest = next((x for x in self.groups if x.kind == "captain" and "cult" in x.special and x.active), None)
+            if priest and g.alive_units:
+                v = g.alive_units[-1]
+                self.kill(v, "Blood for the Master")
+                for pu in priest.alive_units:
+                    pu.hp = min(pu.max_hp, pu.hp + 1)
+                    pu.gpool = min(3, pu.gpool + 2)
+                self.log(f"    {priest.name} drinks the blood: +2 Guard, heals 1")
+                return
+            op = "pack"
+        if op == "lick":
+            for u in g.alive_units:
+                if not g.burned:
+                    u.hp = min(u.max_hp, u.hp + 1)
+            self.log(f"    {g.name} licks its wounds")
+            op = "crowd"
+        if op == "raise":
+            dead = [u for x in self.groups if "cultist" in x.special for u in x.units if not u.alive]
+            if dead and not self.raised:
+                self.raised = True
+                t, ar, gd, whd, harm, dice, larger, dtype, ml, smart, special, block = MONSTERS["zombies"]
+                zu = Unit("Risen", 1, hd=whd)
+                zu.hp = zu.max_hp = 2 * whd - 1
+                self.groups.append(Group("gen", "Risen", [zu], threat=t, armour=ar, guard=gd, dtype=dtype,
+                                         harm=harm, block=block, morale_score=ml, special=frozenset(special)))
+                self.log(f"    {g.name} RAISES a fallen cultist")
+                return
+            op = "bolt"
+        if op == "statue":
+            if g.hit:
+                for u in g.alive_units:
+                    u.gpool = min(3, u.gpool + 2)
+                self.log(f"    {g.name} turns to stone: +2 Guard")
+                return
+            op = "heavy"
         pc = self.pick_pc(g)
         if not pc:
             return
         on_fail = (lambda p: self.gen_effect(p, g, arg)) if arg else None
-        if op == "guard":
+        if op == "crowd":
+            self.crowd(g, pc)
+        elif op == "pos":
+            self.lose_position(pc, f"{g.name} flows around")
+        elif op == "cry_guard":
+            self.war_cry = 1
+            for u in g.alive_units:
+                u.gpool = min(3, u.gpool + 1)
+            self.log(f"    {g.name} spreads its wings")
+        elif op == "ward":
+            for x in self.groups:
+                if x.active and ("cultist" in x.special or x is g):
+                    for u in x.alive_units:
+                        u.gpool = min(3, u.gpool + 1)
+            self.log(f"    {g.name}: DARK WARD")
+        elif op in ("grab", "net"):
+            res = self.forced_check(pc, g, op, attackers=n if op == "grab" else 1)
+            if res <= FAIL:
+                self.knock_prone(pc)
+                self.log(f"      {pc.name} is held")
+            elif res == COST:
+                self.lose_f(pc)
+        elif op == "curse":
+            res = self.forced_check(pc, g, "curse", attackers=1)
+            if res <= FAIL:
+                pc.cursed = pc.cursed | {g.name}
+                self.log(f"      {pc.name} is CURSED")
+            elif res == COST:
+                self.lose_f(pc)
+        elif op == "pain":
+            res = self.forced_check(pc, g, "word of pain", attackers=1)
+            if res <= FAIL:
+                self.hurt_pc(pc, 1, "word of pain")
+            elif res == COST:
+                self.lose_f(pc)
+        elif op == "bolt":
+            self.defend(pc, g, -1, "unholy fire", True, magic=True)
+        elif op == "guard":
             for u in g.alive_units:
                 u.gpool = min(3, u.gpool + 1)
             if arg == "pos":
@@ -1063,7 +1192,7 @@ class Fight:
                 (self.gen_act if sq.kind == "gen" else self.orc_act)(sq, act)
             return
         g.prone = False
-        if g.hit and act >= 5:
+        if g.hit and act >= 5 and not (act == 6 and g.block.get(6, ("",))[0] == "statue"):
             self.log(f"    {g.name} is DISRUPTED: heavy attack lost")
             return
         {"wolf": self.wolf_act, "orc": self.orc_act, "captain": self.captain_act,
@@ -1238,6 +1367,8 @@ class Fight:
         cap_down = had_captain and not any(g.kind == "captain" and g.active for g in self.groups)
         triggers = []
         leader = next((g for g in alive_groups if g.kind == "captain"), None)
+        if leader and "cult" in leader.special:
+            return                                # fanatics: no morale checks while the priest stands
         base_ml = (leader.morale_score if leader else
                    alive_groups[0].morale_score if alive_groups[0].kind == "gen" else 8)
         if figures < self.start_figures and "first" not in self.morale_checked:
@@ -1338,7 +1469,7 @@ class Fight:
             pc.struck = pc.attacked = pc.setup_ready = pc.hurt = pc.withdraw = pc.harmed = False
             pc.flank_target, pc.cleave = None, 0
         for g in self.groups:
-            g.hit = False
+            g.hit = g.burned = False
         edice = self.enemy_dice()
         plans = {pc.name: self.plan_pc(pc) for pc in self.pcs}
         self.log(f"\n-- Round {self.round}: " + "; ".join(
@@ -1347,13 +1478,24 @@ class Fight:
         for act in range(1, 7):
             # monsters act first in each act; a ready Set Up strikes before its trigger resolves
             for a, g, cmd in edice:
-                if a == act:
+                if a == act and "slow" not in g.special:
                     self.setup_fires(g, act)
                     self.enemy_act(g, act, cmd)
             for pc in self.pcs:
                 for a, action in plans[pc.name]:
                     if a == act:
+                        if pc.held_by is not None and pc.held_by.active and not pc.out:
+                            res, _ = self.check(self.nb(pc, "atk"), 0)   # break free: STR, Threat doesn't count
+                            self.log(f"    {pc.name} tries to break free -> {NAMES[res]}")
+                            if res >= SUCC:
+                                pc.held_by, pc.prone = None, False
+                            continue
+                        pc.held_by = None
                         self.pc_act(pc, action)
+            for a, g, cmd in edice:                    # slow monsters (zombies) act after the PCs
+                if a == act and "slow" in g.special:
+                    self.setup_fires(g, act)
+                    self.enemy_act(g, act, cmd)
             if not self.standing_pcs() or not self.any_enemy():
                 return False
         self.morale()
@@ -1362,6 +1504,9 @@ class Fight:
             for u in g.alive_units:
                 if u.bleeding and g.active:
                     self.hurt_unit(u, 1, "bleeding")
+            if "regen" in g.special and g.active and not g.burned:   # troll: 2 Wounds back unless burned
+                for u in g.alive_units:
+                    u.hp = min(u.max_hp, u.hp + 2)
         for pc in self.standing_pcs():
             if pc.bleeding:
                 self.harm_pc(pc, 1, "bleeding")
@@ -1407,6 +1552,7 @@ WEAPONS = {
     "greatsword": Weapon("greatsword", "heavy", "slashing"),
     "short sword": Weapon("short sword", "light", "slashing"),
     "dagger": Weapon("dagger", "light", "piercing"),
+    "torch": Weapon("torch", "standard", "fire"),     # fire: a standard weapon that burns
 }
 # key: (label, class, prime requisite, weapon, Armour, armour kind)
 BUILDS = {
@@ -1480,6 +1626,24 @@ MONSTERS = {
                 {1: ("cry_crowd",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
     "guards": (1, 2, 1, 1, 1, 1, False, "piercing", 8, True, ("guard",),
                {1: ("guard",), 2: ("flank",), 3: ("light",), 4: ("std",), 5: ("pack", "held"), 6: ("standfast",)}),
+    # added after v0.61
+    "zombies": (1, 1, 0, 2, 2, 1, False, "bludgeoning", 12, False, ("undead", "slow"),
+                {1: ("guard",), 2: ("grab",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)}),
+    "mummy": (3, 3, 1, 5, 2, 1, False, "bludgeoning", 12, False, ("undead", "halfharm"),
+              {1: ("curse",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
+    "fishmen": (1, 2, 1, 2, 2, 1, False, "piercing", 9, False, ("slippery",),
+                {1: ("guard", "pos"), 2: ("net",), 3: ("light",), 4: ("std",), 5: ("prey",), 6: ("finisher",)}),
+    "cultists": (1, 0, 0, 1, 1, 1, False, "piercing", 7, False, ("cultist",),
+                 {1: ("cry",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("martyr",)}),
+    "python": (3, 2, 1, 5, 2, 2, True, "bludgeoning", 8, False, ("constrict",),
+               {1: ("crowd",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "coil"), 6: ("finisher",)}),
+    "troll": (3, 3, 0, 7, 3, 3, True, "slashing", 10, False, ("regen",),
+              {1: ("lick",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
+    "jelly": (3, 1, 0, 5, 3, 1, False, "bludgeoning", 12, False, ("splits",),
+              {1: ("pos",), 2: ("grab",), 3: ("light", "acid"), 4: ("std", "acid"), 5: ("heavy", "acid"),
+               6: ("finisher",)}),
+    "gargoyles": (2, 2, 2, 4, 2, 1, False, "piercing", 11, False, ("stone",),
+                  {1: ("cry_guard",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy",), 6: ("statue",)}),
     "harpies": (2, 1, 2, 3, 2, 1, False, "slashing", 7, True, (),
                 {1: ("guard",), 2: ("song",), 3: ("light",), 4: ("std",), 5: ("heavy", "prone"), 6: ("flee_if_hurt",)}),
 }
@@ -1504,11 +1668,23 @@ def make_generic(rng, enemy, n):
                             smart_enemy=smart, special=frozenset(special)))
     return groups
 
+CULT_PRIEST = {1: ("ward",), 2: ("pain",), 3: ("light",), 4: ("std",), 5: ("bolt",), 6: ("raise",)}
+
+
+def make_cult(rng, n):
+    """n cultists in squads, and their priest (a leader: 2 dice, Command, +1 Guard and Wounds)."""
+    groups = make_generic(rng, "cultists", n) if n else []
+    groups.append(Group("captain", "Cult Priest", [Unit("Cult Priest", 1, hd=3)], threat=2, armour=1, guard=1,
+                        dtype="bludgeoning", harm=1, dice=2, block=CULT_PRIEST, morale_score=9, smart_enemy=True,
+                        special=frozenset({"cult"})))
+    return groups
+
 
 WARDEN_ARMOUR = [2]
 
 
-CAPTORS = {"goblins": "people", "bandits": "people", "orcs": "people", "guards": "people",
+CAPTORS = {"fishmen": "people", "cultists": "people", "cultpriest": "people", "troll": "beast",
+           "goblins": "people", "bandits": "people", "orcs": "people", "guards": "people",
            "ogres": "beast", "wolves": "beast", "grizzly": "beast", "rats": "beast", "spiders": "beast",
            "scorpions": "beast", "ghouls": "beast", "owlbear": "beast", "harpies": "beast"}
 
@@ -1516,11 +1692,21 @@ CAPTORS = {"goblins": "people", "bandits": "people", "orcs": "people", "guards":
 def make_enemies(rng, enemy, n):
     groups = _make_enemies(rng, enemy, n)
     for g in groups:
-        g.captor = CAPTORS.get(enemy, "")
+        g.captor = g.captor or CAPTORS.get(enemy, "")
     return groups
 
 
 def _make_enemies(rng, enemy, n):
+    if enemy.startswith("mix:"):                  # mixed groups: "mix:zombies*3+cultists*2"
+        groups = []
+        for part in enemy[4:].split("+"):
+            k, _, c = part.partition("*")
+            groups += make_enemies(rng, k, int(c or 1))
+        return groups
+    if enemy == "cultists":
+        return make_cult(rng, n)
+    if enemy == "cultpriest":
+        return make_cult(rng, 0)
     if enemy == "guards":
         groups = []
         for i in range(0, n, 3):
@@ -1571,8 +1757,13 @@ def host_pcs(a, level, rng, policy="smart"):
     if a.bestiary_host == "fad":
         return fad_party(level, policy, a)
     if a.bestiary_host == "kal":
-        return kal_party(a, level)
-    return [make_pc(rng, "fighter", policy, "fighter1", None, level)]
+        pcs = kal_party(a, level)
+    else:
+        pcs = [make_pc(rng, "fighter", policy, "fighter1", None, level)]
+    if a.weapon:
+        for pc in pcs:
+            pc.weapon = WEAPONS[a.weapon]
+    return pcs
 
 
 def host_fight(rng, a, enemy, count, level):
@@ -1592,15 +1783,19 @@ def host_fight(rng, a, enemy, count, level):
     return {"outcome": outcome, "deaths": deaths, "rounds": f.round}
 
 
-LONE_MONSTERS = {"ogres", "bear", "owlbear", "wraith", "scorpions", "grizzly"}
+LONE_MONSTERS = {"ogres", "bear", "owlbear", "wraith", "scorpions", "grizzly", "mummy", "python", "troll"}
 HOST_LEVELS = {"bx": (1, 4, 7), "fad": (1, 3, 5), "kal": (1, 3, 5)}
 HOST_ENCOUNTERS = {
     "bx": [("goblins", 4), ("bandits", 3), ("orcs", 3), ("ogres", 1), ("wolves", 2), ("bear", 1),
            ("spiders", 2), ("skeletons", 4), ("ghouls", 2), ("wraith", 1), ("owlbear", 1), ("harpies", 2),
-           ("guards", 2), ("rats", 6), ("bats", 2), ("archers", 3), ("boars", 1), ("scorpions", 1), ("grizzly", 1)],
+           ("guards", 2), ("rats", 6), ("bats", 2), ("archers", 3), ("boars", 1), ("scorpions", 1), ("grizzly", 1),
+           ("zombies", 4), ("mummy", 1), ("fishmen", 3), ("cultists", 3), ("python", 1), ("troll", 1), ("jelly", 1),
+           ("gargoyles", 2)],
     "fad": [("goblins", 8), ("bandits", 6), ("orcs", 5), ("ogres", 1), ("wolves", 4), ("bear", 1),
             ("spiders", 3), ("skeletons", 6), ("ghouls", 4), ("wraith", 1), ("owlbear", 1), ("harpies", 3),
-            ("guards", 4), ("rats", 10), ("bats", 5), ("archers", 5), ("boars", 3), ("scorpions", 1), ("grizzly", 1)],
+            ("guards", 4), ("rats", 10), ("bats", 5), ("archers", 5), ("boars", 3), ("scorpions", 1), ("grizzly", 1),
+            ("zombies", 8), ("mummy", 1), ("fishmen", 5), ("cultists", 6), ("python", 1), ("troll", 1), ("jelly", 1),
+            ("gargoyles", 3)],
 }
 HOST_ENCOUNTERS["kal"] = HOST_ENCOUNTERS["bx"]
 
@@ -1872,6 +2067,10 @@ def main():
                     help="4AD bestiary: a lone monster gets Wounds x M and +D action dice, at most C (M:D or M:D:C; M=n is the party size, n-1 one less)")
     ap.add_argument("--d6-fad", choices=["half", "full"], default="half", help="4AD class bonus halved or 1:1")
     ap.add_argument("--d6-fad-base", type=int, default=1, help="4AD base bonus")
+    ap.add_argument("--weapon", choices=["sword", "mace", "greatsword", "short sword", "dagger", "torch"], default=None,
+                    help="bestiary studies: the solo PC's weapon (torch = fire)")
+    ap.add_argument("--study", default="", help="comma-separated encounters for --bestiary instead of the "
+                    "standard list, e.g. 'troll*1,zombies*4,mix:zombies*3+cultists*2'")
     ap.add_argument("--setup", choices=["off", "any", "heavy"], default="off",
                     help="smart PCs use Set Up (ready from the start of the round, fires before its trigger) instead "
                          "of their strike: trigger on any monster action, or only on an Act 5-6 one")
@@ -1914,7 +2113,8 @@ def main():
         print(f"\nEncounter budget ({a.bestiary_host}): most monsters the PCs beat {rule} ({a.budget} fights per test)")
         for enemy in ["goblins", "bandits", "orcs", "wolves", "spiders", "skeletons", "ghouls", "harpies",
                       "bear", "ogres", "owlbear", "wraith", "guards", "rats", "bats", "archers", "boars",
-                      "scorpions", "grizzly"]:
+                      "scorpions", "grizzly", "zombies", "mummy", "fishmen", "cultists", "python", "troll", "jelly",
+                      "gargoyles"]:
             row = []
             for lvl in levels:
                 best = 0
@@ -1966,6 +2166,9 @@ def main():
 
     if a.bestiary:
         encounters = HOST_ENCOUNTERS[a.bestiary_host]
+        if a.study:
+            encounters = [(e, 1) if e.startswith("mix:") else (e.rpartition("*")[0], int(e.rpartition("*")[2]))
+                          for e in a.study.split(",")]
         levels = HOST_LEVELS[a.bestiary_host]
         who = {"bx": "smart solo BX fighter", "fad": "4AD party of four", "kal": "Kal-Arath solo warrior"}[a.bestiary_host]
         print(f"\nBestiary check: {who}, {a.bestiary} fights per cell. win% / deaths / rounds")
@@ -1977,7 +2180,7 @@ def main():
                 w, e, dth = rates(res)
                 rd = statistics.mean(r["rounds"] for r in res)
                 cells.append(f"{w:4.0%} /{dth:5.2f} /{rd:4.1f}")
-            print(f"{(str(n) + ' ' + enemy + (' + capt' if enemy in ('orcs', 'guards') else '')):22s} " + " ".join(f"{c:>18s}" for c in cells))
+            print(f"{(str(n) + ' ' + enemy + (' + capt' if enemy in ('orcs', 'guards') else ' + priest' if enemy == 'cultists' else '')):22s} " + " ".join(f"{c:>18s}" for c in cells))
 
     if a.party and a.fights:
         keys = a.party.split(",")

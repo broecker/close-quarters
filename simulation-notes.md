@@ -118,6 +118,14 @@ These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quar
 | 1 boar | 99%, 1.9 | 100%, 1.8 | 100%, 1.6 |
 | 1 giant scorpion | 68%, 5.8 | 73%, 6.0 | 95%, 4.9 |
 | 1 grizzly bear | 55%, 4.5 | 66%, 5.0 | 94%, 4.2 |
+| 4 zombies | 93%, 5.3 | 96%, 5.1 | 99%, 4.0 |
+| 1 mummy | 85%, 8.1 | 92%, 7.8 | 99%, 6.0 |
+| 3 fishmen | 89%, 5.8 | 94%, 5.8 | 99%, 4.7 |
+| 3 cultists + priest | 81%, 3.6 | 92%, 3.6 | 98%, 2.7 |
+| 1 giant python | 64%, 5.5 | 69%, 5.8 | 92%, 5.2 |
+| 1 troll | 19%, 7.5 | 22%, 9.7 | 43%, 14.0 |
+| 1 ochre jelly | 24%, 8.7 | 40%, 10.2 | 65%, 12.0 |
+| 2 gargoyles | 73%, 9.8 | 87%, 10.1 | 99%, 7.5 |
 
 - **Big monsters (v0.61).** In v0.6, a monster larger than a human converted like any other, and a solo level 1 fighter beat an owlbear 76% of the time (95% at level 7), a grizzly 82% and a giant scorpion 80%; in plain BX, a rough duel model gives the same fighter about 2% against an owlbear (12% at level 4, 41% at level 7). Now larger monsters have **3 × HD − 1 Wounds** and **one more action die if they make three or more attacks a round**, and the owlbear has **Threat 4**. The fighter now beats the owlbear 25% / 34% / 64% at levels 1 / 4 / 7, the grizzly 55% / 66% / 94%, the giant scorpion 68% / 73% / 95%, the black bear 80% / 86% / 97% (was 94% / 96% / 99%) and the ogre 85% / 90% / 98% (was 88% / 94% / 98%), with monster footwork and the ±3 limit gone (below). Tested alternatives: the extra die alone left the owlbear at 55% / 68% / 87%; both rules without Threat 4, at 45% / 53% / 82%.
 - **Compared with the d20 version**, most fights come out within a few points. At level 1, orcs with a captain and harpies are a little harder. At level 4 most fights are a few points harder than they were, because level bonuses now come more slowly.
@@ -161,6 +169,51 @@ With `--captives`, the monsters marked **Takes captives** pull their blows: a fa
 | 3 bandits | 0.03 | 0.02 | | 2 harpies | 0.06 | 0.04 |
 
 Win rates don't move, since the rule only starts once the PC is Down: about two thirds of what were deaths against people become captures, and about half against beasts. Undead, bears, boars and bats don't take captives, so their numbers are unchanged. **Not simulated:** escapes, clocks and fates, and surrender.
+
+### New monsters (after v0.61)
+
+Zombies, the mummy, fishmen, cultists and their priest, the giant python, the troll, the ochre jelly and gargoyles, each run alone, in packs, and in mixed groups (`--study`, with `mix:` for mixed groups and `--weapon` for the PC's weapon). Same smart solo fighter, 1,000 fights per cell, win rate / PC deaths per fight / rounds at levels 1 / 4 / 7.
+
+**Alone and in pairs:**
+
+| Encounter | Level 1 | Level 4 | Level 7 |
+|---|---|---|---|
+| 1 zombie | 100% / 0.00 / 1.4 | 100% / 0.00 / 1.4 | 100% / 0.00 / 1.3 |
+| 1 fishman | 100% / 0.00 / 1.8 | 100% / 0.00 / 1.8 | 100% / 0.00 / 1.5 |
+| Cult priest alone | 87% / 0.11 / 2.8 | 95% / 0.04 / 2.6 | 99% / 0.01 / 2.0 |
+| 1 gargoyle | 95% / 0.04 / 4.9 | 99% / 0.01 / 4.5 | 100% / 0.00 / 3.2 |
+| 2 mummies | 34% / 0.50 / 11.0 | 48% / 0.41 / 13.2 | 88% / 0.10 / 13.5 |
+| 2 giant pythons | 13% / 0.65 / 4.4 | 17% / 0.61 / 5.2 | 44% / 0.43 / 6.9 |
+
+**Mixed groups** (cultists always come with their priest):
+
+| Encounter | Level 1 | Level 4 | Level 7 |
+|---|---|---|---|
+| 2 skeletons + 2 skeleton archers | 89% / 0.09 / 5.7 | 95% / 0.04 / 5.6 | 98% / 0.02 / 4.9 |
+| Mummy + 2 skeletons | 68% / 0.25 / 10.6 | 80% / 0.16 / 11.7 | 96% / 0.03 / 9.2 |
+| Priest, 2 cultists + 2 zombies | 65% / 0.27 / 4.1 | 77% / 0.18 / 4.1 | 94% / 0.05 / 3.7 |
+| Priest, 2 cultists + 2 fishmen | 67% / 0.26 / 4.5 | 80% / 0.16 / 4.5 | 93% / 0.06 / 3.9 |
+| Priest, 2 cultists + a gargoyle | 68% / 0.25 / 4.3 | 86% / 0.11 / 4.1 | 97% / 0.03 / 3.4 |
+| 3 zombies + a ghoul | 80% / 0.15 / 6.7 | 91% / 0.08 / 7.1 | 96% / 0.04 / 6.0 |
+| Troll + 3 goblins | 12% / 0.67 / 6.0 | 17% / 0.65 / 6.8 | 33% / 0.52 / 12.2 |
+| Ochre jelly + 2 zombies | 20% / 0.60 / 10.0 | 33% / 0.52 / 11.6 | 56% / 0.35 / 14.1 |
+
+**The right weapon** (a torch is a standard weapon that burns; a mace is bludgeoning):
+
+| Encounter | Sword | Torch | Mace |
+|---|---|---|---|
+| 1 troll | 19% / 22% / 43% | 17% / 22% / 55% | |
+| 1 ochre jelly | 24% / 40% / 65% | 96% / 99% / 100% | 25% / 35% / 64% |
+| 1 mummy | 85% / 92% / 99% (8.1 rounds) | 91% / 96% / 100% (5.4 rounds) | |
+| 2 gargoyles | 73% / 87% / 99% | | 81% / 90% / 99% |
+
+- **The priest is what makes a cult dangerous.** Alone she beats a level 1 fighter about one fight in eight; with cultists, and with zombies, fishmen or a gargoyle beside them, about one in three. Word of Pain gets past Footing, Unholy Fire gets past armour, and her Command doubles a squad's attacks. A 4AD party shrugs her off (99–100%), but a Kal-Arath warrior at level 1 wins only a quarter of the fights with 3 cultists and a priest, and 11–15% of the mixed ones.
+- **Zombies are fodder** (budget 5 at level 1). Acting after the PCs means every tie goes to the hero, and an Act 4 strike spoils their Pile On.
+- **Immunities change the fight, not just its length.** A torch turns the ochre jelly from one of the deadliest fights here (24%) into an easy one (96%), and halves a mummy fight. A mace helps against gargoyles, but they still grind: two take 8–10 rounds, the longest fights in the bestiary along with the mummy, the jelly and the troll.
+- **The troll was too strong as converted.** At Threat 4 and 4 dice (what HD 6+3 gives) it beat a level 7 fighter 81% of the time with a sword or a torch alike, and regeneration hardly mattered. Threat 3, 3 dice and 2 Wounds back a round put it just above the owlbear, and make fire matter at level 7 (43% to 55%). For a 4AD party it's the worst boss in the book (1.04–1.35 deaths per fight at level 1).
+- **The giant python** started with a Squeeze of Harm 2 and a STR roll against its Threat to break free: a held level 1 fighter died in two squeezes. A Squeeze of 1 Wound, and breaking free without the Threat, put it at 62–64% for a level 1 fighter, between the black bear and the grizzly.
+- **The ochre jelly isn't a 4AD boss.** With the boss rule (Wounds × 3) it took 12 rounds and killed 1.9 PCs per fight; as written it divides into a crowd of its own and a party handles it (99–100%).
+- **Not simulated:** a troll getting back up, mummy rot, the water for fishmen, a gargoyle's ambush and flight, a python swallowing a PC, and acid against Kal-Arath armour (which adds to Footing).
 
 ## B/X connector
 
@@ -232,6 +285,14 @@ These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quar
 | 3 boars | 100% / 0.06 / 2.4 | 100% / 0.05 / 2.0 | 100% / 0.03 / 2.1 | 100% / 0.01 / 1.8 | 100% / 0.02 / 2.0 | 100% / 0.01 / 1.7 |
 | 1 giant scorpion (boss) | 96% / 0.18 / 4.0 | 98% / 0.12 / 4.0 | 99% / 0.06 / 3.0 | 100% / 0.03 / 3.2 | 100% / 0.03 / 2.6 | 100% / 0.01 / 2.9 |
 | 1 grizzly bear (boss) | 89% / 0.40 / 4.0 | 97% / 0.23 / 4.1 | 98% / 0.12 / 3.0 | 100% / 0.08 / 3.4 | 99% / 0.07 / 2.8 | 100% / 0.04 / 3.0 |
+| 8 zombies | 99% / 0.15 / 4.4 | 100% / 0.06 / 3.3 | 100% / 0.05 / 3.4 | 100% / 0.02 / 2.8 | 100% / 0.03 / 3.2 | 100% / 0.01 / 2.6 |
+| 1 mummy (boss) | 89% / 0.38 / 6.0 | 96% / 0.27 / 6.2 | 99% / 0.08 / 4.4 | 100% / 0.05 / 4.7 | 100% / 0.03 / 3.8 | 100% / 0.01 / 4.2 |
+| 5 fishmen | 100% / 0.06 / 3.4 | 100% / 0.04 / 2.8 | 100% / 0.03 / 2.7 | 100% / 0.02 / 2.3 | 100% / 0.01 / 2.4 | 100% / 0.01 / 2.2 |
+| 6 cultists + priest | 99% / 0.06 / 1.7 | 100% / 0.04 / 1.5 | 100% / 0.03 / 1.6 | 100% / 0.01 / 1.4 | 100% / 0.02 / 1.6 | 100% / 0.00 / 1.4 |
+| 1 giant python (boss) | 83% / 0.49 / 4.6 | 96% / 0.25 / 4.6 | 96% / 0.19 / 3.6 | 100% / 0.07 / 3.5 | 98% / 0.09 / 3.2 | 100% / 0.04 / 3.3 |
+| 1 troll (boss) | 46% / 1.35 / 9.3 | 71% / 1.04 / 9.4 | 74% / 0.73 / 8.5 | 91% / 0.40 / 8.1 | 87% / 0.43 / 7.4 | 98% / 0.16 / 6.9 |
+| 1 ochre jelly | 99% / 0.13 / 5.3 | 100% / 0.03 / 3.9 | 100% / 0.05 / 4.8 | 100% / 0.01 / 3.5 | 100% / 0.02 / 4.7 | 100% / 0.00 / 3.4 |
+| 3 gargoyles | 97% / 0.12 / 6.1 | 100% / 0.06 / 4.6 | 100% / 0.03 / 4.3 | 100% / 0.01 / 3.6 | 100% / 0.01 / 3.7 | 100% / 0.01 / 3.3 |
 
 - **Groups play like 4AD minions:** quick fights (1.5–3 rounds) with a small risk to one character.
 - **The boss rule.** Unscaled, a lone ogre or owlbear lasts barely more than a round against four characters, and kills almost nobody. A lone monster gets **Wounds × (characters − 1)** and **+2 action dice, up to 4** (switch `--party-boss n-1:2:4`). Against four level 1 characters the ogre, black bear, wraith and giant scorpion kill 0.08–0.12 PCs per fight, the grizzly 0.23, and the owlbear 0.60, in 3–5 rounds; a 4AD level 5 boss kills 0.11–0.19 (previous section).
@@ -291,6 +352,14 @@ These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quar
 | 1 boar | 94%, 1.8 | 100%, 2.0 | 100%, 1.9 |
 | 1 giant scorpion | 13%, 3.0 | 22%, 4.6 | 32%, 6.1 |
 | 1 grizzly bear | 15%, 2.8 | 19%, 4.3 | 27%, 5.4 |
+| 4 zombies | 70%, 4.4 | 91%, 5.8 | 96%, 5.6 |
+| 1 mummy | 55%, 7.0 | 83%, 9.3 | 94%, 9.6 |
+| 3 fishmen | 47%, 3.8 | 74%, 5.7 | 90%, 6.3 |
+| 3 cultists + priest | 25%, 2.4 | 52%, 4.1 | 75%, 4.6 |
+| 1 giant python | 21%, 3.3 | 28%, 5.3 | 40%, 6.9 |
+| 1 troll | 4%, 2.7 | 6%, 4.0 | 8%, 5.2 |
+| 1 ochre jelly | 4%, 4.7 | 9%, 7.4 | 21%, 10.0 |
+| 2 gargoyles | 21%, 5.2 | 49%, 9.3 | 73%, 11.0 |
 
 - **Level 1 is lethal**, as in Kal-Arath: most of these are encounters a BX fighter in chain and shield wins 75–98% of the time. The Kal-Arath warrior has no shield, fewer Wounds and no Armour (their armour adds to Footing instead).
 - **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain and the ogre stay dangerous, and the town guard is still a bad bet (51% at level 5).

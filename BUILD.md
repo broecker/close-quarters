@@ -7,7 +7,7 @@ This file explains how the pieces fit together: how to turn the core rules, the 
 | Piece | What it's the source of |
 |---|---|
 | [`rules.md`](rules.md) | **The rules**, in plain Markdown: every mechanic, in the words players read. |
-| [`bestiary.md`](bestiary.md) | **The monsters**: how to build an action block, and 21 ready-made monsters, written for BX. |
+| [`bestiary.md`](bestiary.md) | **The monsters**: how to build an action block, and 33 ready-made monsters, written for BX. |
 | [`connectors/*.md`](connectors/README.md) | **One game's numbers and procedures**: how its characters and monsters become Close Quarters numbers, which dice it keeps, how healing works. |
 | [`simulation-notes.md`](simulation-notes.md) | **The results**: design notes and every simulated table, for the core rules, the bestiary and each connector. |
 | [`open-questions.md`](open-questions.md) | **What's still undecided**, from the rules, the bestiary and the connectors. |

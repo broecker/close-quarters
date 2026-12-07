@@ -90,16 +90,24 @@ The [simulator](simulation-notes.md#the-bestiary-against-a-bx-fighter) ran each 
 | Ghoul | 6 | 6 | 8+ | 2 ghouls: 97%, 3.3 rounds |
 | Orc | 5 (with a captain) | 8+ | 8+ | 3 orcs + captain: 85%, 2.9 rounds |
 | Giant bat | 5 | 7 | 8+ | 2 bats: 97%, 3.7 rounds |
+| Zombie | 5 | 6 | 8+ | 4 zombies: 93%, 5.3 rounds |
+| Fishman | 4 | 6 | 8+ | 3 fishmen: 89%, 5.8 rounds |
+| Cultist | 4 (with a priest) | 6 | 8+ | 3 cultists + priest: 81%, 3.6 rounds |
 | Wolf | 4 | 5 | 8+ | 2 wolves: 96%, 3.5 rounds |
 | Harpy | 2 | 4 | 7 | 2 harpies: 92%, 3.5 rounds |
 | Boar | 2 | 4 | 6 | 1 boar: 99%, 1.9 rounds |
 | Guard | 2 (with a captain) | 3 | 8+ | 2 guards + captain: 80%, 4.3 rounds |
+| Gargoyle | 1 | 2 | 4 | 2 gargoyles: 73%, 9.8 rounds |
 | Wraith (silver weapon) | 1 | 1 | 3 | 1 wraith: 92%, 4.8 rounds |
 | Ogre | 1 | 1 | 2 | 1 ogre: 85%, 5.5 rounds |
+| Mummy | 1 | 1 | 2 | 1 mummy: 85%, 8.1 rounds |
 | Black bear | 0 | 1 | 2 | 1 bear: 80%, 4.1 rounds |
 | Giant scorpion | 0 | 0 | 1 | 1 scorpion: 68%, 5.8 rounds |
 | Grizzly bear | 0 | 0 | 1 | 1 grizzly: 55%, 4.5 rounds |
+| Giant python | 0 | 0 | 1 | 1 python: 64%, 5.5 rounds |
 | Owlbear | 0 | 0 | 0 | 1 owlbear: 25%, 4.1 rounds |
+| Troll | 0 | 0 | 0 | 1 troll: 19%, 7.5 rounds |
+| Ochre jelly | 0 | 0 | 0 | 1 ochre jelly: 24%, 8.7 rounds |
 
 The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
 <!-- /slot -->
@@ -123,10 +131,13 @@ With the optional **taken alive** rule (rules §10), monsters marked **Takes cap
 | Giant spider | Cocooned in its web | Nothing; your gear is wrapped up with you | 2 | **It comes to feed.** You start held. |
 | Giant scorpion | Its burrow | Your weapon, dropped where you fell | 2 | **The brood:** d6 young scorpions (giant rats with a Venom Bite). |
 | Ghoul | Its larder, among the dead | Nothing they care about | 3 | **The feast:** the ghoul and d3 more. |
+| Fishman | A sea cave below the tide line | Everything; it goes down to the deep | 3 | **The offering.** At low tide they bring you to the water's edge for the thing that lives below: fight a Giant Python, unarmed. |
+| Cultist | Chained beneath the altar | Weapons, armour and holy symbols | 3 | **The rite.** At midnight you're the sacrifice: break free from the priest and 2 cultists, at 0 Footing. |
+| Troll | Its cave, among the bones | Your weapon, dropped where you fell | 2 | **Supper.** It comes back hungry: fight it at 0 Footing. |
 | Owlbear | Its nest | Your weapon, dropped where you fell | 2 | **The cubs:** d2 cubs (wolves). |
 | Harpy | A nest on a crag | Your weapon, dropped where you fell | 2 | **The chicks:** d3 chicks (giant bats), on a narrow ledge. |
 
-Leaders take captives along with their troops: an Orc Captain or a Guard Captain counts as an orc or a guard. Use the closest row for monsters from other games, and write a row when you build a monster of your own.
+Leaders take captives along with their troops: an Orc Captain, a Guard Captain or a Cult Priest counts as an orc, a guard or a cultist. Use the closest row for monsters from other games, and write a row when you build a monster of your own.
 
 ---
 
@@ -225,6 +236,56 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 | **Any** | **Command:** instead of using her own block, she has one squad act again at this act's number. |
 
 <!-- slot:tactics -->*Tactics:* she calls for help at the first chance (in solo play, she takes a 6 on either of her dice while she has calls left), so the clock starts at once. The PCs have three answers: hurt her early in the round to spoil the call, take her down before help arrives, or get out. When she falls, the guards check morale at −2, and the survivors run for help.<!-- /slot -->
+
+### Fishman
+<!-- slot:only-bx -->*(BX: HD 2, AC 6, trident d6+1, morale 9)*<!-- /slot -->
+**Threat 1 · Armour 2** (scales) **· Guard 1 · Wounds 3 · Harm 2** (piercing) · 1 die per squad · **Morale 9** · **Takes captives** · Amphibious.
+
+**Slippery:** fishmen can't be held, pinned or knocked prone. **In the water:** a PC standing in water waist-deep or deeper defends against them with 1 snag.
+
+| Act | Action |
+|---|---|
+| **1** | **Slip Away:** +1 Guard, and the PC is knocked out of position. |
+| **2** | **Cast the Net:** the PC <!-- slot:roll-dex -->rolls DEX<!-- /slot -->. Failure: **held** in the net. Cost: lose 1 Footing. |
+| **3** | **Trident Jab:** light attack. |
+| **4** | **Trident:** standard attack. |
+| **5** | **Spear the Netted:** heavy attack against a held, prone or off-balance PC. Otherwise a Trident. |
+| **6** | **Drag Under:** a finisher. A downed PC is dragged into the water and drowns at the end of the next round unless someone pulls them out. Otherwise a Spear the Netted. |
+
+<!-- slot:tactics -->*Tactics:* they net a PC and spear them while they're down. Keep your Footing up and fight them on dry land: three of them are a fair fight for a level 1 fighter (89%), but the Drag Under makes any fall near deep water deadly. *The water and drowning aren't simulated.*<!-- /slot -->
+
+### Cultist
+<!-- slot:only-bx -->*(BX: acolyte, HD 1, AC 9, dagger d4, morale 7)*<!-- /slot -->
+**Threat 1 · Armour 0 · Guard 0 · Wounds 1 · Harm 1** (piercing) · 1 die per squad · **Morale 7** · **Takes captives**.
+
+**Fanatics:** while their priest stands, cultists never check morale.
+
+| Act | Action |
+|---|---|
+| **1** | **Chant:** a Roar. |
+| **2** | **Lay Hands On:** a Shove. |
+| **3** | **Slash:** light attack. |
+| **4** | **Stab:** standard attack. |
+| **5** | **Many Knives:** heavy attack if another cultist has already attacked this PC this round, or the squad has 2 or more cultists. Otherwise a Stab. |
+| **6** | **Blood for the Master:** if their priest stands, one cultist cuts its own throat. It dies, and the priest gains +2 Guard (up to 3) and heals 1 Wound. Otherwise Many Knives. |
+
+<!-- slot:tactics -->*Tactics:* weak on their own, but fanatical: they never break while the priest stands, and they bleed themselves to feed her. Kill the priest first.<!-- /slot -->
+
+### Cult Priest (leader)
+<!-- slot:only-bx -->*(BX: cleric level 3, AC 7, mace d6, spells, morale 9)*<!-- /slot -->
+**Threat 2 · Armour 1 · Guard 1 · Wounds 6 · Harm 1** (bludgeoning) · **2 dice** · **Morale 9** · **Takes captives** · Smart.
+
+| Act | Action |
+|---|---|
+| **1** | **Dark Ward:** the priest and every cultist gain +1 Guard. |
+| **2** | **Word of Pain:** the PC <!-- slot:roll-con -->rolls CON<!-- /slot -->. Failure: they take **1 Wound**, and Footing doesn't soak it. Cost: lose 1 Footing. |
+| **3** | **Backhand:** light attack. |
+| **4** | **Mace:** standard attack. |
+| **5** | **Unholy Fire:** heavy ranged attack. It's magic: the PC's Armour doesn't count. |
+| **6** | **Raise the Faithful:** once a fight, a fallen cultist gets up as a **Zombie** and joins the fight. If none has fallen, Unholy Fire. |
+| **Any** | **Command:** instead of using her own block, she has one squad act again at this act's number. |
+
+<!-- slot:tactics -->*Tactics:* the real fight. Word of Pain gets past Footing, Unholy Fire gets past armour, and she makes her cultists act twice. The priest alone beats a level 1 fighter about one fight in eight; with three cultists, one in five. Reach her early, before she raises the dead.<!-- /slot -->
 
 ### Ogre
 <!-- slot:only-bx -->*(BX: HD 4+1, AC 5, club d10, morale 10)*<!-- /slot -->
@@ -360,6 +421,24 @@ Leaders take captives along with their troops: an Orc Captain or a Guard Captain
 
 <!-- slot:tactics -->*Tactics:* a thick shell and two claws that hold a PC still for the Sting. Fights with it run long, so Press, flank and heavy strikes are the way in. *Deadlier:* in BX the sting is save-or-die. To match that, a failed poison roll puts the PC **Down**.<!-- /slot -->
 
+### Giant Python
+<!-- slot:only-bx -->*(BX: rock python, HD 5, AC 6, bite d4 / squeeze 2d4, morale 8)*<!-- /slot -->
+**Threat 3 · Armour 2 · Guard 1 · Wounds 14 · Harm 2** (bludgeoning; the squeeze has its own rule) · **2 dice** · Larger · **Morale 8**.
+
+**Coils:** a PC caught in its coils is **held**, and each of the python's actions becomes a **Squeeze** instead: the PC takes **1 Wound**, with no roll, and stays at 0 Footing. To break free, the PC spends an action and <!-- slot:roll-str -->rolls STR<!-- /slot -->; the python's Threat doesn't count against it. Until then, that's all they can do.
+
+| Act | Action |
+|---|---|
+| **1** | **Coil:** a Crowd. |
+| **2** | **Lunge:** a Slam. |
+| **3** | **Snap:** light attack. |
+| **4** | **Strike:** standard attack. |
+| **5** | **Wrap:** heavy attack. On a failed defense, the PC is caught in its **coils**. |
+| **6** | **Swallow:** a finisher: it swallows a downed PC whole, and they die unless the python is killed within d6 rounds. Otherwise a Wrap. |
+
+<!-- slot:tactics -->*Tactics:* it wins by holding on. In its coils, every action it takes is a Wound with no roll, and breaking free takes a plain STR roll. Disrupt the Wrap, or bring a friend who can hit it while you struggle. A level 1 fighter wins about two fights in three; two pythons are a death trap (13%).<!-- /slot -->
+
+
 ---
 
 ## Swarms
@@ -447,6 +526,23 @@ Swarms follow the rules' swarm rule (§8): one monster for the whole mass, 1 har
 
 <!-- slot:tactics -->*Tactics:* on their own they're brittle; behind a line of Skeletons they're the real danger, wearing down Footing while the swordsmen hold. Close the distance, or put the swordsmen between you and the bows. *Behind the line and the Bones rule aren't simulated.*<!-- /slot -->
 
+### Zombie
+<!-- slot:only-bx -->*(BX: HD 2, AC 8, claw d8, morale 12, always loses initiative)*<!-- /slot -->
+**Threat 1 · Armour 1 · Guard 0 · Wounds 3 · Harm 2** (bludgeoning) · 1 die per squad · **Morale never** · Undead.
+
+**Slow:** zombies act **after** the PCs in each act, not before. A PC who hurts one before its Act 5–6 attack spoils it, as usual.
+
+| Act | Action |
+|---|---|
+| **1** | **Shamble In:** +1 Guard. They press in, shoulder to shoulder. |
+| **2** | **Grasping Hands:** a Shove. On a failure, the PC is also **held**. |
+| **3** | **Claw:** light attack. |
+| **4** | **Bludgeon:** standard attack. |
+| **5** | **Pile On:** heavy attack if another zombie has already attacked this PC this round, or the squad has 2 or more zombies. Otherwise a Bludgeon. |
+| **6** | **Feed:** a finisher, also against a held PC. Otherwise a Pile On. |
+
+<!-- slot:tactics -->*Tactics:* slow fodder. Every tie goes to the PCs, so an Act 4 strike lands before an Act 4 Bludgeon, and a hurt zombie loses its Pile On. A level 1 fighter beats four of them more than nine times in ten. The danger is Grasping Hands in a crowd, which sets up the Feed.<!-- /slot -->
+
 ### Ghoul
 <!-- slot:only-bx -->*(BX: HD 2, AC 6, claw d3 / claw d3 / bite d3 + paralysis, morale 9)*<!-- /slot -->
 **Threat 1 · Armour 2 · Guard 1 · Wounds 3 · Harm 2** (slashing; d3, +1 for several attacks) · 1 die · **Morale 9** · **Takes captives** · Undead.
@@ -483,6 +579,26 @@ Swarms follow the rules' swarm rule (§8): one monster for the whole mass, 1 har
 
 <!-- slot:tactics -->*Tactics:* low harm, but every touch makes the PC worse at surviving the next one, and the drain lasts beyond the fight. Without silver, a fighter can only hold it off by stripping its Guard and spoiling its Embrace, so the real answer is to run, or come back prepared. *Simulated with a silver weapon.*<!-- /slot -->
 
+### Mummy
+<!-- slot:only-bx -->*(BX: HD 5+1, AC 3, touch d12 + disease, morale 12, harmed only by fire and magic, and those deal half damage)*<!-- /slot -->
+**Threat 3 · Armour 3 · Guard 1 · Wounds 9 · Harm 2** (bludgeoning) · 1 die · **Morale never** · Undead.
+
+**Wrappings of the dead:** ordinary weapons deal **half harm**, rounded up, before its Guard soaks. Fire (a torch counts as a standard weapon) and magic weapons deal full harm.
+
+**Mummy rot:** a Wound from a mummy doesn't heal by rest or magic until the PC is cured of the rot (a cure disease spell, or however your game handles disease).
+
+| Act | Action |
+|---|---|
+| **1** | **Ancient Curse:** the PC <!-- slot:roll-con -->rolls CON<!-- /slot -->. Failure: **cursed**, with 1 snag on every roll against this mummy for the rest of the fight (a second curse adds nothing). Cost: lose 1 Footing. |
+| **2** | **Lurch:** a Shove. |
+| **3** | **Rotting Touch:** light attack, with rot. |
+| **4** | **Crushing Grip:** standard attack, with rot. |
+| **5** | **Strangle:** heavy attack, with rot. On a failed defense, the PC is also **held**. |
+| **6** | **Entomb:** a finisher, also against a held PC. Otherwise a Strangle. |
+
+<!-- slot:tactics -->*Tactics:* a slow siege. A sword deals half harm, so the fight runs about 8 rounds, and the curse makes every one of them harder. A torch halves that (91% and 5 rounds at level 1, against 85% and 8 with a sword). Two mummies are beyond a level 1 fighter (34%). *Rot isn't simulated.*<!-- /slot -->
+
+
 ---
 
 ## Mythical beasts
@@ -516,6 +632,62 @@ Swarms follow the rules' swarm rule (§8): one monster for the whole mass, 1 har
 | **6** | **Shriek and Scatter:** if any harpy is hurt or down, this one flies off. Otherwise Talons. |
 
 <!-- slot:tactics -->*Tactics:* they fight from the air and sing PCs out of good positions. Bring a bow or a spear. In a flock, the songs come one after another. *Flight isn't simulated.*<!-- /slot -->
+
+### Troll
+<!-- slot:only-bx -->*(BX: HD 6+3, AC 4, claw d6 / claw d6 / bite d10, regenerates 3 hp a round, morale 10)*<!-- /slot -->
+**Threat 3 · Armour 3 · Guard 0 · Wounds 20 · Harm 3** (slashing) · **3 dice** · Larger · **Morale 10** · **Takes captives**.
+
+*Its HD would give Threat 4 and 4 dice. It's one step lower on both, because its regeneration already makes it tougher than its HD suggests.*
+
+**Regenerates:** at the end of each round it heals **2 Wounds**, unless fire or acid hurt it that round. Taken out, it isn't dead: it gets up again with 1 Wound after d6 rounds, unless its body is burned. A torch counts as a standard weapon.
+
+| Act | Action |
+|---|---|
+| **1** | **Lick Its Wounds:** it heals 1 Wound (not if fire hurt it this round), then a Crowd. |
+| **2** | **Grab and Hurl:** a Slam. |
+| **3** | **Claw:** light attack. |
+| **4** | **Claw, Claw:** standard attack. |
+| **5** | **Crushing Bite:** heavy attack. On a failed defense, the PC is also **held**. |
+| **6** | **Tear Apart:** a finisher, also against a held PC. Otherwise a Crushing Bite. |
+
+<!-- slot:tactics -->*Tactics:* three dice, Harm 3 and 20 Wounds, and it heals 2 every round you don't burn it. A lone fighter rarely wins (19% at level 1, 43% at level 7); fire matters once you can hurt it fast enough (55% with a torch at level 7). Burn the body afterwards, or it gets up again. *Getting up isn't simulated.*<!-- /slot -->
+
+### Gargoyle
+<!-- slot:only-bx -->*(BX: HD 4, AC 5, claw d3 / claw d3 / bite d6 / horn d4, morale 11, harmed only by magic weapons)*<!-- /slot -->
+**Threat 2 · Armour 2 · Guard 2 · Wounds 7 · Harm 2** (piercing; d6, +1 for several attacks) · 1 die · **Morale 11** · Flies.
+
+**Stone hide:** slashing and piercing weapons deal 1 harm less (at least 1). Bludgeoning and magic weapons deal full harm. **Still as stone:** it waits among statues and carvings, and surprises PCs on a 1–4 instead of 1–2.
+
+| Act | Action |
+|---|---|
+| **1** | **Spread Wings:** a Roar, and +1 Guard. |
+| **2** | **Drop from Above:** a Shove. |
+| **3** | **Claw:** light attack. |
+| **4** | **Claws and Horn:** standard attack. |
+| **5** | **Rending Dive:** heavy attack. |
+| **6** | **Turn to Stone:** if it's been hurt this round, it freezes and gains +2 Guard (up to 3); this isn't an attack, so disruption doesn't stop it. Otherwise a Rending Dive. |
+
+<!-- slot:tactics -->*Tactics:* a sword barely scratches it, and Turn to Stone undoes a good round, so fights with gargoyles grind on (two of them take about 10 rounds). Bring a mace or a hammer (81% against two at level 1, against 73% with a sword). The ambush is the real danger. *Flight and surprise aren't simulated.*<!-- /slot -->
+
+### Ochre Jelly
+<!-- slot:only-bx -->*(BX: HD 5, AC 8, touch 2d6 acid, morale 12, harmed only by fire and cold; weapons and lightning divide it)*<!-- /slot -->
+**Threat 3 · Armour 1 · Guard 0 · Wounds 9 · Harm 3** (acid; bludgeoning injuries) · 1 die · **Morale never** · Mindless.
+
+**Divides:** a weapon doesn't wound a jelly that can still take 3 or more Wounds. Instead, the harm that gets past its Guard splits off a **new jelly** with a Wounds score equal to that harm (at most 3), and the old jelly's Wounds score drops by as much (it can always take at least 1 more). The new jelly has the same stat line and its own die. A jelly that can take only 1 or 2 more Wounds doesn't divide: weapons wound it as usual. Fire and cold wound any jelly (a torch counts as a standard weapon).
+
+**Acid:** a failed defense against it eats the PC's armour: −1 Armour for the rest of the fight, down to 0 (in games where armour adds to Footing instead, −1 maximum Footing).
+
+| Act | Action |
+|---|---|
+| **1** | **Flow Around:** the PC is knocked out of position. |
+| **2** | **Engulf the Feet:** a Shove. On a failure, the PC is also **held**. |
+| **3** | **Lash:** light attack, with acid. |
+| **4** | **Acid Touch:** standard attack, with acid. |
+| **5** | **Envelop:** heavy attack, with acid. |
+| **6** | **Dissolve:** a finisher. Otherwise an Envelop. |
+
+<!-- slot:tactics -->*Tactics:* the puzzle monster. A sword only cuts it into more jellies, each with its own die: a level 1 fighter with a sword wins one fight in four, and one with a torch 96 in a hundred. Burn it, or cut it into small pieces and finish them one at a time. Its acid eats your armour, so don't trade blows with it.<!-- /slot -->
+
 
 ---
 

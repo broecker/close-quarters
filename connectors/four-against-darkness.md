@@ -112,8 +112,9 @@ Footing refills after every fight. Wounds carry over between fights like 4AD lif
 
 The monsters in the [bestiary](../bestiary.md) are written for one hero on their own. A 4AD party is three or four characters, so use them like this:
 
-- **Groups** (goblins, bandits, orcs, guards, skeletons, skeleton archers, wolves, boars, giant rats, giant bats, ghouls, giant spiders, harpies) work as written: treat them as vermin or minions, in squads (rules, §8). A party handles about **twice as many** as a lone hero; the table below has the numbers.
-- **Monsters that fight alone** (the ogre, black bear, grizzly bear, giant scorpion, owlbear and wraith) are **bosses** for a party: multiply their **Wounds by one less than the number of characters** (× 3 against four, × 2 against three) and give them **+2 action dice, up to 4**. Against four characters an ogre has 33 Wounds and 4 dice, and an owlbear 42 Wounds and 4 dice; against three, 22 and 28. That puts most of them about level with a 4AD level 5 boss. The grizzly is a little worse, and the owlbear is the worst thing a level 1 party can meet.
+- **Groups** (goblins, bandits, orcs, guards, cultists and their priest, fishmen, skeletons, skeleton archers, zombies, wolves, boars, giant rats, giant bats, ghouls, giant spiders, harpies, gargoyles) work as written: treat them as vermin or minions, in squads (rules, §8). A party handles about **twice as many** as a lone hero; the table below has the numbers.
+- **Monsters that fight alone** (the ogre, black bear, grizzly bear, giant scorpion, owlbear, wraith, mummy, giant python and troll) are **bosses** for a party: multiply their **Wounds by one less than the number of characters** (× 3 against four, × 2 against three) and give them **+2 action dice, up to 4**. Against four characters an ogre has 33 Wounds and 4 dice, and an owlbear 42 Wounds and 4 dice; against three, 22 and 28. That puts most of them about level with a 4AD level 5 boss. The grizzly is a little worse, and the owlbear is the worst thing a level 1 party can meet.
+- **The ochre jelly isn't a boss:** it divides into a crowd of jellies on its own, so use it as written, like a group.
 - **Swarms** (rats, bats, insects) work as written: they're 4AD vermin, one monster per swarm. Use a large swarm against a party.
 - **Rolls:** where a monster makes the PC roll STR, DEX or CON, roll 2d6 + the attack, defense or death bonus.
 - **Morale:** use the morale scores with the core rule (2d6 over the score, they flee), or 4AD's own morale roll if you prefer. *Never* still means never.
@@ -130,22 +131,30 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-4ad-party) ran eac
 | Giant rat | 9 / 11 | 12+ / 12+ | 12+ / 12+ | 10 rats: 0.13 / 0.06 |
 | Goblin | 8 / 9 | 10 / 12+ | 12+ / 12+ | 8 goblins: 0.08 / 0.06 |
 | Bandit | 8 / 8 | 10 / 12+ | 12+ / 12+ | 6 bandits: 0.03 / 0.02 |
+| Cultist (with a priest) | 7 / 11 | 12+ / 12+ | 12+ / 12+ | 6 cultists + priest: 0.06 / 0.04 |
 | Skeleton archer | 7 / 8 | 9 / 12+ | 12+ / 12+ | 5 archers: 0.02 / 0.02 |
+| Zombie | 7 / 8 | 8 / 10 | 11 / 12+ | 8 zombies: 0.15 / 0.06 |
 | Giant bat | 6 / 8 | 10 / 12+ | 12+ / 12+ | 5 bats: 0.03 / 0.02 |
 | Giant spider | 6 / 8 | 9 / 10 | 10 / 12+ | 3 spiders: 0.02 / 0.01 |
 | Skeleton | 6 / 8 | 8 / 10 | 10 / 12+ | 6 skeletons: 0.05 / 0.04 |
 | Ghoul | 6 / 6 | 8 / 9 | 9 / 12+ | 4 ghouls: 0.04 / 0.01 |
+| Fishman | 6 / 6 | 8 / 8 | 8 / 11 | 5 fishmen: 0.06 / 0.04 |
 | Wolf | 5 / 6 | 6 / 8 | 9 / 10 | 4 wolves: 0.03 / 0.01 |
 | Harpy | 4 / 6 | 6 / 8 | 8 / 10 | 3 harpies: 0.06 / 0.03 |
 | Guard (with a captain) | 4 / 6 | 6 / 9 | 8 / 12+ | 4 guards + captain: 0.08 / 0.03 |
 | Boar | 4 / 5 | 6 / 8 | 7 / 8 | 3 boars: 0.06 / 0.05 |
 | Orc (with a captain) | 3 / 6 | 9 / 12+ | 10 / 12+ | 5 orcs + captain: 0.11 / 0.06 |
+| Gargoyle | 2 / 4 | 5 / 6 | 6 / 8 | 3 gargoyles: 0.12 / 0.06 |
+| Ochre jelly | 0 / 1 | 1 / 1 | 1 / 2 | 1 ochre jelly: 0.13 / 0.03 |
 | Wraith (boss, silver weapons) | 1 / 1 | 1 / 1 | 1 / 1 | 1 wraith: 0.10 / 0.08 |
 | Black bear (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 bear: 0.16 / 0.08 |
 | Ogre (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 ogre: 0.18 / 0.10 |
 | Giant scorpion (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 scorpion: 0.18 / 0.12 |
+| Mummy (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 mummy: 0.38 / 0.27 |
 | Grizzly bear (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 grizzly: 0.40 / 0.23 |
+| Giant python (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 python: 0.49 / 0.25 |
 | Owlbear (boss) | 0 / 0 | 0 / 0 | 0 / 1 | 1 owlbear: 0.81 / 0.60 |
+| Troll (boss) | 0 / 0 | 0 / 0 | 0 / 0 | 1 troll: 1.35 / 1.04 |
 
 ---
 
