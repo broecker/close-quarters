@@ -649,7 +649,7 @@ class Fight:
                harry=False, injury_die=None, on_fail=None):
         if g.footwork == "flank" and pc.position != "wall":
             extra_snags += 1
-        if pc.position == "wall":
+        if pc.position == "wall" and "missile" not in g.special:   # a wall doesn't stop missiles
             attackers, extra_snags = 1, 0
         swarm = "swarm" in g.special
         if swarm:                                 # it's all over you: 1 snag, and no position holds
@@ -1470,7 +1470,7 @@ MONSTERS = {
              {1: ("guard", "pos"), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)}),
     "bats": (1, 2, 2, 2, 1, 1, False, "piercing", 8, False, (),
              {1: ("guard", "pos"), 2: ("harry",), 3: ("light",), 4: ("std",), 5: ("heavy", "bleed"), 6: ("flee_if_hurt",)}),
-    "archers": (1, 1, 1, 1, 1, 1, False, "piercing", 12, False, ("undead",),
+    "archers": (1, 1, 1, 1, 1, 1, False, "piercing", 12, False, ("undead", "missile"),
                 {1: ("guard",), 2: ("web",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)}),
     "boars": (2, 1, 0, 3, 2, 1, False, "piercing", 9, False, (),
               {1: ("cry",), 2: ("slam",), 3: ("light",), 4: ("std",), 5: ("heavy", "bleed"), 6: ("finisher",)}),

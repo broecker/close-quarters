@@ -181,7 +181,7 @@ Instead of just moving, you can spend a Dash to **Reposition** and take one of t
 | Position | Effect | How long |
 |---|---|---|
 | **High ground** (stairs, a rock, firm footing) | +1 edge on your attack and defense rolls. | Until you're knocked out of position |
-| **Back to the wall** (a doorway, a tree, a corner) | Only one enemy can reach you at a time. Pile-on (§4) and pack bonuses (a wolf's Drag Down, a bandit's Flank) don't apply to you. | Until you're knocked out of position |
+| **Back to the wall** (a doorway, a tree, a corner) | Each squad reaches you with only one of its members, so pile-on (§4) and pack bonuses (a wolf's Drag Down, a bandit's Flank) don't apply to you. Other squads still attack on their own dice, one member each, and missiles aren't stopped. | Until you're knocked out of position |
 | **Flank** | Pick one enemy: +1 edge on your next attack against it this round. | This round |
 
 You're **knocked out of position** when you fall prone, when you're shoved, or when an enemy repositions around you. You can hold high ground or a wall and still flank.
@@ -246,7 +246,7 @@ The monster's timing sets your starting step: against a **light** attack you rol
 
 **Monster harm** = the monster's Harm (on its stat line: 1 for most, 2 for a captain, 3 for an ogre), **+1** for a heavy attack, **+1** for each extra attacker in a pile-on, and **+1 for every 2 points** your total was below 5. **No single attack deals more than 4 harm.**
 
-**Pile-on:** when a squad attacks you, make **one** defense roll. Each attacker after the first adds 1 snag (up to 2) and +1 harm. A PC with their **back to the wall** faces only one attacker.
+**Pile-on:** when a squad attacks you, make **one** defense roll. Each attacker after the first adds 1 snag (up to 2) and +1 harm. Two squads that attack in the same act are two defense rolls, never one bigger pile-on. A PC with their **back to the wall** faces only one attacker from each squad, and none of this applies to missiles.
 
 <!-- slot:example-defense -->
 > *Example<!-- slot:core-only --> (BX)<!-- /slot -->:* An ogre (Threat 2, Harm 3) Smashes Brakka: a heavy attack, so she defends with disadvantage. Her bonus is +2 for STR, and her Armour 3 against its Threat 2 nets 1 edge: 2d6 + 3. She rolls 5, 2 and 1, keeps the 2 and 1, and totals 6: a success at a cost. She takes the Wager, hoping for a clean block. Tails: a failure. That's 3 + 1 for the heavy attack = 4 harm. Her 3 Footing soaks 3, and she takes 1 Wound. A heavy hit from a larger attacker wounded her, so she rolls a d6 injury, and gets a broken arm. She's now In Debt, so she can't take the Wager again until the debt comes due.
@@ -340,9 +340,10 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 - **Harm:** 1, 2 or 3, what a failed defense against it costs.
 - **Action dice:** 1, unless the stat line gives more.
 
-- **Mobs:** monsters of the same type share **one die**. Everyone in the group who can reach a target takes the action.
-- **Squads:** a big group splits into **squads** of two or three, each with its own die. Monster stat lines say "1 die per squad". In solo play, up to three enemies each get their own die anyway (§10).
-- **Cut through:** when your hit takes out a member of a squad, any harm left over carries to the next member of the same squad (its Guard soaks first, as usual). It keeps fights against hordes of 1-Wound monsters quick.
+- **Squads:** monsters of the same type fight in **squads** of two or three that share **one die** (stat lines say "1 die per squad"). Everyone in the squad who can reach the target takes the action, with one defense roll (pile-on, §4). In solo play, up to three enemies each get their own die instead (§10).
+    - **One type per squad.** Skeletons and skeleton archers are separate squads, each with its own die and its own action block: four skeletons and two archers are three squads (2, 2 and 2).
+    - **Several squads** each act on their own die, and each attack is its own defense roll. Pile-on counts only the squad that's attacking. A leader can Command any squad in the group, whatever its type.
+- **Cut through:** when your hit takes out a member of a squad, any harm left over carries to **one more member of the same squad**, your choice among those you can reach. Every member has its own Guard pool, and that member's Guard soaks first, as usual. Harm carries on only once per hit, and never to another squad. It keeps fights against hordes of 1-Wound monsters quick. A swarm is one monster, so there's nothing to cut through.
 - **Leaders** have 2 dice and +1 Guard. **Command:** in any act, a leader can spend a die to have one squad act again on that number. If the leader is taken out before that act comes up, the extra action is lost.
 - **Big monsters** (larger than a human) often get extra action dice (an ogre has 2). Their heavy hits cause d6 injuries.
 - **Swarms** (rats, bats, insects: creatures too small to fight one at a time) are **one monster** for the whole mass, with Wounds 3, or Wounds 6 and one more action die for a large swarm that fills a room.
@@ -370,7 +371,7 @@ Monsters that are still standing may finish off a downed PC (see the Act 6 finis
 ## 10. Solo play
 
 1. **Commit first.** Set your dice, *then* roll the enemies' dice.
-2. **Up to 3 enemies** each get their own die. Group any more into squads.
+2. **Up to 3 enemies** each get their own die. Group any more into squads, one type per squad (§8).
 3. **Intent is checked when the act comes up.** If a monster's action is impossible or pointless at that point, it steps down to the nearest lower act's action (or up, if nothing lower works).
 4. **Smart enemies** roll 2d6 and use whichever result fits best. **Beasts and ordinary troops** roll 1d6.
 5. **Solo heroes** get +1 maximum Footing. A solo player running a whole party doesn't get it.
