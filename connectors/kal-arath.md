@@ -32,7 +32,8 @@ How this connector compares with plain Kal-Arath, encounter by encounter: [simul
 | Melee attack: STR · missile attack: AGI · spells: INT | **Attack bonus** from that stat. |
 | Dodge: AGI | **Defense bonus** = AGI − 1. There's no blocking with STR. |
 | TOU for death and endurance | **Death bonus** = TOU − 1. |
-| Any other +1 or −1 on a 2d6 roll (a skill, the optional level modifier, outnumbered) | **±1 on the roll**, as in Kal-Arath. |
+| Any other +1 or −1 on a 2d6 roll (a skill, outnumbered) | **±1 on the roll**, as in Kal-Arath. |
+| Kal-Arath's optional level modifier | **Not used.** Levels already raise your Footing and Wounds; a +1 per level on every attack and defense makes fights far too easy. |
 | Advantage / disadvantage | Advantage / disadvantage (3d6, keep the best or worst two). |
 | HP | {{wounds}} |
 | Armour: {{armour-values}} | **Adds to max Footing**, not to Armour: it soaks hits the way Kal-Arath armour does. Your Armour (for defense) is 0. |
@@ -141,7 +142,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-A
 - **intro:** These rules replace combat in *Kal-Arath*. Keep everything else from Kal-Arath (character creation, skills, pacts and spells, travel, foraging, settlements, the oracle and its bestiary) and fight with these rules. You need your own copy of Kal-Arath for its stat blocks and tables.
 - **base-bonus:** Your bonus is the stat Kal-Arath would roll, minus 1 (§0)
 - **armour-threat:** Your armour adds to Footing instead (§0), so your own **Armour** is 0. A monster's **Armour** is half its Kal-Arath armour, and its **Threat** is half its number of HP dice, both rounded down (§0).
-- **level-bonus:** **Level bonus.** Kal-Arath has none, unless you use its optional level modifier: each level you're above or below an enemy is ±1 on your rolls against it. Every other +1 that Kal-Arath would add to a 2d6 roll (a skill, say) adds 1 here too.
+- **level-bonus:** **Level bonus.** None. Don't use Kal-Arath's optional level modifier: your levels already show in your Footing and Wounds. Every other +1 that Kal-Arath would add to a 2d6 roll (a skill, say) adds 1 here too.
 - **attack-bonus:** **STR** − 1 (melee) or **AGI** − 1 (missiles)
 - **defense-bonus:** **AGI** − 1 (you dodge; there's no blocking)
 - **max-footing:** is 3 at levels 1–3, 4 at 4–6 and 5 at 7–9, plus your armour value ({{armour-values}})
@@ -155,12 +156,12 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-A
 - **roll-dex:** rolls AGI
 - **roll-con:** rolls TOU
 
-- **example-bonus:** > *Example:* Wren (STR +2, a +1 bonus) attacks a raider in heavy armour (Armour 1) from higher ground. She has 1 edge and 1 snag, a net of 0, so she rolls 2d6 + 1. With Kal-Arath's optional level modifier, if she were two levels above the raider she'd roll 2d6 + 3.
+- **example-bonus:** > *Example:* Wren (STR +2, a +1 bonus) attacks a raider in heavy armour (Armour 1) from higher ground. She has 1 edge and 1 snag, a net of 0, so she rolls 2d6 + 1. Her level doesn't change the roll.
 - **example-attack:** > *Example:* Brakka, a level 1 warrior with STR +2 and a sword, makes a Heavy Strike against a beast with 4d6 HP and armour 1 (Armour 0, Guard 1, Wounds 12) that she flanked earlier in the round, and Presses 1 Footing. Her roll adds up like this:
   > - **Attack bonus:** +1, her STR +2 minus 1.
   > - **Edges and snags:** 1 edge for the flank; the beast's Armour 0 gives no snags: a net of +1.
   > - **Press:** +1 for the 1 Footing she spends.
-  > - **Level bonus:** none, unless you use Kal-Arath's optional level modifier.
+  > - **Level bonus:** none (Kal-Arath doesn't use one).
   > - **Step:** a Heavy Strike rolls with advantage (3d6, keep the best two), and costs 1 more Footing.
   >
   > So she rolls 2d6 + 1 (STR) + 1 (edges and snags) + 1 (Press) = 2d6 + 3, with advantage: 5, 4 and 2. She keeps the 5 and 4, a total of 12, five over 7. That's 2 harm for the sword plus 5 for the margin: 7 harm. The beast's Guard soaks 1, and it takes 6 Wounds: half of what it can take. The strike cost her 2 Footing in all.
@@ -178,7 +179,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-A
 **For the play aid:**
 
 - **aid-game:** Kal-Arath play aid
-- **aid-bonuses:** **Bonus = your stat − 1:** the same odds as Kal-Arath's 2d6 + stat, 8+. Skills and other +1s add 1; optional level modifier ±1 per level above or below the enemy.
+- **aid-bonuses:** **Bonus = your stat − 1:** the same odds as Kal-Arath's 2d6 + stat, 8+. Skills and other +1s add 1; no level bonus.
 
   **Armour 0:** your armour adds to max Footing instead. **Shield:** {{shield}}.
 - **aid-footing:** **Max Footing** {{max-footing}} · +1 solo · surprised 0

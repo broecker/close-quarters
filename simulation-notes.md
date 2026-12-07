@@ -246,7 +246,8 @@ The simulator compares each fight under plain Kal-Arath combat and under this co
 - **Heavily armoured enemies are easier** under the connector (the duelist: 66% instead of 38%), because Guard soaks once while Kal-Arath armour soaks every hit.
 - **Fights are shorter**: about 2–4 rounds instead of 3–5, because harm grows with a good roll.
 - **Losses differ in kind:** in plain Kal-Arath every loss here is a trip to the Death and Wounding table (not modelled); under the connector three to four in five losses are deaths, the rest Down and dying or stable.
-- **Not simulated:** skills, fate points, spells, shields, the level modifier, criticals and fumbles in plain Kal-Arath, monster specials, Kal-Arath's morale triggers (the simulator uses the core ones), and characters above level 1.
+- **Not simulated:** skills, fate points, spells, shields, criticals and fumbles in plain Kal-Arath, monster specials, Kal-Arath's morale triggers (the simulator uses the core ones), and characters above level 1.
+- **Kal-Arath's optional level modifier is dropped.** A flat bonus on both attack and defense (level 1 solo warrior, 2,000 fights each): against two thugs +0/+1/+2/+3 wins 43/65/83/94%; against the 5d6 champion 12/26/49/73%. Each +1 is worth 15–20 points of win rate, and levels already raise Footing and Wounds, so the connector doesn't use it.
 
 These numbers come from a first pass: the connector's numbers were tuned against a plain-Kal-Arath baseline that leaves out skills and fate, which make real characters sturdier. If your table plays Kal-Arath "pulp" (max HP, a skill or two), compare with the max-HP columns.
 
