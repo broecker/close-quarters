@@ -13,7 +13,7 @@ A fast, player-facing combat system for old-school fantasy games, built around s
 
 | File | What it is |
 |---|---|
-| [rules.md](rules.md) | The core combat rules (draft v0.61, 2d6), independent of any one game |
+| [rules.md](rules.md) | The core combat rules (draft v0.62, 2d6), independent of any one game |
 | [build/](build/) | **Ready-to-play books** for each game, a rulebook, a bestiary and a play aid, as Markdown and as print-ready PDFs: B/X ([rules](build/close-quarters-bx.md), [PDF](build/close-quarters-bx.pdf); [bestiary](build/bestiary-bx.md), [PDF](build/bestiary-bx.pdf)), Four Against Darkness ([rules](build/close-quarters-four-against-darkness.md), [PDF](build/close-quarters-four-against-darkness.pdf); [bestiary](build/bestiary-four-against-darkness.md), [PDF](build/bestiary-four-against-darkness.pdf)), Kal-Arath ([rules](build/close-quarters-kal-arath.md), [PDF](build/close-quarters-kal-arath.pdf); [bestiary](build/bestiary-kal-arath.md), [PDF](build/bestiary-kal-arath.pdf)), Shadowdark ([rules](build/close-quarters-shadowdark.md), [PDF](build/close-quarters-shadowdark.pdf); [bestiary](build/bestiary-shadowdark.md), [PDF](build/bestiary-shadowdark.pdf)). Generated; don't edit |
 | [BUILD.md](BUILD.md) | How the core and a connector combine into a rulebook, and how to keep the simulator in step when a rule changes |
 | [connectors/](connectors/README.md) | How to use Close Quarters with a particular game, and how to write a new connector |

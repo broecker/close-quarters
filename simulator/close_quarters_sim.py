@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Close Quarters combat simulator (rules v0.61).
+Close Quarters combat simulator (rules v0.62).
 
 Runs thousands of fights under the Close Quarters rules (see ../rules.md) to check
 balance, for the core rules with BX characters, for the bestiary, and for the Four
@@ -565,6 +565,8 @@ class Fight:
             return 1, False
         harm = base + (0 if maximum else margin // 3)
         fire = pc.weapon.dtype == "fire"
+        if fire and "fireproof" in g.special:        # the dragon: fire doesn't hurt it
+            return 0, False
         if "halfharm" in g.special and not fire:     # mummy: ordinary weapons deal half harm, rounded up
             harm = -(-harm // 2)
         if "stone" in g.special and pc.weapon.dtype in ("slashing", "piercing"):
@@ -1783,7 +1785,8 @@ def make_boss(rng, enemy):
         u = Unit("Dragon", 1, hd=7)
         return [Group("gen", "Dragon", [u], threat=4, armour=3, guard=1, dtype="slashing", harm=3, dice=4,
                       larger=True, block=DRAGON_GROUND, morale_score=10, smart_enemy=True,
-                      special=frozenset({"boss"}), phase2={"block": DRAGON_AIR, "dice": 3, "aloft": True})]
+                      special=frozenset({"boss", "fireproof"}),
+                      phase2={"block": DRAGON_AIR, "dice": 3, "aloft": True, "special": {"boss", "fireproof"}})]
     if enemy == "vampire":
         u = Unit("Vampire", 1, hd=8)
         return [Group("gen", "Vampire", [u], threat=4, armour=3, guard=2, dtype="piercing", harm=2, dice=3,
@@ -2146,7 +2149,7 @@ def kal_convert(o, n, hd, armour, dmg, attacks, morale):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Close Quarters combat simulator (rules v0.61)")
+    ap = argparse.ArgumentParser(description="Close Quarters combat simulator (rules v0.62)")
     ap.add_argument("--seed", type=int, default=1)
     # one fight, or a party
     ap.add_argument("--log", action="store_true", help="narrate one fight (--build vs --enemy)")

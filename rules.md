@@ -1,8 +1,16 @@
-# <!-- slot:title -->Close Quarters — Core Rules<!-- /slot --> (draft v0.61)
+# <!-- slot:title -->Close Quarters — Core Rules<!-- /slot --> (draft v0.62)
 
 **Close Quarters** is a fast combat system for old-school fantasy games, built on stances, positioning and quick fights. It puts **action-die initiative**, **the Wager** and **Footing** on a **2d6** core: roll two dice, add a bonus, and read the total against 7. The rules are **player-facing**: the players make every roll, and monsters never roll. Initiative is ordered through action selection, and enemies can select their actions randomly; this makes the system solo-friendly.
 
 <!-- slot:core-only -->
+**What's new in v0.62:**
+- **Set Up** is ready from the start of the round and strikes **before** its trigger resolves (§2), with an example.
+- **The PC action block:** each die takes A or B from its act, in any mix (§2).
+- **Squads** (§8): one type per squad, several squads each attack on their own die, Cut through carries to one more member of the same squad, and a wall doesn't stop missiles.
+- **Big monsters wear down:** one action die fewer once they've taken half their Wounds (§8).
+- **The bestiary** has nine new monsters (zombie, mummy, fishman, cultist and cult priest, giant python, troll, gargoyle, ochre jelly) and a **Bosses** section: phases, signature moves, body parts, and a young dragon, a hydra and a vampire.
+- **Kal-Arath** drops the optional level modifier, and there's a draft **Shadowdark** connector.
+
 **What's new in v0.61:**
 - **After the fight** (§11) says what a fight leaves behind, and that experience and treasure come from your game.
 - **Taken alive** (§10) is an optional rule for monsters that take prisoners instead of killing.

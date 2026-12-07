@@ -1,4 +1,4 @@
-# <!-- slot:bestiary-title -->Close Quarters — Bestiary<!-- /slot --> (draft v0.61)
+# <!-- slot:bestiary-title -->Close Quarters — Bestiary<!-- /slot --> (draft v0.62)
 
 These are companion rules to the [Close Quarters combat rules](rules.md): how to build an action block, and ready-made monsters in four groups (humanoids, animals, undead and mythical beasts), swarms, and three bosses.
 
@@ -713,11 +713,13 @@ A boss is the fight at the end of an adventure: a big monster with more going on
 
 ### Young Dragon (boss)
 <!-- slot:only-bx -->*(BX: young red dragon, HD 7, AC 2, claw d6 / claw d6 / bite 2d8, fire breath, morale 10)*<!-- /slot -->
-**Threat 4 · Armour 3 · Guard 1 · Wounds 20 · Harm 3** (slashing) · **4 dice** (3 in the air) · Larger · **Morale 10** · Smart · Flies · Boss.
+**Threat 4 · Armour 3 · Guard 1 · Wounds 20 · Harm 3** (slashing) · **4 dice** (3 in the air) · Larger · **Morale 10** · Smart · Flies · Fireproof · Boss.
 
 *AC 2 would give Armour 4. Like the giant scorpion, it gets 3, or fights with it drag on.*
 
 **Fire Breath** (signature move): every PC in front of it defends against a heavy attack. It's fire: Armour doesn't count.
+
+**Fireproof:** fire never hurts it: a torch deals no harm, and fire spells don't touch it.
 
 **Phase 2, into the air:** at half its Wounds it takes wing. From then on it has **3 dice**, and melee only reaches it in an act in which it attacks: a PC who acts after it in that act, or who has a Set Up waiting ("when it swoops"), can hit it. Ranged attacks and reach weapons hit it as usual.
 
