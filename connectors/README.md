@@ -7,6 +7,7 @@ The [core rules](../rules.md) only know about bonuses, Armour, Threat, Guard, Fo
 | [bx.md](bx.md) | B/X D&D and its descendants (OSE, Black Sword Hack, White Hack) | The reference connector: the core rules' examples use its numbers (the other connectors rewrite them for their games) |
 | [four-against-darkness.md](four-against-darkness.md) | *Four Against Darkness* (party of four, d6) | Draft, simulated against plain 4AD |
 | [kal-arath.md](kal-arath.md) | *Kal-Arath* (solo sword and sorcery, 2d6) | Draft, simulated against plain Kal-Arath |
+| [shadowdark.md](shadowdark.md) | *Shadowdark RPG* (B/X's cousin, d20, ascending AC) | Draft, based on the B/X connector; not yet simulated |
 
 ---
 

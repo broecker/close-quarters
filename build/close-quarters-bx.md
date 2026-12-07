@@ -56,10 +56,10 @@ Then +1 for CON 13+, −1 for CON 8 or less (minimum 1), and +1 at levels 4, 7 a
 | BX stat | Becomes | Conversion |
 |---|---|---|
 | **HD** | **Threat**: snags on a PC's defense roll | **Threat = HD ÷ 2, rounded up.** Ignore pluses. Below 1 HD (½, 1−1) counts as 0. HD 1–2 is Threat 1, 3–4 is 2, 5–6 is 3. |
-| **HD** | **Wounds** | **2 × HD − 1** (minimum 1), or **3 × HD − 1** for a monster larger than a human. A plus of +2 or more counts as one more HD (a wolf's 2+2 counts as 3). Leaders get +1, to a maximum of 3. |
+| **HD** | **Wounds** | **2 × HD − 1** (minimum 1), or **3 × HD − 1** for a monster larger than a human. A plus of +2 or more counts as one more HD (a wolf's 2+2 counts as 3). Leaders get +1. |
 | **AC** | **Armour**: snags on a PC's attack roll | **Armour = (9 − AC) ÷ 2, rounded up** (or (AAC − 10) ÷ 2). AC 9 = 0, AC 8–7 = 1, AC 6–5 = 2, AC 4–3 = 3, AC 2–1 = 4. |
 | **Damage** | **Harm** + damage type | Take the monster's biggest attack: an average of 3.5 or less (d6 and below) is **Harm 1**, 4–6 (d8, d10, 2d4) is **Harm 2**, 7 or more (2d6, 2d8) is **Harm 3**. Add **+1** if it makes several attacks a round **or** is larger than a human (only once, and Harm 3 at most). Tag it bludgeoning, slashing or piercing for injuries. |
-| — | **Guard** (0–3): a pool that soaks harm before Wounds | Reckless brutes 0 · trained fighters and skittish creatures 1 · agile, flying or incorporeal creatures 2 · masters 3. Leaders get +1. |
+| — | **Guard** (0–3): a pool that soaks harm before Wounds | Reckless brutes 0 · trained fighters and skittish creatures 1 · agile, flying or incorporeal creatures 2 · masters 3. Leaders get +1, to a maximum of 3. |
 | **Size** | **Larger** | Larger than a human: its heavy attacks cause d6 injuries, it has 3 × HD − 1 Wounds, and it gets **1 action die per 3 HD**, rounded up (an ogre has 2), **+1 if it makes three or more attacks a round** (a bear's claw, claw and bite: 3 dice). |
 | **Morale** | Morale | Unchanged. Rolled in the Retreat phase. **Never** (undead, constructs) means it never checks. |
 | **Intelligence** | Smart or not | **Smart** enemies roll 2d6 for their act in solo play and pick the one that fits best. Beasts and mindless monsters roll 1d6. |
