@@ -148,6 +148,8 @@ There is **no initiative roll**. The act you pick *is* your initiative: earlier 
 | **5** | **Heavy Strike:** attack with **advantage**. Costs 1 Footing. Not possible with light weapons, or while off balance. | **Set Up:** ready the die and name a trigger. When the trigger happens, spend the die on a free Act 4 action. |
 | **6** | **Focused Action:** any action, rolled with **advantage**. | **Withdraw:** ready the die. Spend it in the Retreat phase to retreat with advantage. |
 
+Each die takes **one option from its act's row**, A or B. The columns aren't separate pools: your two dice can take two A options, two B options or one of each, and both can sit on the same act.
+
 Each weapon can attack **once per round**.
 
 ### Repositioning
