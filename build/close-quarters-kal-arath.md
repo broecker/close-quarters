@@ -145,12 +145,14 @@ There is **no initiative roll**. The act you pick *is* your initiative: earlier 
 | **2** | **Dash:** move an extra short distance, or **Reposition** (see below). | **Hasty Action:** any non-attack action, rolled with **disadvantage**. |
 | **3** | **Light Strike:** attack with **disadvantage**. Not possible with heavy weapons. | **Recover:** takes your whole round, and your other die can only Draw or stow. Restore your Footing to its maximum. |
 | **4** | **Standard Strike:** a normal attack. | **Standard Action:** any action, rolled normally. |
-| **5** | **Heavy Strike:** attack with **advantage**. Costs 1 Footing. Not possible with light weapons, or while off balance. | **Set Up:** ready the die and name a trigger. When the trigger happens, spend the die on a free Act 4 action. |
+| **5** | **Heavy Strike:** attack with **advantage**. Costs 1 Footing. Not possible with light weapons, or while off balance. | **Set Up:** name a trigger when you set your dice. The die is ready from the start of the round: when the trigger happens, take a free Act 4 action **before** the triggering action resolves. Unused, it's lost at the end of the round. |
 | **6** | **Focused Action:** any action, rolled with **advantage**. | **Withdraw:** ready the die. Spend it in the Retreat phase to retreat with advantage. |
 
 Each die takes **one option from its act's row**, A or B. The columns aren't separate pools: your two dice can take two A options, two B options or one of each, and both can sit on the same act.
 
 Each weapon can attack **once per round**.
+
+> *Example:* Wren has a spear and faces a boar. She sets one die to **Set Up**, with the trigger "when the boar comes at me". The boar's die shows 2, a **Charge**. As it comes at her in Act 2, her Set Up fires first: a Standard Strike, before the Charge lands. If the boar had rolled a 5 instead, a hit from her Set Up would have spoiled its Tusk Rip (see Disruption above). Either way her spear has now attacked, so she can't strike again this round.
 
 ### Repositioning
 

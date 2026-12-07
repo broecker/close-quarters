@@ -60,7 +60,22 @@ Up to v0.6, edges minus snags counted for at most ±3, with Press and level bonu
 
 Up to v0.6, every monster also rolled a d6 for **footwork** each round: on a 5 it flanked (1 snag on the PC's defense), on a 6 it crowded in (+1 Guard, the PC out of position). v0.61 drops the roll; monsters reposition only through their action blocks, with **Flank** and **Crowd** as toolbox tricks, and big monsters Roar and Crowd in Act 1. With the same seeds (1,000 fights per cell), a solo level 1 fighter now wins a few points more often against groups (3 orcs and a captain 85% instead of 82%, 2 guards and a captain 80% instead of 77%, 4 skeletons 95% instead of 92%), and the encounter budgets for groups grow by one or two (orcs with a captain from 3 to 5 at level 1). Lone big monsters come out about the same or a little harder, because their Crowd now comes every time they roll a 1. Groups are the place to look if the bestiary now feels too easy.
 
-### Success on 7 or on 8
+### Set Up: ready all round, fires before its trigger
+
+Set Up used to be readied in Act 5, so it could only catch a monster's Act 6 action. It's now ready from the start of the round and strikes before its trigger resolves. Switch `--setup any` (smart PCs swap their strike for a Set Up that fires on the first monster action) or `--setup heavy` (it fires only on an Act 5–6 action, otherwise the die is lost); `--setup-share` sets how often they do it. BX bestiary check, smart solo fighter, seed 3, 600 fights per cell, win rate at levels 1 / 4 / 7:
+
+| Encounter | Heavy Strikes (default) | Standard Strikes only | Set Up, any trigger | Set Up, heavy attacks only |
+|---|---|---|---|---|
+| 3 orcs + captain | 89 / 91 / 99% | 83 / 91 / 98% | 78 / 86 / 98% | 82 / 87 / 97% |
+| 1 ogre | 83 / 90 / 99% | 84 / 90 / 99% | 82 / 88 / 99% | 75 / 83 / 98% |
+| 1 owlbear | 24 / 34 / 65% | 32 / 42 / 76% | 28 / 37 / 73% | 22 / 35 / 62% |
+| 2 guards + captain | 79 / 88 / 98% | 73 / 85 / 99% | 57 / 67 / 94% | 63 / 73 / 94% |
+| 1 grizzly | 55 / 68 / 95% | 56 / 67 / 93% | 51 / 62 / 92% | 50 / 57 / 89% |
+
+- **It isn't a hard counter to heavy attacks.** An Act 4 Standard Strike already lands before a monster's Act 5–6 attack and spoils it, so striking first buys little there. Used every round, Set Up does a little worse than plain Standard Strikes: an early trigger fires before the PC's own Flank, and against a group the first monster to act isn't always the one to hit.
+- **It's a situational tool,** for an enemy that acts early (the boar's Act 2 Charge), one coming into reach, or an ally about to be hit. The simulator's PCs don't use it by default.
+- The simulator used to fall back on a late Set Up when a planned Heavy Strike became impossible (Footing gone before Act 5). That move no longer exists, so the die is now lost; the BX bestiary check moved by run-to-run noise, so the tables stand.
+
 
 Switch `--d6-target 8`: success on 8+, exactly 7 at a cost, everything else unchanged (seed 32, 1,000 fights per cell; same smart solo fighter as the bestiary section, before the v0.61 changes to big monsters). Win rate, then PC deaths per fight:
 

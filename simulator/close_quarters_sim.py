@@ -92,7 +92,7 @@ class PC:
     attacked: bool = False
     hurt: bool = False     # lost a Wound this round
     harmed: bool = False   # took any harm this round, even if Footing soaked it
-    setup_pending: bool = False
+    setup_ready: bool = False   # Set Up: live from the start of the round, fires before its trigger
     withdraw: bool = False
     cleave: int = 0
     plan_press: int = 0
@@ -496,8 +496,7 @@ class Fight:
         if not g:
             return
         if kind == "heavy" and (pc.footing == 0 or pc.weapon.wclass == "light"):
-            pc.setup_pending = True
-            return
+            return                                # can't Heavy Strike any more: the die is lost
         if kind == "light" and pc.weapon.wclass == "heavy":
             return
         if kind == "heavy":
@@ -1129,6 +1128,28 @@ class Fight:
         return plan[:pc.dice]
 
     def plan_pc(self, pc):
+        plan = self._plan_pc(pc)
+        if self.o.setup != "off" and pc.policy == "smart" and not pc.spell:
+            strikes = [x for x in plan if x[1].startswith("strike_")]
+            if strikes and self.rng.random() < self.o.setup_share:
+                plan = [x for x in plan if x not in strikes] + [(5, "setup")]
+                pc.setup_ready = True
+        return plan
+
+    def setup_fires(self, g, act):
+        """Set Up: a ready die strikes before the triggering monster action resolves."""
+        if not g.active:
+            return
+        trig = self.o.setup == "any" or (self.o.setup == "heavy" and act >= 5)
+        for pc in self.standing_pcs():
+            if pc.setup_ready and trig and g.alive_units:
+                pc.setup_ready = False
+                old, pc.focus = pc.focus, g.alive_units[0]
+                self.log(f"    {pc.name}'s SET UP fires on {g.name} (act {act})")
+                self.pc_strike(pc, "standard", focus=True)
+                pc.focus = old
+
+    def _plan_pc(self, pc):
         if pc.out:
             return []
         if pc.policy == "random":
@@ -1314,7 +1335,7 @@ class Fight:
         self.war_cry = 0
         self.aid_dice = []
         for pc in self.pcs:
-            pc.struck = pc.attacked = pc.setup_pending = pc.hurt = pc.withdraw = pc.harmed = False
+            pc.struck = pc.attacked = pc.setup_ready = pc.hurt = pc.withdraw = pc.harmed = False
             pc.flank_target, pc.cleave = None, 0
         for g in self.groups:
             g.hit = False
@@ -1324,14 +1345,11 @@ class Fight:
             f"{p.name} W {p.hp} F {p.footing}{' ' + p.out if p.out else ''} {plans[p.name]}" for p in self.pcs)
             + " | enemies " + ", ".join(f"{g.name}{'(cmd)' if c else ''}:{a}" for a, g, c in edice))
         for act in range(1, 7):
-            # monsters act first in each act; PCs who set up a strike hit after the monster acts
+            # monsters act first in each act; a ready Set Up strikes before its trigger resolves
             for a, g, cmd in edice:
                 if a == act:
+                    self.setup_fires(g, act)
                     self.enemy_act(g, act, cmd)
-                    for pc in self.standing_pcs():
-                        if pc.setup_pending and self.any_enemy():
-                            pc.setup_pending = False
-                            self.pc_strike(pc, "standard")
             for pc in self.pcs:
                 for a, action in plans[pc.name]:
                     if a == act:
@@ -1854,6 +1872,10 @@ def main():
                     help="4AD bestiary: a lone monster gets Wounds x M and +D action dice, at most C (M:D or M:D:C; M=n is the party size, n-1 one less)")
     ap.add_argument("--d6-fad", choices=["half", "full"], default="half", help="4AD class bonus halved or 1:1")
     ap.add_argument("--d6-fad-base", type=int, default=1, help="4AD base bonus")
+    ap.add_argument("--setup", choices=["off", "any", "heavy"], default="off",
+                    help="smart PCs use Set Up (ready from the start of the round, fires before its trigger) instead "
+                         "of their strike: trigger on any monster action, or only on an Act 5-6 one")
+    ap.add_argument("--setup-share", type=float, default=1.0, help="share of rounds a smart PC uses Set Up")
     # Kal-Arath
     ap.add_argument("--kal-level", type=int, default=1)
     ap.add_argument("--kal-hp", choices=["roll", "max"], default="roll")
