@@ -26,6 +26,7 @@ A fast, player-facing combat system for old-school fantasy games, built around s
 | [open-questions.md](open-questions.md) | What's still undecided |
 | [play-aid/](play-aid/play-aid.html) | The template for the two-sided, foldable play aid (US Letter, landscape). Each game's play aid is built from it: B/X ([PDF](build/play-aid-bx.pdf)), Four Against Darkness ([PDF](build/play-aid-four-against-darkness.pdf)), Kal-Arath ([PDF](build/play-aid-kal-arath.pdf)), Shadowdark ([PDF](build/play-aid-shadowdark.pdf)) |
 | [simulator/](simulator/) | The Python simulator used to balance the rules and the connectors |
+| [pointcrawl/](pointcrawl/README.md) | **Point-crawl Dungeons** (v0.1): offline solo tables that build a dungeon one room at a time, with danger, traps, factions, a quest and a flight out, populated from the bestiary. [Rules](pointcrawl/pointcrawl.md) ([PDF](pointcrawl/pointcrawl.pdf)), a four-page [player aid](pointcrawl/player-aid.pdf), and their own simulator |
 
 ## The simulator
 
@@ -42,8 +43,12 @@ python3 close_quarters_sim.py --kal 2000                      # Kal-Arath connec
 
 The simulator plays the current rules (v0.61) only; `--help` lists the options. Earlier versions, including the d20 core, are in the git history.
 
+## Point-crawl Dungeons
+
+[Point-crawl Dungeons](pointcrawl/README.md) (v0.1) gives Close Quarters somewhere to fight: a table-driven solo dungeon generator. You set only the dungeon's size; rooms appear one at a time as you explore, each new room makes its area likelier to end, and a danger die climbs towards the heart. It has its own [simulator](pointcrawl/simulator/pointcrawl_sim.py) (Python 3, no dependencies).
+
 ## License
 
-The rules, connectors, bestiary and play aid are © 2026 Markus Broecker and licensed under [Creative Commons Attribution-ShareAlike 4.0](LICENSE) (CC BY-SA 4.0).
+The rules, connectors, bestiary, play aid and Point-crawl Dungeons are © 2026 Markus Broecker and licensed under [Creative Commons Attribution-ShareAlike 4.0](LICENSE) (CC BY-SA 4.0).
 
-The simulator code is licensed under the [MIT License](simulator/LICENSE).
+The simulator code (including Point-crawl Dungeons' simulator and renderer) is licensed under the [MIT License](simulator/LICENSE).
