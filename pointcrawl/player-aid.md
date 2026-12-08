@@ -242,16 +242,16 @@ Reroll a name that's already on the map.
 
 ### Group sizes
 
-**Budget:** the biggest group a solo fighter beats 80% of the time (bestiary, v0.62). Halve it for a thief or magic-user. 8 means 8 or more.
+**Budget:** the biggest group a solo fighter beats 80% of the time (bestiary, v0.63). Halve it for a thief or magic-user. 8 means 8 or more.
 
 | Monster | L1 | L4 | L7 | Monster | L1 | L4 | L7 |
 |---|---|---|---|---|---|---|---|
 | Goblin | 8 | 8 | 8 | Giant spider | 6 | 7 | 8 |
-| Bandit | 6 | 8 | 8 | Wolf | 4 | 5 | 8 |
-| Orc | 4 | 7 | 8 | Giant bat | 5 | 6 | 8 |
-| Skeleton | 6 | 7 | 8 | Boar | 2 | 4 | 6 |
-| Zombie | 5 | 6 | 8 | Harpy | 2 | 4 | 7 |
-| Ghoul | 6 | 6 | 8 | Black bear | 0 | 1 | 2 |
+| Bandit | 6 | 8 | 8 | Wolf | 4 | 6 | 8 |
+| Orc | 4 | 5 | 8 | Giant bat | 6 | 7 | 8 |
+| Skeleton | 6 | 8 | 8 | Boar | 2 | 2 | 6 |
+| Zombie | 5 | 6 | 8 | Harpy | 2 | 4 | 6 |
+| Ghoul | 6 | 7 | 8 | Black bear | 1 | 1 | 1 |
 | Wraith (silver) | 1 | 1 | 2 | Ogre | 1 | 1 | 2 |
 | Owlbear | 0 | 0 | 0 | | | | |
 

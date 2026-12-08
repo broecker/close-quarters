@@ -28,7 +28,7 @@ PC policies (--policy):
   random  Random acts, options, targets, Press and Wager flips.
   simple  Strikes every round (Heavy if it can), takes the Wager on any graze or failure,
           Recovers at 0 Footing.
-  smart   Uses terrain, flanks, picks targets, times Recover and Presses for kills.
+  smart   Uses terrain, flanks, picks targets, Recovers at 1 Footing or less and Presses for kills.
 """
 import argparse
 import random
@@ -703,9 +703,9 @@ class Fight:
         elif action == "withdraw":
             pc.withdraw = True
         elif action == "recover":
-            # Recover: back to max Footing
+            # Recover: +d6 Footing, up to the maximum (the other die only on Acts 1-3: see the plans)
             pc.prone = False
-            pc.footing = max(pc.footing, pc.max_footing)
+            pc.footing = max(pc.footing, min(pc.max_footing, pc.footing + self.d(6)))
             self.log(f"    {pc.name} RECOVERS -> Footing {pc.footing}")
         elif action == "reposition":
             self.reposition(pc)
@@ -1317,8 +1317,12 @@ class Fight:
             if action in ("hasty", "standard", "focused") and pc.spell and self.rng.random() < 0.5:
                 action = "cast"
             plan.append((act, action))
-        if any(a == "recover" for _, a in plan):  # Recover takes the whole round
-            plan = [(3, "recover")] + [(1, "draw") for a, x in plan if x == "draw"]
+        if any(a == "recover" for _, a in plan):  # Recover: the other dice only on Acts 1-3
+            rest = []
+            for _ in range(pc.dice - 1):
+                act = self.d(3)
+                rest.append((act, self.rng.choice([o for o in self.BLOCK[act] if o != "recover"])))
+            return rest + [(3, "recover")]
         return plan
 
     def losing(self, pc):
@@ -1327,11 +1331,16 @@ class Fight:
 
     def option_plan(self, pc, kind, press):
         pc.plan_press = press
-        if kind == "recover":
-            plan = [(3, "recover")]
+        if kind == "recover":                       # the other die on Acts 1-3; strike first (a miss costs less)
             if pc.disarmed:
-                plan.insert(0, (1, "draw"))
-            return plan
+                other = (1, "draw")
+            elif pc.bleeding:
+                other = (2, "staunch")
+            elif pc.weapon.wclass != "heavy":
+                other = (3, "strike_light")
+            else:
+                other = (2, "reposition")
+            return [other, (3, "recover")] if pc.dice > 1 else [(3, "recover")]
         plan = [(1, "draw")] if pc.disarmed else []
         plan.append((5, "strike_heavy") if kind == "heavy" else (3, "strike_light") if kind == "light"
                     else (4, "strike_standard"))
@@ -1393,9 +1402,9 @@ class Fight:
             if f == 0 or pc.prone:
                 return self.option_plan(pc, "recover", 0)
             return self.option_plan(pc, "heavy" if heavy_ok else "standard", 0)
-        # smart: Recover at 0 Footing, staunch Bleeding with the second die, Heavy Strikes with 2+ Footing,
-        # and Press 1 to finish off a target (or when attacking the leader with Footing to spare)
-        if f == 0 or pc.prone:
+        # smart: Recover at 1 Footing or less, staunch Bleeding with the second die, Heavy Strikes with
+        # 2+ Footing, and Press 1 to finish off a target (or when attacking the leader with Footing to spare)
+        if f <= 1 or pc.prone:
             return self.option_plan(pc, "recover", 0)
         tg, tu = self.choose_target(pc)
         heavy = heavy_ok and f >= 2

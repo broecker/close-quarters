@@ -122,42 +122,42 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-4ad-party) ran eac
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | PC deaths per fight, level 1 |
 |---|---|---|---|---|
-| Bandit | 9 / 10 | 10 / 12+ | 11 / 12+ | 6 bandits: 0.03 / 0.03 |
-| Giant rat | 8 / 10 | 10 / 12+ | 12+ / 12+ | 10 rats: 0.11 / 0.06 |
-| Giant bat | 8 / 9 | 10 / 12+ | 12+ / 12+ | 5 bats: 0.03 / 0.01 |
-| Goblin | 8 / 9 | 10 / 12+ | 12+ / 12+ | 8 goblins: 0.08 / 0.06 |
-| Cultist (with a priest) | 6 / 12+ | 12+ / 12+ | 12+ / 12+ | 6 cultists + priest: 0.06 / 0.03 |
-| Skeleton archer | 6 / 8 | 9 / 11 | 10 / 12+ | 5 archers: 0.03 / 0.02 |
-| Giant spider | 6 / 8 | 8 / 10 | 10 / 12+ | 3 spiders: 0.03 / 0.01 |
-| Zombie | 6 / 8 | 8 / 11 | 10 / 12+ | 8 zombies: 0.14 / 0.07 |
+| Giant rat | 8 / 10 | 12+ / 12+ | 12+ / 12+ | 10 rats: 0.11 / 0.09 |
+| Cultist (with a priest) | 6 / 11 | 12+ / 12+ | 12+ / 12+ | 6 cultists + priest: 0.08 / 0.04 |
+| Goblin | 8 / 9 | 10 / 12+ | 11 / 12+ | 8 goblins: 0.12 / 0.06 |
+| Giant bat | 7 / 8 | 10 / 12+ | 12+ / 12+ | 5 bats: 0.05 / 0.02 |
+| Bandit | 7 / 8 | 8 / 12+ | 11 / 12+ | 6 bandits: 0.04 / 0.03 |
+| Skeleton archer | 7 / 8 | 9 / 11 | 11 / 12+ | 5 archers: 0.03 / 0.01 |
+| Zombie | 6 / 8 | 9 / 10 | 9 / 12+ | 8 zombies: 0.20 / 0.07 |
+| Giant spider | 6 / 7 | 8 / 10 | 10 / 12+ | 3 spiders: 0.03 / 0.02 |
 | Skeleton | 6 / 7 | 8 / 10 | 10 / 12+ | 6 skeletons: 0.06 / 0.03 |
-| Ghoul | 6 / 6 | 7 / 8 | 10 / 10 | 4 ghouls: 0.03 / 0.01 |
-| Fishman | 5 / 6 | 8 / 8 | 10 / 12+ | 5 fishmen: 0.07 / 0.04 |
-| Wolf | 5 / 6 | 7 / 8 | 8 / 9 | 4 wolves: 0.02 / 0.01 |
-| Harpy | 4 / 6 | 6 / 9 | 8 / 8 | 3 harpies: 0.05 / 0.03 |
-| Guard (with a captain) | 4 / 6 | 6 / 9 | 8 / 12+ | 4 guards + captain: 0.07 / 0.03 |
-| Boar | 4 / 5 | 6 / 7 | 7 / 8 | 3 boars: 0.08 / 0.04 |
-| Gargoyle | 4 / 4 | 5 / 6 | 6 / 8 | 3 gargoyles: 0.10 / 0.05 |
-| Orc (with a captain) | 3 / 7 | 9 / 9 | 10 / 12+ | 5 orcs + captain: 0.11 / 0.05 |
-| Ochre jelly | 0 / 1 | 1 / 1 | 1 / 2 | 1 ochre jelly: 0.12 / 0.04 |
-| Wraith (boss, silver weapons) | 0 / 1 | 1 / 1 | 1 / 1 | 1 wraith: 0.11 / 0.07 |
-| Ogre (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 ogre: 0.18 / 0.10 |
-| Giant scorpion (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 scorpion: 0.20 / 0.11 |
-| Black bear (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 bear: 0.13 / 0.09 |
-| Mummy (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 mummy: 0.36 / 0.24 |
-| Grizzly bear (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 grizzly: 0.32 / 0.21 |
-| Giant python (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 python: 0.40 / 0.23 |
-| Owlbear (boss) | 0 / 0 | 0 / 0 | 0 / 1 | 1 owlbear: 0.76 / 0.48 |
-| Troll (boss) | 0 / 0 | 0 / 0 | 0 / 0 | 1 troll: 1.37 / 1.08 |
+| Fishman | 6 / 6 | 8 / 8 | 10 / 10 | 5 fishmen: 0.07 / 0.04 |
+| Ghoul | 5 / 6 | 6 / 8 | 9 / 10 | 4 ghouls: 0.02 / 0.01 |
+| Wolf | 5 / 6 | 6 / 8 | 8 / 10 | 4 wolves: 0.03 / 0.01 |
+| Guard (with a captain) | 4 / 6 | 5 / 10 | 7 / 12+ | 4 guards + captain: 0.07 / 0.04 |
+| Orc (with a captain) | 3 / 6 | 6 / 10 | 9 / 12+ | 5 orcs + captain: 0.13 / 0.08 |
+| Boar | 4 / 5 | 6 / 7 | 6 / 9 | 3 boars: 0.07 / 0.04 |
+| Harpy | 4 / 5 | 6 / 6 | 6 / 10 | 3 harpies: 0.06 / 0.03 |
+| Gargoyle | 2 / 4 | 5 / 6 | 6 / 8 | 3 gargoyles: 0.10 / 0.05 |
+| Ochre jelly | 1 / 1 | 1 / 1 | 1 / 2 | 1 ochre jelly: 0.11 / 0.04 |
+| Black bear (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 bear: 0.12 / 0.09 |
+| Giant scorpion (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 scorpion: 0.14 / 0.06 |
+| Ogre (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 ogre: 0.12 / 0.08 |
+| Wraith (boss, silver weapons) | 0 / 1 | 1 / 1 | 1 / 1 | 1 wraith: 0.12 / 0.08 |
+| Giant python (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 python: 0.34 / 0.17 |
+| Grizzly bear (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 grizzly: 0.30 / 0.20 |
+| Mummy (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 mummy: 0.36 / 0.21 |
+| Owlbear (boss) | 0 / 0 | 0 / 0 | 0 / 1 | 1 owlbear: 0.69 / 0.45 |
+| Troll (boss) | 0 / 0 | 0 / 0 | 0 / 0 | 1 troll: 1.44 / 1.04 |
 
 The bosses, scaled as above: win rate, then PC deaths per fight, for **three characters / four characters**.
 
 | Boss | Level 1 | Level 3 | Level 5 |
 |---|---|---|---|
-| Young dragon | 64% / 92%, 0.94 / 0.41 | 90% / 99%, 0.32 / 0.14 | 98% / 100%, 0.16 / 0.05 |
-| Hydra (6 / 7 heads) | 93% / 94%, 0.30 / 0.41 | 100% / 99%, 0.07 / 0.13 | 100% / 100%, 0.02 / 0.03 |
-| Vampire | 71% / 88%, 0.73 / 0.49 | 93% / 99%, 0.21 / 0.08 | 99% / 100%, 0.08 / 0.02 |
-| Vampire and 3 / 4 ghouls | 46% / 78%, 1.35 / 0.91 | 83% / 97%, 0.56 / 0.25 | 96% / 100%, 0.21 / 0.09 |
+| Young dragon | 69% / 93%, 0.83 / 0.39 | 89% / 98%, 0.35 / 0.14 | 96% / 99%, 0.18 / 0.07 |
+| Hydra (6 / 7 heads) | 93% / 96%, 0.31 / 0.40 | 99% / 100%, 0.10 / 0.13 | 100% / 100%, 0.03 / 0.07 |
+| Vampire | 72% / 88%, 0.68 / 0.49 | 92% / 99%, 0.25 / 0.09 | 98% / 100%, 0.09 / 0.04 |
+| Vampire and 3 / 4 ghouls | 51% / 81%, 1.26 / 0.87 | 82% / 97%, 0.61 / 0.27 | 92% / 99%, 0.31 / 0.13 |
 
 ---
 

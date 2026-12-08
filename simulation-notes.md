@@ -100,41 +100,51 @@ A critical defense ripostes only if the PC **blocked** (STR) rather than dodged 
 - **4AD** characters count as blocking, so the 4AD studies are unchanged.
 - **Kal-Arath** heroes dodge with AGI − 1 or block with STR − 2. A strong warrior blocks at the bonus he defended with before, so the Kal-Arath studies are unchanged; agile heroes dodge and don't riposte (see the Kal-Arath sections).
 
+### Recover: +d6 Footing (v0.63)
+
+**Recover** used to take the whole round and put Footing back to its maximum. Now it gives **+d6 Footing**, up to the maximum, and the PC's other die can only go on Acts 1–3 that round (a Light Strike, a Dash or Reposition, Aid). The smart PC recovers at 1 Footing or less, striking first with its other die. Same seeds, old rule against new (2,000 fights a cell for the level spread):
+
+- **BX fighter in chain and shield**, smart, against 2 wolves · 3 orcs + captain · an ogre · 2 ogres. Level 1: 96% → 96% · 86% → 85% · 87% → 87% · 39% → 39%. Level 4: 99% → 98% · 93% → 90% · 93% → 90% · 52% → 51%. Level 7: 100% → 100% · 99% → 97% · 99% → 97% · 86% → 82%.
+- **The bestiary** (1,000 fights a cell): on average 0.4 points lower, with single fights moving by up to 7 points down and 9 up. Long fights at high level lose most, because a level 7 fighter's maximum Footing (5–6) is more than a d6 usually gives: the vampire at level 7 went from about 82% to 76%, the vampire with two ghouls from 56% to 46%. Budgets moved both ways (orcs 7 → 5 and boars 4 → 2 at level 4; wolves, spiders, ghouls, bats and zombies up by one).
+- **4AD** parties barely notice (on average −0.1 points against plain-4AD enemies, +0.1 against the bestiary, the same deaths per fight): they rarely run out of Footing. The tables in the 4AD section below the comparison with plain 4AD are from v0.63; that comparison itself didn't move.
+- **Kal-Arath** heroes lose most. Against Kal-Arath-style enemies (the short fights of the connector study) nothing changes (+0.6 points on average), but against the bestiary they win 4.7 points less on average, and up to 22 less in long fights at level 5 (gargoyles 74% → 52%, the mummy 94% → 84%). Their armour adds to their Footing, so their maximum is 6–7, which a d6 rarely refills; the old Recover filled it at once.
+- **Tested and rejected:** a choice between the old full Recover and a quick +2 (no gain: the smart PC almost always took the full one); +2 or +3 as the only Recover (−7 and −4 points for a BX fighter); d3 + the DEX bonus (−7: a fighter's DEX bonus is usually 0, and thieves didn't gain either).
+
 ## The bestiary against a BX fighter
 
 Cut through keeps fights against hordes of 1-Wound monsters quick without changing who wins: in the d20 version's simulations, 4 skeletons went from 7.2 rounds to 5.1, and 4 goblins from 3.5 to 2.8, while win rates moved by 1–3 points. All the numbers in this document include it.
 
-These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switches `--bestiary` for the fight table and `--budget` for the budget table). The PC is a smart solo fighter: STR 13+, a sword, chain and shield. Each cell is 1,000 fights (1,500 for the budget table). Win rate, then average rounds:
+These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switches `--bestiary` for the fight table and `--budget` for the budget table). The PC is a smart solo fighter: STR 13+, a sword, chain and shield. Each cell is 1,000 fights (1,000 for the budget table too). The table is from v0.63, with Recover at +d6; the notes below it were written for earlier versions, and their figures can differ from it by a few points. Win rate, then average rounds:
 
 | Encounter | Level 1 | Level 4 | Level 7 |
 |---|---|---|---|
-| 4 goblins | 96%, 2.8 rounds | 99%, 2.5 | 100%, 2.1 |
-| 3 bandits | 96%, 3.4 | 98%, 3.2 | 100%, 2.6 |
-| 3 orcs + captain | 85%, 3.0 | 93%, 3.0 | 99%, 2.4 |
-| 1 ogre | 89%, 5.4 | 93%, 5.4 | 99%, 4.1 |
-| 2 wolves | 96%, 3.6 | 99%, 3.5 | 100%, 2.8 |
-| 1 black bear | 81%, 4.1 | 88%, 4.1 | 99%, 3.1 |
+| 4 goblins | 96%, 2.7 rounds | 98%, 2.6 | 99%, 2.1 |
+| 3 bandits | 96%, 3.4 | 98%, 3.2 | 99%, 2.7 |
+| 3 orcs + captain | 83%, 2.9 | 90%, 3.0 | 97%, 2.4 |
+| 1 ogre | 86%, 5.2 | 92%, 5.4 | 98%, 4.1 |
+| 2 wolves | 96%, 3.5 | 98%, 3.5 | 99%, 2.9 |
+| 1 black bear | 80%, 4.1 | 86%, 4.1 | 98%, 3.2 |
 | 2 giant spiders | 98%, 2.3 | 99%, 2.2 | 100%, 1.9 |
-| 4 skeletons | 95%, 4.0 | 98%, 3.9 | 100%, 3.0 |
-| 2 ghouls | 98%, 3.3 | 99%, 3.2 | 100%, 2.4 |
-| 1 wraith (silver) | 93%, 4.8 | 96%, 4.6 | 99%, 3.2 |
-| 1 owlbear | 31%, 4.1 | 38%, 4.8 | 72%, 5.6 |
-| 2 harpies | 91%, 3.7 | 96%, 3.5 | 99%, 2.9 |
-| 2 guards + captain | 78%, 4.4 | 88%, 4.5 | 98%, 3.4 |
-| 6 giant rats | 93%, 4.1 | 97%, 3.8 | 99%, 3.3 |
-| 2 giant bats | 98%, 3.6 | 99%, 3.5 | 100%, 2.7 |
-| 3 skeleton archers | 96%, 4.1 | 98%, 4.0 | 100%, 3.5 |
-| 1 boar | 99%, 1.9 | 100%, 1.9 | 100%, 1.6 |
-| 1 giant scorpion | 69%, 5.8 | 79%, 6.1 | 96%, 5.3 |
-| 1 grizzly bear | 60%, 4.7 | 72%, 5.2 | 94%, 4.1 |
-| 4 zombies | 93%, 5.2 | 96%, 5.0 | 100%, 4.0 |
-| 1 mummy | 83%, 8.0 | 91%, 8.0 | 99%, 5.7 |
-| 3 fishmen | 91%, 5.9 | 95%, 5.6 | 98%, 4.5 |
-| 3 cultists + priest | 78%, 3.6 | 91%, 3.6 | 98%, 2.9 |
-| 1 giant python | 71%, 5.6 | 77%, 5.9 | 94%, 5.2 |
-| 1 troll | 17%, 8.4 | 24%, 9.2 | 40%, 14.5 |
-| 1 ochre jelly | 28%, 9.0 | 39%, 10.2 | 67%, 12.1 |
-| 2 gargoyles | 73%, 9.4 | 84%, 10.1 | 98%, 7.5 |
+| 4 skeletons | 94%, 4.0 | 97%, 3.8 | 99%, 3.0 |
+| 2 ghouls | 98%, 3.3 | 98%, 3.3 | 99%, 2.6 |
+| 1 wraith (silver) | 93%, 5.0 | 94%, 4.7 | 99%, 3.4 |
+| 1 owlbear | 30%, 4.0 | 37%, 4.4 | 64%, 5.2 |
+| 2 harpies | 87%, 3.4 | 94%, 3.4 | 98%, 2.8 |
+| 2 guards + captain | 82%, 4.5 | 87%, 4.5 | 98%, 3.5 |
+| 6 giant rats | 94%, 4.2 | 96%, 3.9 | 100%, 3.3 |
+| 2 giant bats | 96%, 3.8 | 99%, 3.7 | 100%, 2.7 |
+| 3 skeleton archers | 95%, 4.1 | 99%, 4.0 | 100%, 3.5 |
+| 1 boar | 99%, 1.7 | 99%, 1.8 | 100%, 1.4 |
+| 1 giant scorpion | 66%, 5.7 | 73%, 6.3 | 95%, 5.2 |
+| 1 grizzly bear | 59%, 4.6 | 68%, 5.2 | 91%, 3.9 |
+| 4 zombies | 90%, 5.1 | 95%, 5.0 | 99%, 4.1 |
+| 1 mummy | 86%, 8.2 | 92%, 8.3 | 98%, 6.0 |
+| 3 fishmen | 92%, 6.0 | 96%, 5.8 | 98%, 4.8 |
+| 3 cultists + priest | 80%, 3.6 | 90%, 3.6 | 97%, 2.9 |
+| 1 giant python | 71%, 5.3 | 78%, 5.7 | 95%, 5.0 |
+| 1 troll | 16%, 7.5 | 21%, 8.3 | 38%, 12.5 |
+| 1 ochre jelly | 37%, 9.3 | 44%, 9.9 | 69%, 11.2 |
+| 2 gargoyles | 76%, 10.0 | 87%, 10.4 | 97%, 7.6 |
 
 - **Big monsters (v0.61).** In v0.6, a monster larger than a human converted like any other, and a solo level 1 fighter beat an owlbear 76% of the time (95% at level 7), a grizzly 82% and a giant scorpion 80%; in plain BX, a rough duel model gives the same fighter about 2% against an owlbear (12% at level 4, 41% at level 7). Now larger monsters have **3 × HD − 1 Wounds** and **one more action die if they make three or more attacks a round**, and the owlbear has **Threat 4**. The fighter now beats the owlbear 25% / 34% / 64% at levels 1 / 4 / 7, the grizzly 55% / 66% / 94%, the giant scorpion 68% / 73% / 95%, the black bear 80% / 86% / 97% (was 94% / 96% / 99%) and the ogre 85% / 90% / 98% (was 88% / 94% / 98%), with monster footwork and the ±3 limit gone (below). Tested alternatives: the extra die alone left the owlbear at 55% / 68% / 87%; both rules without Threat 4, at 45% / 53% / 82%.
 - **Compared with the d20 version**, most fights come out within a few points. At level 1, orcs with a captain and harpies are a little harder. At level 4 most fights are a few points harder than they were, because level bonuses now come more slowly.
@@ -242,28 +252,28 @@ Big monsters now roll one action die fewer once they've taken half their Wounds 
 
 ### Bosses (after v0.61)
 
-Three bosses try out the boss tools: **phases** (the young dragon takes to the air, the vampire turns into bats), a **signature move** announced in Act 1 that lands at the end of Act 6 unless the boss is hurt first (Fire Breath, All Heads Strike, the Enthralling Gaze), and **body parts** (the hydra's heads are a squad). Injuries can't take a boss out; they cost it a die instead. Win rate / PC deaths per fight / rounds, 1,000 fights per cell:
+Three bosses try out the boss tools: **phases** (the young dragon takes to the air, the vampire turns into bats), a **signature move** announced in Act 1 that lands at the end of Act 6 unless the boss is hurt first (Fire Breath, All Heads Strike, the Enthralling Gaze), and **body parts** (the hydra's heads are a squad). Injuries can't take a boss out; they cost it a die instead. Win rate / PC deaths per fight / rounds, 1,000 fights per cell, from v0.63 (Recover at +d6; the notes below were written for v0.62):
 
 | Boss | Solo BX fighter, level 1 | Level 4 | Level 7 |
 |---|---|---|---|
-| Young dragon | 6% / 0.71 / 3.3 | 7% / 0.70 / 4.1 | 29% / 0.57 / 6.0 |
-| Hydra, 5 heads | 29% / 0.53 / 4.9 | 46% / 0.42 / 6.2 | 83% / 0.13 / 6.7 |
-| Hydra, 5 heads, torch | 42% / 0.44 / 4.9 | 61% / 0.30 / 5.7 | 91% / 0.08 / 5.3 |
-| Vampire | 27% / 0.56 / 6.0 | 41% / 0.44 / 8.4 | 83% / 0.13 / 8.7 |
-| Vampire and 2 ghouls | 9% / 0.68 / 4.8 | 18% / 0.64 / 6.6 | 55% / 0.36 / 9.9 |
+| Young dragon | 4% / 0.73 / 3.0 | 7% / 0.72 / 3.8 | 26% / 0.61 / 5.4 |
+| Hydra, 5 heads | 36% / 0.48 / 5.4 | 46% / 0.41 / 6.4 | 76% / 0.19 / 7.1 |
+| Hydra, 5 heads, torch | 47% / 0.41 / 4.9 | 57% / 0.33 / 5.6 | 89% / 0.09 / 5.4 |
+| Vampire | 25% / 0.57 / 6.0 | 34% / 0.50 / 7.2 | 76% / 0.20 / 8.3 |
+| Vampire and 2 ghouls | 10% / 0.68 / 4.6 | 15% / 0.65 / 6.1 | 46% / 0.44 / 9.3 |
 
 | Boss | 4AD, 3 PCs, level 1 | 4 PCs, level 1 | 3 PCs, level 3 | 4 PCs, level 3 |
 |---|---|---|---|---|
-| Young dragon | 64% / 0.94 / 5.1 | 92% / 0.41 / 4.5 | 90% / 0.32 / 4.4 | 99% / 0.14 / 3.7 |
-| Hydra, 6 / 7 heads | 93% / 0.30 / 4.1 | 94% / 0.41 / 3.9 | 100% / 0.07 / 3.0 | 99% / 0.13 / 3.0 |
-| Vampire (boss rule) | 71% / 0.73 / 6.1 | 88% / 0.49 / 6.1 | 93% / 0.21 / 4.9 | 99% / 0.08 / 4.7 |
-| Vampire and 3 / 4 ghouls | 46% / 1.35 / 6.9 | 78% / 0.91 / 6.8 | 83% / 0.56 / 6.4 | 97% / 0.25 / 5.2 |
+| Young dragon | 69% / 0.83 / 5.0 | 93% / 0.39 / 4.3 | 89% / 0.35 / 4.1 | 98% / 0.14 / 3.4 |
+| Hydra, 6 / 7 heads | 93% / 0.31 / 4.1 | 96% / 0.40 / 4.0 | 99% / 0.10 / 3.0 | 100% / 0.13 / 2.9 |
+| Vampire (boss rule) | 72% / 0.68 / 6.2 | 88% / 0.49 / 6.4 | 92% / 0.25 / 5.0 | 99% / 0.09 / 4.8 |
+| Vampire and 3 / 4 ghouls | 51% / 1.26 / 6.8 | 81% / 0.87 / 6.5 | 82% / 0.61 / 6.4 | 97% / 0.27 / 5.3 |
 
 - **For a 4AD party, the dragon and the hydra sit with the owlbear and the troll** (0.4–0.9 deaths per fight at level 1). The vampire as written was too easy for a party (99% and 0.06 deaths for four PCs): its bats scatter after a couple of hits from four heroes. With the boss rule in its first phase it's level with the dragon.
 - **The hydra's regrowth** first brought back one head every round a head was cut off. A solo fighter can rarely cut off more than one a round, so the hydra never shrank: 2% at level 1, 8% at level 7, in 16 rounds. Now a head grows back only if exactly one was cut off that round, so Cut through (two at once) or a torch beats it, and the fight takes 5–7 rounds.
 - **The young dragon** is out of reach for a solo fighter until level 7 (29%), and for a Kal-Arath warrior at any level. In the air, the simulated fighter waits with a Set Up for it to swoop.
 - **A vampire "win" is driving it off**: once its bats scatter, it's back in its coffin.
-- **A Kal-Arath warrior** beats none of them alone: at level 5, the dragon 0%, the vampire 5%, the hydra 19%.
+- **A Kal-Arath warrior** beats none of them alone: at level 5, the dragon 0%, the vampire 4%, the hydra 12%.
 - **Not simulated:** reach and ranged attacks against the dragon in the air, the dragon's Tail Sweep and Wing Buffet hitting more than one PC, and the coffin.
 
 ## B/X connector
@@ -313,37 +323,37 @@ The simulator compares each encounter under plain 4AD combat and under this conn
 
 ### The bestiary against a 4AD party
 
-These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switches `--bestiary-host fad`, with `--bestiary` for the fight table, `--budget` for the budget table, `--fad-party warrior,cleric,wizard` for three characters, and `--party-boss` for the boss rule). The parties are the ones in the previous section, at 4AD levels 1, 3 and 5. Each cell is 1,000 fights (300 for the budget table). Win rate / PC deaths per fight / rounds:
+These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switches `--bestiary-host fad`, with `--bestiary` for the fight table, `--budget` for the budget table, `--fad-party warrior,cleric,wizard` for three characters, and `--party-boss` for the boss rule). The parties are the ones in the previous section, at 4AD levels 1, 3 and 5. Each cell is 600 fights (600 for the budget table too). The table is from v0.63, with Recover at +d6; the notes below it were written for v0.62. Win rate / PC deaths per fight / rounds:
 
 | Encounter | 3 PCs, level 1 | 4 PCs, level 1 | 3 PCs, level 3 | 4 PCs, level 3 | 3 PCs, level 5 | 4 PCs, level 5 |
 |---|---|---|---|---|---|---|
-| 8 goblins | 100% / 0.08 / 2.4 | 100% / 0.06 / 2.0 | 100% / 0.04 / 2.0 | 100% / 0.03 / 1.7 | 100% / 0.02 / 1.9 | 100% / 0.01 / 1.7 |
-| 6 bandits | 100% / 0.03 / 2.1 | 100% / 0.03 / 1.8 | 100% / 0.02 / 1.8 | 100% / 0.01 / 1.6 | 100% / 0.01 / 1.7 | 100% / 0.00 / 1.6 |
-| 5 orcs + captain | 99% / 0.11 / 1.8 | 100% / 0.05 / 1.6 | 100% / 0.06 / 1.6 | 100% / 0.02 / 1.5 | 100% / 0.03 / 1.6 | 100% / 0.00 / 1.4 |
-| 1 ogre (boss) | 96% / 0.18 / 3.9 | 99% / 0.10 / 4.0 | 100% / 0.04 / 3.0 | 100% / 0.03 / 3.2 | 100% / 0.02 / 2.6 | 100% / 0.02 / 2.9 |
-| 4 wolves | 100% / 0.02 / 2.8 | 100% / 0.01 / 2.3 | 100% / 0.01 / 2.4 | 100% / 0.01 / 2.1 | 100% / 0.01 / 2.3 | 100% / 0.01 / 2.1 |
-| 1 black bear (boss) | 98% / 0.13 / 2.9 | 100% / 0.09 / 3.1 | 100% / 0.05 / 2.3 | 100% / 0.03 / 2.7 | 100% / 0.02 / 2.2 | 100% / 0.02 / 2.5 |
-| 3 giant spiders | 100% / 0.03 / 1.7 | 100% / 0.01 / 1.5 | 100% / 0.01 / 1.6 | 100% / 0.00 / 1.4 | 100% / 0.01 / 1.6 | 100% / 0.01 / 1.4 |
-| 6 skeletons | 100% / 0.06 / 2.5 | 100% / 0.03 / 1.9 | 100% / 0.03 / 2.1 | 100% / 0.01 / 1.8 | 100% / 0.02 / 2.0 | 100% / 0.01 / 1.7 |
-| 4 ghouls | 100% / 0.03 / 2.5 | 100% / 0.01 / 2.1 | 100% / 0.01 / 2.1 | 100% / 0.01 / 1.9 | 100% / 0.01 / 1.9 | 100% / 0.00 / 1.8 |
-| 1 wraith (boss, silver) | 99% / 0.11 / 3.2 | 100% / 0.07 / 3.2 | 100% / 0.03 / 2.5 | 100% / 0.02 / 2.6 | 100% / 0.01 / 2.2 | 100% / 0.01 / 2.5 |
-| 1 owlbear (boss) | 72% / 0.76 / 4.9 | 90% / 0.48 / 5.1 | 91% / 0.31 / 3.9 | 98% / 0.18 / 4.2 | 97% / 0.16 / 3.4 | 100% / 0.06 / 3.4 |
-| 3 harpies | 100% / 0.05 / 2.4 | 100% / 0.03 / 2.0 | 100% / 0.01 / 2.1 | 100% / 0.01 / 1.8 | 100% / 0.01 / 2.0 | 100% / 0.01 / 1.8 |
-| 4 guards + captain | 99% / 0.07 / 2.3 | 100% / 0.03 / 2.0 | 100% / 0.04 / 2.0 | 100% / 0.01 / 1.7 | 100% / 0.02 / 1.9 | 100% / 0.00 / 1.7 |
-| 10 giant rats | 100% / 0.11 / 2.9 | 100% / 0.06 / 2.3 | 100% / 0.04 / 2.5 | 100% / 0.03 / 2.0 | 100% / 0.03 / 2.4 | 100% / 0.02 / 2.0 |
-| 5 giant bats | 100% / 0.03 / 3.5 | 100% / 0.01 / 2.7 | 100% / 0.01 / 2.8 | 100% / 0.01 / 2.5 | 100% / 0.01 / 2.6 | 100% / 0.00 / 2.3 |
-| 5 skeleton archers | 100% / 0.03 / 2.1 | 100% / 0.02 / 1.6 | 100% / 0.01 / 1.9 | 100% / 0.01 / 1.6 | 100% / 0.01 / 1.9 | 100% / 0.00 / 1.5 |
-| 3 boars | 99% / 0.08 / 2.5 | 100% / 0.04 / 2.0 | 100% / 0.02 / 2.1 | 100% / 0.01 / 1.8 | 100% / 0.02 / 2.0 | 100% / 0.01 / 1.8 |
-| 1 giant scorpion (boss) | 96% / 0.20 / 4.0 | 99% / 0.11 / 4.0 | 100% / 0.05 / 3.0 | 100% / 0.03 / 3.2 | 100% / 0.03 / 2.7 | 100% / 0.02 / 3.0 |
-| 1 grizzly bear (boss) | 91% / 0.32 / 4.0 | 98% / 0.21 / 4.1 | 98% / 0.12 / 3.1 | 100% / 0.08 / 3.3 | 100% / 0.04 / 2.7 | 100% / 0.03 / 3.0 |
-| 8 zombies | 99% / 0.14 / 4.4 | 100% / 0.07 / 3.3 | 100% / 0.05 / 3.5 | 100% / 0.03 / 2.7 | 100% / 0.02 / 3.1 | 100% / 0.01 / 2.6 |
-| 1 mummy (boss) | 89% / 0.36 / 5.8 | 96% / 0.24 / 6.0 | 99% / 0.10 / 4.3 | 100% / 0.06 / 4.7 | 100% / 0.04 / 3.8 | 100% / 0.02 / 4.2 |
-| 5 fishmen | 100% / 0.07 / 3.3 | 100% / 0.04 / 2.6 | 100% / 0.03 / 2.6 | 100% / 0.01 / 2.3 | 100% / 0.01 / 2.5 | 100% / 0.01 / 2.1 |
-| 6 cultists + priest | 99% / 0.06 / 1.8 | 100% / 0.03 / 1.5 | 100% / 0.02 / 1.6 | 100% / 0.01 / 1.5 | 100% / 0.01 / 1.6 | 100% / 0.01 / 1.4 |
-| 1 giant python (boss) | 86% / 0.40 / 4.5 | 96% / 0.23 / 4.6 | 97% / 0.16 / 3.6 | 100% / 0.07 / 3.6 | 100% / 0.05 / 3.0 | 100% / 0.03 / 3.1 |
-| 1 troll (boss) | 45% / 1.37 / 9.2 | 71% / 1.08 / 9.7 | 73% / 0.75 / 8.7 | 91% / 0.40 / 8.0 | 90% / 0.34 / 6.8 | 97% / 0.20 / 7.0 |
-| 1 ochre jelly | 99% / 0.12 / 5.4 | 100% / 0.04 / 3.9 | 100% / 0.04 / 4.8 | 100% / 0.01 / 3.6 | 100% / 0.02 / 4.6 | 100% / 0.01 / 3.5 |
-| 3 gargoyles | 98% / 0.10 / 5.7 | 100% / 0.05 / 4.3 | 100% / 0.03 / 4.0 | 100% / 0.01 / 3.5 | 100% / 0.01 / 3.6 | 100% / 0.00 / 3.1 |
+| 8 goblins | 100% / 0.12 / 2.4 | 100% / 0.06 / 2.0 | 100% / 0.05 / 1.9 | 100% / 0.03 / 1.6 | 100% / 0.03 / 1.7 | 100% / 0.01 / 1.5 |
+| 6 bandits | 100% / 0.04 / 2.0 | 100% / 0.03 / 1.7 | 100% / 0.03 / 1.7 | 100% / 0.02 / 1.5 | 100% / 0.02 / 1.6 | 100% / 0.01 / 1.4 |
+| 5 orcs + captain | 99% / 0.13 / 1.8 | 100% / 0.08 / 1.5 | 100% / 0.07 / 1.6 | 100% / 0.03 / 1.4 | 100% / 0.03 / 1.4 | 100% / 0.03 / 1.3 |
+| 1 ogre (boss) | 98% / 0.12 / 3.9 | 99% / 0.08 / 3.9 | 100% / 0.03 / 2.8 | 100% / 0.03 / 3.2 | 100% / 0.01 / 2.6 | 100% / 0.02 / 2.9 |
+| 4 wolves | 100% / 0.03 / 2.8 | 100% / 0.01 / 2.2 | 100% / 0.01 / 2.3 | 100% / 0.01 / 1.9 | 100% / 0.01 / 2.2 | 100% / 0.01 / 1.9 |
+| 1 black bear (boss) | 98% / 0.12 / 2.8 | 100% / 0.09 / 3.1 | 100% / 0.04 / 2.3 | 100% / 0.03 / 2.6 | 100% / 0.03 / 2.1 | 100% / 0.01 / 2.3 |
+| 3 giant spiders | 100% / 0.03 / 1.6 | 100% / 0.02 / 1.3 | 100% / 0.00 / 1.4 | 100% / 0.01 / 1.2 | 100% / 0.00 / 1.4 | 100% / 0.01 / 1.1 |
+| 6 skeletons | 100% / 0.06 / 2.4 | 100% / 0.03 / 1.7 | 100% / 0.04 / 2.1 | 100% / 0.03 / 1.6 | 100% / 0.01 / 1.9 | 100% / 0.01 / 1.5 |
+| 4 ghouls | 100% / 0.02 / 2.5 | 100% / 0.01 / 2.1 | 100% / 0.02 / 2.0 | 100% / 0.01 / 1.9 | 100% / 0.01 / 1.9 | 100% / 0.00 / 1.7 |
+| 1 wraith (boss, silver) | 98% / 0.12 / 3.2 | 100% / 0.08 / 3.5 | 100% / 0.05 / 2.5 | 100% / 0.03 / 2.8 | 100% / 0.02 / 2.2 | 100% / 0.02 / 2.6 |
+| 1 owlbear (boss) | 74% / 0.69 / 4.5 | 91% / 0.45 / 5.0 | 93% / 0.25 / 3.7 | 98% / 0.18 / 4.0 | 99% / 0.08 / 3.1 | 100% / 0.07 / 3.5 |
+| 3 harpies | 100% / 0.06 / 2.3 | 100% / 0.03 / 1.8 | 100% / 0.03 / 1.9 | 100% / 0.02 / 1.7 | 100% / 0.02 / 1.8 | 100% / 0.01 / 1.6 |
+| 4 guards + captain | 99% / 0.07 / 2.4 | 100% / 0.04 / 2.0 | 100% / 0.05 / 2.0 | 100% / 0.02 / 1.7 | 100% / 0.03 / 1.8 | 100% / 0.01 / 1.7 |
+| 10 giant rats | 100% / 0.11 / 2.7 | 100% / 0.09 / 2.2 | 100% / 0.05 / 2.3 | 100% / 0.03 / 1.9 | 100% / 0.02 / 2.2 | 100% / 0.02 / 1.8 |
+| 5 giant bats | 99% / 0.05 / 3.5 | 100% / 0.02 / 2.7 | 100% / 0.01 / 2.7 | 100% / 0.01 / 2.4 | 100% / 0.01 / 2.5 | 100% / 0.00 / 2.2 |
+| 5 skeleton archers | 100% / 0.03 / 2.0 | 100% / 0.01 / 1.5 | 100% / 0.01 / 1.7 | 100% / 0.01 / 1.4 | 100% / 0.01 / 1.7 | 100% / 0.00 / 1.4 |
+| 3 boars | 100% / 0.07 / 2.3 | 100% / 0.04 / 1.9 | 100% / 0.03 / 1.9 | 100% / 0.01 / 1.7 | 100% / 0.02 / 1.9 | 100% / 0.01 / 1.5 |
+| 1 giant scorpion (boss) | 97% / 0.14 / 3.9 | 100% / 0.06 / 3.9 | 100% / 0.05 / 2.9 | 100% / 0.02 / 3.2 | 100% / 0.02 / 2.6 | 100% / 0.01 / 3.0 |
+| 1 grizzly bear (boss) | 92% / 0.30 / 4.1 | 98% / 0.20 / 4.1 | 98% / 0.11 / 3.1 | 100% / 0.05 / 3.3 | 100% / 0.05 / 2.6 | 100% / 0.04 / 3.0 |
+| 8 zombies | 99% / 0.20 / 4.5 | 100% / 0.07 / 3.2 | 100% / 0.07 / 3.3 | 100% / 0.04 / 2.6 | 100% / 0.03 / 3.0 | 100% / 0.02 / 2.4 |
+| 1 mummy (boss) | 91% / 0.36 / 6.0 | 97% / 0.21 / 6.0 | 99% / 0.07 / 4.2 | 100% / 0.06 / 4.7 | 100% / 0.03 / 3.8 | 100% / 0.01 / 4.4 |
+| 5 fishmen | 100% / 0.07 / 3.4 | 100% / 0.04 / 2.7 | 100% / 0.01 / 2.6 | 100% / 0.03 / 2.3 | 100% / 0.01 / 2.3 | 100% / 0.01 / 2.1 |
+| 6 cultists + priest | 99% / 0.08 / 1.8 | 100% / 0.04 / 1.5 | 100% / 0.04 / 1.5 | 100% / 0.02 / 1.3 | 100% / 0.02 / 1.4 | 100% / 0.01 / 1.2 |
+| 1 giant python (boss) | 88% / 0.34 / 4.4 | 97% / 0.17 / 4.4 | 98% / 0.09 / 3.4 | 100% / 0.03 / 3.5 | 100% / 0.03 / 3.0 | 100% / 0.02 / 3.1 |
+| 1 troll (boss) | 43% / 1.44 / 9.2 | 73% / 1.04 / 9.7 | 71% / 0.77 / 8.6 | 90% / 0.44 / 7.8 | 86% / 0.44 / 7.3 | 96% / 0.24 / 7.5 |
+| 1 ochre jelly | 100% / 0.11 / 5.1 | 100% / 0.04 / 3.7 | 100% / 0.04 / 4.5 | 100% / 0.01 / 3.4 | 100% / 0.03 / 4.4 | 100% / 0.01 / 3.3 |
+| 3 gargoyles | 98% / 0.10 / 5.6 | 100% / 0.05 / 4.3 | 100% / 0.04 / 4.2 | 100% / 0.02 / 3.4 | 100% / 0.01 / 3.6 | 100% / 0.01 / 3.2 |
 
 - **Groups play like 4AD minions:** quick fights (1.5–3 rounds) with a small risk to one character.
 - **The boss rule.** Unscaled, a lone ogre or owlbear lasts barely more than a round against four characters, and kills almost nobody. A lone monster gets **Wounds × (characters − 1)** and **+2 action dice, up to 4** (switch `--party-boss n-1:2:4`). Against four level 1 characters the ogre, black bear, wraith and giant scorpion kill 0.08–0.12 PCs per fight, the grizzly 0.23, and the owlbear 0.60, in 3–5 rounds; a 4AD level 5 boss kills 0.11–0.19 (previous section).
@@ -361,16 +371,16 @@ The simulator compares each fight under plain Kal-Arath combat and under this co
 
 | Encounter | Kal-Arath, max HP | Connector, max HP | Kal-Arath, rolled HP | Connector, rolled HP |
 |---|---|---|---|---|
-| 3 beasts, d6 HP each | 67%, 3.0 | 66%, 2.0 | 52%, 2.5 | 57%, 1.7 |
-| 2 thugs, 2d6 HP, armour 1 | 57%, 4.2 | 52%, 3.1 | 44%, 3.3 | 43%, 2.6 |
-| 2 wolves, 2d6 HP, 2 attacks | 46%, 2.7 | 42%, 2.3 | 36%, 2.2 | 36%, 1.8 |
-| Duelist, 3d6 HP, armour 2, 2 attacks | 38%, 4.1 | 65%, 3.8 | 29%, 3.1 | 58%, 3.3 |
-| Big beast, 4d6 HP, armour 1 | 65%, 5.4 | 64%, 3.0 | 53%, 4.6 | 55%, 2.5 |
-| Champion, 5d6 HP, armour 2, heavy, 2 attacks | 8%, 3.3 | 13%, 3.4 | 5%, 2.5 | 11%, 2.7 |
+| 3 beasts, d6 HP each | 67%, 3.0 | 66%, 1.8 | 52%, 2.5 | 60%, 1.5 |
+| 2 thugs, 2d6 HP, armour 1 | 57%, 4.2 | 52%, 2.9 | 43%, 3.4 | 45%, 2.5 |
+| 2 wolves, 2d6 HP, 2 attacks | 45%, 2.7 | 44%, 2.1 | 36%, 2.2 | 37%, 1.8 |
+| Duelist, 3d6 HP, armour 2, 2 attacks | 38%, 4.1 | 63%, 3.6 | 29%, 3.2 | 56%, 3.1 |
+| Big beast, 4d6 HP, armour 1 | 65%, 5.4 | 61%, 2.7 | 53%, 4.6 | 58%, 2.4 |
+| Champion, 5d6 HP, armour 2, heavy, 2 attacks | 7%, 3.3 | 14%, 3.1 | 5%, 2.6 | 12%, 2.7 |
 
 - **The connector keeps Kal-Arath's lethality.** Win rates stay within about 10 points of plain Kal-Arath, except for the duelist, and the ordering of threats is the same: a level 1 hero alone is in real danger from almost anything.
 - **The same roll.** Because the bonus is the stat − 1, a roll with no edges or snags succeeds exactly as often as in Kal-Arath; the differences come from Threat and Armour, harm, Footing and action dice. With a bonus equal to the stat, the hero won too easily. With the stat − 1 and monster Threat and Armour halved and rounded up, weak monsters were too hard, so they're rounded down.
-- **Heavily armoured enemies are easier** under the connector (the duelist: 65% instead of 38%), because Guard soaks once while Kal-Arath armour soaks every hit.
+- **Heavily armoured enemies are easier** under the connector (the duelist: 63% instead of 38%), because Guard soaks once while Kal-Arath armour soaks every hit.
 - **Fights are shorter**: about 2–4 rounds instead of 3–5, because harm grows with a good roll.
 - **Block or dodge** (v0.63): a hero dodges with AGI − 1 or blocks with STR − 2, and only a block ripostes. Blocking at STR − 1, like every other roll, made the connector 15–20 points easier than plain Kal-Arath (two thugs: 58% instead of 43%); at STR − 2 a strong warrior blocks at the bonus he used to defend with, and the results are the same as before.
 - **Losses differ in kind:** in plain Kal-Arath every loss here is a trip to the Death and Wounding table (not modelled); under the connector three to four in five losses are deaths, the rest Down and dying or stable.
@@ -381,41 +391,41 @@ These numbers come from a first pass: the connector's numbers were tuned against
 
 ### The bestiary against a Kal-Arath warrior
 
-These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switches `--bestiary-host kal`, with `--bestiary` for the fight table and `--budget` for the budget table). The PC is the same warrior as in the previous section, with average HP, at Kal-Arath levels 1, 3 and 5. Each cell is 1,000 fights (1,500 for the budget table). Win rate, then average rounds:
+These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switches `--bestiary-host kal`, with `--bestiary` for the fight table and `--budget` for the budget table). The PC is the same warrior as in the previous section, with average HP, at Kal-Arath levels 1, 3 and 5. Each cell is 1,000 fights (1,500 for the budget table). The table is from v0.63, with Recover at +d6. Win rate, then average rounds:
 
 | Encounter | Level 1 | Level 3 | Level 5 |
 |---|---|---|---|
-| 4 goblins | 82%, 2.4 rounds | 96%, 2.7 | 97%, 2.6 |
-| 3 bandits | 65%, 2.8 | 87%, 3.7 | 94%, 3.5 |
-| 3 orcs + captain | 50%, 2.2 | 63%, 3.2 | 74%, 3.5 |
-| 1 ogre | 51%, 4.2 | 73%, 5.8 | 85%, 6.3 |
-| 2 wolves | 72%, 3.5 | 91%, 4.4 | 96%, 4.5 |
-| 1 black bear | 32%, 2.8 | 46%, 4.3 | 58%, 5.2 |
-| 2 giant spiders | 84%, 2.2 | 96%, 2.6 | 99%, 2.4 |
-| 4 skeletons | 71%, 3.6 | 89%, 4.3 | 96%, 4.1 |
-| 2 ghouls | 80%, 3.1 | 96%, 3.7 | 98%, 3.6 |
-| 1 wraith (silver) | 71%, 4.3 | 81%, 5.4 | 88%, 5.3 |
-| 1 owlbear | 9%, 2.3 | 8%, 3.5 | 12%, 4.6 |
-| 2 harpies | 55%, 3.5 | 75%, 4.7 | 88%, 5.0 |
-| 2 guards + captain | 20%, 2.8 | 30%, 4.2 | 42%, 5.2 |
-| 6 giant rats | 62%, 3.2 | 84%, 4.3 | 95%, 4.6 |
-| 2 giant bats | 76%, 3.4 | 95%, 4.1 | 99%, 4.0 |
-| 3 skeleton archers | 68%, 3.5 | 92%, 4.5 | 98%, 4.3 |
-| 1 boar | 94%, 1.8 | 99%, 1.9 | 100%, 2.0 |
-| 1 giant scorpion | 19%, 3.1 | 29%, 4.9 | 38%, 6.2 |
-| 1 grizzly bear | 18%, 2.9 | 22%, 4.3 | 31%, 5.3 |
-| 4 zombies | 67%, 4.4 | 92%, 6.0 | 97%, 5.6 |
-| 1 mummy | 57%, 6.7 | 83%, 9.5 | 94%, 9.4 |
-| 3 fishmen | 44%, 3.7 | 73%, 5.6 | 90%, 6.3 |
-| 3 cultists + priest | 27%, 2.4 | 52%, 4.0 | 76%, 4.5 |
-| 1 giant python | 27%, 3.4 | 40%, 5.4 | 52%, 6.5 |
-| 1 troll | 5%, 2.6 | 6%, 3.9 | 6%, 5.3 |
-| 1 ochre jelly | 4%, 4.7 | 9%, 7.4 | 21%, 10.2 |
-| 2 gargoyles | 24%, 5.3 | 46%, 9.1 | 74%, 11.1 |
+| 4 goblins | 78%, 2.3 rounds | 92%, 2.7 | 94%, 2.9 |
+| 3 bandits | 60%, 2.6 | 83%, 3.5 | 86%, 3.5 |
+| 3 orcs + captain | 44%, 2.0 | 55%, 2.8 | 62%, 3.3 |
+| 1 ogre | 46%, 3.6 | 65%, 5.7 | 74%, 6.6 |
+| 2 wolves | 65%, 3.3 | 89%, 4.2 | 93%, 4.3 |
+| 1 black bear | 33%, 2.7 | 41%, 4.0 | 49%, 4.7 |
+| 2 giant spiders | 78%, 2.1 | 91%, 2.6 | 96%, 2.7 |
+| 4 skeletons | 67%, 3.3 | 83%, 4.3 | 90%, 4.4 |
+| 2 ghouls | 77%, 3.0 | 93%, 3.7 | 97%, 3.8 |
+| 1 wraith (silver) | 68%, 4.5 | 76%, 5.5 | 82%, 5.7 |
+| 1 owlbear | 6%, 2.2 | 10%, 3.2 | 11%, 4.0 |
+| 2 harpies | 46%, 2.9 | 66%, 4.0 | 78%, 4.4 |
+| 2 guards + captain | 19%, 2.4 | 30%, 3.8 | 35%, 4.5 |
+| 6 giant rats | 59%, 2.9 | 79%, 4.2 | 87%, 4.6 |
+| 2 giant bats | 72%, 3.2 | 91%, 4.2 | 96%, 4.2 |
+| 3 skeleton archers | 64%, 3.3 | 88%, 4.3 | 93%, 4.4 |
+| 1 boar | 89%, 1.8 | 97%, 2.1 | 100%, 2.1 |
+| 1 giant scorpion | 15%, 3.0 | 22%, 4.3 | 31%, 5.4 |
+| 1 grizzly bear | 18%, 2.7 | 21%, 3.7 | 26%, 4.5 |
+| 4 zombies | 64%, 4.2 | 85%, 5.7 | 92%, 6.1 |
+| 1 mummy | 45%, 6.6 | 74%, 9.1 | 84%, 10.2 |
+| 3 fishmen | 40%, 3.6 | 68%, 5.7 | 82%, 6.7 |
+| 3 cultists + priest | 25%, 2.1 | 47%, 3.8 | 62%, 4.4 |
+| 1 giant python | 28%, 3.4 | 42%, 5.4 | 49%, 6.7 |
+| 1 troll | 5%, 2.4 | 5%, 3.5 | 6%, 4.6 |
+| 1 ochre jelly | 5%, 4.5 | 12%, 7.2 | 17%, 8.8 |
+| 2 gargoyles | 19%, 4.8 | 41%, 8.7 | 52%, 10.4 |
 
 - **Level 1 is lethal**, as in Kal-Arath: most of these are encounters a BX fighter in chain and shield wins 75–98% of the time. The Kal-Arath warrior has no shield, fewer Wounds and no Armour (their armour adds to Footing instead).
-- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain and the ogre stay dangerous, and the town guard is still a bad bet (42% at level 5).
-- **The big beasts are deadly at any level** since v0.61 (Wounds 3 × HD − 1 for larger monsters, an extra die for three attacks, Threat 4 for the owlbear): a level 5 warrior beats a black bear 58% of the time, a grizzly 31%, a giant scorpion 38% and an owlbear 12% (v0.6: 90%, 79%, 76% and 67%). They're monsters for a band of heroes, or for running from.
+- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain and the ogre stay dangerous, and the town guard is still a bad bet (35% at level 5).
+- **The big beasts are deadly at any level** since v0.61 (Wounds 3 × HD − 1 for larger monsters, an extra die for three attacks, Threat 4 for the owlbear): a level 5 warrior beats a black bear 49% of the time, a grizzly 26%, a giant scorpion 31% and an owlbear 11% (v0.6: 90%, 79%, 76% and 67%). They're monsters for a band of heroes, or for running from.
 - **Not modelled:** skills, fate points, spells, shields, ambush, flight, and weapons that can't hurt a monster.
 
 ---

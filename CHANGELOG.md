@@ -14,6 +14,7 @@ What changed in each version of Close Quarters and Point-crawl Dungeons. Section
 - **The build** lays out and measures play aids with the new [`aid.py`](aid.py) and warns when a column runs too long; `build.py pointcrawl` builds the dungeon aid.
 - **The simulator** drops `--no-weary`, the last switch for an old rule.
 - **Ripostes only on a block.** A critical defense ripostes only if you blocked (STR), not if you dodged (DEX). 4AD characters always count as blocking. Kal-Arath heroes dodge with AGI − 1 or block with **STR − 2** (at STR − 1 the connector got 15–20 points easier than plain Kal-Arath). BX, 4AD and Kal-Arath results don't change beyond noise.
+- **Recover is +d6 Footing** (up to your maximum), and that round your other die can only go on Acts 1–3; it used to take the whole round and refill Footing completely. Against the old rule, a BX fighter loses 0–4 points (most at level 7, where a d6 rarely refills 5–6 Footing), the bestiary 0.4 on average, and 4AD nothing; Kal-Arath heroes, whose armour gives them 6–7 Footing, lose 4.7 points on average against the bestiary (up to 22 in long fights at level 5). Budgets in the bestiary, the connectors and Point-crawl Dungeons are re-run.
 - Otherwise **no rule changed**. Where the old rules and the bestiary worded something differently (what a monster's Flank does when you get a wall back), the play aid follows the simulator.
 
 ## Point-crawl Dungeons v0.1
