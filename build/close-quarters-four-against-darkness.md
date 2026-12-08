@@ -74,7 +74,7 @@ Each round, everyone takes their **action dice**: 2 for a PC, 1 for a monster or
 
 **Each die takes one option** from its act: A or B, in any mix, and both dice can sit on the same act. **Each weapon attacks once a round**, so your second die usually moves, aids, readies a counter or recovers. Three options are *readied* rather than used at once: **Aid** (spend it when an ally rolls, to give them a step), **Set Up** (name a trigger; when it happens, you strike before it resolves) and **Withdraw** (an easier retreat at the end of the round). **Recover** takes the whole round, but puts your Footing back to its maximum.
 
-> *Example:* Wren, with a spear, sets one die to **Set Up**: "when the boar charges me". The boar's die shows 2, a Charge. As it comes at her in Act 2, her Set Up strikes first, before the Charge lands. Her spear has now attacked this round.
+> *Example:* Wren, with a spear, sets one die to **Set Up**: "when the boar charges me". The boar's die shows 2, a Charge. As it comes at her in Act 2, her Set Up strikes first, before the Charge lands. Her spear has now attacked, so it can't strike again this round.
 
 **Disruption** is the other reason to strike early. A monster that takes any harm before its die comes up (even a graze that its Guard soaks) loses its Act 5–6 attack that round.
 
