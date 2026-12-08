@@ -86,33 +86,33 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-4ad-party) ran eac
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | PC deaths per fight, level 1 |
 |---|---|---|---|---|
-| Giant rat | 9 / 11 | 12+ / 12+ | 12+ / 12+ | 10 rats: 0.11 / 0.08 |
-| Cultist (with a priest) | 7 / 10 | 12+ / 12+ | 12+ / 12+ | 6 cultists + priest: 0.09 / 0.04 |
+| Giant rat | 9 / 10 | 12+ / 12+ | 12+ / 12+ | 10 rats: 0.11 / 0.09 |
+| Cultist (with a priest) | 7 / 10 | 12+ / 12+ | 12+ / 12+ | 6 cultists + priest: 0.07 / 0.05 |
 | Goblin | 8 / 9 | 10 / 12+ | 11 / 12+ | 8 goblins: 0.12 / 0.06 |
-| Giant bat | 8 / 8 | 10 / 12+ | 12+ / 12+ | 5 bats: 0.04 / 0.02 |
-| Skeleton archer | 7 / 8 | 9 / 12+ | 10 / 12+ | 5 archers: 0.04 / 0.01 |
 | Bandit | 7 / 8 | 8 / 12+ | 11 / 12+ | 6 bandits: 0.04 / 0.03 |
-| Giant spider | 6 / 7 | 8 / 10 | 10 / 12+ | 3 spiders: 0.03 / 0.01 |
-| Skeleton | 6 / 7 | 8 / 10 | 10 / 12+ | 6 skeletons: 0.05 / 0.03 |
-| Zombie | 6 / 7 | 8 / 10 | 10 / 12+ | 8 zombies: 0.18 / 0.08 |
-| Fishman | 6 / 6 | 7 / 8 | 9 / 10 | 5 fishmen: 0.09 / 0.05 |
-| Ghoul | 5 / 6 | 6 / 8 | 9 / 10 | 4 ghouls: 0.04 / 0.03 |
-| Wolf | 5 / 6 | 6 / 8 | 8 / 10 | 4 wolves: 0.03 / 0.00 |
-| Guard (with a captain) | 4 / 6 | 6 / 9 | 7 / 12+ | 4 guards + captain: 0.07 / 0.02 |
+| Skeleton archer | 7 / 8 | 9 / 10 | 11 / 12+ | 5 archers: 0.02 / 0.02 |
+| Giant bat | 6 / 8 | 10 / 12+ | 12+ / 12+ | 5 bats: 0.04 / 0.02 |
+| Zombie | 6 / 8 | 8 / 10 | 10 / 12+ | 8 zombies: 0.18 / 0.07 |
+| Giant spider | 6 / 7 | 8 / 10 | 10 / 12+ | 3 spiders: 0.03 / 0.02 |
+| Skeleton | 6 / 7 | 8 / 10 | 10 / 12+ | 6 skeletons: 0.07 / 0.03 |
+| Ghoul | 5 / 6 | 6 / 8 | 9 / 10 | 4 ghouls: 0.03 / 0.01 |
+| Wolf | 5 / 6 | 6 / 8 | 8 / 10 | 4 wolves: 0.04 / 0.01 |
+| Fishman | 4 / 6 | 8 / 8 | 9 / 10 | 5 fishmen: 0.07 / 0.04 |
+| Guard (with a captain) | 3 / 7 | 6 / 9 | 7 / 11 | 4 guards + captain: 0.07 / 0.04 |
 | Orc (with a captain) | 3 / 6 | 6 / 10 | 9 / 12+ | 5 orcs + captain: 0.13 / 0.08 |
-| Harpy | 4 / 5 | 6 / 6 | 6 / 10 | 3 harpies: 0.06 / 0.05 |
-| Boar | 4 / 4 | 6 / 6 | 6 / 8 | 3 boars: 0.07 / 0.03 |
-| Gargoyle | 4 / 4 | 5 / 6 | 6 / 8 | 3 gargoyles: 0.09 / 0.06 |
-| Ochre jelly | 1 / 1 | 1 / 1 | 1 / 2 | 1 ochre jelly: 0.09 / 0.04 |
-| Wraith (boss, silver weapons) | 0 / 1 | 1 / 1 | 1 / 1 | 1 wraith: 0.14 / 0.07 |
-| Black bear (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 bear: 0.15 / 0.11 |
-| Giant python (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 python: 0.35 / 0.24 |
-| Giant scorpion (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 scorpion: 0.23 / 0.14 |
-| Mummy (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 mummy: 0.27 / 0.21 |
-| Ogre (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 ogre: 0.23 / 0.14 |
-| Grizzly bear (boss) | 0 / 0 | 0 / 0 | 1 / 1 | 1 grizzly: 0.41 / 0.34 |
-| Owlbear (boss) | 0 / 0 | 0 / 0 | 0 / 1 | 1 owlbear: 0.76 / 0.64 |
-| Troll (boss) | 0 / 0 | 0 / 0 | 0 / 0 | 1 troll: 1.53 / 1.19 |
+| Harpy | 4 / 5 | 6 / 6 | 6 / 10 | 3 harpies: 0.06 / 0.04 |
+| Boar | 4 / 5 | 6 / 6 | 6 / 8 | 3 boars: 0.07 / 0.04 |
+| Gargoyle | 2 / 4 | 5 / 6 | 6 / 8 | 3 gargoyles: 0.09 / 0.05 |
+| Black bear (boss) | 1 / 1 | 1 / 1 | 1 / 1 | 1 bear: 0.08 / 0.07 |
+| Ochre jelly | 0 / 1 | 1 / 1 | 1 / 2 | 1 ochre jelly: 0.11 / 0.04 |
+| Giant scorpion (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 scorpion: 0.13 / 0.08 |
+| Ogre (boss) | 0 / 1 | 1 / 1 | 1 / 1 | 1 ogre: 0.11 / 0.06 |
+| Wraith (boss, silver weapons) | 0 / 1 | 1 / 1 | 1 / 1 | 1 wraith: 0.12 / 0.07 |
+| Giant python (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 python: 0.24 / 0.14 |
+| Grizzly bear (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 grizzly: 0.20 / 0.16 |
+| Mummy (boss) | 0 / 0 | 1 / 1 | 1 / 1 | 1 mummy: 0.37 / 0.20 |
+| Owlbear (boss) | 0 / 0 | 0 / 1 | 1 / 1 | 1 owlbear: 0.45 / 0.37 |
+| Troll (boss) | 0 / 0 | 0 / 0 | 0 / 0 | 1 troll: 1.13 / 0.93 |
 
 The bosses, scaled as above: win rate, then PC deaths per fight, for **three characters / four characters**.
 

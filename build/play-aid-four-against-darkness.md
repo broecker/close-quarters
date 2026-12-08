@@ -31,7 +31,7 @@ Level bonus and Press go on top.
 
 **Advantage:** roll 3d6, keep the **best two**. **Disadvantage:** 3d6, keep the **worst two**. Doubles count on the kept dice.
 
-Disadvantage → normal → advantage. Each source (timing, Aid or Prepare, off balance, an ability) moves you one step. A step past advantage is **1 edge** instead; nothing goes below disadvantage. Circumstances are edges and snags, never steps.
+Disadvantage → normal → advantage. Each source (timing, Aid or Prepare, off balance, an ability) moves you one step; you can't go past either end. Circumstances are edges and snags, never steps.
 
 ### Costs
 
@@ -68,7 +68,7 @@ Heads onto a critical, or on a natural critical, is a **coin critical** (on an a
 
 | Act | Option A | Option B |
 |---|---|---|
-| **1** | **Aid / Prepare:** ready it; this round, +1 step on an ally's roll, or (1 Footing) your other die's | **Draw:** draw or stow two items, or grab one nearby |
+| **1** | **Aid / Prepare:** ready it; this round, an ally's roll or your other die's is one step up | **Draw:** draw or stow two items, or grab one nearby |
 | **2** | **Dash:** an extra short move, or **Reposition** | **Hasty Action:** any non-attack action, disadvantage |
 | **3** | **Light Strike:** disadvantage; not with a heavy weapon | **Recover:** d6 Footing (up to max); other die on Acts 1–3 only |
 | **4** | **Standard Strike** | **Standard Action:** any action |
@@ -149,7 +149,7 @@ Roll 2d6 + your defense bonus (+1, plus your class bonus) + level bonus + your *
 | | |
 |---|---|
 | Soak | Each point of harm takes 1 Footing first; only the rest are Wounds |
-| Spend | **Press** +1 per point · **Heavy Strike** 1 · **Prepare** 1 |
+| Spend | **Press** +1 per point · **Heavy Strike** 1 |
 | Lose | 1 on a graze you deal · 1 on a failed attack (not below 1) · some injuries |
 | Regain | **Recover** d6, other die on Acts 1–3 only · all of it after the fight |
 | **At 0** | **Off balance:** harm goes straight to Wounds, defense one step lower, no Heavy Strikes |

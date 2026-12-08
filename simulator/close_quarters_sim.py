@@ -231,11 +231,9 @@ class Fight:
     def roll(self, bonus, step):
         """Roll 2d6 + bonus. Double 6 = critical, double 1 = critical failure, 7+ success,
         exactly 6 at a cost (--d6-target and --d6-cost move these). Advantage: 3d6 keep the
-        best two; disadvantage: keep the worst two. A step past advantage is +1 edge.
+        best two; disadvantage: keep the worst two.
         Returns (result, text, margin): a success's margin // 3 = +1 harm per point over 7;
         a failure's (margin - 4) // 3 = +1 harm per 2 points under 5."""
-        if step > 1:                              # past advantage: each extra step is 1 edge
-            bonus += step - 1
         step = clamp(step, -1, 1)
         dice = [self.d(6) for _ in range(2 if step == 0 else 3)]
         keep = sorted(dice)[-2:] if step > 0 else sorted(dice)[:2]
@@ -619,7 +617,7 @@ class Fight:
         if pc.weapon.dtype == "fire":
             g.burned = True
         step = {"light": -1, "standard": 0, "heavy": 1}[kind]
-        if getattr(pc, "prepared", False):                   # Prepare: one step up (past advantage, 1 edge)
+        if getattr(pc, "prepared", False):                   # Prepare: one step up on the other die's roll
             pc.prepared, step = False, step + 1
             self.log(f"    {pc.name} is prepared: one step up")
         res, txt, margin = self.roll(bonus, step)
@@ -705,10 +703,7 @@ class Fight:
             pc.bleeding = False
         elif action == "aid":
             self.aid_dice.append(pc)
-        elif action == "prepare":                 # Prepare: 1 Footing; your other die's roll moves one step up
-            if pc.footing < 1:
-                return
-            self.lose_f(pc)
+        elif action == "prepare":                 # Prepare: your other die's roll moves one step up
             pc.prepared = True
         elif action == "cast":
             self.cast(pc)
@@ -756,13 +751,14 @@ class Fight:
 
     # ---------- defense ----------
     def use_aid(self, pc, step, heavy):
+        """An ally's readied Aid moves the roll one step up; it's spent on a hard defense (heavy, or at disadvantage)."""
         if step >= 1 or not (step <= -1 or heavy):
-            return step
+            return False
         helpers = [p for p in self.aid_dice if p is not pc and p.standing]
         if helpers:
             self.aid_dice.remove(helpers[0])
-            return step + 1
-        return step
+            return True
+        return False
 
     def defend(self, pc, g, base_step, label, heavy, extra_snags=0, attackers=1,
                harry=False, injury_die=None, on_fail=None, magic=False):
@@ -786,7 +782,8 @@ class Fight:
         snags = g.threat + extra_snags + pile + (1 if pc.prone else 0) + cry
         edges = (0 if magic else pc.armour) + (1 if pc.position == "high" else 0)
         bonus = self.nb(pc, "def") + (edges - snags) + self.level_bonus(pc)
-        step = self.use_aid(pc, step, heavy)
+        if self.use_aid(pc, step, heavy):         # Aid: one step up
+            step += 1
         res, txt, over = self.roll(bonus, step)
         self.log(f"    {g.name} {label}{f' x{attackers}' if attackers > 1 else ''} -> {pc.name}: "
                  f"bonus {bonus:+d}, {txt} -> {NAMES[res]}")
@@ -1431,10 +1428,10 @@ class Fight:
                 press = 1
             elif tg.kind == "captain" and f - cost >= 3:
                 press = 1
-        # Prepare (1 Footing) and a Standard Strike on Act 4 against a big monster with 3+ dice (not a boss):
-        # the strike comes before its Act 5. Elsewhere a Reposition and a Heavy Strike do better.
+        # Prepare (free, one step up) and a Standard Strike on Act 4 against a big monster with 3+ dice (not a boss):
+        # the strike comes before its Act 5.
         big = tg is not None and tg.larger and tg.dice >= 3 and "boss" not in tg.special
-        if f >= 2 and big:
+        if big:
             plan = self.option_plan(pc, "standard", press)
             if pc.dice > 1 and not pc.bleeding and not pc.disarmed:
                 plan = [x for x in plan if x[1].startswith("strike_")] + [(1, "prepare")]

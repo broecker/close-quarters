@@ -54,7 +54,7 @@ Every roll in a fight is **2d6 + a bonus**, from attacking to forcing a door wit
 
 **The bonus** is the base bonus for the roll (attack, defense or death, §1), plus your level bonus if your game has one, plus **edges** and minus **snags**. Each edge or snag is worth 1, with no limit. Armour and Threat are edges and snags too: an orc's Armour 2 is 2 snags on your attack, and your own Armour 3 is 3 edges on your defense.
 
-**Steps** change the dice, not the bonus. With **advantage**, roll 3d6 and keep the best two; with **disadvantage**, keep the worst two. Only timing, Aid or Prepare, being off balance and abilities that say so give steps. Each moves you one step along disadvantage → normal → advantage. A step past advantage becomes 1 edge, so Aid is never wasted, even on a Heavy Strike; nothing goes below disadvantage. Everything else is an edge or a snag.
+**Steps** change the dice, not the bonus. With **advantage**, roll 3d6 and keep the best two; with **disadvantage**, keep the worst two. Only timing, Aid or Prepare, being off balance and abilities that say so give steps. Each moves you one step along disadvantage → normal → advantage, and you can't go past either end. Everything else is an edge or a snag.
 
 **Costs** are fixed, so nobody has to invent one mid-fight: a **graze** on an attack or a defense, and 1 Footing or something from the scene on anything else.
 
@@ -70,7 +70,7 @@ Each round, everyone takes their **action dice**: 2 for a PC, 1 for a monster or
 
 **There's no initiative roll: the act you pick is your timing.** Early acts are quick but sloppy (a Light Strike on Act 3 rolls with disadvantage); late ones are slow but strong (a Heavy Strike on Act 5 rolls with advantage). Monsters win ties, so to get in ahead of a monster's Act 5, you have to act on 4 or earlier.
 
-**Each die takes one option** from its act: A or B, in any mix, and both dice can sit on the same act. **Each weapon attacks once a round**, so your second die usually moves, aids, readies a counter or recovers. Three options are *readied* rather than used at once: **Aid** (a step for an ally's roll) or **Prepare** (1 Footing for a step on your own other die: advantage on Act 4, ahead of a monster's Act 5), **Set Up** (name a trigger; when it happens, you strike before it resolves) and **Withdraw** (an easier retreat at the end of the round). **Recover** gives you back d6 + AGI (at least 1) Footing, up to your maximum, but that round your other die can only go on Acts 1–3: no Standard or Heavy Strike.
+**Each die takes one option** from its act: A or B, in any mix, and both dice can sit on the same act. **Each weapon attacks once a round**, so your second die usually moves, aids, readies a counter or recovers. Three options are *readied* rather than used at once: **Aid** or **Prepare** (one step up for an ally's roll, or for your own other die: a solo hero's Standard Strike with advantage on Act 4, ahead of a monster's Act 5), **Set Up** (name a trigger; when it happens, you strike before it resolves) and **Withdraw** (an easier retreat at the end of the round). **Recover** gives you back d6 + AGI (at least 1) Footing, up to your maximum, but that round your other die can only go on Acts 1–3: no Standard or Heavy Strike.
 
 > *Example:* Wren, with a spear, sets one die to **Set Up**: "when the boar charges me". The boar's die shows 2, a Charge. As it comes at her in Act 2, her Set Up strikes first, before the Charge lands. Her spear has now attacked, so it can't strike again this round.
 
@@ -102,7 +102,7 @@ There are no damage dice. A hit deals your weapon's **harm** (1 light, 2 standar
 
 *Play aid, page 2: [Footing](play-aid-kal-arath.md#footing), [Wounds](play-aid-kal-arath.md#wounds) and the death rolls.*
 
-**Footing** is your balance and your guard, and the heart of the system. **Harm comes off Footing first**, and only what's left over becomes Wounds. But Footing is also what you spend: on Pressing an attack, on a Heavy Strike or a Prepare, and you lose a point for a graze you deal or an attack that fails. At **0 you're off balance**: harm goes straight to Wounds, your defense is a step worse, and you can't make Heavy Strikes. The only way back mid-fight is to **Recover**: d6 + AGI (at least 1) Footing, and a round with nothing heavier than a Light Strike. Recovering at 1 Footing usually beats waiting for 0. Spend Footing to end a fight quickly, or keep it to stay on your feet: that's the choice every round.
+**Footing** is your balance and your guard, and the heart of the system. **Harm comes off Footing first**, and only what's left over becomes Wounds. But Footing is also what you spend: on Pressing an attack or a Heavy Strike, and you lose a point for a graze you deal or an attack that fails. At **0 you're off balance**: harm goes straight to Wounds, your defense is a step worse, and you can't make Heavy Strikes. The only way back mid-fight is to **Recover**: d6 + AGI (at least 1) Footing, and a round with nothing heavier than a Light Strike. Recovering at 1 Footing usually beats waiting for 0. Spend Footing to end a fight quickly, or keep it to stay on your feet: that's the choice every round.
 
 Your maximum Footing comes from §1, **+1 for a hero fighting alone**. You start each fight at your maximum, or at 0 if you're surprised, and you're back to it after the fight.
 
