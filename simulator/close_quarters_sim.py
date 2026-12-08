@@ -28,7 +28,8 @@ PC policies (--policy):
   random  Random acts, options, targets, Press and Wager flips.
   simple  Strikes every round (Heavy if it can), takes the Wager on any graze or failure,
           Recovers at 0 Footing.
-  smart   Uses terrain, flanks, picks targets, Recovers at 1 Footing or less and Presses for kills.
+  smart   Uses terrain, flanks, picks targets, Recovers at 1 Footing or less, Prepares against big
+          monsters with 3+ dice, and Presses for kills.
 """
 import argparse
 import random
@@ -615,7 +616,11 @@ class Fight:
         self.striking = pc.weapon
         if pc.weapon.dtype == "fire":
             g.burned = True
-        res, txt, margin = self.roll(bonus, {"light": -1, "standard": 0, "heavy": 1}[kind])
+        step = {"light": -1, "standard": 0, "heavy": 1}[kind]
+        if getattr(pc, "prepared", False) and step < 1:      # Prepare moves the strike one step up
+            pc.prepared, step = False, step + 1
+            self.log(f"    {pc.name} is prepared: one step up")
+        res, txt, margin = self.roll(bonus, step)
         self.log(f"    {pc.name} {kind} strike on {u.name}: bonus {bonus:+d}, {txt} -> {NAMES[res]}")
         coin_crit = False
         if res == FAIL and pc.debt:
@@ -698,6 +703,11 @@ class Fight:
             pc.bleeding = False
         elif action == "aid":
             self.aid_dice.append(pc)
+        elif action == "prepare":                 # Prepare: 1 Footing; your other die's roll moves one step up
+            if pc.footing < 1:
+                return
+            self.lose_f(pc)
+            pc.prepared = True
         elif action == "cast":
             self.cast(pc)
         elif action == "withdraw":
@@ -1315,7 +1325,7 @@ class Fight:
         plan = []
         for _ in range(pc.dice):
             act = self.d(6)
-            action = self.rng.choice(self.BLOCK[act])
+            action = self.rng.choice(self.BLOCK[act] + (["prepare"] if act == 1 else []))
             if action in ("hasty", "standard", "focused") and pc.spell and self.rng.random() < 0.5:
                 action = "cast"
             plan.append((act, action))
@@ -1419,6 +1429,14 @@ class Fight:
                 press = 1
             elif tg.kind == "captain" and f - cost >= 3:
                 press = 1
+        # Prepare (1 Footing) and a Standard Strike on Act 4 against a big monster with 3+ dice (not a boss):
+        # the strike comes before its Act 5. Elsewhere a Reposition and a Heavy Strike do better.
+        big = tg is not None and tg.larger and tg.dice >= 3 and "boss" not in tg.special
+        if f >= 2 and big:
+            plan = self.option_plan(pc, "standard", press)
+            if pc.dice > 1 and not pc.bleeding and not pc.disarmed:
+                plan = [x for x in plan if x[1].startswith("strike_")] + [(1, "prepare")]
+            return plan
         if not heavy_ok or (pc.weapon.wclass != "heavy" and not heavy):
             return self.option_plan(pc, "standard", press)
         return self.option_plan(pc, "heavy" if heavy else "standard", press)
@@ -1575,6 +1593,7 @@ class Fight:
         self.aid_dice = []
         for pc in self.pcs:
             pc.struck = pc.attacked = pc.setup_ready = pc.hurt = pc.withdraw = pc.harmed = False
+            pc.prepared = False
             pc.flank_target, pc.cleave = None, 0
         for g in self.groups:
             g.hit = g.burned = False

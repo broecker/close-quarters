@@ -73,30 +73,30 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-bx-fighter) ran ea
 | Goblin | 8+ | 8+ | 8+ | 4 goblins: 96%, 2.7 rounds |
 | Giant rat | 8+ | 8+ | 8+ | 6 rats: 94%, 4.2 rounds |
 | Bandit | 6 | 8+ | 8+ | 3 bandits: 96%, 3.4 rounds |
-| Skeleton | 6 | 8+ | 8+ | 4 skeletons: 94%, 4.0 rounds |
+| Skeleton | 6 | 8+ | 8+ | 4 skeletons: 94%, 3.9 rounds |
 | Ghoul | 6 | 7 | 8+ | 2 ghouls: 98%, 3.3 rounds |
 | Giant spider | 6 | 7 | 8+ | 2 spiders: 98%, 2.3 rounds |
 | Giant bat | 6 | 7 | 8+ | 2 bats: 96%, 3.8 rounds |
 | Skeleton archer | 6 | 7 | 8+ | 3 archers: 95%, 4.1 rounds |
-| Fishman | 5 | 6 | 8+ | 3 fishmen: 92%, 6.0 rounds |
-| Zombie | 5 | 6 | 8+ | 4 zombies: 90%, 5.1 rounds |
+| Fishman | 5 | 6 | 8+ | 3 fishmen: 93%, 6.2 rounds |
+| Zombie | 5 | 6 | 8+ | 4 zombies: 91%, 5.2 rounds |
 | Wolf | 4 | 6 | 8+ | 2 wolves: 96%, 3.5 rounds |
 | Orc | 4 (with a captain) | 5 | 8+ | 3 orcs + captain: 83%, 2.9 rounds |
-| Cultist | 2 (with a priest) | 6 | 8+ | 3 cultists + priest: 80%, 3.6 rounds |
-| Harpy | 2 | 4 | 6 | 2 harpies: 87%, 3.4 rounds |
-| Guard | 2 (with a captain) | 2 | 7 | 2 guards + captain: 82%, 4.5 rounds |
+| Cultist | 3 (with a priest) | 6 | 8+ | 3 cultists + priest: 82%, 3.7 rounds |
+| Harpy | 2 | 4 | 6 | 2 harpies: 87%, 3.5 rounds |
+| Guard | 2 (with a captain) | 3 | 7 | 2 guards + captain: 82%, 4.5 rounds |
 | Boar | 2 | 2 | 6 | 1 boar: 99%, 1.7 rounds |
-| Gargoyle | 1 | 2 | 4 | 2 gargoyles: 76%, 10.0 rounds |
-| Wraith (silver weapon) | 1 | 1 | 2 | 1 wraith: 93%, 5.0 rounds |
-| Mummy | 1 | 1 | 2 | 1 mummy: 86%, 8.2 rounds |
+| Gargoyle | 1 | 2 | 4 | 2 gargoyles: 76%, 9.9 rounds |
+| Wraith (silver weapon) | 1 | 1 | 2 | 1 wraith: 92%, 5.0 rounds |
+| Mummy | 1 | 1 | 2 | 1 mummy: 86%, 8.1 rounds |
 | Ogre | 1 | 1 | 2 | 1 ogre: 86%, 5.2 rounds |
-| Black bear | 1 | 1 | 1 | 1 bear: 80%, 4.1 rounds |
-| Giant python | 0 | 0 | 1 | 1 python: 71%, 5.3 rounds |
-| Giant scorpion | 0 | 0 | 1 | 1 scorpion: 66%, 5.7 rounds |
-| Grizzly bear | 0 | 0 | 1 | 1 grizzly: 59%, 4.6 rounds |
-| Ochre jelly | 0 | 0 | 0 | 1 ochre jelly: 37%, 9.3 rounds |
-| Owlbear | 0 | 0 | 0 | 1 owlbear: 30%, 4.0 rounds |
-| Troll | 0 | 0 | 0 | 1 troll: 16%, 7.5 rounds |
+| Black bear | 0 | 1 | 1 | 1 bear: 75%, 4.6 rounds |
+| Giant python | 0 | 0 | 1 | 1 python: 73%, 5.4 rounds |
+| Giant scorpion | 0 | 0 | 1 | 1 scorpion: 64%, 5.8 rounds |
+| Grizzly bear | 0 | 0 | 1 | 1 grizzly: 55%, 4.7 rounds |
+| Ochre jelly | 0 | 0 | 0 | 1 ochre jelly: 37%, 8.9 rounds |
+| Owlbear | 0 | 0 | 0 | 1 owlbear: 34%, 3.9 rounds |
+| Troll | 0 | 0 | 0 | 1 troll: 18%, 6.8 rounds |
 
 The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
 

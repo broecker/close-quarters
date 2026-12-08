@@ -251,7 +251,7 @@ Reroll a name that's already on the map.
 | Orc | 4 | 5 | 8 | Giant bat | 6 | 7 | 8 |
 | Skeleton | 6 | 8 | 8 | Boar | 2 | 2 | 6 |
 | Zombie | 5 | 6 | 8 | Harpy | 2 | 4 | 6 |
-| Ghoul | 6 | 7 | 8 | Black bear | 1 | 1 | 1 |
+| Ghoul | 6 | 7 | 8 | Black bear | 0 | 1 | 1 |
 | Wraith (silver) | 1 | 1 | 2 | Ogre | 1 | 1 | 2 |
 | Owlbear | 0 | 0 | 0 | | | | |
 
