@@ -270,7 +270,7 @@ class Fight:
 
     def blocks(self, pc):
         """Defending, a PC either dodges (DEX) or blocks (STR), whichever is better (a tie blocks).
-        Only a block can riposte. Kal-Arath heroes only dodge; 4AD characters count as blocking."""
+        Only a block can riposte. 4AD characters count as blocking; Kal-Arath heroes block with STR − 2."""
         if pc.native:
             return pc.native.get("block", True)
         return (pc.STR - 10) // 2 >= (pc.DEX - 10) // 2
@@ -2136,8 +2136,9 @@ def kal_party(o, level):
         hp = 6 + pcd["TOU"] + 3.5 * (level - 1)
     pc.fad_life = round(hp)
     pc.footing_base = 3 + (level - 1) // 3 + pcd["armour"]
-    pc.native = {"atk": pcd["STR"] - 1, "def": pcd["AGI"] - 1, "death": pcd["TOU"] - 1, "dex": pcd["AGI"] - 1,
-                 "block": False}                    # Kal-Arath heroes dodge: no ripostes
+    pc.native = {"atk": pcd["STR"] - 1, "def": max(pcd["STR"] - 2, pcd["AGI"] - 1), "death": pcd["TOU"] - 1,
+                 "dex": pcd["AGI"] - 1,
+                 "block": pcd["STR"] - 2 >= pcd["AGI"] - 1}  # dodge with AGI − 1 or block with STR − 2, whichever is better
     pc.no_armour_footing = True
     return [pc]
 

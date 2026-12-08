@@ -20,14 +20,14 @@ These rules replace combat in *Kal-Arath*. Keep everything else from Kal-Arath (
 
 The play aid prints these numbers (page 2); here's where they come from.
 
-- **Bonus = the stat − 1.** **Attack:** STR (melee) or AGI (missiles). **Defense:** AGI: you dodge, and there's no blocking with STR, so a critical defense never ripostes. **Death:** TOU. Spells: INT.
+- **Bonus = the stat − 1.** **Attack:** STR (melee) or AGI (missiles). **Defense:** dodge with **AGI − 1**, or block with **STR − 2**; only a block can riposte. **Death:** TOU. Spells: INT.
 - **Level bonus:** none. Don't use Kal-Arath's optional level modifier: levels already raise your Footing and Wounds, and +1 a level makes fights far too easy. A skill or any other +1 on a 2d6 roll adds 1, as in Kal-Arath.
 - **Armour** (light 1, medium 2, heavy 3) adds to your **max Footing** instead, and soaks hits the way Kal-Arath armour does. Your own Armour, on defense, is 0. **Shield:** sacrifice it to turn one failed defense into a success.
 - **Weapons:** light **1** harm · normal **2** · heavy **3** · missile weapons **2**.
 - **Max Footing** is 3 at levels 1–3, 4 at 4–6 and 5 at 7–9, plus your armour value (light 1, medium 2, heavy 3), +1 for a solo hero.
 - **Wounds:** half your Kal-Arath HP, rounded up.
 
-> *Example:* a level 1 warrior with STR +2, TOU +1, AGI +1, medium armour, a sword and 7 HP has **attack +1, defense 0, death 0, Armour 0, Footing 3 + 2 + 1 (solo) = 6, Wounds 4**.
+> *Example:* a level 1 warrior with STR +2, TOU +1, AGI +1, medium armour, a sword and 7 HP has **attack +1, defense 0 (dodging with AGI − 1, or blocking with STR − 2), death 0, Armour 0, Footing 3 + 2 + 1 (solo) = 6, Wounds 4**.
 
 ### Monsters
 
@@ -90,11 +90,11 @@ There are no damage dice. A hit deals your weapon's **harm** (1 light, 2 standar
 
 > *Example:* Brakka, a level 1 warrior with STR +2 and a sword, makes a Heavy Strike at a beast with 4d6 HP and armour 1 (Armour 0, Guard 1, Wounds 12) that she flanked earlier in the round, and Presses 1 Footing. Her bonus is +1 (STR − 1) + 1 (flank) + 1 (Press) = +3, with advantage. She rolls 5, 4 and 2 and keeps the 5 and 4: 12, five over 7. That's 2 harm for the sword and 5 for the margin. Guard soaks 1, and the beast takes 6 Wounds, half of what it can take. The strike cost her 2 Footing.
 
-**Defending.** When a monster attacks you, you roll to avoid it: 2d6 + **AGI** − 1, with your Armour as edges and its **Threat** as snags. Its timing sets your step: you avoid a **light** attack (Act 3) with advantage and a **heavy** one (Acts 5–6) with disadvantage. A critical avoids the attack, and if you **blocked** rather than dodged, you **riposte**: your weapon's harm back at the attacker. A graze costs 1 harm; a failure costs the monster's harm: its **Harm**, +1 for a heavy attack, +1 for each extra attacker, and more for a bad miss, but never more than 4. A heavy hit that wounds you also injures you (§6).
+**Defending.** When a monster attacks you, you roll to avoid it: 2d6 + **AGI** − 1 to dodge, or **STR** − 2 to block, with your Armour as edges and its **Threat** as snags. Its timing sets your step: you avoid a **light** attack (Act 3) with advantage and a **heavy** one (Acts 5–6) with disadvantage. A critical avoids the attack, and if you **blocked** rather than dodged, you **riposte**: your weapon's harm back at the attacker. A graze costs 1 harm; a failure costs the monster's harm: its **Harm**, +1 for a heavy attack, +1 for each extra attacker, and more for a bad miss, but never more than 4. A heavy hit that wounds you also injures you (§6).
 
 **Pile-on.** A squad attacks together, so you make one defense roll, with 1 snag (2 at most) and +1 harm for each attacker after the first. That's why a wall at your back matters: each squad gets only one member at you.
 
-> *Example:* A champion with a heavy blade and 5d6 HP (Threat 2, Harm 2) makes a heavy attack on Brakka, so she dodges with disadvantage, at 0 (AGI − 1) + 0 (Armour: hers went into Footing) − 2 (Threat) = −2. She rolls 6, 6 and 2 and keeps the 6 and 2: 6, a graze. She takes the Wager, hoping for a clean dodge. Tails: a failure, for 2 + 1 (heavy) = 3 harm. Her last point of Footing soaks 1, and she takes 2 Wounds. A heavy hit wounded her, so she rolls a d3 injury (the champion is no bigger than she is): Bleeding. She's In Debt now.
+> *Example:* A champion with a heavy blade and 5d6 HP (Threat 2, Harm 2) makes a heavy attack on Brakka, so she blocks with disadvantage, at 0 (STR − 2) + 0 (Armour: hers went into Footing) − 2 (Threat) = −2. She rolls 6, 6 and 2 and keeps the 6 and 2: 6, a graze. She takes the Wager, hoping for a clean block. Tails: a failure, for 2 + 1 (heavy) = 3 harm. Her last point of Footing soaks 1, and she takes 2 Wounds. A heavy hit wounded her, so she rolls a d3 injury (the champion is no bigger than she is): Bleeding. She's In Debt now.
 
 ---
 

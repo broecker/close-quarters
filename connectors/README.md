@@ -76,7 +76,7 @@ Armour and Threat are on the same scale: each point is a snag, and 3 points is a
 | | BX | Four Against Darkness | Kal-Arath |
 |---|---|---|---|
 | **PC attack bonus** | STR or DEX: (score − 10) ÷ 2 | +1, + half the class bonus | STR or AGI − 1 |
-| **PC defense bonus** | DEX or STR, + Armour as edges | +1, + half the class bonus, + Armour as edges | AGI − 1 |
+| **PC defense bonus** | DEX (dodge) or STR (block), + Armour as edges | +1, + half the class bonus, + Armour as edges (always a block) | AGI − 1 (dodge) or STR − 2 (block) |
 | **PC Armour** | Leather 1, chain 2, plate 3, shield +1 | Light 1, heavy 2, shield +1 | 0 (armour adds to Footing) |
 | **PC Wounds** | 2–3 by class, ±CON | Half of life | Half of HP |
 | **PC max Footing** | 3–6 by level, ±armour | 3–5 by level, +1 light armour | 3–5 by level, + armour value |

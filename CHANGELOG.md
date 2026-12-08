@@ -13,7 +13,7 @@ What changed in each version of Close Quarters and Point-crawl Dungeons. Section
 - **Point-crawl Dungeons** moves to v0.63 with the rest. Its player aid is now Markdown too ([`pointcrawl/player-aid.md`](pointcrawl/player-aid.md)), five pages, with every table in full (the old aid had only half the room names and none of the room features); it no longer says connections are trapped on doubles. [pointcrawl.md](pointcrawl/pointcrawl.md) is a five-page walkthrough (it was 17), with the example of play and the tracking sheet.
 - **The build** lays out and measures play aids with the new [`aid.py`](aid.py) and warns when a column runs too long; `build.py pointcrawl` builds the dungeon aid.
 - **The simulator** drops `--no-weary`, the last switch for an old rule.
-- **Ripostes only on a block.** A critical defense ripostes only if you blocked (STR), not if you dodged (DEX). 4AD characters always count as blocking; Kal-Arath heroes only dodge, so they never riposte. BX and 4AD results don't change beyond noise; Kal-Arath heroes win 2–4 points less against most foes (up to 6), and a few of its budgets drop by one.
+- **Ripostes only on a block.** A critical defense ripostes only if you blocked (STR), not if you dodged (DEX). 4AD characters always count as blocking. Kal-Arath heroes dodge with AGI − 1 or block with **STR − 2** (at STR − 1 the connector got 15–20 points easier than plain Kal-Arath). BX, 4AD and Kal-Arath results don't change beyond noise.
 - Otherwise **no rule changed**. Where the old rules and the bestiary worded something differently (what a monster's Flank does when you get a wall back), the play aid follows the simulator.
 
 ## Point-crawl Dungeons v0.1

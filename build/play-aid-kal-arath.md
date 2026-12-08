@@ -116,11 +116,11 @@ Roll 2d6 + **STR** − 1 (melee) or **AGI** − 1 (missiles) + level bonus − t
 
 **Bonus = your stat − 1:** the same odds as Kal-Arath's 2d6 + stat, 8+. Skills and other +1s add 1; no level bonus.
 
-**Armour 0:** your armour adds to max Footing instead. **Shield:** sacrifice it to turn one failed defense into a success. You **dodge**, never block: no ripostes.
+**Defense:** dodge with AGI − 1, or block with **STR − 2**. **Armour 0:** your armour adds to max Footing instead. **Shield:** sacrifice it to turn one failed defense into a success.
 
 ### Defend
 
-Roll 2d6 + **AGI** − 1 + level bonus + your **Armour** (shield included) − the monster's **Threat** ± edges and snags.
+Roll 2d6 + **AGI** − 1 to dodge, or **STR** − 2 to block + level bonus + your **Armour** (shield included) − the monster's **Threat** ± edges and snags.
 
 **Step:** advantage against a **light** attack (Act 3), disadvantage against a **heavy** one (Acts 5–6); off balance, one lower.
 
@@ -308,13 +308,13 @@ The fight is over when every enemy is out, fled or surrendered, or every PC is D
 
 ### Example: one round against two squads
 
-**Brakka** is a level 1 warrior on her own: STR +2, AGI +1, TOU +1, a sword and medium armour, so attack +1, defense 0, Armour 0, Footing 6 and 4 Wounds. Two **orcs** and two **goblins** from the bestiary rush her: two squads, one die each. Orcs: Threat 1, Armour 2, Guard 0, Wounds 1, Harm 1, morale 8. Goblins: Threat 0, Armour 2, Guard 1, Wounds 1, Harm 1, morale 7.
+**Brakka** is a level 1 warrior on her own: STR +2, AGI +1, TOU +1, a sword and medium armour, so attack +1, defense 0 (she blocks, with STR − 2), Armour 0, Footing 6 and 4 Wounds. Two **orcs** and two **goblins** from the bestiary rush her: two squads, one die each. Orcs: Threat 1, Armour 2, Guard 0, Wounds 1, Harm 1, morale 8. Goblins: Threat 0, Armour 2, Guard 1, Wounds 1, Harm 1, morale 7.
 
 **Set.** Brakka commits first: one die on **2** (Dash, to Reposition), one on **4** (Standard Strike). Then she rolls the squads' dice: orcs **5**, an Overhead Smash; goblins **4**, a Spear.
 
 **Act 2.** She Repositions. It's the fight's first, so she rolls for terrain: a 2, open ground. She **flanks** the orcs: +1 edge on her next attack against them.
 
-**Act 4.** Monsters act first. Both goblins thrust their spears: one defense roll, with pile-on. She dodges at 2d6 + 0 (AGI − 1) + 0 (Armour) − 0 (Threat) − 1 (pile-on) = **2d6 − 1**. She rolls 4 and 3, a 6: a graze, and 1 Footing soaks it.
+**Act 4.** Monsters act first. Both goblins thrust their spears: one defense roll, with pile-on. She blocks at 2d6 + 0 (STR − 2) + 0 (Armour) − 0 (Threat) − 1 (pile-on) = **2d6 − 1**. She rolls 4 and 3, a 6: a graze, and 1 Footing soaks it.
 
 Then her Strike goes at the orcs, to stop the Smash: 2d6 + 1 (STR − 1) − 2 (Armour) + 1 (flank) = **2d6 + 0**. She rolls 4 and 2, a 6: a graze. She **takes the Wager**: heads, a success. That's **2 harm**: the first orc (Guard 0, Wounds 1) falls, and **1 cuts through** to the second, who falls too. Brakka is now **In Debt**.
 

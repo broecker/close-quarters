@@ -26,14 +26,14 @@ You need your own copy of Kal-Arath for its stat blocks and tables. This documen
 
 The play aid prints these numbers (page 2); here's where they come from.
 
-- **Bonus = the stat − 1.** **Attack:** STR (melee) or AGI (missiles). **Defense:** AGI: you dodge, and there's no blocking with STR, so a critical defense never ripostes. **Death:** TOU. Spells: INT.
+- **Bonus = the stat − 1.** **Attack:** STR (melee) or AGI (missiles). **Defense:** dodge with **AGI − 1**, or block with **STR − 2**; only a block can riposte. **Death:** TOU. Spells: INT.
 - **Level bonus:** none. Don't use Kal-Arath's optional level modifier: levels already raise your Footing and Wounds, and +1 a level makes fights far too easy. A skill or any other +1 on a 2d6 roll adds 1, as in Kal-Arath.
 - **Armour** ({{armour-values}}) adds to your **max Footing** instead, and soaks hits the way Kal-Arath armour does. Your own Armour, on defense, is 0. **Shield:** {{shield}}.
 - **Weapons:** light **1** harm · normal **2** · heavy **3** · missile weapons **2**.
 - **Max Footing** {{max-footing}}, +1 for a solo hero.
 - **Wounds:** {{wounds}}
 
-> *Example:* a level 1 warrior with STR +2, TOU +1, AGI +1, medium armour, a sword and 7 HP has **attack +1, defense 0, death 0, Armour 0, Footing 3 + 2 + 1 (solo) = 6, Wounds 4**.
+> *Example:* a level 1 warrior with STR +2, TOU +1, AGI +1, medium armour, a sword and 7 HP has **attack +1, defense 0 (dodging with AGI − 1, or blocking with STR − 2), death 0, Armour 0, Footing 3 + 2 + 1 (solo) = 6, Wounds 4**.
 
 ---
 
@@ -89,7 +89,7 @@ The monsters in the [bestiary](../bestiary.md) work in Kal-Arath as written: the
 - **Rolls:** where a monster makes the PC roll STR, DEX or CON, roll **STR**, **AGI** or **TOU** (each − 1, as usual).
 - **Morale** works as in Kal-Arath: 2d6 over the monster's morale score, it flees.
 - **Sleep and charm magic** means Kal-Arath's sorcery that puts minds to sleep or bends them; undead shrug it off.
-- **They're as deadly as Kal-Arath's own enemies.** A level 1 hero wins nearly three fights in four against a pair of wolves or four skeletons, a little under half against an orc war band, and almost never against an owlbear. Pick fights, use the terrain, and run. Never pick a fight with the town guard: two guards and their captain beat a level 1 hero more than three times in four. Talk, bribe, or flee before the whistle blows.
+- **They're as deadly as Kal-Arath's own enemies.** A level 1 hero wins nearly three fights in four against a pair of wolves or four skeletons, about half against an orc war band, and almost never against an owlbear. Pick fights, use the terrain, and run. Never pick a fight with the town guard: two guards and their captain beat a level 1 hero more than three times in four. Talk, bribe, or flee before the whistle blows.
 
 ---
 
@@ -99,33 +99,33 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-kal-arath-warrior)
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | Typical fight (level 1) |
 |---|---|---|---|---|
-| Giant rat | 4 | 6 | 7 | 6 rats: 61%, 3.2 rounds |
-| Goblin | 4 | 5 | 6 | 4 goblins: 81%, 2.4 rounds |
-| Skeleton archer | 2 | 4 | 6 | 3 archers: 62%, 3.6 rounds |
-| Skeleton | 2 | 4 | 5 | 4 skeletons: 72%, 3.5 rounds |
-| Bandit | 2 | 4 | 5 | 3 bandits: 64%, 2.9 rounds |
-| Giant spider | 2 | 4 | 4 | 2 spiders: 82%, 2.2 rounds |
-| Zombie | 2 | 4 | 4 | 4 zombies: 71%, 4.5 rounds |
-| Ghoul | 1 | 2 | 4 | 2 ghouls: 79%, 3.2 rounds |
-| Giant bat | 1 | 2 | 4 | 2 bats: 76%, 3.5 rounds |
-| Fishman | 1 | 2 | 4 | 3 fishmen: 44%, 3.9 rounds |
-| Boar | 1 | 2 | 2 | 1 boar: 94%, 1.9 rounds |
-| Wolf | 1 | 2 | 2 | 2 wolves: 71%, 3.7 rounds |
-| Harpy | 1 | 1 | 2 | 2 harpies: 53%, 3.4 rounds |
-| Gargoyle | 1 | 1 | 1 | 2 gargoyles: 21%, 5.3 rounds |
-| Mummy | 0 | 1 | 1 | 1 mummy: 56%, 7.3 rounds |
-| Cultist | 0 (with a priest) | 0 | 2 | 3 cultists + priest: 24%, 2.2 rounds |
-| Wraith (silver weapon) | 0 | 0 | 1 | 1 wraith: 68%, 4.4 rounds |
-| Ogre | 0 | 0 | 1 | 1 ogre: 50%, 4.0 rounds |
-| Orc | 0 (with a captain) | 0 | 1 | 3 orcs + captain: 45%, 2.3 rounds |
-| Black bear | 0 | 0 | 0 | 1 bear: 32%, 2.9 rounds |
-| Giant python | 0 | 0 | 0 | 1 python: 26%, 3.4 rounds |
-| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 17%, 3.1 rounds |
-| Guard | 0 (with a captain) | 0 | 0 | 2 guards + captain: 17%, 2.7 rounds |
-| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 15%, 2.8 rounds |
-| Owlbear | 0 | 0 | 0 | 1 owlbear: 6%, 2.3 rounds |
-| Troll | 0 | 0 | 0 | 1 troll: 5%, 2.7 rounds |
-| Ochre jelly | 0 | 0 | 0 | 1 ochre jelly: 3%, 4.8 rounds |
+| Giant rat | 4 | 6 | 7 | 6 rats: 62%, 3.2 rounds |
+| Goblin | 4 | 6 | 6 | 4 goblins: 82%, 2.4 rounds |
+| Skeleton archer | 2 | 4 | 6 | 3 archers: 68%, 3.5 rounds |
+| Bandit | 2 | 4 | 5 | 3 bandits: 65%, 2.8 rounds |
+| Giant spider | 2 | 4 | 4 | 2 spiders: 84%, 2.2 rounds |
+| Skeleton | 2 | 4 | 4 | 4 skeletons: 71%, 3.6 rounds |
+| Zombie | 2 | 4 | 4 | 4 zombies: 67%, 4.4 rounds |
+| Ghoul | 1 | 2 | 4 | 2 ghouls: 80%, 3.1 rounds |
+| Giant bat | 1 | 2 | 4 | 2 bats: 76%, 3.4 rounds |
+| Fishman | 1 | 2 | 4 | 3 fishmen: 44%, 3.7 rounds |
+| Boar | 1 | 2 | 2 | 1 boar: 94%, 1.8 rounds |
+| Wolf | 1 | 2 | 2 | 2 wolves: 72%, 3.5 rounds |
+| Harpy | 1 | 1 | 2 | 2 harpies: 55%, 3.5 rounds |
+| Gargoyle | 1 | 1 | 1 | 2 gargoyles: 24%, 5.3 rounds |
+| Cultist | 0 (with a priest) | 1 | 3 | 3 cultists + priest: 27%, 2.4 rounds |
+| Wraith (silver weapon) | 0 | 1 | 1 | 1 wraith: 71%, 4.3 rounds |
+| Mummy | 0 | 1 | 1 | 1 mummy: 57%, 6.7 rounds |
+| Orc | 0 (with a captain) | 0 | 2 | 3 orcs + captain: 50%, 2.2 rounds |
+| Ogre | 0 | 0 | 1 | 1 ogre: 51%, 4.2 rounds |
+| Black bear | 0 | 0 | 0 | 1 bear: 32%, 2.8 rounds |
+| Giant python | 0 | 0 | 0 | 1 python: 27%, 3.4 rounds |
+| Guard | 0 (with a captain) | 0 | 0 | 2 guards + captain: 20%, 2.8 rounds |
+| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 19%, 3.1 rounds |
+| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 18%, 2.9 rounds |
+| Owlbear | 0 | 0 | 0 | 1 owlbear: 9%, 2.3 rounds |
+| Troll | 0 | 0 | 0 | 1 troll: 5%, 2.6 rounds |
+| Ochre jelly | 0 | 0 | 0 | 1 ochre jelly: 4%, 4.7 rounds |
 
 The bears, the giant scorpion, the giant python, the troll, the ochre jelly and the owlbear are beyond a lone warrior at any of these levels (an owlbear or a troll wins nine times in ten even against level 5): meet them with companions, or run. A cult with its priest is worse than it looks, too: Word of Pain gets past Footing, and a level 1 warrior has only 4 Wounds. The bosses (young dragon, hydra, vampire) are for a band of heroes: a lone warrior at level 5 beats the dragon almost never, the vampire 5% of the time and the hydra 19%.
 
@@ -140,7 +140,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-A
 - **title:** Close Quarters for Kal-Arath
 - **intro:** These rules replace combat in *Kal-Arath*. Keep everything else from Kal-Arath (character creation, skills, pacts and spells, travel, foraging, settlements, the oracle and its bestiary) and fight with these rules. You need your own copy of Kal-Arath for its stat blocks and tables.
 - **attack-bonus:** **STR** − 1 (melee) or **AGI** − 1 (missiles)
-- **defense-bonus:** **AGI** − 1
+- **defense-bonus:** **AGI** − 1 to dodge, or **STR** − 2 to block
 - **death-bonus:** **TOU** − 1
 - **retreat-bonus:** AGI − 1
 - **casting:** Roll 2d6 + **INT** − 1, the same odds as Kal-Arath's own casting roll. A total of 6 works, at a cost: the caster loses 1 Footing. A failure has whatever consequence Kal-Arath gives it
@@ -149,14 +149,14 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-A
 - **roll-dex:** rolls AGI
 - **roll-con:** rolls TOU
 - **example-attack:** > *Example:* Brakka, a level 1 warrior with STR +2 and a sword, makes a Heavy Strike at a beast with 4d6 HP and armour 1 (Armour 0, Guard 1, Wounds 12) that she flanked earlier in the round, and Presses 1 Footing. Her bonus is +1 (STR − 1) + 1 (flank) + 1 (Press) = +3, with advantage. She rolls 5, 4 and 2 and keeps the 5 and 4: 12, five over 7. That's 2 harm for the sword and 5 for the margin. Guard soaks 1, and the beast takes 6 Wounds, half of what it can take. The strike cost her 2 Footing.
-- **example-defense:** > *Example:* A champion with a heavy blade and 5d6 HP (Threat 2, Harm 2) makes a heavy attack on Brakka, so she dodges with disadvantage, at 0 (AGI − 1) + 0 (Armour: hers went into Footing) − 2 (Threat) = −2. She rolls 6, 6 and 2 and keeps the 6 and 2: 6, a graze. She takes the Wager, hoping for a clean dodge. Tails: a failure, for 2 + 1 (heavy) = 3 harm. Her last point of Footing soaks 1, and she takes 2 Wounds. A heavy hit wounded her, so she rolls a d3 injury (the champion is no bigger than she is): Bleeding. She's In Debt now.
-- **example-round:** **Brakka** is a level 1 warrior on her own: STR +2, AGI +1, TOU +1, a sword and medium armour, so attack +1, defense 0, Armour 0, Footing 6 and 4 Wounds. Two **orcs** and two **goblins** from the bestiary rush her: two squads, one die each. Orcs: Threat 1, Armour 2, Guard 0, Wounds 1, Harm 1, morale 8. Goblins: Threat 0, Armour 2, Guard 1, Wounds 1, Harm 1, morale 7.
+- **example-defense:** > *Example:* A champion with a heavy blade and 5d6 HP (Threat 2, Harm 2) makes a heavy attack on Brakka, so she blocks with disadvantage, at 0 (STR − 2) + 0 (Armour: hers went into Footing) − 2 (Threat) = −2. She rolls 6, 6 and 2 and keeps the 6 and 2: 6, a graze. She takes the Wager, hoping for a clean block. Tails: a failure, for 2 + 1 (heavy) = 3 harm. Her last point of Footing soaks 1, and she takes 2 Wounds. A heavy hit wounded her, so she rolls a d3 injury (the champion is no bigger than she is): Bleeding. She's In Debt now.
+- **example-round:** **Brakka** is a level 1 warrior on her own: STR +2, AGI +1, TOU +1, a sword and medium armour, so attack +1, defense 0 (she blocks, with STR − 2), Armour 0, Footing 6 and 4 Wounds. Two **orcs** and two **goblins** from the bestiary rush her: two squads, one die each. Orcs: Threat 1, Armour 2, Guard 0, Wounds 1, Harm 1, morale 8. Goblins: Threat 0, Armour 2, Guard 1, Wounds 1, Harm 1, morale 7.
 
   **Set.** Brakka commits first: one die on **2** (Dash, to Reposition), one on **4** (Standard Strike). Then she rolls the squads' dice: orcs **5**, an Overhead Smash; goblins **4**, a Spear.
 
   **Act 2.** She Repositions. It's the fight's first, so she rolls for terrain: a 2, open ground. She **flanks** the orcs: +1 edge on her next attack against them.
 
-  **Act 4.** Monsters act first. Both goblins thrust their spears: one defense roll, with pile-on. She dodges at 2d6 + 0 (AGI − 1) + 0 (Armour) − 0 (Threat) − 1 (pile-on) = **2d6 − 1**. She rolls 4 and 3, a 6: a graze, and 1 Footing soaks it.
+  **Act 4.** Monsters act first. Both goblins thrust their spears: one defense roll, with pile-on. She blocks at 2d6 + 0 (STR − 2) + 0 (Armour) − 0 (Threat) − 1 (pile-on) = **2d6 − 1**. She rolls 4 and 3, a 6: a graze, and 1 Footing soaks it.
 
   Then her Strike goes at the orcs, to stop the Smash: 2d6 + 1 (STR − 1) − 2 (Armour) + 1 (flank) = **2d6 + 0**. She rolls 4 and 2, a 6: a graze. She **takes the Wager**: heads, a success. That's **2 harm**: the first orc (Guard 0, Wounds 1) falls, and **1 cuts through** to the second, who falls too. Brakka is now **In Debt**.
 
@@ -178,7 +178,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-A
 - **aid-game:** Close Quarters for Kal-Arath
 - **aid-bonuses:** **Bonus = your stat − 1:** the same odds as Kal-Arath's 2d6 + stat, 8+. Skills and other +1s add 1; no level bonus.
 
-  **Armour 0:** your armour adds to max Footing instead. **Shield:** {{shield}}. You **dodge**, never block: no ripostes.
+  **Defense:** dodge with AGI − 1, or block with **STR − 2**. **Armour 0:** your armour adds to max Footing instead. **Shield:** {{shield}}.
 - **aid-footing:** **Max Footing** {{max-footing}} · +1 solo hero · surprised: 0
 - **aid-wounds:** **Wounds:** {{wounds}}
 - **aid-abilities-title:** Sorcery, fate and surprise
