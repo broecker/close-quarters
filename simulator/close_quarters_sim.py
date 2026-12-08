@@ -703,9 +703,11 @@ class Fight:
         elif action == "withdraw":
             pc.withdraw = True
         elif action == "recover":
-            # Recover: +d6 Footing, up to the maximum (the other die only on Acts 1-3: see the plans)
+            # Recover: +d6 Footing (Kal-Arath: d6 + AGI, at least 1), up to the maximum;
+            # the other die only on Acts 1-3 (see the plans)
             pc.prone = False
-            pc.footing = max(pc.footing, min(pc.max_footing, pc.footing + self.d(6)))
+            gain = max(1, self.d(6) + getattr(pc, "recover_bonus", 0))      # Kal-Arath adds AGI
+            pc.footing = max(pc.footing, min(pc.max_footing, pc.footing + gain))
             self.log(f"    {pc.name} RECOVERS -> Footing {pc.footing}")
         elif action == "reposition":
             self.reposition(pc)
@@ -2149,6 +2151,7 @@ def kal_party(o, level):
                  "dex": pcd["AGI"] - 1,
                  "block": pcd["STR"] - 2 >= pcd["AGI"] - 1}  # dodge with AGI − 1 or block with STR − 2, whichever is better
     pc.no_armour_footing = True
+    pc.recover_bonus = pcd["AGI"]                    # Recover: d6 + AGI, at least 1
     return [pc]
 
 

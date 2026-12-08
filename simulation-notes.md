@@ -107,7 +107,7 @@ A critical defense ripostes only if the PC **blocked** (STR) rather than dodged 
 - **BX fighter in chain and shield**, smart, against 2 wolves · 3 orcs + captain · an ogre · 2 ogres. Level 1: 96% → 96% · 86% → 85% · 87% → 87% · 39% → 39%. Level 4: 99% → 98% · 93% → 90% · 93% → 90% · 52% → 51%. Level 7: 100% → 100% · 99% → 97% · 99% → 97% · 86% → 82%.
 - **The bestiary** (1,000 fights a cell): on average 0.4 points lower, with single fights moving by up to 7 points down and 9 up. Long fights at high level lose most, because a level 7 fighter's maximum Footing (5–6) is more than a d6 usually gives: the vampire at level 7 went from about 82% to 76%, the vampire with two ghouls from 56% to 46%. Budgets moved both ways (orcs 7 → 5 and boars 4 → 2 at level 4; wolves, spiders, ghouls, bats and zombies up by one).
 - **4AD** parties barely notice (on average −0.1 points against plain-4AD enemies, +0.1 against the bestiary, the same deaths per fight): they rarely run out of Footing. The tables in the 4AD section below the comparison with plain 4AD are from v0.63; that comparison itself didn't move.
-- **Kal-Arath** heroes lose most. Against Kal-Arath-style enemies (the short fights of the connector study) nothing changes (+0.6 points on average), but against the bestiary they win 4.7 points less on average, and up to 22 less in long fights at level 5 (gargoyles 74% → 52%, the mummy 94% → 84%). Their armour adds to their Footing, so their maximum is 6–7, which a d6 rarely refills; the old Recover filled it at once.
+- **Kal-Arath** heroes needed a fix. With a plain d6 they won 4.7 points less against the bestiary on average (3.7 / 4.0 / 6.4 at levels 1 / 3 / 5), and up to 22 less in long fights (gargoyles at level 5: 74% → 52%): their armour adds to their Footing, so their maximum is 6–7, which a d6 rarely refills. So a Kal-Arath Recover is **d6 + AGI, at least 1**. Against the old Recover that's +0.2 / +0.3 / −2.6 at levels 1 / 3 / 5 (worst −11), and the connector study moves by 0–2 points (it's short fights). Adding the armour value instead overshot: +3.5 / +3.0 / +1.0, and the connector drifted from plain Kal-Arath (two thugs: 51% against 44%).
 - **Tested and rejected:** a choice between the old full Recover and a quick +2 (no gain: the smart PC almost always took the full one); +2 or +3 as the only Recover (−7 and −4 points for a BX fighter); d3 + the DEX bonus (−7: a fighter's DEX bonus is usually 0, and thieves didn't gain either).
 
 ## The bestiary against a BX fighter
@@ -273,7 +273,7 @@ Three bosses try out the boss tools: **phases** (the young dragon takes to the a
 - **The hydra's regrowth** first brought back one head every round a head was cut off. A solo fighter can rarely cut off more than one a round, so the hydra never shrank: 2% at level 1, 8% at level 7, in 16 rounds. Now a head grows back only if exactly one was cut off that round, so Cut through (two at once) or a torch beats it, and the fight takes 5–7 rounds.
 - **The young dragon** is out of reach for a solo fighter until level 7 (29%), and for a Kal-Arath warrior at any level. In the air, the simulated fighter waits with a Set Up for it to swoop.
 - **A vampire "win" is driving it off**: once its bats scatter, it's back in its coffin.
-- **A Kal-Arath warrior** beats none of them alone: at level 5, the dragon 0%, the vampire 4%, the hydra 12%.
+- **A Kal-Arath warrior** beats none of them alone: at level 5, the dragon 0%, the vampire 6%, the hydra 20%.
 - **Not simulated:** reach and ranged attacks against the dragon in the air, the dragon's Tail Sweep and Wing Buffet hitting more than one PC, and the coffin.
 
 ## B/X connector
@@ -371,16 +371,16 @@ The simulator compares each fight under plain Kal-Arath combat and under this co
 
 | Encounter | Kal-Arath, max HP | Connector, max HP | Kal-Arath, rolled HP | Connector, rolled HP |
 |---|---|---|---|---|
-| 3 beasts, d6 HP each | 67%, 3.0 | 66%, 1.8 | 52%, 2.5 | 60%, 1.5 |
-| 2 thugs, 2d6 HP, armour 1 | 57%, 4.2 | 52%, 2.9 | 43%, 3.4 | 45%, 2.5 |
-| 2 wolves, 2d6 HP, 2 attacks | 45%, 2.7 | 44%, 2.1 | 36%, 2.2 | 37%, 1.8 |
-| Duelist, 3d6 HP, armour 2, 2 attacks | 38%, 4.1 | 63%, 3.6 | 29%, 3.2 | 56%, 3.1 |
-| Big beast, 4d6 HP, armour 1 | 65%, 5.4 | 61%, 2.7 | 53%, 4.6 | 58%, 2.4 |
-| Champion, 5d6 HP, armour 2, heavy, 2 attacks | 7%, 3.3 | 14%, 3.1 | 5%, 2.6 | 12%, 2.7 |
+| 3 beasts, d6 HP each | 67%, 3.0 | 71%, 1.8 | 52%, 2.5 | 60%, 1.6 |
+| 2 thugs, 2d6 HP, armour 1 | 58%, 4.2 | 57%, 3.0 | 43%, 3.4 | 47%, 2.5 |
+| 2 wolves, 2d6 HP, 2 attacks | 45%, 2.7 | 48%, 2.2 | 37%, 2.2 | 39%, 1.9 |
+| Duelist, 3d6 HP, armour 2, 2 attacks | 37%, 4.1 | 66%, 3.6 | 29%, 3.1 | 60%, 3.1 |
+| Big beast, 4d6 HP, armour 1 | 65%, 5.3 | 65%, 2.8 | 53%, 4.6 | 59%, 2.4 |
+| Champion, 5d6 HP, armour 2, heavy, 2 attacks | 7%, 3.4 | 17%, 3.3 | 5%, 2.6 | 13%, 2.7 |
 
 - **The connector keeps Kal-Arath's lethality.** Win rates stay within about 10 points of plain Kal-Arath, except for the duelist, and the ordering of threats is the same: a level 1 hero alone is in real danger from almost anything.
 - **The same roll.** Because the bonus is the stat − 1, a roll with no edges or snags succeeds exactly as often as in Kal-Arath; the differences come from Threat and Armour, harm, Footing and action dice. With a bonus equal to the stat, the hero won too easily. With the stat − 1 and monster Threat and Armour halved and rounded up, weak monsters were too hard, so they're rounded down.
-- **Heavily armoured enemies are easier** under the connector (the duelist: 63% instead of 38%), because Guard soaks once while Kal-Arath armour soaks every hit.
+- **Heavily armoured enemies are easier** under the connector (the duelist: 66% instead of 37%), because Guard soaks once while Kal-Arath armour soaks every hit.
 - **Fights are shorter**: about 2–4 rounds instead of 3–5, because harm grows with a good roll.
 - **Block or dodge** (v0.63): a hero dodges with AGI − 1 or blocks with STR − 2, and only a block ripostes. Blocking at STR − 1, like every other roll, made the connector 15–20 points easier than plain Kal-Arath (two thugs: 58% instead of 43%); at STR − 2 a strong warrior blocks at the bonus he used to defend with, and the results are the same as before.
 - **Losses differ in kind:** in plain Kal-Arath every loss here is a trip to the Death and Wounding table (not modelled); under the connector three to four in five losses are deaths, the rest Down and dying or stable.
@@ -391,41 +391,41 @@ These numbers come from a first pass: the connector's numbers were tuned against
 
 ### The bestiary against a Kal-Arath warrior
 
-These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switches `--bestiary-host kal`, with `--bestiary` for the fight table and `--budget` for the budget table). The PC is the same warrior as in the previous section, with average HP, at Kal-Arath levels 1, 3 and 5. Each cell is 1,000 fights (1,500 for the budget table). The table is from v0.63, with Recover at +d6. Win rate, then average rounds:
+These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switches `--bestiary-host kal`, with `--bestiary` for the fight table and `--budget` for the budget table). The PC is the same warrior as in the previous section, with average HP, at Kal-Arath levels 1, 3 and 5. Each cell is 1,000 fights (1,500 for the budget table). The table is from v0.63, with Recover at d6 + AGI. Win rate, then average rounds:
 
 | Encounter | Level 1 | Level 3 | Level 5 |
 |---|---|---|---|
-| 4 goblins | 78%, 2.3 rounds | 92%, 2.7 | 94%, 2.9 |
-| 3 bandits | 60%, 2.6 | 83%, 3.5 | 86%, 3.5 |
-| 3 orcs + captain | 44%, 2.0 | 55%, 2.8 | 62%, 3.3 |
-| 1 ogre | 46%, 3.6 | 65%, 5.7 | 74%, 6.6 |
-| 2 wolves | 65%, 3.3 | 89%, 4.2 | 93%, 4.3 |
-| 1 black bear | 33%, 2.7 | 41%, 4.0 | 49%, 4.7 |
-| 2 giant spiders | 78%, 2.1 | 91%, 2.6 | 96%, 2.7 |
-| 4 skeletons | 67%, 3.3 | 83%, 4.3 | 90%, 4.4 |
-| 2 ghouls | 77%, 3.0 | 93%, 3.7 | 97%, 3.8 |
-| 1 wraith (silver) | 68%, 4.5 | 76%, 5.5 | 82%, 5.7 |
-| 1 owlbear | 6%, 2.2 | 10%, 3.2 | 11%, 4.0 |
-| 2 harpies | 46%, 2.9 | 66%, 4.0 | 78%, 4.4 |
-| 2 guards + captain | 19%, 2.4 | 30%, 3.8 | 35%, 4.5 |
-| 6 giant rats | 59%, 2.9 | 79%, 4.2 | 87%, 4.6 |
-| 2 giant bats | 72%, 3.2 | 91%, 4.2 | 96%, 4.2 |
-| 3 skeleton archers | 64%, 3.3 | 88%, 4.3 | 93%, 4.4 |
-| 1 boar | 89%, 1.8 | 97%, 2.1 | 100%, 2.1 |
-| 1 giant scorpion | 15%, 3.0 | 22%, 4.3 | 31%, 5.4 |
-| 1 grizzly bear | 18%, 2.7 | 21%, 3.7 | 26%, 4.5 |
-| 4 zombies | 64%, 4.2 | 85%, 5.7 | 92%, 6.1 |
-| 1 mummy | 45%, 6.6 | 74%, 9.1 | 84%, 10.2 |
-| 3 fishmen | 40%, 3.6 | 68%, 5.7 | 82%, 6.7 |
-| 3 cultists + priest | 25%, 2.1 | 47%, 3.8 | 62%, 4.4 |
-| 1 giant python | 28%, 3.4 | 42%, 5.4 | 49%, 6.7 |
-| 1 troll | 5%, 2.4 | 5%, 3.5 | 6%, 4.6 |
-| 1 ochre jelly | 5%, 4.5 | 12%, 7.2 | 17%, 8.8 |
-| 2 gargoyles | 19%, 4.8 | 41%, 8.7 | 52%, 10.4 |
+| 4 goblins | 80%, 2.4 rounds | 94%, 2.9 | 95%, 2.6 |
+| 3 bandits | 66%, 2.7 | 86%, 3.4 | 91%, 3.4 |
+| 3 orcs + captain | 46%, 2.0 | 60%, 2.9 | 68%, 3.3 |
+| 1 ogre | 50%, 3.8 | 70%, 5.6 | 82%, 6.4 |
+| 2 wolves | 70%, 3.2 | 91%, 4.3 | 95%, 4.3 |
+| 1 black bear | 34%, 2.8 | 46%, 4.1 | 55%, 4.7 |
+| 2 giant spiders | 80%, 2.1 | 95%, 2.5 | 97%, 2.5 |
+| 4 skeletons | 72%, 3.4 | 88%, 4.2 | 92%, 4.2 |
+| 2 ghouls | 79%, 3.1 | 94%, 3.7 | 98%, 3.5 |
+| 1 wraith (silver) | 69%, 4.5 | 78%, 5.4 | 85%, 5.5 |
+| 1 owlbear | 7%, 2.3 | 10%, 3.4 | 12%, 4.2 |
+| 2 harpies | 53%, 3.1 | 75%, 4.2 | 82%, 4.5 |
+| 2 guards + captain | 22%, 2.5 | 35%, 4.2 | 40%, 4.9 |
+| 6 giant rats | 65%, 3.0 | 87%, 4.2 | 91%, 4.5 |
+| 2 giant bats | 74%, 3.2 | 93%, 4.0 | 98%, 4.0 |
+| 3 skeleton archers | 69%, 3.3 | 92%, 4.3 | 95%, 4.2 |
+| 1 boar | 93%, 1.7 | 99%, 1.9 | 100%, 1.9 |
+| 1 giant scorpion | 20%, 3.1 | 27%, 4.7 | 32%, 6.0 |
+| 1 grizzly bear | 20%, 2.7 | 23%, 3.9 | 31%, 5.0 |
+| 4 zombies | 68%, 4.2 | 90%, 5.6 | 93%, 5.6 |
+| 1 mummy | 56%, 6.6 | 82%, 9.6 | 92%, 9.9 |
+| 3 fishmen | 49%, 3.6 | 76%, 5.7 | 87%, 6.6 |
+| 3 cultists + priest | 29%, 2.3 | 56%, 3.9 | 67%, 4.5 |
+| 1 giant python | 30%, 3.6 | 45%, 5.7 | 57%, 6.8 |
+| 1 troll | 6%, 2.5 | 6%, 3.8 | 7%, 4.8 |
+| 1 ochre jelly | 6%, 4.7 | 14%, 7.6 | 22%, 9.7 |
+| 2 gargoyles | 26%, 5.4 | 48%, 9.2 | 63%, 11.3 |
 
 - **Level 1 is lethal**, as in Kal-Arath: most of these are encounters a BX fighter in chain and shield wins 75–98% of the time. The Kal-Arath warrior has no shield, fewer Wounds and no Armour (their armour adds to Footing instead).
-- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain and the ogre stay dangerous, and the town guard is still a bad bet (35% at level 5).
-- **The big beasts are deadly at any level** since v0.61 (Wounds 3 × HD − 1 for larger monsters, an extra die for three attacks, Threat 4 for the owlbear): a level 5 warrior beats a black bear 49% of the time, a grizzly 26%, a giant scorpion 31% and an owlbear 11% (v0.6: 90%, 79%, 76% and 67%). They're monsters for a band of heroes, or for running from.
+- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain and the ogre stay dangerous, and the town guard is still a bad bet (40% at level 5).
+- **The big beasts are deadly at any level** since v0.61 (Wounds 3 × HD − 1 for larger monsters, an extra die for three attacks, Threat 4 for the owlbear): a level 5 warrior beats a black bear 55% of the time, a grizzly 31%, a giant scorpion 32% and an owlbear 12% (v0.6: 90%, 79%, 76% and 67%). They're monsters for a band of heroes, or for running from.
 - **Not modelled:** skills, fate points, spells, shields, ambush, flight, and weapons that can't hurt a monster.
 
 ---

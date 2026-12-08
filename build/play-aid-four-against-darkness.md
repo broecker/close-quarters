@@ -70,7 +70,7 @@ Heads onto a critical, or on a natural critical, is a **coin critical** (on an a
 |---|---|---|
 | **1** | **Aid:** ready it; spend it any time this round for +1 step on an ally's roll | **Draw:** draw or stow two items, or grab one nearby |
 | **2** | **Dash:** an extra short move, or **Reposition** | **Hasty Action:** any non-attack action, disadvantage |
-| **3** | **Light Strike:** disadvantage; not with a heavy weapon | **Recover:** +d6 Footing (up to max). Your other die: Acts 1–3 only |
+| **3** | **Light Strike:** disadvantage; not with a heavy weapon | **Recover:** d6 Footing back (up to max). Your other die: Acts 1–3 only |
 | **4** | **Standard Strike** | **Standard Action:** any action |
 | **5** | **Heavy Strike:** advantage, costs 1 Footing; not light weapons, not off balance | **Set Up:** name a trigger. Ready all round: when it happens, take an Act 4 action **before** the trigger resolves |
 | **6** | **Focused Action:** any action, advantage | **Withdraw:** ready it; retreat with advantage |
@@ -151,7 +151,7 @@ Roll 2d6 + your defense bonus (+1, plus your class bonus) + level bonus + your *
 | Soak | Each point of harm takes 1 Footing first; only the rest are Wounds |
 | Spend | **Press** +1 per point · **Heavy Strike** 1 |
 | Lose | 1 on a graze you deal · 1 on a failed attack (not below 1) · some injuries |
-| Regain | **Recover** +d6 (other die on Acts 1–3) · all of it after the fight |
+| Regain | **Recover** d6, other die on Acts 1–3 only · all of it after the fight |
 | **At 0** | **Off balance:** harm goes straight to Wounds, defense one step lower, no Heavy Strikes |
 
 ### Wounds

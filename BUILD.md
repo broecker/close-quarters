@@ -84,6 +84,7 @@ Read on GitHub, the core files show the default text. In a built book, the slot 
 | `attack-bonus`, `defense-bonus`, `death-bonus`, `retreat-bonus` | The bonuses, as they read in "2d6 + …". Shared with the rulebook, so they're written once |
 | `aid-bonuses` | How stats become bonuses, Armour values and level bonuses (a table is fine) |
 | `aid-footing`, `aid-wounds` | Max Footing by level and its adjustments; how many Wounds a character has |
+| `recover-gain` | How much Footing a Recover gives back ("d6"; Kal-Arath: "d6 + AGI (at least 1)"). Shared with the rulebook |
 | `aid-abilities-title`, `aid-abilities` | The heading and a two-column table (`\| \| \|` header) for spells and class abilities |
 | `roll-str` | What "rolls STR" becomes, in the Shove trick (shared with the bestiary) |
 | `example-round` | The example of play: one round against two squads, in the game's own numbers |
@@ -96,6 +97,7 @@ Read on GitHub, the core files show the default text. In a built book, the slot 
 | `which-dice` | after the intro | Which rolls use Close Quarters dice and which stay with the game |
 | `characters`, `monsters` | §1 | Where each number comes from (the aid prints the numbers themselves) |
 | `attack-bonus`, `defense-bonus`, `death-bonus`, `retreat-bonus` | §4, §5, §7 | As on the play aid |
+| `recover-gain` | §3, §5 | As on the play aid |
 | `casting`, `abilities` | §8 | Casting rolls; spells and class abilities |
 | `the-encounter`, `experience-and-treasure`, `between-fights` | §9 | How fights start, what a fight is worth, and healing between fights |
 | `example-attack`, `example-defense` | §4 | Worked examples in the game's own numbers (a fill starts with `> *Example:*`) |

@@ -21,7 +21,7 @@ The monsters in the [bestiary](bestiary-kal-arath.md) work in Kal-Arath as writt
 - **Rolls:** where a monster makes the PC roll STR, DEX or CON, roll **STR**, **AGI** or **TOU** (each − 1, as usual).
 - **Morale** works as in Kal-Arath: 2d6 over the monster's morale score, it flees.
 - **Sleep and charm magic** means Kal-Arath's sorcery that puts minds to sleep or bends them; undead shrug it off.
-- **They're as deadly as Kal-Arath's own enemies.** A level 1 hero wins about two fights in three against a pair of wolves or four skeletons, a little under half against an orc war band, and almost never against an owlbear. Pick fights, use the terrain, and run. Never pick a fight with the town guard: two guards and their captain beat a level 1 hero more than three times in four. Talk, bribe, or flee before the whistle blows.
+- **They're as deadly as Kal-Arath's own enemies.** A level 1 hero wins nearly three fights in four against a pair of wolves or four skeletons, a little under half against an orc war band, and almost never against an owlbear. Pick fights, use the terrain, and run. Never pick a fight with the town guard: two guards and their captain beat a level 1 hero more than three times in four. Talk, bribe, or flee before the whistle blows.
 
 ---
 
@@ -69,35 +69,35 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-kal-arath-warrior)
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | Typical fight (level 1) |
 |---|---|---|---|---|
-| Giant rat | 2 | 5 | 6 | 6 rats: 59%, 2.9 rounds |
-| Goblin | 2 | 4 | 5 | 4 goblins: 78%, 2.3 rounds |
-| Skeleton | 2 | 4 | 4 | 4 skeletons: 67%, 3.3 rounds |
-| Skeleton archer | 2 | 4 | 4 | 3 archers: 64%, 3.3 rounds |
-| Zombie | 2 | 4 | 4 | 4 zombies: 64%, 4.2 rounds |
-| Bandit | 2 | 4 | 4 | 3 bandits: 60%, 2.6 rounds |
-| Giant spider | 1 | 2 | 4 | 2 spiders: 78%, 2.1 rounds |
-| Ghoul | 1 | 2 | 4 | 2 ghouls: 77%, 3.0 rounds |
-| Giant bat | 1 | 2 | 4 | 2 bats: 72%, 3.2 rounds |
-| Fishman | 1 | 2 | 4 | 3 fishmen: 40%, 3.6 rounds |
-| Wolf | 1 | 2 | 2 | 2 wolves: 65%, 3.3 rounds |
-| Boar | 1 | 1 | 2 | 1 boar: 89%, 1.8 rounds |
-| Harpy | 1 | 1 | 1 | 2 harpies: 46%, 2.9 rounds |
-| Gargoyle | 0 | 1 | 1 | 2 gargoyles: 19%, 4.8 rounds |
-| Wraith (silver weapon) | 0 | 0 | 1 | 1 wraith: 68%, 4.5 rounds |
-| Mummy | 0 | 0 | 1 | 1 mummy: 45%, 6.6 rounds |
-| Cultist | 0 (with a priest) | 0 | 1 | 3 cultists + priest: 25%, 2.1 rounds |
-| Ogre | 0 | 0 | 0 | 1 ogre: 46%, 3.6 rounds |
-| Orc | 0 (with a captain) | 0 | 0 | 3 orcs + captain: 44%, 2.0 rounds |
-| Black bear | 0 | 0 | 0 | 1 bear: 33%, 2.7 rounds |
-| Giant python | 0 | 0 | 0 | 1 python: 28%, 3.4 rounds |
-| Guard | 0 (with a captain) | 0 | 0 | 2 guards + captain: 19%, 2.4 rounds |
-| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 18%, 2.7 rounds |
-| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 15%, 3.0 rounds |
-| Owlbear | 0 | 0 | 0 | 1 owlbear: 6%, 2.2 rounds |
-| Ochre jelly | 0 | 0 | 0 | 1 ochre jelly: 5%, 4.5 rounds |
-| Troll | 0 | 0 | 0 | 1 troll: 5%, 2.4 rounds |
+| Giant rat | 4 | 6 | 7 | 6 rats: 65%, 3.0 rounds |
+| Goblin | 4 | 5 | 6 | 4 goblins: 80%, 2.4 rounds |
+| Skeleton archer | 2 | 4 | 5 | 3 archers: 69%, 3.3 rounds |
+| Skeleton | 2 | 4 | 4 | 4 skeletons: 72%, 3.4 rounds |
+| Zombie | 2 | 4 | 4 | 4 zombies: 68%, 4.2 rounds |
+| Bandit | 2 | 4 | 4 | 3 bandits: 66%, 2.7 rounds |
+| Giant spider | 2 | 2 | 4 | 2 spiders: 80%, 2.1 rounds |
+| Ghoul | 1 | 2 | 4 | 2 ghouls: 79%, 3.1 rounds |
+| Giant bat | 1 | 2 | 4 | 2 bats: 74%, 3.2 rounds |
+| Fishman | 1 | 2 | 4 | 3 fishmen: 49%, 3.6 rounds |
+| Boar | 1 | 2 | 2 | 1 boar: 93%, 1.7 rounds |
+| Wolf | 1 | 2 | 2 | 2 wolves: 70%, 3.2 rounds |
+| Harpy | 1 | 1 | 2 | 2 harpies: 53%, 3.1 rounds |
+| Mummy | 0 | 1 | 1 | 1 mummy: 56%, 6.6 rounds |
+| Gargoyle | 0 | 1 | 1 | 2 gargoyles: 26%, 5.4 rounds |
+| Cultist | 0 (with a priest) | 0 | 2 | 3 cultists + priest: 29%, 2.3 rounds |
+| Wraith (silver weapon) | 0 | 0 | 1 | 1 wraith: 69%, 4.5 rounds |
+| Orc | 0 (with a captain) | 0 | 1 | 3 orcs + captain: 46%, 2.0 rounds |
+| Ogre | 0 | 0 | 0 | 1 ogre: 50%, 3.8 rounds |
+| Black bear | 0 | 0 | 0 | 1 bear: 34%, 2.8 rounds |
+| Giant python | 0 | 0 | 0 | 1 python: 30%, 3.6 rounds |
+| Guard | 0 (with a captain) | 0 | 0 | 2 guards + captain: 22%, 2.5 rounds |
+| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 20%, 3.1 rounds |
+| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 20%, 2.7 rounds |
+| Owlbear | 0 | 0 | 0 | 1 owlbear: 7%, 2.3 rounds |
+| Ochre jelly | 0 | 0 | 0 | 1 ochre jelly: 6%, 4.7 rounds |
+| Troll | 0 | 0 | 0 | 1 troll: 6%, 2.5 rounds |
 
-The bears, the giant scorpion, the giant python, the troll, the ochre jelly and the owlbear are beyond a lone warrior at any of these levels (an owlbear or a troll wins nine times in ten even against level 5): meet them with companions, or run. A cult with its priest is worse than it looks, too: Word of Pain gets past Footing, and a level 1 warrior has only 4 Wounds. The bosses (young dragon, hydra, vampire) are for a band of heroes: a lone warrior at level 5 beats the dragon almost never, the vampire 4% of the time and the hydra 12%.
+The bears, the giant scorpion, the giant python, the troll, the ochre jelly and the owlbear are beyond a lone warrior at any of these levels (an owlbear or a troll wins nine times in ten even against level 5): meet them with companions, or run. A cult with its priest is worse than it looks, too: Word of Pain gets past Footing, and a level 1 warrior has only 4 Wounds. The bosses (young dragon, hydra, vampire) are for a band of heroes: a lone warrior at level 5 beats the dragon almost never, the vampire 6% of the time and the hydra 20%.
 
 The simulator doesn't model ambushes, flight, or weapons that can't hurt a monster, so spiders, harpies and wraiths are more dangerous at the table than these numbers suggest.
 
