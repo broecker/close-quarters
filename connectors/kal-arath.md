@@ -26,7 +26,7 @@ You need your own copy of Kal-Arath for its stat blocks and tables. This documen
 
 The play aid prints these numbers (page 2); here's where they come from.
 
-- **Bonus = the stat − 1.** **Attack:** STR (melee) or AGI (missiles). **Defense:** AGI; there's no blocking with STR. **Death:** TOU. Spells: INT.
+- **Bonus = the stat − 1.** **Attack:** STR (melee) or AGI (missiles). **Defense:** AGI: you dodge, and there's no blocking with STR, so a critical defense never ripostes. **Death:** TOU. Spells: INT.
 - **Level bonus:** none. Don't use Kal-Arath's optional level modifier: levels already raise your Footing and Wounds, and +1 a level makes fights far too easy. A skill or any other +1 on a 2d6 roll adds 1, as in Kal-Arath.
 - **Armour** ({{armour-values}}) adds to your **max Footing** instead, and soaks hits the way Kal-Arath armour does. Your own Armour, on defense, is 0. **Shield:** {{shield}}.
 - **Weapons:** light **1** harm · normal **2** · heavy **3** · missile weapons **2**.
@@ -89,7 +89,7 @@ The monsters in the [bestiary](../bestiary.md) work in Kal-Arath as written: the
 - **Rolls:** where a monster makes the PC roll STR, DEX or CON, roll **STR**, **AGI** or **TOU** (each − 1, as usual).
 - **Morale** works as in Kal-Arath: 2d6 over the monster's morale score, it flees.
 - **Sleep and charm magic** means Kal-Arath's sorcery that puts minds to sleep or bends them; undead shrug it off.
-- **They're as deadly as Kal-Arath's own enemies.** A level 1 hero wins nearly three fights in four against a pair of wolves or four skeletons, about half against an orc war band, and almost never against an owlbear. Pick fights, use the terrain, and run. Never pick a fight with the town guard: two guards and their captain beat a level 1 hero more than three times in four. Talk, bribe, or flee before the whistle blows.
+- **They're as deadly as Kal-Arath's own enemies.** A level 1 hero wins nearly three fights in four against a pair of wolves or four skeletons, a little under half against an orc war band, and almost never against an owlbear. Pick fights, use the terrain, and run. Never pick a fight with the town guard: two guards and their captain beat a level 1 hero more than three times in four. Talk, bribe, or flee before the whistle blows.
 
 ---
 
@@ -99,33 +99,33 @@ The [simulator](../simulation-notes.md#the-bestiary-against-a-kal-arath-warrior)
 
 | Monster | Budget, level 1 | Level 3 | Level 5 | Typical fight (level 1) |
 |---|---|---|---|---|
-| Giant rat | 4 | 6 | 8+ | 6 rats: 62%, 3.2 rounds |
-| Goblin | 4 | 6 | 6 | 4 goblins: 82%, 2.4 rounds |
-| Skeleton archer | 2 | 4 | 6 | 3 archers: 68%, 3.5 rounds |
-| Skeleton | 2 | 4 | 5 | 4 skeletons: 71%, 3.6 rounds |
-| Bandit | 2 | 4 | 5 | 3 bandits: 65%, 2.8 rounds |
-| Giant spider | 2 | 4 | 4 | 2 spiders: 84%, 2.2 rounds |
-| Zombie | 2 | 4 | 4 | 4 zombies: 67%, 4.4 rounds |
-| Ghoul | 1 | 3 | 4 | 2 ghouls: 80%, 3.1 rounds |
-| Giant bat | 1 | 2 | 4 | 2 bats: 76%, 3.4 rounds |
-| Wolf | 1 | 2 | 4 | 2 wolves: 72%, 3.5 rounds |
-| Fishman | 1 | 2 | 4 | 3 fishmen: 44%, 3.7 rounds |
-| Boar | 1 | 1 | 2 | 1 boar: 94%, 1.8 rounds |
-| Harpy | 1 | 1 | 2 | 2 harpies: 55%, 3.5 rounds |
-| Gargoyle | 1 | 1 | 1 | 2 gargoyles: 24%, 5.3 rounds |
-| Wraith (silver weapon) | 0 | 1 | 1 | 1 wraith: 71%, 4.3 rounds |
-| Mummy | 0 | 1 | 1 | 1 mummy: 57%, 6.7 rounds |
-| Orc | 0 (with a captain) | 0 | 2 | 3 orcs + captain: 50%, 2.2 rounds |
-| Cultist | 0 (with a priest) | 0 | 2 | 3 cultists + priest: 27%, 2.4 rounds |
-| Ogre | 0 | 0 | 1 | 1 ogre: 51%, 4.2 rounds |
-| Black bear | 0 | 0 | 0 | 1 bear: 32%, 2.8 rounds |
-| Giant python | 0 | 0 | 0 | 1 python: 27%, 3.4 rounds |
-| Guard | 0 (with a captain) | 0 | 0 | 2 guards + captain: 20%, 2.8 rounds |
-| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 19%, 3.1 rounds |
-| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 18%, 2.9 rounds |
-| Owlbear | 0 | 0 | 0 | 1 owlbear: 9%, 2.3 rounds |
-| Troll | 0 | 0 | 0 | 1 troll: 5%, 2.6 rounds |
-| Ochre jelly | 0 | 0 | 0 | 1 ochre jelly: 4%, 4.7 rounds |
+| Giant rat | 4 | 6 | 7 | 6 rats: 61%, 3.2 rounds |
+| Goblin | 4 | 5 | 6 | 4 goblins: 81%, 2.4 rounds |
+| Skeleton archer | 2 | 4 | 6 | 3 archers: 62%, 3.6 rounds |
+| Skeleton | 2 | 4 | 5 | 4 skeletons: 72%, 3.5 rounds |
+| Bandit | 2 | 4 | 5 | 3 bandits: 64%, 2.9 rounds |
+| Giant spider | 2 | 4 | 4 | 2 spiders: 82%, 2.2 rounds |
+| Zombie | 2 | 4 | 4 | 4 zombies: 71%, 4.5 rounds |
+| Ghoul | 1 | 2 | 4 | 2 ghouls: 79%, 3.2 rounds |
+| Giant bat | 1 | 2 | 4 | 2 bats: 76%, 3.5 rounds |
+| Fishman | 1 | 2 | 4 | 3 fishmen: 44%, 3.9 rounds |
+| Boar | 1 | 2 | 2 | 1 boar: 94%, 1.9 rounds |
+| Wolf | 1 | 2 | 2 | 2 wolves: 71%, 3.7 rounds |
+| Harpy | 1 | 1 | 2 | 2 harpies: 53%, 3.4 rounds |
+| Gargoyle | 1 | 1 | 1 | 2 gargoyles: 21%, 5.3 rounds |
+| Mummy | 0 | 1 | 1 | 1 mummy: 56%, 7.3 rounds |
+| Cultist | 0 (with a priest) | 0 | 2 | 3 cultists + priest: 24%, 2.2 rounds |
+| Wraith (silver weapon) | 0 | 0 | 1 | 1 wraith: 68%, 4.4 rounds |
+| Ogre | 0 | 0 | 1 | 1 ogre: 50%, 4.0 rounds |
+| Orc | 0 (with a captain) | 0 | 1 | 3 orcs + captain: 45%, 2.3 rounds |
+| Black bear | 0 | 0 | 0 | 1 bear: 32%, 2.9 rounds |
+| Giant python | 0 | 0 | 0 | 1 python: 26%, 3.4 rounds |
+| Giant scorpion | 0 | 0 | 0 | 1 scorpion: 17%, 3.1 rounds |
+| Guard | 0 (with a captain) | 0 | 0 | 2 guards + captain: 17%, 2.7 rounds |
+| Grizzly bear | 0 | 0 | 0 | 1 grizzly: 15%, 2.8 rounds |
+| Owlbear | 0 | 0 | 0 | 1 owlbear: 6%, 2.3 rounds |
+| Troll | 0 | 0 | 0 | 1 troll: 5%, 2.7 rounds |
+| Ochre jelly | 0 | 0 | 0 | 1 ochre jelly: 3%, 4.8 rounds |
 
 The bears, the giant scorpion, the giant python, the troll, the ochre jelly and the owlbear are beyond a lone warrior at any of these levels (an owlbear or a troll wins nine times in ten even against level 5): meet them with companions, or run. A cult with its priest is worse than it looks, too: Word of Pain gets past Footing, and a level 1 warrior has only 4 Wounds. The bosses (young dragon, hydra, vampire) are for a band of heroes: a lone warrior at level 5 beats the dragon almost never, the vampire 5% of the time and the hydra 19%.
 
@@ -178,7 +178,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the Kal-A
 - **aid-game:** Close Quarters for Kal-Arath
 - **aid-bonuses:** **Bonus = your stat − 1:** the same odds as Kal-Arath's 2d6 + stat, 8+. Skills and other +1s add 1; no level bonus.
 
-  **Armour 0:** your armour adds to max Footing instead. **Shield:** {{shield}}.
+  **Armour 0:** your armour adds to max Footing instead. **Shield:** {{shield}}. You **dodge**, never block: no ripostes.
 - **aid-footing:** **Max Footing** {{max-footing}} · +1 solo hero · surprised: 0
 - **aid-wounds:** **Wounds:** {{wounds}}
 - **aid-abilities-title:** Sorcery, fate and surprise

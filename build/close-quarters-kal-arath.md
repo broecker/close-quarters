@@ -20,7 +20,7 @@ These rules replace combat in *Kal-Arath*. Keep everything else from Kal-Arath (
 
 The play aid prints these numbers (page 2); here's where they come from.
 
-- **Bonus = the stat − 1.** **Attack:** STR (melee) or AGI (missiles). **Defense:** AGI; there's no blocking with STR. **Death:** TOU. Spells: INT.
+- **Bonus = the stat − 1.** **Attack:** STR (melee) or AGI (missiles). **Defense:** AGI: you dodge, and there's no blocking with STR, so a critical defense never ripostes. **Death:** TOU. Spells: INT.
 - **Level bonus:** none. Don't use Kal-Arath's optional level modifier: levels already raise your Footing and Wounds, and +1 a level makes fights far too easy. A skill or any other +1 on a 2d6 roll adds 1, as in Kal-Arath.
 - **Armour** (light 1, medium 2, heavy 3) adds to your **max Footing** instead, and soaks hits the way Kal-Arath armour does. Your own Armour, on defense, is 0. **Shield:** sacrifice it to turn one failed defense into a success.
 - **Weapons:** light **1** harm · normal **2** · heavy **3** · missile weapons **2**.
@@ -90,7 +90,7 @@ There are no damage dice. A hit deals your weapon's **harm** (1 light, 2 standar
 
 > *Example:* Brakka, a level 1 warrior with STR +2 and a sword, makes a Heavy Strike at a beast with 4d6 HP and armour 1 (Armour 0, Guard 1, Wounds 12) that she flanked earlier in the round, and Presses 1 Footing. Her bonus is +1 (STR − 1) + 1 (flank) + 1 (Press) = +3, with advantage. She rolls 5, 4 and 2 and keeps the 5 and 4: 12, five over 7. That's 2 harm for the sword and 5 for the margin. Guard soaks 1, and the beast takes 6 Wounds, half of what it can take. The strike cost her 2 Footing.
 
-**Defending.** When a monster attacks you, you roll to avoid it: 2d6 + **AGI** − 1, with your Armour as edges and its **Threat** as snags. Its timing sets your step: you avoid a **light** attack (Act 3) with advantage and a **heavy** one (Acts 5–6) with disadvantage. A critical lets you **riposte**; a graze costs 1 harm; a failure costs the monster's harm: its **Harm**, +1 for a heavy attack, +1 for each extra attacker, and more for a bad miss, but never more than 4. A heavy hit that wounds you also injures you (§6).
+**Defending.** When a monster attacks you, you roll to avoid it: 2d6 + **AGI** − 1, with your Armour as edges and its **Threat** as snags. Its timing sets your step: you avoid a **light** attack (Act 3) with advantage and a **heavy** one (Acts 5–6) with disadvantage. A critical avoids the attack, and if you **blocked** rather than dodged, you **riposte**: your weapon's harm back at the attacker. A graze costs 1 harm; a failure costs the monster's harm: its **Harm**, +1 for a heavy attack, +1 for each extra attacker, and more for a bad miss, but never more than 4. A heavy hit that wounds you also injures you (§6).
 
 **Pile-on.** A squad attacks together, so you make one defense roll, with 1 snag (2 at most) and +1 harm for each attacker after the first. That's why a wall at your back matters: each squad gets only one member at you.
 

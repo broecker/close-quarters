@@ -181,7 +181,7 @@ The simulator only knows the current rules: every number in it is the one the do
 | **PC action block**, positions | `Fight.pc_act`, `Fight.pc_strike`, `Fight.reposition`, `Fight.use_aid`, `Fight.cast` |
 | (not on the aid: how the PC chooses, in smart, simple and random play) | `Fight.plan_pc`, `Fight.option_plan`, `Fight.plan_random`, `Fight.choose_target` |
 | **Attack**: weapon harm, margin, Guard, Cut through | `Fight.pc_strike`, `Fight.weapon_harm`, `Fight.hurt_unit` |
-| **Defend**, **Monster harm**, pile-on, the cap of 4 | `Fight.defend`, `Fight.forced_check`, `Fight.harm_pc` |
+| **Defend** (block or dodge, riposte), **Monster harm**, pile-on, the cap of 4 | `Fight.defend`, `Fight.blocks`, `Fight.forced_check`, `Fight.harm_pc` |
 | **Footing**: maximum, start, spending, off balance | `PC.setup`, `Fight.lose_f` |
 | **Wounds**, **Down**, **Resist death**, **Injuries** | `Fight.run` (starting Wounds), `Fight.hurt_pc`, `Fight.go_down`, `Fight.resist_death`, `Fight.pc_injury`, `Fight.enemy_injury` |
 | **Monster stat lines**, **Squads**, **Leaders**, **Big monsters**, **Swarms** | `Group`, `Unit`, `Fight.__init__` (starting Wounds), `Fight.hurt_unit` |

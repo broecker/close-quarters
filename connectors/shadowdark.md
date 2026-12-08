@@ -16,7 +16,7 @@ In a fight, **every attack, defense and death roll is 2d6 + a bonus**, read agai
 
 The play aid prints these numbers (page 2); here's where they come from.
 
-- **Bonus = your Shadowdark stat modifier.** **Attack:** STR (melee) or DEX (ranged). **Defense:** DEX to dodge, or STR to block or parry. **Death:** CON. Any other check: the stat that fits.
+- **Bonus = your Shadowdark stat modifier.** **Attack:** STR (melee) or DEX (ranged). **Defense:** DEX to dodge, or STR to block or parry; only a block can riposte. **Death:** CON. Any other check: the stat that fits.
 - **Level bonus:** none. Talents and items that add to attack rolls add the same here; one that adds a weapon die of damage (a backstab) doubles that hit's harm.
 - **Armour:** {{armour-values}}; in AC terms, (the armour's AC − 10) ÷ 2, rounded up, without your DEX.
 - **Weapons:** **light** 1 harm (dagger, club, sling) · **standard** 2 (longsword, mace, spear, bows) · **heavy** 3 (two-handed weapons).

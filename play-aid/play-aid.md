@@ -103,8 +103,8 @@ Roll 2d6 + <!-- slot:attack-bonus -->your attack bonus<!-- /slot --> + level bon
 
 | Result | Effect |
 |---|---|
-| **Coin critical** | **Coup de grâce:** the target is out (dead, fled or surrendered, your choice). Leaders and big monsters: double harm and a d6 injury instead |
-| **Critical** | **Double** weapon harm (no margin) and an injury: d6 on a Heavy Strike, else d3 |
+| **Coin critical** | **Coup de grâce:** the target is out: dead, fled or surrendered. Leaders and big monsters: double harm, d6 injury |
+| **Critical** | **Double** weapon harm (no margin), and an injury: d6 on a Heavy Strike, else d3 |
 | **Success** | Weapon harm **+1 per point over 7** |
 | **Cost** | **Graze:** deal 1 harm, lose 1 Footing |
 | **Failure** | Lose 1 Footing (not below 1) |
@@ -112,7 +112,7 @@ Roll 2d6 + <!-- slot:attack-bonus -->your attack bonus<!-- /slot --> + level bon
 
 **Weapon harm:** improvised 1 (no injuries) · light 1 · standard 2 · heavy 3 (no Light Strikes).
 
-**Guard** soaks harm first; the rest are Wounds the monster takes. **Cut through:** if your hit takes out a squad member, leftover harm goes to one more member of the **same** squad, once per hit; its Guard soaks first.
+**Guard** soaks first; the rest are Wounds. **Cut through:** a hit that drops a squad member carries leftover harm to one more of the **same** squad, once (its Guard soaks first).
 
 ### Your numbers
 
@@ -124,11 +124,11 @@ Your bonuses, Armour and level bonus come from your game's connector.
 
 Roll 2d6 + <!-- slot:defense-bonus -->your defense bonus<!-- /slot --> + level bonus + your **Armour** (shield included) − the monster's **Threat** ± edges and snags.
 
-**Step:** a **light** attack (Act 3) gives you advantage, a **heavy** one (Acts 5–6) disadvantage. Off balance: one step lower.
+**Step:** advantage against a **light** attack (Act 3), disadvantage against a **heavy** one (Acts 5–6); off balance, one lower.
 
 | Result | Effect |
 |---|---|
-| **Critical** | **Riposte:** avoid it, and deal your weapon's harm to the attacker |
+| **Critical** | Avoid it. If you **blocked**, **riposte**: deal your weapon's harm to it |
 | **Success** | You avoid it |
 | **Cost** | **Graze:** take 1 harm |
 | **Failure** | Take the monster's harm. Heavy attack and you take a Wound: injury, d3 (d6 if it's larger than you) |

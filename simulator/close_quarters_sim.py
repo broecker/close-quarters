@@ -268,6 +268,13 @@ class Fight:
         score = {"atk": pc.STR, "def": max(pc.STR, pc.DEX), "death": pc.CON, "dex": pc.DEX}[key]
         return (score - 10) // 2
 
+    def blocks(self, pc):
+        """Defending, a PC either dodges (DEX) or blocks (STR), whichever is better (a tie blocks).
+        Only a block can riposte. Kal-Arath heroes only dodge; 4AD characters count as blocking."""
+        if pc.native:
+            return pc.native.get("block", True)
+        return (pc.STR - 10) // 2 >= (pc.DEX - 10) // 2
+
     def level_bonus(self, pc):
         """BX level bonus: +1 per 4 levels above 1st for fighters, 5 for clerics and thieves, 6 for magic-users."""
         if pc.native:
@@ -782,7 +789,7 @@ class Fight:
                 res, _ = self.coin(pc, res, True)
         pc.attacked = True
         if res == CRIT:
-            if not pc.disarmed:
+            if not pc.disarmed and self.blocks(pc):     # a riposte only on a block, never on a dodge
                 self.mark_hit(g.alive_units[0])
                 self.hurt_unit(g.alive_units[0], 1 if "swarm" in g.special else self.WHARM[pc.weapon.wclass],
                                f"{pc.name}'s riposte")
@@ -2129,7 +2136,8 @@ def kal_party(o, level):
         hp = 6 + pcd["TOU"] + 3.5 * (level - 1)
     pc.fad_life = round(hp)
     pc.footing_base = 3 + (level - 1) // 3 + pcd["armour"]
-    pc.native = {"atk": pcd["STR"] - 1, "def": pcd["AGI"] - 1, "death": pcd["TOU"] - 1, "dex": pcd["AGI"] - 1}
+    pc.native = {"atk": pcd["STR"] - 1, "def": pcd["AGI"] - 1, "death": pcd["TOU"] - 1, "dex": pcd["AGI"] - 1,
+                 "block": False}                    # Kal-Arath heroes dodge: no ripostes
     pc.no_armour_footing = True
     return [pc]
 

@@ -29,7 +29,7 @@ In a fight, **every attack, defense and death roll is 2d6 + a bonus**, read agai
 
 The play aid prints these numbers (page 2); here's where they come from.
 
-- **Bonuses:** every bonus starts at {{base}}: attack, defense, death and any other check.
+- **Bonuses:** every bonus starts at {{base}}: attack, defense, death and any other check. A defense always counts as a **block**, so a critical one ripostes.
 - **Level bonus:** where 4AD gives a class bonus to a roll (usually the character's level), add **half of it, rounded up**: a level 1 warrior attacks at +2, a level 3 rogue defends at +3. Any other +1 from 4AD (an item, a racial bonus) is **1 edge**; rolling several dice and keeping the best is **advantage**.
 - **Armour:** {{armour-values}}.
 - **Weapons:** light weapon **light** (1 harm) · hand weapon, bow, sling **standard** (2) · two-handed weapon **heavy** (3).
@@ -206,7 +206,7 @@ The [build](../BUILD.md) puts these into the core rules' slots to make the 4AD r
 **For the play aid:**
 
 - **aid-game:** Close Quarters for 4AD
-- **aid-bonuses:** **Every bonus starts at {{base}}.** **Level bonus:** half (rounded up) of whatever your 4AD class adds to that roll, usually your level. Any other 4AD +1 is 1 edge.
+- **aid-bonuses:** **Every bonus starts at {{base}}.** Your defense always counts as a **block**. **Level bonus:** half (rounded up) of whatever your 4AD class adds to that roll, usually your level. Any other 4AD +1 is 1 edge.
 
   **Armour:** {{armour-values}}. **Monsters:** Armour L ÷ 2; Threat L ÷ 2 (weird monsters, bosses) or (L − 3) ÷ 2 (vermin, minions); all rounded up.
 - **aid-footing:** **Max Footing** {{max-footing}} · no solo bonus (you're a party) · surprised: 0

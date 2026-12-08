@@ -91,11 +91,20 @@ Switch `--d6-target 8`: success on 8+, exactly 7 at a cost, everything else unch
 - **The connectors lose their calibration.** A 4AD party at level 1 against a level 5 boss with 3 attacks goes from 98% wins and 0.20 deaths per fight to 79% and 0.90 (plain 4AD: 100% and 0.28); every Kal-Arath fight falls well below plain Kal-Arath.
 - **8+ with every bonus 1 higher is the same game as 7+**: the same odds, cost band, harm and criticals. So the target is a question of feel; the difficulty is a separate choice.
 
+### Ripostes only on a block (v0.63)
+
+A critical defense ripostes only if the PC **blocked** (STR) rather than dodged (DEX). The simulated PC blocks when its STR bonus is at least as good as its DEX bonus, the same bonus it used before. Same seeds, old rule against new:
+
+- **BX fighters** don't change beyond noise: in chain and shield they block anyway (level 1 against an ogre: 88% → 87%; two ogres: 38% → 39%; 2,000 fights a cell).
+- **BX thieves** don't either (6,000 fights each, level 1: 2 wolves 73% → 74%, 3 orcs 50% → 49%, an ogre 49% → 48%): criticals are rare, and a light weapon's riposte deals 1 harm.
+- **4AD** characters count as blocking, so the 4AD studies are unchanged.
+- **Kal-Arath** heroes only dodge, so they lose their ripostes: 2–4 points of win rate against most foes, up to 6 against a few (see the Kal-Arath sections).
+
 ## The bestiary against a BX fighter
 
 Cut through keeps fights against hordes of 1-Wound monsters quick without changing who wins: in the d20 version's simulations, 4 skeletons went from 7.2 rounds to 5.1, and 4 goblins from 3.5 to 2.8, while win rates moved by 1–3 points. All the numbers in this document include it.
 
-These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switches `--bestiary` for the fight table and `--budget` for the budget table). The PC is a smart solo fighter: STR 13+, a sword, chain and shield. Each cell is 1,000 fights (400 for the budget table). Win rate, then average rounds:
+These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switches `--bestiary` for the fight table and `--budget` for the budget table). The PC is a smart solo fighter: STR 13+, a sword, chain and shield. Each cell is 1,000 fights (1,500 for the budget table). Win rate, then average rounds:
 
 | Encounter | Level 1 | Level 4 | Level 7 |
 |---|---|---|---|
@@ -352,17 +361,18 @@ The simulator compares each fight under plain Kal-Arath combat and under this co
 
 | Encounter | Kal-Arath, max HP | Connector, max HP | Kal-Arath, rolled HP | Connector, rolled HP |
 |---|---|---|---|---|
-| 3 beasts, d6 HP each | 67%, 3.0 | 67%, 2.0 | 52%, 2.5 | 57%, 1.7 |
-| 2 thugs, 2d6 HP, armour 1 | 58%, 4.2 | 53%, 3.1 | 44%, 3.4 | 43%, 2.6 |
-| 2 wolves, 2d6 HP, 2 attacks | 45%, 2.7 | 43%, 2.2 | 36%, 2.2 | 36%, 1.8 |
-| Duelist, 3d6 HP, armour 2, 2 attacks | 38%, 4.1 | 66%, 3.7 | 29%, 3.1 | 59%, 3.3 |
-| Big beast, 4d6 HP, armour 1 | 65%, 5.4 | 64%, 3.0 | 53%, 4.6 | 56%, 2.5 |
-| Champion, 5d6 HP, armour 2, heavy, 2 attacks | 8%, 3.4 | 15%, 3.3 | 5%, 2.5 | 12%, 2.7 |
+| 3 beasts, d6 HP each | 67%, 3.0 | 63%, 2.1 | 52%, 2.5 | 54%, 1.8 |
+| 2 thugs, 2d6 HP, armour 1 | 58%, 4.2 | 51%, 3.2 | 43%, 3.3 | 39%, 2.7 |
+| 2 wolves, 2d6 HP, 2 attacks | 46%, 2.8 | 40%, 2.2 | 36%, 2.2 | 34%, 1.8 |
+| Duelist, 3d6 HP, armour 2, 2 attacks | 38%, 4.1 | 63%, 3.9 | 29%, 3.1 | 55%, 3.3 |
+| Big beast, 4d6 HP, armour 1 | 65%, 5.3 | 61%, 3.1 | 53%, 4.6 | 53%, 2.6 |
+| Champion, 5d6 HP, armour 2, heavy, 2 attacks | 8%, 3.3 | 11%, 3.4 | 5%, 2.6 | 10%, 2.7 |
 
 - **The connector keeps Kal-Arath's lethality.** Win rates stay within about 10 points of plain Kal-Arath, except for the duelist, and the ordering of threats is the same: a level 1 hero alone is in real danger from almost anything.
 - **The same roll.** Because the bonus is the stat − 1, a roll with no edges or snags succeeds exactly as often as in Kal-Arath; the differences come from Threat and Armour, harm, Footing and action dice. With a bonus equal to the stat, the hero won too easily. With the stat − 1 and monster Threat and Armour halved and rounded up, weak monsters were too hard, so they're rounded down.
-- **Heavily armoured enemies are easier** under the connector (the duelist: 66% instead of 38%), because Guard soaks once while Kal-Arath armour soaks every hit.
+- **Heavily armoured enemies are easier** under the connector (the duelist: 63% instead of 38%), because Guard soaks once while Kal-Arath armour soaks every hit.
 - **Fights are shorter**: about 2–4 rounds instead of 3–5, because harm grows with a good roll.
+- **No ripostes** since v0.63: a Kal-Arath hero dodges and never blocks, so a critical defense only avoids the attack. That cost 2–4 points of win rate in these encounters (rolled HP: 57→54%, 43→39%, 36→34%, 59→55%, 56→53%, 12→10%).
 - **Losses differ in kind:** in plain Kal-Arath every loss here is a trip to the Death and Wounding table (not modelled); under the connector three to four in five losses are deaths, the rest Down and dying or stable.
 - **Not simulated:** skills, fate points, spells, shields, criticals and fumbles in plain Kal-Arath, monster specials, Kal-Arath's morale triggers (the simulator uses the core ones), and characters above level 1.
 - **Kal-Arath's optional level modifier is dropped.** A flat bonus on both attack and defense (level 1 solo warrior, 2,000 fights each): against two thugs +0/+1/+2/+3 wins 43/65/83/94%; against the 5d6 champion 12/26/49/73%. Each +1 is worth 15–20 points of win rate, and levels already raise Footing and Wounds, so the connector doesn't use it.
@@ -371,41 +381,41 @@ These numbers come from a first pass: the connector's numbers were tuned against
 
 ### The bestiary against a Kal-Arath warrior
 
-These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switches `--bestiary-host kal`, with `--bestiary` for the fight table and `--budget` for the budget table). The PC is the same warrior as in the previous section, with average HP, at Kal-Arath levels 1, 3 and 5. Each cell is 1,000 fights (400 for the budget table). Win rate, then average rounds:
+These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) (switches `--bestiary-host kal`, with `--bestiary` for the fight table and `--budget` for the budget table). The PC is the same warrior as in the previous section, with average HP, at Kal-Arath levels 1, 3 and 5. Each cell is 1,000 fights (1,500 for the budget table). Win rate, then average rounds:
 
 | Encounter | Level 1 | Level 3 | Level 5 |
 |---|---|---|---|
-| 4 goblins | 82%, 2.4 rounds | 96%, 2.7 | 97%, 2.6 |
-| 3 bandits | 65%, 2.8 | 87%, 3.7 | 94%, 3.5 |
-| 3 orcs + captain | 50%, 2.2 | 63%, 3.2 | 74%, 3.5 |
-| 1 ogre | 51%, 4.2 | 73%, 5.8 | 85%, 6.3 |
-| 2 wolves | 72%, 3.5 | 91%, 4.4 | 96%, 4.5 |
-| 1 black bear | 32%, 2.8 | 46%, 4.3 | 58%, 5.2 |
-| 2 giant spiders | 84%, 2.2 | 96%, 2.6 | 99%, 2.4 |
-| 4 skeletons | 71%, 3.6 | 89%, 4.3 | 96%, 4.1 |
-| 2 ghouls | 80%, 3.1 | 96%, 3.7 | 98%, 3.6 |
-| 1 wraith (silver) | 71%, 4.3 | 81%, 5.4 | 88%, 5.3 |
-| 1 owlbear | 9%, 2.3 | 8%, 3.5 | 12%, 4.6 |
-| 2 harpies | 55%, 3.5 | 75%, 4.7 | 88%, 5.0 |
-| 2 guards + captain | 20%, 2.8 | 30%, 4.2 | 42%, 5.2 |
-| 6 giant rats | 62%, 3.2 | 84%, 4.3 | 95%, 4.6 |
-| 2 giant bats | 76%, 3.4 | 95%, 4.1 | 99%, 4.0 |
-| 3 skeleton archers | 68%, 3.5 | 92%, 4.5 | 98%, 4.3 |
-| 1 boar | 94%, 1.8 | 99%, 1.9 | 100%, 2.0 |
-| 1 giant scorpion | 19%, 3.1 | 29%, 4.9 | 38%, 6.2 |
-| 1 grizzly bear | 18%, 2.9 | 22%, 4.3 | 31%, 5.3 |
-| 4 zombies | 67%, 4.4 | 92%, 6.0 | 97%, 5.6 |
-| 1 mummy | 57%, 6.7 | 83%, 9.5 | 94%, 9.4 |
-| 3 fishmen | 44%, 3.7 | 73%, 5.6 | 90%, 6.3 |
-| 3 cultists + priest | 27%, 2.4 | 52%, 4.0 | 76%, 4.5 |
-| 1 giant python | 27%, 3.4 | 40%, 5.4 | 52%, 6.5 |
-| 1 troll | 5%, 2.6 | 6%, 3.9 | 6%, 5.3 |
-| 1 ochre jelly | 4%, 4.7 | 9%, 7.4 | 21%, 10.2 |
-| 2 gargoyles | 24%, 5.3 | 46%, 9.1 | 74%, 11.1 |
+| 4 goblins | 81%, 2.4 rounds | 95%, 2.8 | 97%, 2.6 |
+| 3 bandits | 64%, 2.9 | 86%, 4.1 | 94%, 3.7 |
+| 3 orcs + captain | 45%, 2.3 | 61%, 3.4 | 72%, 3.6 |
+| 1 ogre | 50%, 4.0 | 71%, 5.9 | 84%, 6.5 |
+| 2 wolves | 71%, 3.7 | 90%, 4.6 | 97%, 4.5 |
+| 1 black bear | 32%, 2.9 | 43%, 4.5 | 55%, 5.6 |
+| 2 giant spiders | 82%, 2.2 | 96%, 2.7 | 98%, 2.5 |
+| 4 skeletons | 72%, 3.5 | 89%, 4.2 | 95%, 4.2 |
+| 2 ghouls | 79%, 3.2 | 95%, 4.0 | 99%, 3.6 |
+| 1 wraith (silver) | 68%, 4.4 | 81%, 5.4 | 90%, 5.2 |
+| 1 owlbear | 6%, 2.3 | 7%, 3.5 | 9%, 4.6 |
+| 2 harpies | 53%, 3.4 | 74%, 4.7 | 88%, 4.9 |
+| 2 guards + captain | 17%, 2.7 | 29%, 4.3 | 37%, 5.5 |
+| 6 giant rats | 61%, 3.2 | 84%, 4.3 | 95%, 4.9 |
+| 2 giant bats | 76%, 3.5 | 95%, 4.3 | 99%, 3.9 |
+| 3 skeleton archers | 62%, 3.6 | 90%, 4.5 | 97%, 4.5 |
+| 1 boar | 94%, 1.9 | 100%, 2.1 | 100%, 2.0 |
+| 1 giant scorpion | 17%, 3.1 | 26%, 4.8 | 38%, 6.4 |
+| 1 grizzly bear | 15%, 2.8 | 19%, 4.3 | 28%, 5.5 |
+| 4 zombies | 71%, 4.5 | 91%, 6.1 | 96%, 5.9 |
+| 1 mummy | 56%, 7.3 | 83%, 9.4 | 94%, 9.9 |
+| 3 fishmen | 44%, 3.9 | 73%, 6.0 | 88%, 6.5 |
+| 3 cultists + priest | 24%, 2.2 | 51%, 4.1 | 73%, 4.7 |
+| 1 giant python | 26%, 3.4 | 36%, 5.4 | 50%, 6.5 |
+| 1 troll | 5%, 2.7 | 6%, 3.9 | 8%, 5.2 |
+| 1 ochre jelly | 3%, 4.8 | 9%, 7.5 | 15%, 10.1 |
+| 2 gargoyles | 21%, 5.3 | 49%, 9.4 | 74%, 11.5 |
 
 - **Level 1 is lethal**, as in Kal-Arath: most of these are encounters a BX fighter in chain and shield wins 75–98% of the time. The Kal-Arath warrior has no shield, fewer Wounds and no Armour (their armour adds to Footing instead).
-- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain and the ogre stay dangerous, and the town guard is still a bad bet (51% at level 5).
-- **The big beasts are deadly at any level** since v0.61 (Wounds 3 × HD − 1 for larger monsters, an extra die for three attacks, Threat 4 for the owlbear): a level 5 warrior beats a black bear 55% of the time, a grizzly 27%, a giant scorpion 32% and an owlbear 10% (v0.6: 90%, 79%, 76% and 67%). They're monsters for a band of heroes, or for running from.
+- **Levels help a lot.** By level 5, most of these fights are won 85% of the time or more; orcs with a captain and the ogre stay dangerous, and the town guard is still a bad bet (37% at level 5).
+- **The big beasts are deadly at any level** since v0.61 (Wounds 3 × HD − 1 for larger monsters, an extra die for three attacks, Threat 4 for the owlbear): a level 5 warrior beats a black bear 55% of the time, a grizzly 28%, a giant scorpion 38% and an owlbear 9% (v0.6: 90%, 79%, 76% and 67%). They're monsters for a band of heroes, or for running from.
 - **Not modelled:** skills, fate points, spells, shields, ambush, flight, and weapons that can't hurt a monster.
 
 ---

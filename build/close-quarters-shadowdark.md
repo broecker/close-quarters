@@ -20,7 +20,7 @@ In a fight, **every attack, defense and death roll is 2d6 + a bonus**, read agai
 
 The play aid prints these numbers (page 2); here's where they come from.
 
-- **Bonus = your Shadowdark stat modifier.** **Attack:** STR (melee) or DEX (ranged). **Defense:** DEX to dodge, or STR to block or parry. **Death:** CON. Any other check: the stat that fits.
+- **Bonus = your Shadowdark stat modifier.** **Attack:** STR (melee) or DEX (ranged). **Defense:** DEX to dodge, or STR to block or parry; only a block can riposte. **Death:** CON. Any other check: the stat that fits.
 - **Level bonus:** none. Talents and items that add to attack rolls add the same here; one that adds a weapon die of damage (a backstab) doubles that hit's harm.
 - **Armour:** leather 1, chainmail 2, plate 3, a shield +1; in AC terms, (the armour's AC − 10) ÷ 2, rounded up, without your DEX.
 - **Weapons:** **light** 1 harm (dagger, club, sling) · **standard** 2 (longsword, mace, spear, bows) · **heavy** 3 (two-handed weapons).
@@ -89,7 +89,7 @@ There are no damage dice. A hit deals your weapon's **harm** (1 light, 2 standar
 
 > *Example:* Brakka (STR 14, a +2 bonus, and a sword) makes a Heavy Strike at an ogre (Armour 2, Guard 1) that she flanked earlier in the round, and Presses 1 Footing. Her bonus is +2 − 2 (Armour) + 1 (flank) + 1 (Press) = +2, with advantage. She rolls 5, 4 and 2 and keeps the 5 and 4: 11, four over 7. That's 2 harm for the sword and 4 for the margin. Guard soaks 1, and the ogre takes 5 Wounds. The strike cost her 2 Footing.
 
-**Defending.** When a monster attacks you, you roll to avoid it: 2d6 + your **DEX** modifier to dodge, or **STR** modifier to block, with your Armour as edges and its **Threat** as snags. Its timing sets your step: you avoid a **light** attack (Act 3) with advantage and a **heavy** one (Acts 5–6) with disadvantage. A critical lets you **riposte**; a graze costs 1 harm; a failure costs the monster's harm: its **Harm**, +1 for a heavy attack, +1 for each extra attacker, and more for a bad miss, but never more than 4. A heavy hit that wounds you also injures you (§6).
+**Defending.** When a monster attacks you, you roll to avoid it: 2d6 + your **DEX** modifier to dodge, or **STR** modifier to block, with your Armour as edges and its **Threat** as snags. Its timing sets your step: you avoid a **light** attack (Act 3) with advantage and a **heavy** one (Acts 5–6) with disadvantage. A critical avoids the attack, and if you **blocked** rather than dodged, you **riposte**: your weapon's harm back at the attacker. A graze costs 1 harm; a failure costs the monster's harm: its **Harm**, +1 for a heavy attack, +1 for each extra attacker, and more for a bad miss, but never more than 4. A heavy hit that wounds you also injures you (§6).
 
 **Pile-on.** A squad attacks together, so you make one defense roll, with 1 snag (2 at most) and +1 harm for each attacker after the first. That's why a wall at your back matters: each squad gets only one member at you.
 

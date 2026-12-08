@@ -16,7 +16,7 @@ In a fight, **every attack, defense and death roll is 2d6 + a bonus** from an ab
 
 The play aid prints these numbers (page 2); here's where they come from.
 
-- **Bonuses:** an ability score's bonus is (score − 10) ÷ 2, rounded down. **Attack:** STR (melee) or DEX (missiles). **Defense:** DEX to dodge, or STR to block or parry. **Death:** CON. Any other check: the ability that fits.
+- **Bonuses:** an ability score's bonus is (score − 10) ÷ 2, rounded down. **Attack:** STR (melee) or DEX (missiles). **Defense:** DEX to dodge, or STR to block or parry; only a block can riposte. **Death:** CON. Any other check: the ability that fits.
 - **Level bonus** on attacks and defenses: {{level-steps}}.
 - **Armour:** {{armour-values}}; in AC terms, (9 − AC) ÷ 2, rounded up.
 - **Weapons:** dagger, club, hand axe, sling **light** (1 harm) · sword, mace, spear, bow **standard** (2) · two-handed weapons **heavy** (3).

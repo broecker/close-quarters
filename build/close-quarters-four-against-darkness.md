@@ -20,7 +20,7 @@ In a fight, **every attack, defense and death roll is 2d6 + a bonus**, read agai
 
 The play aid prints these numbers (page 2); here's where they come from.
 
-- **Bonuses:** every bonus starts at +1: attack, defense, death and any other check.
+- **Bonuses:** every bonus starts at +1: attack, defense, death and any other check. A defense always counts as a **block**, so a critical one ripostes.
 - **Level bonus:** where 4AD gives a class bonus to a roll (usually the character's level), add **half of it, rounded up**: a level 1 warrior attacks at +2, a level 3 rogue defends at +3. Any other +1 from 4AD (an item, a racial bonus) is **1 edge**; rolling several dice and keeping the best is **advantage**.
 - **Armour:** light 1, heavy 2, a shield +1.
 - **Weapons:** light weapon **light** (1 harm) · hand weapon, bow, sling **standard** (2) · two-handed weapon **heavy** (3).
@@ -92,7 +92,7 @@ There are no damage dice. A hit deals your weapon's **harm** (1 light, 2 standar
 
 > *Example:* Brakka, a level 1 warrior with a hand weapon, makes a Heavy Strike at a level 5 boss (Armour 3, Guard 2) that she flanked earlier in the round, and Presses 1 Footing. Her bonus is +1 (base) + 1 (half her level, for a warrior's attack) − 3 (Armour) + 1 (flank) + 1 (Press) = +1, with advantage. She rolls 5, 4 and 2 and keeps the 5 and 4: 10, three over 7. That's 2 harm for the hand weapon and 3 for the margin. Guard soaks 2, and the boss takes 3 Wounds, most of one 4AD life. The strike cost her 2 Footing.
 
-**Defending.** When a monster attacks you, you roll to avoid it: 2d6 + your defense bonus (+1, plus your class bonus), with your Armour as edges and its **Threat** as snags. Its timing sets your step: you avoid a **light** attack (Act 3) with advantage and a **heavy** one (Acts 5–6) with disadvantage. A critical lets you **riposte**; a graze costs 1 harm; a failure costs the monster's harm: its **Harm**, +1 for a heavy attack, +1 for each extra attacker, and more for a bad miss, but never more than 4. A heavy hit that wounds you also injures you (§6).
+**Defending.** When a monster attacks you, you roll to avoid it: 2d6 + your defense bonus (+1, plus your class bonus), with your Armour as edges and its **Threat** as snags. Its timing sets your step: you avoid a **light** attack (Act 3) with advantage and a **heavy** one (Acts 5–6) with disadvantage. A critical avoids the attack, and if you **blocked** rather than dodged, you **riposte**: your weapon's harm back at the attacker. A graze costs 1 harm; a failure costs the monster's harm: its **Harm**, +1 for a heavy attack, +1 for each extra attacker, and more for a bad miss, but never more than 4. A heavy hit that wounds you also injures you (§6).
 
 **Pile-on.** A squad attacks together, so you make one defense roll, with 1 snag (2 at most) and +1 harm for each attacker after the first. That's why a wall at your back matters: each squad gets only one member at you.
 
