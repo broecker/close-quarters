@@ -1,10 +1,10 @@
 # Connectors: using Close Quarters with other games
 
-The [core rules](../rules.md) only know about bonuses, Armour, Threat, Guard, Footing, Wounds and harm. A **connector** is a short document that turns one game's characters and monsters into those numbers, so you can keep playing that game (its character creation, dungeons, tables and spells) and fight with Close Quarters.
+The core rules (the [play aid](../play-aid/play-aid.md), and the [rulebook](../rules.md) that walks through it) only know about bonuses, Armour, Threat, Guard, Footing, Wounds and harm. A **connector** is a short document that turns one game's characters and monsters into those numbers, so you can keep playing that game (its character creation, dungeons, tables and spells) and fight with Close Quarters.
 
 | Connector | Game | Status |
 |---|---|---|
-| [bx.md](bx.md) | B/X D&D and its descendants (OSE, Black Sword Hack, White Hack) | The reference connector: the core rules' examples use its numbers (the other connectors rewrite them for their games) |
+| [bx.md](bx.md) | B/X D&D and its descendants (OSE, Black Sword Hack, White Hack) | The reference connector: the examples in the core rules and the play aid use its numbers (the other connectors rewrite them for their games) |
 | [four-against-darkness.md](four-against-darkness.md) | *Four Against Darkness* (party of four, d6) | Draft, simulated against plain 4AD |
 | [kal-arath.md](kal-arath.md) | *Kal-Arath* (solo sword and sorcery, 2d6) | Draft, simulated against plain Kal-Arath |
 | [shadowdark.md](shadowdark.md) | *Shadowdark RPG* (B/X's cousin, d20, ascending AC) | Draft, based on the B/X connector; not yet simulated |
@@ -13,13 +13,13 @@ The [core rules](../rules.md) only know about bonuses, Armour, Threat, Guard, Fo
 
 ## Rulebooks
 
-Each connector, combined with the core rules and the [bestiary](../bestiary.md), builds into a stand-alone rulebook and bestiary for its game: run `python3 build.py` from the top folder, and read the results in [build/](../build/). [BUILD.md](../BUILD.md) explains the standard sections and the Fills list a connector needs for that.
+Each connector, combined with the core rules and the [bestiary](../bestiary.md), builds into a stand-alone rulebook, bestiary and play aid for its game: run `python3 build.py` from the top folder, and read the results in [build/](../build/). [BUILD.md](../BUILD.md) explains the standard sections and the Fills list a connector needs for that.
 
 ---
 
 ## What a connector must supply
 
-Every connector answers the same questions ([core rules, §0](../rules.md#0-characters-and-monsters)):
+Every connector answers the same questions ([core rules, §1](../rules.md#1-characters-and-monsters)):
 
 **For each PC:** attack bonus (melee and ranged), defense bonus, death bonus, Armour, max Footing (and any starting adjustment), Wounds, weapon class (light, standard, heavy), and a level bonus if the game has one.
 
@@ -57,6 +57,8 @@ Armour and Threat are on the same scale: each point is a snag, and 3 points is a
 **8. The bestiary.** The ready-made monsters are written for one BX hero. Say how they fit the host game in a "Using the bestiary" section: what "rolls STR" becomes, how morale works, and whether they need scaling. A party needs bigger groups, and its lone monsters need more Wounds and dice (the 4AD connector gives them 4 × Wounds and +2 dice); a host whose heroes are frailer than BX's (Kal-Arath) can use them as written and say how deadly they are. Back it up with budgets from the simulator (`--budget --bestiary-host`).
 
 **9. Action blocks.** Use the closest monster in the [bestiary](../bestiary.md), or the four templates (vermin, minion, monster, brute) in the [Four Against Darkness connector](four-against-darkness.md#action-blocks).
+
+**Keep the book short.** The play aid prints every number a player needs, so the connector's Characters and Monsters sections only say where those numbers come from: a short list, not a second copy of the tables. A game's rulebook should stay at about six pages.
 
 **One number, one place.** When the same number or table appears in more than one place (the Characters section, a rulebook fill, the play aid), write it once as a fill and use `{{name}}` everywhere else; see [BUILD.md](../BUILD.md#what-a-connector-provides).
 

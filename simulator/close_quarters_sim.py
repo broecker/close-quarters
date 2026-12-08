@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Close Quarters combat simulator (rules v0.62).
+Close Quarters combat simulator (rules v0.63).
 
-Runs thousands of fights under the Close Quarters rules (see ../rules.md) to check
+Runs thousands of fights under the Close Quarters rules, as the play aid states them
+(../play-aid/play-aid.md; ../rules.md walks through it), to check
 balance, for the core rules with BX characters, for the bestiary, and for the Four
 Against Darkness and Kal-Arath connectors. simulation-notes.md has what it found.
 
@@ -1289,7 +1290,7 @@ class Fight:
                 out.append((max(self.d(6), self.d(6), key=pref.index), g, bool(self.squads_of(g))))
             else:
                 dice = g.dice
-                if "weary" in g.special and g.units and not self.o.no_weary:      # wears down: one die less at half its Wounds
+                if "weary" in g.special and g.units:      # wears down: one die less at half its Wounds
                     u = g.units[0]
                     if (u.max_hp - max(0, u.hp)) * 2 >= u.max_hp:
                         dice -= 1
@@ -1729,7 +1730,6 @@ MONSTERS = {
                 {1: ("cry_crowd",), 2: ("shove",), 3: ("light",), 4: ("std",), 5: ("heavy", "held"), 6: ("finisher",)}),
     "guards": (1, 2, 1, 1, 1, 1, False, "piercing", 8, True, ("guard",),
                {1: ("guard",), 2: ("flank",), 3: ("light",), 4: ("std",), 5: ("pack", "held"), 6: ("standfast",)}),
-    # added after v0.61
     "zombies": (1, 1, 0, 2, 2, 1, False, "bludgeoning", 12, False, ("undead", "slow"),
                 {1: ("guard",), 2: ("grab",), 3: ("light",), 4: ("std",), 5: ("pack",), 6: ("finisher",)}),
     "mummy": (3, 3, 1, 5, 2, 1, False, "bludgeoning", 12, False, ("undead", "halfharm"),
@@ -2149,7 +2149,7 @@ def kal_convert(o, n, hd, armour, dmg, attacks, morale):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Close Quarters combat simulator (rules v0.62)")
+    ap = argparse.ArgumentParser(description="Close Quarters combat simulator (rules v0.63, ../play-aid/play-aid.md)")
     ap.add_argument("--seed", type=int, default=1)
     # one fight, or a party
     ap.add_argument("--log", action="store_true", help="narrate one fight (--build vs --enemy)")
@@ -2199,7 +2199,6 @@ def main():
     ap.add_argument("--d6-fad", choices=["half", "full"], default="half", help="4AD class bonus halved or 1:1")
     ap.add_argument("--d6-fad-base", type=int, default=1, help="4AD base bonus")
     ap.add_argument("--stone-crush", type=int, default=1, help="gargoyles take +1 harm from bludgeoning weapons (1/0)")
-    ap.add_argument("--no-weary", action="store_true", help="big monsters don't wear down (the pre-v0.62 rule)")
     ap.add_argument("--weapon", choices=["sword", "mace", "greatsword", "short sword", "dagger", "torch"], default=None,
                     help="bestiary studies: the solo PC's weapon (torch = fire)")
     ap.add_argument("--study", default="", help="comma-separated encounters for --bestiary instead of the "

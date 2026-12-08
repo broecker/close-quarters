@@ -1,6 +1,6 @@
-# <!-- slot:bestiary-title -->Close Quarters — Bestiary<!-- /slot --> (draft v0.62)
+# <!-- slot:bestiary-title -->Close Quarters — Bestiary<!-- /slot --> (v0.63)
 
-These are companion rules to the [Close Quarters combat rules](rules.md): how to build an action block, and ready-made monsters in four groups (humanoids, animals, undead and mythical beasts), swarms, and three bosses.
+These are companion rules to the [Close Quarters rules](rules.md) and [play aid](play-aid/play-aid.md): how to build an action block, and ready-made monsters in four groups (humanoids, animals, undead and mythical beasts), swarms, and three bosses.
 
 <!-- slot:core-only -->
 The monsters are written for the BX connector, and each connector says how to use them in its game. `python3 build.py` makes one bestiary per game in [build/](build/), next to that game's rulebook (see [BUILD.md](BUILD.md)).
@@ -32,23 +32,11 @@ Every monster gets six acts. Following the same pattern for all of them keeps th
 | **5** | **Heavy or signature attack.** The PC defends with disadvantage, the attack deals +1 harm, and it causes an injury if it gives the PC a Wound. A monster that's been hurt this round loses its Act 5–6 attack (disruption). |
 | **6** | A finisher, a desperate move, or a morale or retreat option. |
 
-Attacks don't list damage: a failed defense deals the monster's **Harm**, as in the rules (§4). An action block only lists what's special: extra effects on a failed defense, conditions, and Guard or Footing changes.
+Attacks don't list damage: a failed defense deals the monster's **Harm**, as on the play aid (Monster harm). An action block only lists what's special: extra effects on a failed defense, conditions, and Guard or Footing changes.
 
 Where an option has a condition (for example "only against a prone PC"), say what happens when the condition isn't met.
 
-**The toolbox.** Most monster tricks are one of these:
-
-| Trick | Effect |
-|---|---|
-| **Gain Guard** | +1 Guard (up to 3). |
-| **Flank** | Groups and packs. The PC is knocked out of position, and for the rest of the round defends against every one of them with 1 snag (a wall cancels the snag). |
-| **Crowd** | Packs of small creatures and big monsters only. +1 Guard, and the PC is knocked out of position. |
-| **Roar** | The next defense roll against this monster's side this round takes 1 snag. |
-| **Shove** | The PC <!-- slot:roll-str -->rolls STR<!-- /slot -->. Failure: lose 1 Footing and get knocked out of position (prone if already at 0). Cost: lose 1 Footing. |
-| **Slam** | As Shove, but a failure knocks the PC **prone**. Big monsters only. |
-| **Harry** | A feint. The PC defends with advantage; on a cost or failure they lose 1 Footing instead of taking harm. |
-| **Held** | On a failed defense, the PC is held: prone, at 0 Footing, and can't move until they spend an action breaking free. |
-| **Finisher** | Heavy attack against a prone or off-balance PC, or kill a downed PC outright (a monster that **takes captives** carries them off instead, with the optional rule). Otherwise use Act 5. |
+**The toolbox.** Most monster tricks are one of the play aid's [Monster tricks](play-aid/play-aid.md#monster-tricks): **Gain Guard, Flank, Crowd, Roar, Shove, Slam, Harry, Held** and **Finisher**. Name them in an action block, and write out only what's different.
 
 On 2d6, a single snag already moves a PC's chances by about one roll in seven, so a trick rarely needs more than **1 snag**. One that is meant to matter can also cost **Footing**, or move the PC's dice **one step down**.
 
@@ -125,7 +113,7 @@ The simulator doesn't model ambushes, flight, or weapons that can't hurt a monst
 
 ## Taken alive (optional)
 
-With the optional **taken alive** rule (rules §10), monsters marked **Takes captives** don't kill a beaten PC: they take them. **People** (goblins, bandits, orcs, guards) bind a prisoner's wounds; **beasts** don't. You wake healed of 1 Wound. **Clock** is how many failed escape tries you get before the **fate** comes.
+With the optional **taken alive** rule (play aid, page 4), monsters marked **Takes captives** don't kill a beaten PC: they take them. **People** (goblins, bandits, orcs, guards) bind a prisoner's wounds; **beasts** don't. You wake healed of 1 Wound. **Clock** is how many failed escape tries you get before the **fate** comes.
 
 | Captor | Where you wake | What you lose | Clock | Fate |
 |---|---|---|---|---|
@@ -452,7 +440,7 @@ Leaders take captives along with their troops: an Orc Captain, a Guard Captain o
 
 ## Swarms
 
-Swarms follow the rules' swarm rule (§8): one monster for the whole mass, 1 harm from any weapon hit (a torch deals 2, plus the margin), no positions against it, 1 snag on your defense, no injuries from its attacks, a roll before casting, and gone once it has taken half its Wounds. A **large swarm** fills a room: Wounds 6 and one more action die.
+Swarms follow the play aid's swarm rule: one monster for the whole mass, 1 harm from any weapon hit (a torch deals 2, plus the margin), no positions against it, 1 snag on your defense, no injuries from its attacks, a roll before casting, and gone once it has taken half its Wounds. A **large swarm** fills a room: Wounds 6 and one more action die.
 
 ### Rat Swarm
 <!-- slot:only-bx -->*(BX: a pack of normal rats)*<!-- /slot -->
@@ -703,8 +691,8 @@ Swarms follow the rules' swarm rule (§8): one monster for the whole mass, 1 har
 A boss is the fight at the end of an adventure: a big monster with more going on than extra dice and Wounds. Build one from these tools, as the three below do:
 
 - **Phases.** A boss has two action blocks. The moment it has taken half its Wounds, it changes: it Roars, and from then on its dice use the second block. That's when the fight turns, so a phase change is a good place for the boss to take to the air, change shape, or call for help. A boss changes phase instead of wearing down.
-- **A signature move.** An Act 1 option announces it ("it draws breath"), and it lands at the **end of Act 6**, after everyone has acted, unless the boss has been hurt by then this round: then it's spoiled, like a heavy attack (rules, §2). The PCs know it's coming and have five acts to stop it. A boss readies one signature move a round; a second 1 on its dice is a Roar.
-- **Body parts.** Heads, arms or tentacles fight as a squad of parts (rules, §8): each part has its own Wounds, each squad its own die, and Cut through carries harm from one part to the next. Every part cut off is one attack less, so the boss weakens as the fight goes on.
+- **A signature move.** An Act 1 option announces it ("it draws breath"), and it lands at the **end of Act 6**, after everyone has acted, unless the boss has been hurt by then this round: then it's spoiled, like a heavy attack (disruption). The PCs know it's coming and have five acts to stop it. A boss readies one signature move a round; a second 1 on its dice is a Roar.
+- **Body parts.** Heads, arms or tentacles fight as a squad of parts: each part has its own Wounds, each squad its own die, and Cut through carries harm from one part to the next. Every part cut off is one attack less, so the boss weakens as the fight goes on.
 - **Hard to finish.** An injury never takes a boss out. An injury that would costs it one action die for the rest of the fight instead (never fewer than 1).
 
 <!-- slot:core-only -->
@@ -763,7 +751,7 @@ A boss is the fight at the end of an adventure: a big monster with more going on
 
 **Drink:** when its bite gets through, it heals 2 Wounds.
 
-**Phase 2, a cloud of bats:** at half its Wounds it bursts into a **large swarm** of bats (rules, §8): weapons deal 1 harm to it, and it scatters once it has taken half its Wounds. As a swarm it has **Wounds 6** of its own, **Threat 1 · Armour 0 · Guard 0 · Harm 1**, 2 dice, and its bites still drink. When the swarm scatters, the vampire is gone: back to its coffin, where it rises again at the next dusk unless the PCs find it first. Ending it for good is an adventure, not a fight.
+**Phase 2, a cloud of bats:** at half its Wounds it bursts into a **large swarm** of bats: weapons deal 1 harm to it, and it scatters once it has taken half its Wounds. As a swarm it has **Wounds 6** of its own, **Threat 1 · Armour 0 · Guard 0 · Harm 1**, 2 dice, and its bites still drink. When the swarm scatters, the vampire is gone: back to its coffin, where it rises again at the next dusk unless the PCs find it first. Ending it for good is an adventure, not a fight.
 
 | Act | The vampire | The bats |
 |---|---|---|

@@ -1,4 +1,4 @@
-"""Draw Point-crawl Dungeons v0.1 maps from the simulator, with danger in each room.
+"""Draw Point-crawl Dungeons v0.63 maps from the simulator, with danger in each room.
 
 Needs networkx and matplotlib (pip install networkx matplotlib). From this folder:
 
@@ -277,5 +277,5 @@ if __name__ == '__main__':
     shapes = ['linear', 'branching', 'looping']
     small = [('small', shapes[i % 3], a.seed + i, f'Small {i + 1}') for i in range(6)]
     medium = [('medium', shapes[i % 3], a.seed + 100 + i, f'Medium {i + 1}') for i in range(4)]
-    sheet(small, os.path.join(a.out, 'small_dungeons.png'), 3, 2, (21, 15), 'Point-crawl Dungeons v0.1: six small dungeons')
-    sheet(medium, os.path.join(a.out, 'medium_dungeons.png'), 2, 2, (24, 22), 'Point-crawl Dungeons v0.1: four medium dungeons', top=0.92)
+    sheet(small, os.path.join(a.out, 'small_dungeons.png'), 3, 2, (21, 15), 'Point-crawl Dungeons v0.63: six small dungeons')
+    sheet(medium, os.path.join(a.out, 'medium_dungeons.png'), 2, 2, (24, 22), 'Point-crawl Dungeons v0.63: four medium dungeons', top=0.92)

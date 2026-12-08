@@ -1,16 +1,16 @@
-# Point-crawl Dungeons (v0.1)
+# Point-crawl Dungeons (v0.63)
 
 Offline, table-driven solo dungeons for Close Quarters. You roll up each room as you walk into it, and you never know how many are left: every room mapped in an area makes it likelier to be that area's last. A **danger** die (1–6) climbs towards each area's end and the heart, and sets how likely a room is to hold monsters, traps and treasure. A **quest** gives you a patron, a goal and narrative stakes, some goals race a clock, and killing the heart's guardian (or running out of time) means **fleeing** against an escape clock. Monsters come from the [Close Quarters bestiary](../bestiary.md).
 
 | File | What it is |
 |---|---|
-| [pointcrawl.md](pointcrawl.md) | **The rules**: every table, the sequence of play, an example of play and a tracking sheet. The source of truth |
-| [pointcrawl.pdf](pointcrawl.pdf) | The same rules as a Letter PDF (printed from the Markdown with [`print_book.py`](../print_book.py)) |
-| [player-aid.pdf](player-aid.pdf) | Four landscape Letter pages: sequence of play and exploring; layout tables, traps and searching; rooms and monsters; quest and flight |
-| [player-aid.html](player-aid.html) | The player aid's source. Print it from Chrome as Letter, landscape, no margins (it uses the Source Sans 3 and Crimson Text fonts) |
+| [player-aid.md](player-aid.md) | **The rules**: every table and procedure, on five landscape Letter pages: setup and exploring; layout, traps and time; rooms; features and monsters; quest and flight. The source of truth |
+| [player-aid.pdf](player-aid.pdf) | The player aid, printed (generated, with [player-aid.html](player-aid.html), by `python3 ../build.py --pdf pointcrawl`) |
+| [pointcrawl.md](pointcrawl.md) | **The walkthrough**: the player aid explained page by page, an example of play and a tracking sheet. [pointcrawl.pdf](pointcrawl.pdf) is the same, printed |
 | [simulator/pointcrawl_sim.py](simulator/pointcrawl_sim.py) | The simulator behind the numbers in the rules (Python 3, no dependencies) |
 | [simulator/render_dungeons.py](simulator/render_dungeons.py) | Draws simulated dungeons as maps, with the danger in each room (needs `networkx` and `matplotlib`) |
 | [examples/](examples/) | [Six small](examples/small_dungeons.png) and [four medium](examples/medium_dungeons.png) dungeons drawn by the renderer |
+
 
 ## The simulator
 
@@ -27,15 +27,15 @@ python3 render_dungeons.py --out ../examples
 
 The explorer heads for the nearest unexplored exit in the open area until it finds the heart, then walks out by the shortest known route. It doesn't fight: monsters, traps and treasure are counted, not played. Like the Close Quarters simulator, it plays the current rules only.
 
-## Change the Markdown first
+## Change the player aid first
 
-As with the combat rules, [pointcrawl.md](pointcrawl.md) is the source. When a rule changes, change it there, then the simulator, rerun the numbers, and then update the player aid and reprint the PDFs:
+As with the combat rules, [player-aid.md](player-aid.md) is the source. When a rule changes, change it there, then [pointcrawl.md](pointcrawl.md) if it explains the rule, then the simulator; rerun the numbers, and rebuild:
 
 ```sh
-python3 ../print_book.py pointcrawl.md      # -> pointcrawl.pdf
+python3 ../build.py --pdf pointcrawl      # -> player-aid.html, player-aid.pdf and pointcrawl.pdf
 ```
 
-GitHub draws the flowchart in **Exploring** from its Mermaid source. For the PDF, replace that block with its one-paragraph summary before printing.
+The build warns if a column of the player aid runs too long for its page. See [BUILD.md](../BUILD.md#the-play-aids-markdown) for the player aid's Markdown conventions.
 
 ## License
 

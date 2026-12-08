@@ -1,9 +1,10 @@
-"""Point-crawl Dungeons v0.1: simulate the solo tables.
+"""Point-crawl Dungeons v0.63: simulate the solo tables.
 
 One dungeon = setup, then an explorer who always heads for the nearest unexplored
 exit in the open area (skipping exits in closed areas, which only loop back),
 until the heart is found; then walks back out by the shortest known route.
-Plays the current rules only (../pointcrawl.md).
+Plays the current rules only, as the player aid states them (../player-aid.md;
+../pointcrawl.md walks through it).
 """
 import random, collections, statistics as st
 from collections import deque
@@ -397,7 +398,7 @@ def report_one(seed):
 
 if __name__ == '__main__':
     import argparse
-    ap = argparse.ArgumentParser(description='Simulate Point-crawl Dungeons v0.1 (../pointcrawl.md).')
+    ap = argparse.ArgumentParser(description='Simulate Point-crawl Dungeons v0.63 (../player-aid.md).')
     ap.add_argument('--dungeons', type=int, metavar='N', help='size, turns, contents and quest clock per size and shape')
     ap.add_argument('--danger', type=int, metavar='N', help='what rooms hold at each danger level')
     ap.add_argument('--careful', type=int, metavar='N', help='normal vs careful movement')

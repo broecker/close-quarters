@@ -1,6 +1,6 @@
 # Close Quarters — Simulation notes
 
-What the simulator found, for the core rules, the bestiary and each connector. Every number here comes from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) unless it says otherwise; [BUILD.md](BUILD.md) explains how to run it. The simulator plays the current rules only. The rules themselves are in [rules.md](rules.md), the monsters in [bestiary.md](bestiary.md), and the things still to decide in [open-questions.md](open-questions.md).
+What the simulator found, for the core rules, the bestiary and each connector. Every number here comes from [`simulator/close_quarters_sim.py`](simulator/close_quarters_sim.py) unless it says otherwise; [BUILD.md](BUILD.md) explains how to run it. The simulator plays the current rules only. The rules themselves are on the [play aid](play-aid/play-aid.md) (with a walkthrough in [rules.md](rules.md)), the monsters in [bestiary.md](bestiary.md), and the things still to decide in [open-questions.md](open-questions.md).
 
 ---
 
@@ -141,7 +141,7 @@ These numbers come from [`simulator/close_quarters_sim.py`](simulator/close_quar
 
 ### Swarms
 
-A swarm is one monster for the whole mass (rules §8): Wounds 3 (a large swarm: 6, with one more die), 1 harm from any weapon hit, 1 snag on the PC's defense, no positions against it, no injuries from its attacks, and it scatters once it has taken half its Wounds. 2,000 fights per cell (`--enemy ratswarm`, `batswarm` or `insectswarm`; `--count 2` for a large swarm), level 1; win rate, PC deaths per fight, rounds:
+A swarm is one monster for the whole mass (play aid: Swarms): Wounds 3 (a large swarm: 6, with one more die), 1 harm from any weapon hit, 1 snag on the PC's defense, no positions against it, no injuries from its attacks, and it scatters once it has taken half its Wounds. 2,000 fights per cell (`--enemy ratswarm`, `batswarm` or `insectswarm`; `--count 2` for a large swarm), level 1; win rate, PC deaths per fight, rounds:
 
 | Swarm | BX fighter, chain + shield | BX magic-user, no spells | Kal-Arath warrior |
 |---|---|---|---|
@@ -217,7 +217,7 @@ Zombies, the mummy, fishmen, cultists and their priest, the giant python, the tr
 
 ### Big monsters wear down (after v0.61)
 
-Big monsters now roll one action die fewer once they've taken half their Wounds (`--no-weary` switches it off). Same solo fighter, 1,000 fights per cell, win rate at levels 1 / 4 / 7, without and with:
+Big monsters now roll one action die fewer once they've taken half their Wounds (measured in v0.62, before the simulator dropped the old rule). Same solo fighter, 1,000 fights per cell, win rate at levels 1 / 4 / 7, without and with:
 
 | Monster | Without | Wears down |
 |---|---|---|

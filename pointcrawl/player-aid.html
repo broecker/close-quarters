@@ -1,357 +1,338 @@
-<!doctype html><html><head><meta charset="utf-8"><style>
-body{margin:0;background:#fff}
-a{color:#b3301d}a:hover{color:#7f2214}
-.pa h2{font-family:'Crimson Text',Georgia,serif;font-variant:small-caps;font-size:17px;line-height:1.1;color:#b3301d;margin:0 0 3px;padding-bottom:2px;border-bottom:1.5px solid #b3301d}
-.pa h3{font-size:14.67px;font-weight:700;margin:5px 0 1px;color:#1a2130}
-.pa p{margin:0 0 3px}
-.pa ol,.pa ul{margin:0 0 3px;padding-left:19px}
-.pa li{margin:0 0 2px}
-.pa table{border-collapse:collapse;width:100%;margin:0 0 3px}
-.pa th,.pa td{border:1px solid #b9c6d6;padding:0 4px;text-align:left;vertical-align:top}
-.pa th{background:#e8eef6;font-weight:700}
-.pa td.c,.pa th.c{text-align:center}
-
-@page{size:11in 8.5in;margin:0} .pg{page-break-after:always;overflow:hidden}</style></head><body><div class="pg"><div class="pa" style="width: 1056px; height: 816px; box-sizing: border-box; padding: 40px; display: flex; flex-direction: column; gap: 10px; font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 14.67px; line-height: 1.15; color: #1a2130; background: #ffffff">
-<div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid #1a2130; padding-bottom: 4px">
-<h1 style="margin: 0; font-family: 'Crimson Text', Georgia, serif; font-variant: small-caps; font-size: 26px; line-height: 1">Point-crawl Dungeons <span style="font-size: 15px; font-variant: normal; color: #4a5568">v0.1</span></h1>
-<span style="color: #4a5568">Solo player aid · page 1 of 4 · sequence of play, setup, exploring</span>
-</div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; flex-grow: 1; min-height: 0">
-
-<div style="display: flex; flex-direction: column; gap: 8px">
-<section>
-<h2>Sequence of play</h2>
-<h3 style="margin-top: 0">Once, at the start</h3>
-<ol>
-<li><b>Setup</b> (below), and the quest (page 4).</li>
-<li><b>Room 1</b>, the entrance, danger 1: name it, roll its exits +1, a feature on 1–2 (d6). Set the danger die to 1; light a torch.</li>
-</ol>
-<h3>Each move, in this order</h3>
-<ol>
-<li><b>Choose</b>: an exit from this room, a known route back, or something to do here (search, take treasure, disarm, rest).</li>
-<li><b>Declare</b>: normal or careful.</li>
-<li><b>Unexplored exit?</b> Roll the connection and where it leads (opposite). A new room: number it; roll the closing die and the room die.</li>
-<li><b>Spend the turns.</b> Tick the torch each turn (a new torch marks the quest clock); a wandering check every second turn.</li>
-<li><b>Arrive.</b> A new room: danger, name, exits, then contents = room die + danger (page 3). A trap on the way in: one clue roll (page 2).</li>
-<li><b>Monsters</b>: a reaction roll if they might talk, else fight with Close Quarters.</li>
-<li><b>Look around</b>: the feature, the treasure (a trapped one: clue roll). Then the next move.</li>
-</ol>
-<h3>The end of the delve</h3>
-<ul>
-<li><b>Goal</b>: your quest (page 4). Leave by the entrance or a second way out: same turns, same checks.</li>
-<li><b>Flee</b> when the heart's guardian falls or a quest clock fills (page 4).</li>
-<li><b>Beaten</b> by a faction: captive in its lair. By beasts or undead: dead. Then read the stakes.</li>
-</ul>
-</section>
-<section>
-<h2>Setup</h2>
-<ol>
-<li><b>Size</b> d6: 1–2 small (1 area) · 3–4 medium (2) · 5–6 large (3).</li>
-<li><b>Shape</b>: choose, or d6: 1–2 linear · 3–4 branching · 5–6 looping.</li>
-<li><b>Holder</b> d6: area 1 a faction on 5–6, deeper areas on 3–6; else beasts.</li>
-<li><b>Each area</b>: theme d6; a faction gets type and want d4 (no repeats).</li>
-<li><b>Faction pairs</b> d6: 1–3 at war · 4–5 uneasy truce · 6 allies.</li>
-<li><b>Dice</b>: a danger die at 1; a closing die and a room die, two colours.</li>
-</ol>
-</section>
-</div>
-
-<div style="display: flex; flex-direction: column; gap: 8px">
-<section>
-<h2>Through an unexplored exit</h2>
-<ol>
-<li><b>Connection</b>: 2d6 (page 2). Connections are never trapped.</li>
-<li><b>Overrides</b>: in a closed area, every unexplored exit loops back. An open area's only ? leads to a new room.</li>
-<li><b>Where it leads</b>: d6 in your shape's row (page 2); +2 if the area has 3 or more ? exits, this one included.</li>
-<li><b>Loop back</b>: join the nearest room in this area with a ? and erase both, unless that's the area's last ?; then join the area's farthest room. Nothing to join: a new room (blocked, if the area is closed). On a 1 (d6), it's a one-way drop.</li>
-<li><b>Blocked</b>: cross the exit out.</li>
-<li><b>New room</b>: the next number. Closing roll, then danger, then name, exits and contents (room die + danger).</li>
-<li><b>Stuck?</b> Search for a secret exit (page 2).</li>
-</ol>
-</section>
-<section>
-<h2>The closing roll</h2>
-<p>d6 + rooms mapped in this area, the new one included. <b>11 or more: the area closes here.</b></p>
-<ul>
-<li><b>Not the deepest area</b>: add the <b>way on</b> (page 2), leading to the next area's first room. In a faction's area, this room is its <b>lair</b>: the leader, a room group and a major treasure.</li>
-<li><b>Deepest area</b>: this is the <b>heart</b>, behind an iron-bound, locked door. Its faction's lair, or a boss (page 3). Major treasure.</li>
-<li><b>Key</b>: from area 2 on (room 2 on, if small), a natural 1 puts the key here. If the deepest area would close before the key turns up, the key is here instead and the area stays open.</li>
-<li><b>Guard post</b>: a faction area's first room holds a room group.</li>
-</ul>
-</section>
-<section>
-<h2>Danger</h2>
-<p>A new room's danger = closing roll total + its area's modifier, from 1 to 5. The heart is 6. Write it beside the room; the danger die shows the room you're in.</p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Point-crawl Dungeons · v0.63</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+@page { size: 11in 8.5in; margin: 0; }
+html, body { margin: 0; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { color: #1C1B18; font-family: 'Source Sans 3', 'Source Sans Pro', 'Liberation Sans', Arial, sans-serif;
+  font-size: 12.4px; line-height: 1.24; }
+.page { position: relative; width: 1056px; height: 816px; box-sizing: border-box; padding: 26px 38px 24px;
+  display: flex; flex-direction: column; break-after: page; page-break-after: always; overflow: hidden; }
+.page:last-child { break-after: auto; page-break-after: auto; }
+.top { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 3px solid #1C1B18;
+  padding-bottom: 3px; margin-bottom: 9px; }
+.top h1 { margin: 0; font: 700 25px/1 'Liberation Sans Narrow', 'Arial Narrow', sans-serif; letter-spacing: .03em;
+  text-transform: uppercase; }
+.top .label { font: 700 12.5px/1 'Liberation Sans Narrow', 'Arial Narrow', sans-serif; letter-spacing: .07em;
+  text-transform: uppercase; color: #8E3417; }
+.cols { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 34px; }
+.cols.wide { grid-template-columns: minmax(0, 1fr); }
+.col { min-height: 0; height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 6px; }
+.col + .col { border-left: 1px solid #CFC8B6; padding-left: 33px; margin-left: -17px; }
+section { break-inside: avoid; flex: none; }
+h3 { margin: 0 0 3px; font: 700 14px/1.15 'Liberation Sans Narrow', 'Arial Narrow', sans-serif; letter-spacing: .05em;
+  text-transform: uppercase; color: #8E3417; border-bottom: 1.5px solid #1C1B18; padding-bottom: 2px; }
+p { margin: 0 0 3px; }
+b { font-weight: 700; }
+ul, ol { margin: 0 0 3px; padding-left: 15px; }
+li { margin: 0 0 1.5px; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: .9em; }
+table { width: 100%; border-collapse: collapse; margin: 1px 0 4px; }
+th, td { padding: 1.5px 4px; border-bottom: 1px solid #CFC8B6; vertical-align: top; text-align: left; }
+th { background: #E8E2D2; font-weight: 700; border-bottom: 1.2px solid #1C1B18; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+td.wrap:first-child { white-space: normal; }
+.foot { position: absolute; left: 38px; right: 38px; bottom: 8px; font-size: 9.5px; color: #8C8574; text-align: right; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="top"><h1>Setup and exploring</h1><div class="label">Point-crawl Dungeons · v0.63 · 1/5</div></div>
+<div class="cols">
+<div class="col">
+<section><h3>Setup</h3>
+<ol><li><b>Size</b> (d6, below): the number of areas. Rooms per area emerge in play.</li><li><b>Shape:</b> choose or d6: 1–2 linear · 3–4 branching · 5–6 looping.</li><li><b>Theme</b> for each area (d6, Rooms); reroll repeats.</li><li><b>Holder</b> for each area (d6, below). A faction: roll its type, name and want (d4 each, Monsters); reroll a type already here.</li><li><b>Factions</b>, each pair, d6: 1–3 at war · 4–5 uneasy truce · 6 allies.</li><li><b>Quest:</b> the call, the goal and the stakes (Quest). Draw a quest clock if the goal has one.</li><li><b>Dice:</b> a danger die showing 1, and two more in different colours: the <b>closing die</b> and the <b>room die</b>.</li><li><b>Room 1</b>, the entrance, at danger 1: name, exits (+1) and a feature on a d6 roll of 1–2. Light a torch.</li></ol>
 <table>
-<tr><th>Size</th><th class="c">Area 1</th><th class="c">Area 2</th><th class="c">Area 3</th></tr>
-<tr><td>Small</td><td class="c">−5</td><td class="c"></td><td class="c"></td></tr>
-<tr><td>Medium</td><td class="c">−6</td><td class="c">−4</td><td class="c"></td></tr>
-<tr><td>Large</td><td class="c">−6</td><td class="c">−5</td><td class="c">−3</td></tr>
-</table>
-</section>
-</div>
-
-</div>
-</div>
-</div><div class="pg"><div class="pa" style="width: 1056px; height: 816px; box-sizing: border-box; padding: 40px; display: flex; flex-direction: column; gap: 10px; font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 14.67px; line-height: 1.15; color: #1a2130; background: #ffffff">
-<div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid #1a2130; padding-bottom: 4px">
-<h1 style="margin: 0; font-family: 'Crimson Text', Georgia, serif; font-variant: small-caps; font-size: 26px; line-height: 1">Point-crawl Dungeons <span style="font-size: 15px; font-variant: normal; color: #4a5568">v0.1</span></h1>
-<span style="color: #4a5568">Solo player aid · page 2 of 4 · layout, traps, time</span>
-</div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; flex-grow: 1; min-height: 0">
-
-<div style="display: flex; flex-direction: column; gap: 8px">
-<section>
-<h2>Layout tables</h2>
-<h3 style="margin-top: 0">Exits besides the way in (4 at most; heart none, lair only the way on)</h3>
+<tr><th>d6</th><th>Size</th><th>Areas</th><th>Rooms, usually</th><th>Area 1 holder</th><th>Deeper areas</th></tr>
+<tr><td>1–2</td><td>Small</td><td>1</td><td>5–10 (about 7)</td><td>Beasts</td><td>Beasts</td></tr>
+<tr><td>3–4</td><td>Medium</td><td>2</td><td>10–20 (about 14)</td><td>Beasts</td><td>Faction</td></tr>
+<tr><td>5–6</td><td>Large</td><td>3</td><td>15–30 (about 20)</td><td>Faction</td><td>Faction</td></tr>
+</table></section>
+<section><h3>Each move</h3>
+<ol><li><b>Choose:</b> an exit from this room, a known route, or something here (search, take a treasure, disarm, rest, dig).</li><li><b>Declare</b> whether you do it normally or <b>carefully</b> (Traps).</li><li><b>Unexplored exit?</b> Roll the connection and where it leads. A new room: roll the closing die and the room die together.</li><li><b>Spend the turns:</b> tick the torch; a wandering check every second turn, at the danger of the room you're leaving.</li><li><b>Arrive.</b> A new room: its danger, name, feature, exits and contents (room die + danger). A trap on the way in: clue roll. Set the danger die.</li><li><b>Monsters:</b> a reaction roll if they might talk, or fight with Close Quarters.</li><li><b>Look around:</b> use the feature, take the treasure (trapped: clue roll).</li></ol></section>
+<section><h3>Special rooms</h3>
+<p>These skip the contents roll.</p>
 <table>
-<tr><th>d6</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th></tr>
-<tr><td>Linear</td><td class="c">0</td><td class="c">1</td><td class="c">1</td><td class="c">1</td><td class="c">1</td><td class="c">2</td></tr>
-<tr><td>Branching</td><td class="c">0</td><td class="c">1</td><td class="c">1</td><td class="c">2</td><td class="c">2</td><td class="c">3</td></tr>
-<tr><td>Looping</td><td class="c">1</td><td class="c">1</td><td class="c">2</td><td class="c">2</td><td class="c">2</td><td class="c">3</td></tr>
-</table>
-<h3>Where it leads: N new room · L loop back · B blocked</h3>
-<table>
-<tr><th>d6</th><th class="c">1–3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th><th class="c">7+</th></tr>
-<tr><td>Linear</td><td class="c">N</td><td class="c">N</td><td class="c">N</td><td class="c">B</td><td class="c">L</td></tr>
-<tr><td>Branching</td><td class="c">N</td><td class="c">N</td><td class="c">L</td><td class="c">B</td><td class="c">L</td></tr>
-<tr><td>Looping</td><td class="c">N</td><td class="c">L</td><td class="c">L</td><td class="c">L</td><td class="c">L</td></tr>
-</table>
-<h3>Connection, 2d6 · doubles: trapped · (2) = 2 turns</h3>
-<table>
-<tr><td class="c">2</td><td>Chute: one way (climb back: 3 turns)</td><td class="c">7–8</td><td>Open passage</td></tr>
-<tr><td class="c">3</td><td>Rope bridge over a chasm</td><td class="c">9</td><td>Wooden door</td></tr>
-<tr><td class="c">4</td><td>Narrow crawlway (2)</td><td class="c">10</td><td>Short stair</td></tr>
-<tr><td class="c">5</td><td>Swollen, stuck door</td><td class="c">11</td><td>Winding corridor (2)</td></tr>
-<tr><td class="c">6</td><td>Wooden door</td><td class="c">12</td><td>Flooded passage (2)</td></tr>
-</table>
-<p><b>Way on</b> (d6, 2 turns): 1–2 stairs down · 3 long tunnel · 4 rope bridge · 5 flooded passage · 6 shaft with a rusted ladder.</p>
-<p><b>Second way out</b>: after 10 rooms, a new dead end in area 2+, on a 1 (once).</p>
-</section>
-<section>
-<h2>Wandering monsters and reactions</h2>
-<p><b>Wandering check</b> every second turn: 1 on d6 (1–2 at danger 5+ or on a noisy turn). Then d6: 1–3 a patrol of this area's faction (beasts if none) · 4–5 beasts, patrol size · 6 only signs.</p>
-<p><b>Reaction</b>, 2d6, for goblins, bandits, orcs and harpies: 2 they attack · 3–5 hostile · 6–8 wary, will listen · 9–11 open to a deal · 12 friendly. Undead and beasts are hostile.</p>
-</section>
-<section>
-<h2>Map key</h2>
-<p><b>Rooms</b>: circles with their danger inside · double circle: a way out · thick ring: guard post or lair · star: the heart · ? stub: unexplored exit.</p>
-<p><b>Connections</b>: line passage · 1 tick door · 2 ticks stuck door · 3 ticks stair · double line bridge · dashed crawl or long (blue: flooded) · arrow chute · dotted S secret · thick with ticks: way on · tick and square: the heart's door · X blocked · T known trap.</p>
-</section>
+<tr><td>Room 1</td><td>The entrance: the way in and out</td></tr>
+<tr><td>Guard post</td><td>The first room of a faction's area: a room group</td></tr>
+<tr><td>Lair</td><td>The room that closes a faction's area: leader, room group, major treasure; the way on starts here</td></tr>
+<tr><td>Key room</td><td>Where the closing roll puts the key. Monsters here carry it</td></tr>
+<tr><td>The heart</td><td>Closes the deepest area, behind the iron-bound door: its faction's lair, or a boss. Danger 6, major treasure</td></tr>
+</table></section>
 </div>
-
-<div style="display: flex; flex-direction: column; gap: 8px">
-<section>
-<h2>Traps</h2>
-<ul>
-<li><b>Where</b>: in a room's contents (on the way in, as you arrive); a trapped treasure (as you take it); a secret exit (trapped on a 1, 1–2 at danger 4+, as you open it).</li>
-<li><b>Careful</b>, decided before you roll: a move takes double turns, taking treasure 1 turn. You notice traps more often, and avoid a wandering encounter on 1–2.</li>
-<li><b>Clue roll</b> before it goes off, d6: 1–2 (careful 1–4, thief +1) you notice it and stop. Else it goes off: Traps table, page 3.</li>
-<li><b>Clues</b> d6: 1 scorch marks · 2 bones in the way · 3 one clean flagstone · 4 tiny holes · 5 fresh oil · 6 a thin draught.</li>
-<li><b>Noticed</b>: disarm or get past it (1 turn, d6): 1–3 done (thief 1–5), 6 it goes off, else try again. Or leave it. Mark it T.</li>
-</ul>
-</section>
-<section>
-<h2>Searching and secret exits</h2>
-<ul>
-<li>Any room may hide one secret exit. <b>Search</b> (1 turn, on any visit): d6, found on a 1, or 1–2 in a dead end; a thief adds 1.</li>
-<li><b>Stuck</b> (no reachable ? in an open area, no heart yet): found on 1–5; a thief always finds it.</li>
-<li>Past it: an unexplored exit as usual. A new room behind one always holds a treasure.</li>
-</ul>
-</section>
-<section>
-<h2>Turns, light and doors</h2>
-<ul>
-<li><b>A turn</b>: each connection (2 if long, twice that if careful), a search, a forced door, a disarm, digging or resting.</li>
-<li><b>Torch</b>: 6 turns. Start with 1 lit and 5 spare; you only get more by finding them.</li>
-<li><b>Stuck door</b>, each try 1 turn and noisy: opens on 1–3 for a fighter, 1–2 for others.</li>
-<li><b>Locked door</b>: use the key; pick it (thief, 1 turn, quiet, 1–3); or force it (1 turn, noisy; fighter 1–2, others 1).</li>
-</ul>
-</section>
-</div>
-
+<div class="col">
+<section><h3>Through an unexplored exit</h3>
+<ol><li><b>Connection</b> (2d6, page 2): what the way looks like, and its turns.</li><li><b>Where it leads</b> (d6, page 2, your shape's column); <b>+2 if the area is crowded:</b> 3 or more unexplored exits, this one included. But in a <b>closed area</b>, every exit loops back, and an open area's <b>last</b> unexplored exit always leads to a new room.</li><li><b>New room:</b> the next number. Closing roll, then danger, then name, feature, exits and contents.</li><li><b>Loop back:</b> join the nearest room in this area that has an unexplored exit, and erase both <b>?</b>, unless that leaves the area none. Otherwise join the room in this area farthest away in moves. Nothing to join: a new room (blocked, in a closed area). On a d6 roll of 1, it's a one-way drop.</li><li><b>Blocked:</b> cross the exit out.</li></ol></section>
+<section><h3>The closing roll</h3>
+<p><b>d6 + rooms mapped in this area</b>, the new one included. <b>11 or more: the area closes</b> with this room. (An area can't close before its fifth room.)</p>
+<ul><li><b>Not the deepest area:</b> the room gets one more exit, the <b>way on</b> (page 2), always to a new room: the next area's first.</li><li><b>The deepest area:</b> this room is <b>the heart</b>. The connection you came through becomes the <b>iron-bound locked door</b>.</li><li><b>The key:</b> from area 2 on (room 2 on, in a small dungeon), a natural <b>1</b> puts the key here, if it isn't found yet. If the deepest area would close before the key turns up, this room holds the key instead and the area stays open.</li></ul></section>
+<section><h3>Danger</h3>
+<p>A new room's <b>danger = its closing roll + its area's modifier</b>, kept to 1–5. The heart is 6. Write it beside the room; the danger die shows the room you're in.</p>
+<table>
+<tr><th>Size</th><th>Area 1</th><th>Area 2</th><th>Area 3</th></tr>
+<tr><td>Small</td><td>−5</td><td></td><td></td></tr>
+<tr><td>Medium</td><td>−6</td><td>−4</td><td></td></tr>
+<tr><td>Large</td><td>−6</td><td>−5</td><td>−3</td></tr>
+</table>
+<p>Danger sets the <b>contents</b> (room die + danger), the <b>treasure</b> (minor at 1–3, major at 4–6) and the <b>wandering checks</b> (1–2 at danger 5+).</p></section>
+<section><h3>Map key</h3>
+<p><b>Rooms:</b> a circle with its danger inside · double circle: a way out · thick ring: guard post or lair · star: the heart · a stub with <b>?</b>: an unexplored exit.</p>
+<p><b>Ways:</b> plain line: open · 1 tick: door · 2 ticks: stuck door · 3 ticks: stair · double line: rope bridge · dashed: crawlway or long corridor (blue: flooded) · arrow: chute or drop · dotted <b>S</b>: secret exit · 4 ticks: way on · filled square: the iron-bound door · <b>X</b>: blocked · <b>T</b>: a known trap.</p></section>
 </div>
 </div>
-</div><div class="pg"><div class="pa" style="width: 1056px; height: 816px; box-sizing: border-box; padding: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 14.67px; line-height: 1.12; color: #1a2130; background: #ffffff">
-
-<div style="display: flex; flex-direction: column; gap: 8px">
-<section>
-<h2>Rooms · page 3 of 4</h2>
-<h3 style="margin-top: 0">Theme (d6) and room names (d6)</h3>
-<table>
-<tr><td class="c">1</td><td><b>Keep</b>: guardroom, wine cellar, armoury, barracks, cells, vault</td></tr>
-<tr><td class="c">2</td><td><b>Caverns</b>: grotto, bat roost, fungus forest, stream, sinkhole, den</td></tr>
-<tr><td class="c">3</td><td><b>Crypt</b>: ossuary, niches, embalming room, tomb, bone chapel, relics</td></tr>
-<tr><td class="c">4</td><td><b>Cistern</b>: basin, pump room, sluice, drowned gallery, valves, drain</td></tr>
-<tr><td class="c">5</td><td><b>Mine</b>: cart junction, collapsed shaft, bunks, smelter, lift cage, vein</td></tr>
-<tr><td class="c">6</td><td><b>Temple</b>: nave, shrine, vestry, scriptorium, bell chamber, oracle's pit</td></tr>
-</table>
-<h3>Contents: room die + danger (+1 in a crypt or temple)</h3>
-<table>
-<tr><td class="c">2–3</td><td>Safe (rest: d8 checks)</td><td class="c">8</td><td>Monsters (faction, else beasts)</td></tr>
-<tr><td class="c">4</td><td>Empty</td><td class="c">9</td><td>Trapped treasure</td></tr>
-<tr><td class="c">5</td><td>Hidden treasure</td><td class="c">10</td><td>Monsters, treasure</td></tr>
-<tr><td class="c">6</td><td>Feature (d12)</td><td class="c">11</td><td>Feature; monsters, treasure</td></tr>
-<tr><td class="c">7</td><td>Trap on the way in</td><td class="c">12+</td><td>Monsters, treasure, trap</td></tr>
-</table>
-<p>Treasure: minor at danger 1–3; major at 4–6, in lairs and the heart.</p>
-</section>
-<section>
-<h2>Traps (d10), when one goes off</h2>
-<table>
-<tr><td class="c">1</td><td><b>Pit</b>: DEX, or Harm 1 and a turn to climb out</td></tr>
-<tr><td class="c">2</td><td><b>Darts</b>: DEX, or Harm 1, then CON or poisoned</td></tr>
-<tr><td class="c">3</td><td><b>Scything blade</b>: DEX, or Harm 2 (injury if it costs a Wound)</td></tr>
-<tr><td class="c">4</td><td><b>Falling block</b>: DEX, or Harm 2 and your torch goes out</td></tr>
-<tr><td class="c">5</td><td><b>Alarm wire</b>: a noisy wandering check at once</td></tr>
-<tr><td class="c">6</td><td><b>Net</b>: DEX, or held; a turn to cut free</td></tr>
-<tr><td class="c">7</td><td><b>Glyph of dread</b>: CON, or −1 Footing in your next fight</td></tr>
-<tr><td class="c">8</td><td><b>Choking gas</b>: CON, or poisoned</td></tr>
-<tr><td class="c">9</td><td><b>Crumbling floor</b>: DEX, or Harm 1, prone at 0 Footing</td></tr>
-<tr><td class="c">10</td><td><b>Sealing trap</b>: STR to escape; each failure, a turn and Harm 1</td></tr>
-</table>
-<p><b>Poisoned</b>: lose an action die until you rest.</p>
-</section>
-<section>
-<h2>Factions (d4)</h2>
-<table>
-<tr><th class="c">d4</th><th>Faction (leader)</th><th>Wants (d4)</th></tr>
-<tr><td class="c">1</td><td><b>Goblins</b> (hobgoblin chief*)</td><td>food · coin · rivals out · a new chief</td></tr>
-<tr><td class="c">2</td><td><b>Bandits</b> (Guard Captain)</td><td>a buyer · a way out · ransom · the heart</td></tr>
-<tr><td class="c">3</td><td><b>Orcs</b> (orc captain)</td><td>a fight · plunder · revenge · diggers</td></tr>
-<tr><td class="c">4</td><td><b>Undead</b> (wraith); d6: 1–3 skeletons, 4–5 zombies, 6 ghouls</td><td>the living gone · an oath kept · nothing</td></tr>
-</table>
-</section>
 </div>
-
-<div style="display: flex; flex-direction: column; gap: 8px">
-<section>
-<h2>Monsters</h2>
-<p><b>Budget</b>: the biggest group a solo fighter beats; halve it for a thief or magic-user. Stats and acts: Close Quarters bestiary (v0.62); 8 means 8+.</p>
-<table>
-<tr><th>Budget</th><th class="c">L1</th><th class="c">L4</th><th class="c">L7</th><th></th><th class="c">L1</th><th class="c">L4</th><th class="c">L7</th></tr>
-<tr><td>Goblin</td><td class="c">8</td><td class="c">8</td><td class="c">8</td><td>Giant spider</td><td class="c">6</td><td class="c">7</td><td class="c">8</td></tr>
-<tr><td>Bandit</td><td class="c">6</td><td class="c">8</td><td class="c">8</td><td>Wolf</td><td class="c">4</td><td class="c">5</td><td class="c">8</td></tr>
-<tr><td>Orc</td><td class="c">4</td><td class="c">7</td><td class="c">8</td><td>Giant bat</td><td class="c">5</td><td class="c">6</td><td class="c">8</td></tr>
-<tr><td>Skeleton</td><td class="c">6</td><td class="c">7</td><td class="c">8</td><td>Boar</td><td class="c">2</td><td class="c">4</td><td class="c">6</td></tr>
-<tr><td>Zombie</td><td class="c">5</td><td class="c">6</td><td class="c">8</td><td>Harpy</td><td class="c">2</td><td class="c">4</td><td class="c">7</td></tr>
-<tr><td>Ghoul</td><td class="c">6</td><td class="c">6</td><td class="c">8</td><td>Black bear</td><td class="c">0</td><td class="c">1</td><td class="c">2</td></tr>
-<tr><td>Wraith†</td><td class="c">1</td><td class="c">1</td><td class="c">2</td><td>Ogre</td><td class="c">1</td><td class="c">1</td><td class="c">2</td></tr>
-</table>
-<table>
-<tr><th>Budget</th><th class="c">0–1</th><th class="c">2</th><th class="c">3–4</th><th class="c">5</th><th class="c">6</th><th class="c">7</th><th class="c">8</th></tr>
-<tr><td>Room group</td><td class="c">1</td><td class="c">d2</td><td class="c">d2+1</td><td class="c">d3+1</td><td class="c">d3+2</td><td class="c">d4+2</td><td class="c">d3+3</td></tr>
-<tr><td>Patrol</td><td class="c">1</td><td class="c">1</td><td class="c">d2</td><td class="c">d2+1</td><td class="c">d2+1</td><td class="c">d3+1</td><td class="c">d3+1</td></tr>
-</table>
-<p>Budget 0 is deadly. Guard post (a faction area's first room): a room group. Lair: leader + a room group. Boss: half its budget, at least 1.</p>
-<p><b>Captives</b>: a faction that beats you takes you to its lair (bestiary: Taken alive). *Orc Captain block; goblins Morale 9 while he stands. †Silver weapon.</p>
-</section>
-<section>
-<h2>Beasts (d6) and bosses</h2>
+<div class="page">
+<div class="top"><h1>Layout, traps and time</h1><div class="label">Point-crawl Dungeons · v0.63 · 2/5</div></div>
+<div class="cols">
+<div class="col">
+<section><h3>Exits</h3>
+<p>New exits from a room, besides the one you came in by. The heart has none, a lair only the way on, and no room more than 4 in all.</p>
 <table>
 <tr><th>d6</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
-<tr><td>L1</td><td>Wolves</td><td>Wolves</td><td>Spiders</td><td>Bats</td><td>Boar</td><td>Harpies</td></tr>
-<tr><td>L4</td><td>Wolves</td><td>Spiders</td><td>Harpies</td><td>Boar</td><td>Bear</td><td>Ogre</td></tr>
-<tr><td>L7</td><td>Wolves</td><td>Harpies</td><td>Boar</td><td>Bear</td><td>Ogre</td><td>Ogre</td></tr>
-</table>
-<p><b>Boss</b> (heart, no faction) d6. L1: 1–2 bear, 3–5 ogre, 6 owlbear (budget 0 at every level) · L4: 1–2 bear, 3–4 ogre, 5–6 owlbear · L7: 1–2 ogre, 3–5 owlbear, 6 wraith.</p>
-</section>
-<section>
-<h2>Features (d12)</h2>
+<tr><td>Linear</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+<tr><td>Branching</td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td></tr>
+<tr><td>Looping</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td><td>3</td></tr>
+</table></section>
+<section><h3>Where it leads</h3>
+<p>d6, <b>+2 if the area is crowded</b>. N: new room · L: loop back · B: blocked.</p>
 <table>
-<tr><td class="c">1</td><td><b>Shrine</b>: give a treasure; d6 4–5 heal 1 Wound, 6 +1 Footing</td></tr>
-<tr><td class="c">2</td><td><b>Skull</b>: pre-roll the room past one exit; it warns of monsters</td></tr>
-<tr><td class="c">3</td><td><b>Black pool</b>: drink; d6 1–2 CON or poisoned, 6 heal all Wounds</td></tr>
-<tr><td class="c">4</td><td><b>Mural</b>: make your next closing roll here twice, use either</td></tr>
-<tr><td class="c">5</td><td><b>Corpse</b> (1 turn): 2 torches; no key yet? the next room has it</td></tr>
-<tr><td class="c">6</td><td><b>Prisoner</b> (1 turn): +2 to the next closing roll in their area</td></tr>
-<tr><td class="c">7</td><td><b>Altar</b>: touch; d6 1–2 Harm 1, 5–6 weapon counts as magic</td></tr>
-<tr><td class="c">8</td><td><b>Statue's palm</b>: place a coin; d6 4–6 a minor treasure</td></tr>
-<tr><td class="c">9</td><td><b>Camp nook</b>: resting here, wandering checks use a d8</td></tr>
-<tr><td class="c">10</td><td><b>Fungus</b>: eat; d6 1–2 poisoned, 3–6 heal 1 Wound</td></tr>
-<tr><td class="c">11</td><td><b>Crushed chest</b>: dig 2 turns for a minor treasure</td></tr>
-<tr><td class="c">12</td><td><b>Giant bones</b>: one tooth fetches good coin above</td></tr>
-</table>
-</section>
-</div>
-
-</div>
-</div><div class="pg"><div class="pa" style="width: 1056px; height: 816px; box-sizing: border-box; padding: 40px; display: flex; flex-direction: column; gap: 10px; font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 14.67px; line-height: 1.15; color: #1a2130; background: #ffffff">
-<div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid #1a2130; padding-bottom: 4px">
-<h1 style="margin: 0; font-family: 'Crimson Text', Georgia, serif; font-variant: small-caps; font-size: 26px; line-height: 1">Point-crawl Dungeons <span style="font-size: 15px; font-variant: normal; color: #4a5568">v0.1</span></h1>
-<span style="color: #4a5568">Solo player aid · page 4 of 4 · quest and flight</span>
-</div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; flex-grow: 1; min-height: 0">
-
-<div style="display: flex; flex-direction: column; gap: 8px">
-<section>
-<h2>The call (d6)</h2>
+<tr><th>d6</th><th>1–3</th><th>4</th><th>5</th><th>6</th><th>7+</th></tr>
+<tr><td>Linear</td><td>N</td><td>N</td><td>N</td><td>B</td><td>L</td></tr>
+<tr><td>Branching</td><td>N</td><td>N</td><td>L</td><td>B</td><td>L</td></tr>
+<tr><td>Looping</td><td>N</td><td>L</td><td>L</td><td>L</td><td>L</td></tr>
+</table></section>
+<section><h3>Connection (2d6)</h3>
+<p>Connections are never trapped.</p>
 <table>
-<tr><th class="c">d6</th><th>Patron</th><th>What they offer</th></tr>
-<tr><td class="c">1</td><td>A village headman</td><td>Food and shelter: a safe base</td></tr>
-<tr><td class="c">2</td><td>A temple</td><td>Healing, a blessing, a minor relic</td></tr>
-<tr><td class="c">3</td><td>A local lord</td><td>Gold, and a favour owed</td></tr>
-<tr><td class="c">4</td><td>A scholar or sorcerer</td><td>A spell, a map or a secret</td></tr>
-<tr><td class="c">5</td><td>A merchant house</td><td>Gold, and better prices in town</td></tr>
-<tr><td class="c">6</td><td>Your own past</td><td>No pay: a debt, a vow, a lost friend</td></tr>
-</table>
-</section>
-<section>
-<h2>The goal (d6)</h2>
+<tr><th>2d6</th><th>Connection</th><th>Turns</th></tr>
+<tr><td>2</td><td>Chute: a one-way drop (climbing back up: 3 turns)</td><td>1</td></tr>
+<tr><td>3</td><td>Rope bridge over a chasm</td><td>1</td></tr>
+<tr><td>4</td><td>Narrow crawlway</td><td>2</td></tr>
+<tr><td>5</td><td>Swollen, stuck door</td><td>1</td></tr>
+<tr><td>6, 9</td><td>Wooden door</td><td>1</td></tr>
+<tr><td>7–8</td><td>Open passage</td><td>1</td></tr>
+<tr><td>10</td><td>Short stair</td><td>1</td></tr>
+<tr><td>11</td><td>Long, winding corridor</td><td>2</td></tr>
+<tr><td>12</td><td>Flooded passage, chest-deep</td><td>2</td></tr>
+</table></section>
+<section><h3>Way on (d6)</h3>
+<p>To the next area: <b>1–2</b> stairs down (2 turns) · <b>3</b> long tunnel (2) · <b>4</b> rope bridge over a chasm (1) · <b>5</b> flooded passage (2) · <b>6</b> shaft with a rusted ladder (1).</p></section>
+<section><h3>Searching and secret exits</h3>
+<p>Any room may hide <b>one</b> secret exit. <b>Search</b> (1 turn, any visit): found on a d6 roll of <b>1</b> (1–2 in a dead end); a thief adds 1.</p>
+<p><b>Stuck:</b> no unexplored exit you can reach in an open area, and no heart yet: found on <b>1–5</b>; a thief always finds it.</p>
+<p>A secret exit is <b>trapped</b> on a 1 (1–2 at danger 4+). Past it, it's an unexplored exit like any other, and a new room behind it always holds a treasure.</p></section>
+</div>
+<div class="col">
+<section><h3>Traps</h3>
+<p><b>Where:</b> in a room's contents (on the way in, as you arrive) · a trapped treasure (as you take it) · a trapped secret exit (as you open it).</p>
+<p><b>Carefully:</b> decide before you roll for a move or take a treasure. A careful move takes <b>twice the turns</b>; taking a treasure carefully takes <b>1 turn</b>. You notice traps more often, and when a wandering check hits during a careful move, you hear them first: on a d6 roll of <b>1–2</b> you slip away.</p>
+<p><b>Clue roll,</b> before it goes off, d6: <b>1–2</b> you notice it and stop short (<b>1–4</b> careful; a thief adds 1). Otherwise it goes off (d10, below).</p>
+<p><b>Clues</b> (d6): 1 scorch marks · 2 bones in the way · 3 one clean flagstone · 4 tiny holes in the wall · 5 fresh oil on a hinge · 6 a thin draught.</p>
+<p><b>A noticed trap:</b> disarm or pass it, 1 turn, d6: <b>1–3</b> done (thief <b>1–5</b>), <b>6</b> it goes off, otherwise try again. Or go round it. Mark a known trap <b>T</b>. A sprung or disarmed trap is gone.</p></section>
+<section><h3>Traps (d10)</h3>
 <table>
-<tr><th class="c">d6</th><th>Goal</th><th>Where</th><th>If the clock fills</th></tr>
-<tr><td class="c">1</td><td><b>Retrieve</b> a named object</td><td>The heart</td><td>No clock</td></tr>
-<tr><td class="c">2</td><td><b>Rescue</b> d3 lost delvers</td><td>With the key</td><td>They die; flee</td></tr>
-<tr><td class="c">3</td><td><b>Slay or banish</b> its ruler</td><td>The heart's guardian</td><td>No clock</td></tr>
-<tr><td class="c">4</td><td><b>Race</b> rivals to the prize</td><td>The heart</td><td>They win; flee</td></tr>
-<tr><td class="c">5</td><td><b>Stop a ritual</b></td><td>The heart</td><td>It wakes: guardian +1 die, danger +1; flee</td></tr>
-<tr><td class="c">6</td><td><b>Destroy the source</b></td><td>Each area's last room, and the heart</td><td>No clock</td></tr>
+<tr><th>d10</th><th>Trap</th><th>Effect</th></tr>
+<tr><td>1</td><td>Pit</td><td>Roll DEX; failure: Harm 1 (bludgeoning), 1 turn to climb out</td></tr>
+<tr><td>2</td><td>Poison darts</td><td>Roll DEX; failure: Harm 1 (piercing), then roll CON or be <b>poisoned</b></td></tr>
+<tr><td>3</td><td>Scything blade</td><td>Roll DEX; failure: Harm 2 (slashing), an injury if it costs a Wound</td></tr>
+<tr><td>4</td><td>Falling block</td><td>Roll DEX; failure: Harm 2 (bludgeoning), your torch goes out (1 turn)</td></tr>
+<tr><td>5</td><td>Alarm wire</td><td>Bells jangle ahead: a noisy wandering check at once</td></tr>
+<tr><td>6</td><td>Weighted net</td><td>Roll DEX; failure: held, a turn to cut free</td></tr>
+<tr><td>7</td><td>Glyph of dread</td><td>Roll CON; failure: −1 Footing in your next fight</td></tr>
+<tr><td>8</td><td>Choking gas</td><td>Roll CON; failure: poisoned</td></tr>
+<tr><td>9</td><td>Crumbling floor</td><td>Roll DEX; failure: Harm 1, prone at 0 Footing</td></tr>
+<tr><td>10</td><td>Sealing trap</td><td>Water pours in: roll STR; each failure costs a turn and Harm 1</td></tr>
 </table>
-<p>Success: the goal is done and you're out. Failure: you leave without it, die, or the clock fills.</p>
-</section>
-<section>
-<h2>The quest clock</h2>
-<p>For rescue, race and ritual. Mark a box each time you light a new torch.</p>
+<p><b>Poisoned:</b> lose an action die until you rest.</p></section>
+<section><h3>Time, light and doors</h3>
 <table>
-<tr><th>Boxes</th><th class="c">Linear</th><th class="c">Branching</th><th class="c">Looping</th></tr>
-<tr><td>Small</td><td class="c">2</td><td class="c">3</td><td class="c">3</td></tr>
-<tr><td>Medium</td><td class="c">4</td><td class="c">5</td><td class="c">6</td></tr>
-<tr><td>Large</td><td class="c">6</td><td class="c">7</td><td class="c">9</td></tr>
-</table>
-<ul>
-<li><b>The dungeon stirs</b>: from half the boxes (rounded up), wandering checks hit on 1–2 everywhere.</li>
-<li><b>Last box</b>: the goal's failure plays out, and you flee.</li>
-</ul>
-</section>
+<tr><td>Turns</td><td>A connection: 1, or 2 if long; double if careful. Searching, forcing a door, disarming, digging, resting: 1</td></tr>
+<tr><td>Wandering</td><td>A check every second turn: d6, <b>1</b> (1–2 at danger 5+, or on a noisy turn)</td></tr>
+<tr><td>Torches</td><td>6 turns each. Start with one lit and five spare; more only by finding them</td></tr>
+<tr><td>Stuck door</td><td>Each try: 1 turn, noisy. Opens on 1–3 for a fighter, 1–2 for anyone else</td></tr>
+<tr><td>Locked door</td><td>The key · pick it (thief, 1 turn, quiet, 1–3) · force it (1 turn, noisy, fighter 1–2, others 1)</td></tr>
+<tr><td>Going back</td><td>Known connections, same turns and checks. Count the legs</td></tr>
+</table></section>
 </div>
-
-<div style="display: flex; flex-direction: column; gap: 8px">
-<section>
-<h2>The stakes (d6)</h2>
-<p>No effect in play: read the side that came true when you get back.</p>
+</div>
+</div>
+<div class="page">
+<div class="top"><h1>Rooms</h1><div class="label">Point-crawl Dungeons · v0.63 · 3/5</div></div>
+<div class="cols wide">
+<div class="col">
+<section><h3>Room names (d12), by the area's theme (d6)</h3>
 <table>
-<tr><th class="c">d6</th><th>If you succeed</th><th>If you fail</th></tr>
-<tr><td class="c">1</td><td><b>A village</b>: smoke rises from every chimney again, and the children dare the well.</td><td>By midsummer the doors hang open and the crows have the fields.</td></tr>
-<tr><td class="c">2</td><td><b>Your patron's house</b>: their name is toasted in the hall, and yours in the same breath.</td><td>The house goes dark, and the servants slip away with the silver.</td></tr>
-<tr><td class="c">3</td><td><b>A faction's reach</b>: their banners come down, and the roads are quiet at night.</td><td>Their drums carry into the valley, and a second banner joins the first.</td></tr>
-<tr><td class="c">4</td><td><b>The roads</b>: wagons roll again, and the inn's lamps burn late.</td><td>Grass grows in the ruts as the last caravan leaves for the coast.</td></tr>
-<tr><td class="c">5</td><td><b>A blight</b>: green returns to the wheat with the next rain.</td><td>The blight crosses the river, and the well water tastes of iron.</td></tr>
-<tr><td class="c">6</td><td><b>Your name</b>: the songs get your name wrong, but they're sung.</td><td>Mothers use your name to frighten children.</td></tr>
+<tr><th>d12</th><th>1 Keep cellars</th><th>2 Natural caverns</th><th>3 Forgotten crypt</th><th>4 Flooded cistern</th><th>5 Abandoned mine</th><th>6 Temple of a dead god</th></tr>
+<tr><td>1</td><td>Guardroom</td><td>Dripping grotto</td><td>Ossuary</td><td>Cistern basin</td><td>Ore-cart junction</td><td>Nave</td></tr>
+<tr><td>2</td><td>Wine cellar</td><td>Bat roost</td><td>Burial niches</td><td>Pump room</td><td>Collapsed shaft</td><td>Offering shrine</td></tr>
+<tr><td>3</td><td>Collapsed armoury</td><td>Mushroom forest</td><td>Embalming room</td><td>Sluice gate</td><td>Miners' bunks</td><td>Vestry</td></tr>
+<tr><td>4</td><td>Barracks</td><td>Underground stream</td><td>Mourners' hall</td><td>Drowned gallery</td><td>Smelter</td><td>Choir loft</td></tr>
+<tr><td>5</td><td>Cold kitchen</td><td>Crystal pocket</td><td>Sealed tomb</td><td>Overflow channel</td><td>Timbered gallery</td><td>Font room</td></tr>
+<tr><td>6</td><td>Well room</td><td>Bone-strewn den</td><td>Reliquary</td><td>Aqueduct arch</td><td>Lift cage</td><td>Scriptorium</td></tr>
+<tr><td>7</td><td>Dungeon cells</td><td>Sinkhole</td><td>Bone chapel</td><td>Filter beds</td><td>Powder store</td><td>Cloister</td></tr>
+<tr><td>8</td><td>Interrogation room</td><td>Echoing gallery</td><td>Sarcophagus hall</td><td>Valve chamber</td><td>Foreman's office</td><td>Altar of the black sun</td></tr>
+<tr><td>9</td><td>Storeroom</td><td>Mudflat</td><td>Charnel pit</td><td>Silted reservoir</td><td>Flooded sump</td><td>Bell chamber</td></tr>
+<tr><td>10</td><td>Chapel undercroft</td><td>Glow-worm cave</td><td>Priest's cell</td><td>Maintenance walkway</td><td>Rich vein</td><td>Penitents' cells</td></tr>
+<tr><td>11</td><td>Steward's vault</td><td>Narrow fissure</td><td>Hall of masks</td><td>Drain grate</td><td>Tool cache</td><td>Treasury</td></tr>
+<tr><td>12</td><td>Smugglers' landing</td><td>Stalagmite field</td><td>Statue gallery</td><td>Inspection shaft</td><td>Deep adit</td><td>Oracle's pit</td></tr>
 </table>
-</section>
-<section>
-<h2>Flight</h2>
-<p><b>Flee</b> when the heart's guardian falls (whatever your goal) or a quest clock fills.</p>
-<p><b>Escape clock</b>: the turns on your shortest known route to a way out, plus half (rounded down), plus 1. A chute climbed back up counts as 3 turns.</p>
-<ul>
-<li>No careful moves, searching or resting.</li>
-<li><b>Collapse</b>: before each connection, d6. On 1–2 it has fallen in: a known detour, or dig through (1 turn).</li>
-<li><b>Pursuit</b>: a wandering check every turn, on a 1. An encounter costs a turn.</li>
-<li><b>Out of time</b>: each turn past the clock, Harm 1 (falling stone, grasping hands, smoke). Keep running.</li>
-</ul>
-</section>
+<p>Reroll a name that's already on the map.</p></section>
+<section><h3>Room features (d8), by theme</h3>
+<table>
+<tr><th>d8</th><th>Keep cellars</th><th>Caverns</th><th>Crypt</th><th>Cistern</th><th>Mine</th><th>Temple</th></tr>
+<tr><td>1</td><td>Rotting barrels line the walls</td><td>Cold water, ankle-deep</td><td>Skulls in careful stacks</td><td>Black water stands knee-deep</td><td>Rotten pit props creak</td><td>The idol is smashed</td></tr>
+<tr><td>2</td><td>Manacles on iron rings</td><td>Stink of guano</td><td>An unseasonable cold</td><td>Slick algae on the steps</td><td>Rails vanish under rubble</td><td>Mosaic of a many-eyed god</td></tr>
+<tr><td>3</td><td>A fallen portcullis</td><td>Faintly glowing fungus</td><td>Faded funeral murals</td><td>A drip that echoes endlessly</td><td>A seam of glittering ore</td><td>Braziers of old ash</td></tr>
+<tr><td>4</td><td>Damp straw, scuttling rats</td><td>Water roaring nearby</td><td>Old incense in the air</td><td>A corroded bronze wheel</td><td>A broken lantern</td><td>Hymns carved on pillars</td></tr>
+<tr><td>5</td><td>A shield, its device scratched out</td><td>Loose scree underfoot</td><td>Cracked sarcophagus lids</td><td>Something long in the murk</td><td>Picks dropped mid-swing</td><td>A bell with no clapper</td></tr>
+<tr><td>6</td><td>Soot-black ceiling</td><td>Fossil shells in the walls</td><td>Candle stubs, some recent</td><td>A high-water mark overhead</td><td>Bad air; torches gutter</td><td>Pews facing nothing</td></tr>
+<tr><td>7</td><td>A well breathing cold air</td><td>A breeze from above</td><td>Names chiselled off</td><td>A chain hanging into the water</td><td>Chalk tally marks</td><td>Rotted prayer ribbons</td></tr>
+<tr><td>8</td><td>Wine stains like old blood</td><td>Glistening flowstone</td><td>Thick dust, one set of tracks</td><td>Warm, wet air</td><td>Slow knocking from below</td><td>A carved eye that follows</td></tr>
+</table></section>
+<section><h3>Contents: room die + danger</h3>
+<p>+1 in a crypt or temple. Monsters: a room group of the area's faction, or beasts.</p>
+<table>
+<tr><th>Total</th><th>Contents</th><th>Total</th><th>Contents</th></tr>
+<tr><td>2–3</td><td><b>Safe:</b> empty; rest with wandering checks on a d8</td><td>8</td><td>Monsters</td></tr>
+<tr><td>4</td><td>Empty</td><td>9</td><td>Trapped treasure</td></tr>
+<tr><td>5</td><td>A hidden treasure</td><td>10</td><td>Monsters with treasure</td></tr>
+<tr><td>6</td><td>Feature (d12)</td><td>11</td><td>Feature; monsters with treasure</td></tr>
+<tr><td>7</td><td>Trap on the way in</td><td>12+</td><td>Monsters with treasure; trap on the way in</td></tr>
+</table>
+<p><b>Treasure:</b> your game's minor table at danger 1–3, major at 4–6, in lairs and the heart. Where, d6: 1 a rotted chest · 2 under a flagstone · 3 among bones · 4 a hidden niche · 5 on a dead adventurer · 6 an iron strongbox.</p></section>
 </div>
-
 </div>
 </div>
-</div></body></html>
+<div class="page">
+<div class="top"><h1>Features and monsters</h1><div class="label">Point-crawl Dungeons · v0.63 · 4/5</div></div>
+<div class="cols">
+<div class="col">
+<section><h3>Features (d12)</h3>
+<table>
+<tr><td>1 Shrine</td><td>Leave a treasure, d6: 1–3 nothing · 4–5 heal 1 Wound · 6 +1 Footing next fight</td></tr>
+<tr><td>2 Whispering skull</td><td>Before an unexplored exit from here, roll where it leads and the next room's contents in advance</td></tr>
+<tr><td>3 Black pool</td><td>Drink, d6: 1–2 roll CON or be poisoned · 3–5 nothing · 6 heal all Wounds</td></tr>
+<tr><td>4 Mural</td><td>Your next closing roll in this area: roll twice, use either</td></tr>
+<tr><td>5 Dead adventurer</td><td>Search (1 turn): 2 torches, and if the key isn't found, the next new room holds it</td></tr>
+<tr><td>6 Prisoner</td><td>Of the nearest faction. Free them (1 turn): +2 to your next closing roll in its area. No factions: old bones</td></tr>
+<tr><td>7 Black altar</td><td>Touch it, d6: 1–2 Harm 1 · 3–4 nothing · 5–6 your weapon is magic until you leave</td></tr>
+<tr><td>8 Statue</td><td>Place a coin, d6: 1–3 the hand snaps shut on it · 4–6 a drawer opens: minor treasure</td></tr>
+<tr><td>9 Camp nook</td><td>Resting here, wandering checks on a d8</td></tr>
+<tr><td>10 Fungus</td><td>Eat, d6: 1–2 poisoned · 3–6 a meal: heal 1 Wound</td></tr>
+<tr><td>11 Crushed chest</td><td>Dig 2 turns: minor treasure</td></tr>
+<tr><td>12 Giant bones</td><td>A tooth fetches a good price above</td></tr>
+</table></section>
+<section><h3>Group sizes</h3>
+<p><b>Budget:</b> the biggest group a solo fighter beats 80% of the time (bestiary, v0.62). Halve it for a thief or magic-user. 8 means 8 or more.</p>
+<table>
+<tr><th>Monster</th><th>L1</th><th>L4</th><th>L7</th><th>Monster</th><th>L1</th><th>L4</th><th>L7</th></tr>
+<tr><td>Goblin</td><td>8</td><td>8</td><td>8</td><td>Giant spider</td><td>6</td><td>7</td><td>8</td></tr>
+<tr><td>Bandit</td><td>6</td><td>8</td><td>8</td><td>Wolf</td><td>4</td><td>5</td><td>8</td></tr>
+<tr><td>Orc</td><td>4</td><td>7</td><td>8</td><td>Giant bat</td><td>5</td><td>6</td><td>8</td></tr>
+<tr><td>Skeleton</td><td>6</td><td>7</td><td>8</td><td>Boar</td><td>2</td><td>4</td><td>6</td></tr>
+<tr><td>Zombie</td><td>5</td><td>6</td><td>8</td><td>Harpy</td><td>2</td><td>4</td><td>7</td></tr>
+<tr><td>Ghoul</td><td>6</td><td>6</td><td>8</td><td>Black bear</td><td>0</td><td>1</td><td>2</td></tr>
+<tr><td>Wraith (silver)</td><td>1</td><td>1</td><td>2</td><td>Ogre</td><td>1</td><td>1</td><td>2</td></tr>
+<tr><td>Owlbear</td><td>0</td><td>0</td><td>0</td><td></td><td></td><td></td><td></td></tr>
+</table>
+<table>
+<tr><th>Budget</th><th>0</th><th>1</th><th>2</th><th>3–4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+<tr><td>Room group</td><td>1 (deadly)</td><td>1</td><td>d2</td><td>d2+1</td><td>d3+1</td><td>d3+2</td><td>d4+2</td><td>d3+3</td></tr>
+<tr><td>Patrol</td><td>1</td><td>1</td><td>1</td><td>d2</td><td>d2+1</td><td>d2+1</td><td>d3+1</td><td>d3+1</td></tr>
+</table>
+<p>Guard posts are a room group. A <b>lair</b> is the leader and a room group. A <b>boss</b> in the heart: half its budget, rounded up, at least 1.</p></section>
+</div>
+<div class="col">
+<section><h3>Wandering monsters (d6)</h3>
+<p><b>1–3</b> a patrol of this area's faction (beasts, if none) · <b>4–5</b> beasts, patrol size · <b>6</b> signs only, d6: 1 footsteps that stop when you stop · 2 warm droppings · 3 a far-off scream · 4 a smoking torch · 5 fresh claw marks · 6 cooking meat.</p></section>
+<section><h3>Beasts (d6)</h3>
+<table>
+<tr><th>d6</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>L1</td><td>Wolves</td><td>Wolves</td><td>Spiders</td><td>Bats</td><td>Boars</td><td>Harpies</td></tr>
+<tr><td>L4</td><td>Wolves</td><td>Spiders</td><td>Harpies</td><td>Boars</td><td>Bear</td><td>Ogre</td></tr>
+<tr><td>L7</td><td>Wolves</td><td>Harpies</td><td>Boars</td><td>Bear</td><td>Ogre</td><td>Ogre</td></tr>
+</table>
+<p><b>Boss</b> (the heart, no faction), d6. L1: 1–2 black bear · 3–5 ogre · 6 owlbear. L4: 1–2 black bear · 3–4 ogre · 5–6 owlbear. L7: 1–2 ogre · 3–5 owlbear · 6 wraith.</p></section>
+<section><h3>Factions (d4)</h3>
+<table>
+<tr><th>d4</th><th>Faction</th><th>Leader</th><th>Signs</th></tr>
+<tr><td>1</td><td>Goblins</td><td>Hobgoblin chief (Orc Captain block; goblins have Morale 9 while he stands)</td><td>Soot drawings, gnawed bones, the reek of goblin</td></tr>
+<tr><td>2</td><td>Bandits</td><td>Bandit captain (Guard Captain block)</td><td>A cold campfire, dice, a fresh boot print</td></tr>
+<tr><td>3</td><td>Orcs</td><td>Orc captain</td><td>Totems of bone and rusted iron</td></tr>
+<tr><td>4</td><td>Undead: d6 1–3 skeletons, 4–5 zombies, 6 ghouls</td><td>A wraith</td><td>Bones laid out with care, a grave-cold draught</td></tr>
+</table>
+<table>
+<tr><th>d4</th><th>Name</th><th>Wants</th></tr>
+<tr><td>Goblins</td><td>1 Split-Ear · 2 Rat-Tooth · 3 Mudlick · 4 Ninefinger</td><td>1 food, any food · 2 shiny things, and will trade coin · 3 their rivals driven out · 4 a new chief</td></tr>
+<tr><td>Bandits</td><td>1 Red Hand · 2 Salt Knives · 3 Lantern Men · 4 Crowmoor Cutthroats</td><td>1 a buyer for stolen goods · 2 safe passage out: the law waits above · 3 a ransom for their captive · 4 the treasure in the heart</td></tr>
+<tr><td>Orcs</td><td>1 Broken Tusk · 2 Iron Jaw · 3 Bleeding Eye · 4 Ash Dogs</td><td>1 a worthy fight · 2 plunder, to keep their captain in charge · 3 revenge on their rivals · 4 strong backs to dig the deep tunnels</td></tr>
+<tr><td>Undead</td><td>1 Hollow Court · 2 Unquiet Choir · 3 Pale Procession · 4 Grey Watch</td><td>1 the living gone from their halls · 2 their master's true name spoken · 3 an old oath kept · 4 nothing: they only hunger</td></tr>
+</table>
+<p><b>Captives:</b> a faction that beats you takes you to its lair instead of killing you (bestiary: taken alive).</p></section>
+</div>
+</div>
+</div>
+<div class="page">
+<div class="top"><h1>Quest and flight</h1><div class="label">Point-crawl Dungeons · v0.63 · 5/5</div></div>
+<div class="cols">
+<div class="col">
+<section><h3>Quest: the call (d6)</h3>
+<table>
+<tr><th>d6</th><th>Patron</th><th>Offers</th></tr>
+<tr><td>1</td><td>A village headman</td><td>Food and shelter: a safe base</td></tr>
+<tr><td>2</td><td>A temple</td><td>Healing, a blessing, maybe a relic</td></tr>
+<tr><td>3</td><td>A local lord</td><td>Gold, and a favour owed</td></tr>
+<tr><td>4</td><td>A scholar or sorcerer</td><td>A spell, a map or a secret</td></tr>
+<tr><td>5</td><td>A merchant house</td><td>Gold, and better prices in town</td></tr>
+<tr><td>6</td><td>Your own past</td><td>No pay: a debt, a vow, a lost friend</td></tr>
+</table></section>
+<section><h3>The goal (d6)</h3>
+<table>
+<tr><th>d6</th><th>Goal</th><th>Where</th><th>When the quest clock fills</th></tr>
+<tr><td>1</td><td><b>Retrieve</b> an object</td><td>The heart</td><td>No clock</td></tr>
+<tr><td>2</td><td><b>Rescue</b> d3 delvers</td><td>With the key</td><td>They're killed, the alarm is raised: flee</td></tr>
+<tr><td>3</td><td><b>Slay</b> the ruler</td><td>The heart's guardian</td><td>No clock</td></tr>
+<tr><td>4</td><td><b>Race</b> rivals</td><td>The heart</td><td>They wake the dungeon: flee; you may meet them</td></tr>
+<tr><td>5</td><td><b>Stop a ritual</b></td><td>The heart</td><td>Guardian +1 die, every danger +1: flee</td></tr>
+<tr><td>6</td><td><b>Destroy the source</b></td><td>Each area's last room, and the heart</td><td>No clock</td></tr>
+</table>
+<p><b>Success:</b> the goal done, and out. <b>Failure:</b> you leave without it, die, or a quest clock fills.</p></section>
+<section><h3>The quest clock</h3>
+<p>Rescue, race and ritual goals. Mark a box each time you light a new torch.</p>
+<table>
+<tr><th>Boxes</th><th>Linear</th><th>Branching</th><th>Looping</th></tr>
+<tr><td>Small</td><td>2</td><td>3</td><td>3</td></tr>
+<tr><td>Medium</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><td>Large</td><td>6</td><td>7</td><td>9</td></tr>
+</table>
+<p><b>Half marked</b> (rounded up): the dungeon stirs, wandering checks hit on 1–2 everywhere. <b>All marked:</b> the goal's failure plays out, and you flee.</p></section>
+<section><h3>The end of the delve</h3>
+<p>Your goal is your quest (above); the heart's treasure is yours too. Leave by the entrance or a second way out: going back costs turns and wandering checks like any move. <b>Flee</b> when the heart's guardian falls or a quest clock fills (Flight). <b>Beaten</b> by a faction: you wake captive in its lair. By beasts or the undead: you die.</p></section>
+</div>
+<div class="col">
+<section><h3>The stakes (d6)</h3>
+<p>No effect in play: read the side that came true when you're back.</p>
+<table>
+<tr><th>d6</th><th>If you succeed</th><th>If you fail</th></tr>
+<tr><td>1 <b>A village</b></td><td>Smoke rises from every chimney again, and the children dare the well.</td><td>By midsummer the doors hang open and the crows have the fields.</td></tr>
+<tr><td class="wrap">2 <b>Your patron's house</b></td><td>Your patron's name is toasted in the hall, and yours in the same breath.</td><td>The house goes dark, and the servants slip away with the silver.</td></tr>
+<tr><td class="wrap">3 <b>A faction's reach</b></td><td>Their banners come down, and the roads are quiet at night.</td><td>Their drums carry into the valley, and a second banner joins the first.</td></tr>
+<tr><td>4 <b>The roads</b></td><td>Wagons roll again, and the inn's lamps burn late.</td><td>Grass grows in the ruts as the last caravan leaves for the coast.</td></tr>
+<tr><td class="wrap">5 <b>A spreading blight</b></td><td>Green returns to the wheat with the next rain.</td><td>The blight crosses the river, and the well water tastes of iron.</td></tr>
+<tr><td>6 <b>Your name</b></td><td>The songs get your name wrong, but they're sung.</td><td>Mothers use your name to frighten children.</td></tr>
+</table></section>
+<section><h3>Reaction (2d6)</h3>
+<p>Goblins, bandits, orcs, harpies: <b>2</b> attack at once · <b>3–5</b> hostile · <b>6–8</b> wary, will listen · <b>9–11</b> no attack, open to a deal · <b>12</b> friendly. The undead and beasts are always hostile.</p></section>
+<section><h3>Flight</h3>
+<p><b>Flee</b> when the heart's guardian falls (whatever your goal) or a quest clock fills. <b>Escape clock:</b> the turns on your shortest known route to a way out, + half that (rounded down) + 1. A chute climbed back up counts 3 turns.</p>
+<ul><li>No careful moves, searching or resting.</li><li><b>Collapse:</b> before each connection, d6: on 1–2 it's fallen in. Take a known detour, or dig through (1 turn).</li><li><b>Pursuit:</b> a wandering check every turn, on a 1. An encounter costs a turn.</li><li><b>Out of time:</b> each turn past the clock, Harm 1. Keep running.</li></ul></section>
+<section><h3>A second way out</h3>
+<p>Once 10 rooms are mapped, each new dead end in area 2 or deeper holds one on a d6 roll of 1 (only ever one), d4: <b>1</b> a collapsed well shaft to daylight · <b>2</b> a cave mouth choked with brambles · <b>3</b> a sewer grate · <b>4</b> a crack in the rock that lets in wind.</p></section>
+</div>
+</div><div class="foot">Point-crawl Dungeons © 2026 Markus Broecker, CC BY-SA 4.0.</div>
+</div>
+</body>
+</html>

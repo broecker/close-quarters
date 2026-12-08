@@ -10,7 +10,7 @@ Chromium and the Python package `markdown`; page numbers also need `pypdf` and `
 import os, re, shutil, subprocess, sys
 
 
-def markdown_html(md):
+def markdown_html(md, entries=False):
     import markdown
     md = re.sub(r"<!--.*?-->", "", md, flags=re.S)
     # Python-Markdown needs a blank line before a list; GitHub doesn't. Add one where a list follows text.
@@ -25,6 +25,8 @@ def markdown_html(md):
         prev = line
     html = markdown.markdown("\n".join(lines), extensions=["tables", "sane_lists"])
     html = re.sub(r'<a href="[^"]*">(.*?)</a>', r'<span class="ref">\1</span>', html, flags=re.S)
+    if not entries:
+        return html
     # keep each monster entry (h3 up to the next heading or rule) on one page
     return re.sub(r"(<h3>.*?)(?=<h[123]>|<hr|$)", r'<section class="entry">\1</section>', html, flags=re.S)
 
@@ -121,7 +123,7 @@ def print_book(src, out=None):
     title = re.search(r"^# (.+)$", md, re.M).group(1)
     footer = re.sub(r"<!--.*?-->", "", title).strip()
     doc = (f"<!doctype html><html><head><meta charset='utf-8'><title>{footer}</title>"
-           f"<style>{CSS}</style></head><body>{markdown_html(md)}</body></html>")
+           f"<style>{CSS}</style></head><body>{markdown_html(md, "bestiary" in os.path.basename(src))}</body></html>")
     tmp = os.path.abspath(out + ".html")
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(doc)

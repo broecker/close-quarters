@@ -11,22 +11,21 @@ A fast, player-facing combat system for old-school fantasy games, built around s
 
 ## Contents
 
+**Start with the play aid.** It holds every rule on four pages; the rulebook walks through it.
+
 | File | What it is |
 |---|---|
-| [rules.md](rules.md) | The core combat rules (draft v0.62, 2d6), independent of any one game |
-| [build/](build/) | **Ready-to-play books** for each game, a rulebook, a bestiary and a play aid, as Markdown and as print-ready PDFs: B/X ([rules](build/close-quarters-bx.md), [PDF](build/close-quarters-bx.pdf); [bestiary](build/bestiary-bx.md), [PDF](build/bestiary-bx.pdf)), Four Against Darkness ([rules](build/close-quarters-four-against-darkness.md), [PDF](build/close-quarters-four-against-darkness.pdf); [bestiary](build/bestiary-four-against-darkness.md), [PDF](build/bestiary-four-against-darkness.pdf)), Kal-Arath ([rules](build/close-quarters-kal-arath.md), [PDF](build/close-quarters-kal-arath.pdf); [bestiary](build/bestiary-kal-arath.md), [PDF](build/bestiary-kal-arath.pdf)), Shadowdark ([rules](build/close-quarters-shadowdark.md), [PDF](build/close-quarters-shadowdark.pdf); [bestiary](build/bestiary-shadowdark.md), [PDF](build/bestiary-shadowdark.pdf)). Generated; don't edit |
-| [BUILD.md](BUILD.md) | How the core and a connector combine into a rulebook, and how to keep the simulator in step when a rule changes |
-| [connectors/](connectors/README.md) | How to use Close Quarters with a particular game, and how to write a new connector |
-| [connectors/bx.md](connectors/bx.md) | B/X D&D and its descendants (the reference connector) |
-| [connectors/four-against-darkness.md](connectors/four-against-darkness.md) | *Four Against Darkness* (draft) |
-| [connectors/kal-arath.md](connectors/kal-arath.md) | *Kal-Arath* (draft) |
-| [connectors/shadowdark.md](connectors/shadowdark.md) | *Shadowdark RPG* (draft, not yet simulated) |
+| [play-aid/play-aid.md](play-aid/play-aid.md) | **The rules** (v0.63): the four-page play aid, in Markdown, independent of any one game |
+| [rules.md](rules.md) | The rulebook: a six-page walkthrough of the play aid, with examples |
+| [build/](build/) | **Ready-to-play books** for each game: a play aid, a rulebook and a bestiary, as Markdown and as print-ready PDFs. B/X ([play aid](build/play-aid-bx.pdf), [rules](build/close-quarters-bx.pdf), [bestiary](build/bestiary-bx.pdf)), Four Against Darkness ([play aid](build/play-aid-four-against-darkness.pdf), [rules](build/close-quarters-four-against-darkness.pdf), [bestiary](build/bestiary-four-against-darkness.pdf)), Kal-Arath ([play aid](build/play-aid-kal-arath.pdf), [rules](build/close-quarters-kal-arath.pdf), [bestiary](build/bestiary-kal-arath.pdf)), Shadowdark ([play aid](build/play-aid-shadowdark.pdf), [rules](build/close-quarters-shadowdark.pdf), [bestiary](build/bestiary-shadowdark.pdf)). Generated; don't edit |
+| [connectors/](connectors/README.md) | How to use Close Quarters with a particular game, and how to write a new connector: [B/X](connectors/bx.md) (the reference), [Four Against Darkness](connectors/four-against-darkness.md), [Kal-Arath](connectors/kal-arath.md) and [Shadowdark](connectors/shadowdark.md) (drafts; Shadowdark not yet simulated) |
 | [bestiary.md](bestiary.md) | How to build an action block, plus 36 ready-made monsters (written for BX; each connector says how to use them in its game) |
+| [pointcrawl/](pointcrawl/README.md) | **Point-crawl Dungeons**: solo tables that build a dungeon one room at a time, populated from the bestiary. A five-page [player aid](pointcrawl/player-aid.pdf) and a five-page [walkthrough](pointcrawl/pointcrawl.pdf) |
+| [BUILD.md](BUILD.md) | How the play aid, the rulebook and a connector combine into a game's books, and how to keep the simulator in step when a rule changes |
 | [simulation-notes.md](simulation-notes.md) | Design notes and every simulated result: core rules, bestiary, each connector |
 | [open-questions.md](open-questions.md) | What's still undecided |
-| [play-aid/](play-aid/play-aid.html) | The template for the two-sided, foldable play aid (US Letter, landscape). Each game's play aid is built from it: B/X ([PDF](build/play-aid-bx.pdf)), Four Against Darkness ([PDF](build/play-aid-four-against-darkness.pdf)), Kal-Arath ([PDF](build/play-aid-kal-arath.pdf)), Shadowdark ([PDF](build/play-aid-shadowdark.pdf)) |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each version |
 | [simulator/](simulator/) | The Python simulator used to balance the rules and the connectors |
-| [pointcrawl/](pointcrawl/README.md) | **Point-crawl Dungeons** (v0.1): offline solo tables that build a dungeon one room at a time, with danger, traps, factions, a quest and a flight out, populated from the bestiary. [Rules](pointcrawl/pointcrawl.md) ([PDF](pointcrawl/pointcrawl.pdf)), a four-page [player aid](pointcrawl/player-aid.pdf), and their own simulator |
 
 ## The simulator
 
@@ -41,11 +40,11 @@ python3 close_quarters_sim.py --fad 2000                      # Four Against Dar
 python3 close_quarters_sim.py --kal 2000                      # Kal-Arath connector vs plain Kal-Arath
 ```
 
-The simulator plays the current rules (v0.61) only; `--help` lists the options. Earlier versions, including the d20 core, are in the git history.
+The simulator plays the current rules (v0.63, as the play aid states them) only; `--help` lists the options. Earlier versions, including the d20 core, are in the git history.
 
 ## Point-crawl Dungeons
 
-[Point-crawl Dungeons](pointcrawl/README.md) (v0.1) gives Close Quarters somewhere to fight: a table-driven solo dungeon generator. You set only the dungeon's size; rooms appear one at a time as you explore, each new room makes its area likelier to end, and a danger die climbs towards the heart. It has its own [simulator](pointcrawl/simulator/pointcrawl_sim.py) (Python 3, no dependencies).
+[Point-crawl Dungeons](pointcrawl/README.md) gives Close Quarters somewhere to fight: a table-driven solo dungeon generator. You set only the dungeon's size; rooms appear one at a time as you explore, each new room makes its area likelier to end, and a danger die climbs towards the heart. Its [player aid](pointcrawl/player-aid.md) holds the rules, and it has its own [simulator](pointcrawl/simulator/pointcrawl_sim.py) (Python 3, no dependencies).
 
 ## License
 

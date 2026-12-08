@@ -8,7 +8,9 @@
     python3 build.py --tactics  # also build a GM bestiary with the monsters' Tactics lines
 
 How it works (BUILD.md has the full conventions):
-- rules.md marks replaceable text with <!-- slot:NAME -->default<!-- /slot -->.
+- play-aid/play-aid.md is the source of the rules; rules.md walks through it, and
+  bestiary.md has the monsters. All three mark replaceable text with
+  <!-- slot:NAME -->default<!-- /slot -->.
 - A connector fills a slot with a section whose heading matches the slot name
   ("## Which dice?" fills "which-dice"), or with an entry in its "## Fills" list
   ("- **attack-bonus:** text"). An entry of "—" drops the slot.
@@ -17,16 +19,24 @@ How it works (BUILD.md has the full conventions):
   connector's Fills say "- **examples:** keep"; "tactics" slots are dropped unless
   you build with --tactics. Anything else keeps its default.
 - Each core file (SOURCES) becomes one book per connector. Links between the core
-  files point to the same game's books.
+  files point to the same game's books. The play aid is also laid out as HTML
+  (aid.py), and printed with --pdf.
+- Point-crawl Dungeons' player aid (pointcrawl/player-aid.md) has no connector: it's
+  laid out once, to pointcrawl/player-aid.html, and printed with --pdf along with
+  pointcrawl/pointcrawl.md.
 """
 import difflib
 import os
 import re
 import sys
 
+import aid
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SOURCES = [("rules.md", "close-quarters-{}.md"), ("bestiary.md", "bestiary-{}.md"),
-           ("play-aid/play-aid.html", "play-aid-{}.html")]
+           ("play-aid/play-aid.md", "play-aid-{}.md")]
+AID = "play-aid/play-aid.md"
+POINTCRAWL = [("pointcrawl/player-aid.md", "pointcrawl/player-aid.html"), ("pointcrawl/pointcrawl.md", None)]
 CONNECTORS = os.path.join(ROOT, "connectors")
 OUT = os.path.join(ROOT, "build")
 
@@ -82,37 +92,6 @@ def parse_connector(path):
     return title, sections, fills
 
 
-def inline_html(text):
-    text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
-    text = re.sub(r"(?<![*\w])\*(?!\s)(.+?)\*", r"<i>\1</i>", text)
-    return text.replace(" & ", " &amp; ")
-
-
-def md_html(text):
-    """The little Markdown the play aid needs: bold, italics, paragraphs and pipe tables.
-    One line of text stays inline; anything longer becomes blocks. Table rows without a
-    header separator become plain rows (<tr> only), so they can go inside a table."""
-    blocks = [b.strip() for b in re.split(r"\n\s*\n", text.strip()) if b.strip()]
-    if len(blocks) == 1 and not blocks[0].startswith("|") and "\n" not in blocks[0]:
-        return inline_html(blocks[0])
-    out = []
-    for b in blocks:
-        lines = b.split("\n")
-        if not lines[0].startswith("|"):
-            out.append(f"<p>{inline_html(' '.join(lines))}</p>")
-            continue
-        cells = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lines]
-        header = len(cells) > 1 and all(re.fullmatch(r":?-+:?", c) for c in cells[1])
-        rows = []
-        for k, row in enumerate(cells):
-            if header and k == 1:
-                continue
-            tag = "th" if header and k == 0 else "td"
-            rows.append("<tr>" + "".join(f"<{tag}>{inline_html(c)}</{tag}>" for c in row) + "</tr>")
-        out.append('<table class="t">\n' + "\n".join(rows) + "\n</table>" if header else "\n".join(rows))
-    return "\n".join(out)
-
-
 REF = re.compile(r"\{\{([a-z0-9-]+)\}\}")
 
 
@@ -153,9 +132,6 @@ def relink(markdown, src_dir, stem):
 def render(nodes, ctx, out):
     for node in nodes:
         if isinstance(node, str):
-            if ctx["html"]:
-                out.append(node)
-                continue
             out.append(relink(node, ROOT, ctx["stem"]))
             levels = re.findall(r"(?m)^(#{1,6}) ", node)
             if levels:
@@ -176,9 +152,9 @@ def render(nodes, ctx, out):
             ctx["used"].add(name)
             value = expand(ctx["fills"][name], ctx)
             if value not in DROP:
-                if ctx["html"]:
-                    value = re.sub(r" ?\((?:rules, )?§\d+\)", "", value)    # the play aid has no sections to point to
-                out.append(md_html(value) if ctx["html"] else relink(value, CONNECTORS, ctx["stem"]))
+                if ctx["aid"]:
+                    value = re.sub(r" ?\((?:core )?(?:rules, )?§\d+\)", "", value)   # the play aid has no sections to point to
+                out.append(relink(value, CONNECTORS, ctx["stem"]))
             continue
         if name.startswith("example") and ctx["fills"].get("examples") != "keep":
             continue
@@ -193,16 +169,12 @@ def render(nodes, ctx, out):
 def build(stem, src, used, tactics=False):
     """Build one core file for one connector. Returns (text, slots that kept their default)."""
     title, sections, fills = parse_connector(os.path.join(CONNECTORS, f"{stem}.md"))
-    html = src.endswith(".html")
     ctx = {"sections": sections, "fills": fills, "used": used, "defaults": [], "level": 1, "stem": stem,
-           "html": html, "tactics": tactics}
+           "aid": src == AID, "tactics": tactics}
     note = (f"<!-- Generated by build.py from {src} and connectors/{stem}.md. "
             f"Don't edit this file: edit those and run `python3 build.py`. -->\n")
-    out = [] if html else [note + "\n"]
+    out = [note + "\n"]
     render(parse_slots(open(os.path.join(ROOT, src), encoding="utf-8").read()), ctx, out)
-    if html:
-        text = "".join(out)
-        return text.replace("<html", note + "<html", 1), sorted(set(ctx["defaults"]))
     text = re.sub(r"\n{3,}", "\n\n", "".join(out))
     text = re.sub(r"(?m)^(> [^\n]*)\n\n(?=> )", r"\1\n", text)      # don't split blockquotes
     text = re.sub(r"(---\n\n)+---\n", "---\n", text)                # no doubled rules
@@ -214,18 +186,48 @@ def unused_fills(stem, used):
     return sorted(set(fills) - used - {"examples"})
 
 
-def print_pdf(html_path):
-    """Print an HTML book to PDF with headless Chrome or Chromium, if one is installed."""
-    import shutil, subprocess
-    browser = next((b for b in ("google-chrome", "chromium", "chromium-browser") if shutil.which(b)), None)
-    if not browser:
-        print("  (no Chrome or Chromium found: skipping the PDF)")
+def write(target, text, check, stale):
+    """Write a generated file, or with --check compare it. Returns True if it changed."""
+    name = os.path.relpath(target, ROOT)
+    current = open(target, encoding="utf-8").read() if os.path.exists(target) else ""
+    if check:
+        if current != text:
+            stale.append(name)
+            print(f"OUT OF DATE: {name}")
+            sys.stdout.writelines(list(difflib.unified_diff(current.splitlines(True), text.splitlines(True),
+                                                             "built", "sources", n=1))[:40])
+        return False
+    with open(target, "w", encoding="utf-8") as f:
+        f.write(text)
+    print(f"built {name}")
+    return True
+
+
+def lay_out(md, target, check, stale, pdf):
+    """An aid's Markdown -> HTML (aid.py); measure the columns and print it with --pdf."""
+    write(target, aid.render(md), check, stale)
+    if check:
         return
-    pdf = html_path[:-5] + ".pdf"
-    subprocess.run([browser, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={pdf}", "--virtual-time-budget=5000", "file://" + os.path.abspath(html_path)],
-                   check=True, capture_output=True)
-    print(f"printed build/{os.path.basename(pdf)}")
+    if pdf:
+        for problem in aid.check_fit(md) or []:
+            print(f"  WARNING: {problem}")
+        if aid.print_pdf(target):
+            print(f"printed {os.path.relpath(target, ROOT)[:-5]}.pdf")
+        else:
+            print("  (no Chrome or Chromium found: skipping the PDF)")
+
+
+def pointcrawl(check, stale, pdf):
+    for src, out in POINTCRAWL:
+        path = os.path.join(ROOT, src)
+        if out:
+            md = open(path, encoding="utf-8").read()
+            md = "".join(n for n in parse_slots(md) if isinstance(n, str))      # drops core-only notes
+            lay_out(md, os.path.join(ROOT, out), check, stale, pdf)
+        elif pdf and not check:
+            from print_book import print_book
+            if print_book(path):
+                print(f"printed {src[:-3]}.pdf")
 
 
 def main(argv):
@@ -233,9 +235,10 @@ def main(argv):
     pdf = "--pdf" in argv
     tactics = "--tactics" in argv
     wanted = [a for a in argv if not a.startswith("--")]
-    stems = wanted or sorted(f[:-3] for f in os.listdir(CONNECTORS) if f.endswith(".md") and f != "README.md")
+    stems = [w for w in wanted if w != "pointcrawl"] if wanted else \
+        sorted(f[:-3] for f in os.listdir(CONNECTORS) if f.endswith(".md") and f != "README.md")
     os.makedirs(OUT, exist_ok=True)
-    stale = 0
+    stale = []
     for stem in stems:
         used = set()
         jobs = [(src, pattern, False) for src, pattern in SOURCES]
@@ -243,30 +246,21 @@ def main(argv):
             jobs.append(("bestiary.md", "bestiary-{}-tactics.md", True))   # the GM's copy, with Tactics lines
         for src, pattern, with_tactics in jobs:
             text, defaults = build(stem, src, used, with_tactics)
-            name = pattern.format(stem)
-            target = os.path.join(OUT, name)
-            if check:
-                current = open(target, encoding="utf-8").read() if os.path.exists(target) else ""
-                if current != text:
-                    stale += 1
-                    print(f"OUT OF DATE: build/{name}")
-                    sys.stdout.writelines(list(difflib.unified_diff(current.splitlines(True), text.splitlines(True),
-                                                                     "built", "sources", n=1))[:40])
-            else:
-                with open(target, "w", encoding="utf-8") as f:
-                    f.write(text)
-                print(f"built build/{name}")
-                if pdf and name.endswith(".html"):
-                    print_pdf(target)
-                elif pdf:
-                    from print_book import print_book
-                    if print_book(target):
-                        print(f"printed build/{name[:-3]}.pdf")
+            target = os.path.join(OUT, pattern.format(stem))
+            write(target, text, check, stale)
+            if src == AID:
+                lay_out(text, target[:-3] + ".html", check, stale, pdf)
+            elif pdf and not check:
+                from print_book import print_book
+                if print_book(target):
+                    print(f"printed {os.path.relpath(target, ROOT)[:-3]}.pdf")
             if defaults:
                 print(f"  kept the core text for: {', '.join(defaults)}")
         unused = unused_fills(stem, used)
         if unused:
             print(f"  warning: fills that match no slot: {', '.join(unused)}")
+    if not wanted or "pointcrawl" in wanted:
+        pointcrawl(check, stale, pdf)
     if check and stale:
         sys.exit(1)
 
