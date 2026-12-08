@@ -29,8 +29,7 @@ The play aid prints these numbers (page 2); here's where they come from.
 ## Abilities
 
 - **Thief, backstab:** {{backstab}}.
-- **Spells:** casting is an action on any act, and a Wound taken earlier in the round loses the spell. {{casting}}.
-- **Spell damage** per target: d4 or d6 is 1 harm, d8 or d10 is 2, d12 or several dice is 3.
+- **Spells:** casting is an action, and a Wound taken earlier in the round loses the spell. {{casting}}. Damage per target: d4–d6 is 1 harm, d8–d10 is 2, d12 or several dice 3.
 
 ---
 
@@ -55,19 +54,19 @@ For action blocks, use the closest monster in the [bestiary](../bestiary.md), or
 
 1. **Surprise:** use Shadowdark's rule; surprised creatures are unaware.
 2. **Light:** a torch is a light weapon (1 harm), and a standard one against a swarm. Darkness is a snag on every roll that needs sight.
-3. **Down:** use the Close Quarters Down roll, or Shadowdark's **death timer**: d4 + your CON modifier rounds (at least 1), rolling 2d6 at the start of each; a double 6 brings you back with 1 Wound healed. An ally beside you stabilises you with an INT roll with 2 snags.
+3. **Down:** use the Close Quarters Down roll, or Shadowdark's **death timer**: d4 + CON modifier rounds (at least 1), 2d6 at the start of each, a double 6 brings you back with 1 Wound. An ally beside you stabilises you with an INT roll (2 snags).
 
 ---
 
 ## Experience and treasure
 
-Keep Shadowdark's rules, counting every defeated monster (§9), including those that fled or surrendered.
+Keep Shadowdark's rules, counting every defeated monster (§9).
 
 ---
 
 ## Between fights
 
-Footing refills after every fight; Wounds carry over. Rest restores Wounds as it restores hit points, and healing magic heals 1 Wound per 2 hit points (round up).
+Footing refills after every fight. Wounds heal as hit points do: by resting, and 1 Wound per 2 hit points of healing magic (round up).
 
 ---
 

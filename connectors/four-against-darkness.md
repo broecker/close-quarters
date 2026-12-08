@@ -78,7 +78,7 @@ Monsters that fight to the death never check morale. **Special rules** work as 4
 
 ## Experience and treasure
 
-Keep 4AD's rules: a fight counts towards XP rolls and levels exactly as the same encounter would in plain 4AD, and its treasure is rolled the same way. A monster that fled on a failed morale check or surrendered counts as beaten (§9).
+Keep 4AD's rules: a fight counts towards XP rolls, levels and treasure as the same encounter would in plain 4AD. Monsters that fled or surrendered count as beaten (§9).
 
 ---
 

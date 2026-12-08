@@ -69,7 +69,7 @@ Each round, everyone takes their **action dice**: 2 for a PC, 1 for a monster or
 
 **There's no initiative roll: the act you pick is your timing.** Early acts are quick but sloppy (a Light Strike on Act 3 rolls with disadvantage); late ones are slow but strong (a Heavy Strike on Act 5 rolls with advantage). Monsters win ties, so to get in ahead of a monster's Act 5, you have to act on 4 or earlier.
 
-**Each die takes one option** from its act: A or B, in any mix, and both dice can sit on the same act. **Each weapon attacks once a round**, so your second die usually moves, aids, readies a counter or recovers. Three options are *readied* rather than used at once: **Aid** (spend it when an ally rolls, to give them a step) or **Prepare** (spend 1 Footing to give your own other die a step: a Standard Strike with advantage on Act 4, ahead of a monster's Act 5, at the price of both dice), **Set Up** (name a trigger; when it happens, you strike before it resolves) and **Withdraw** (an easier retreat at the end of the round). **Recover** gives you back d6 Footing, up to your maximum, but that round your other die can only go on Acts 1–3: a Light Strike, a Dash or Aid, never a Standard or Heavy Strike.
+**Each die takes one option** from its act: A or B, in any mix, and both dice can sit on the same act. **Each weapon attacks once a round**, so your second die usually moves, aids, readies a counter or recovers. Three options are *readied* rather than used at once: **Aid** (a step for an ally's roll) or **Prepare** (1 Footing for a step on your own other die: advantage on Act 4, ahead of a monster's Act 5), **Set Up** (name a trigger; when it happens, you strike before it resolves) and **Withdraw** (an easier retreat at the end of the round). **Recover** gives you back d6 Footing, up to your maximum, but that round your other die can only go on Acts 1–3: no Standard or Heavy Strike.
 
 > *Example:* Wren, with a spear, sets one die to **Set Up**: "when the boar charges me". The boar's die shows 2, a Charge. As it comes at her in Act 2, her Set Up strikes first, before the Charge lands. Her spear has now attacked, so it can't strike again this round.
 
@@ -101,11 +101,11 @@ There are no damage dice. A hit deals your weapon's **harm** (1 light, 2 standar
 
 *Play aid, page 2: [Footing](play-aid-shadowdark.md#footing), [Wounds](play-aid-shadowdark.md#wounds) and the death rolls.*
 
-**Footing** is your balance and your guard, and the heart of the system. **Harm comes off Footing first**, and only what's left over becomes Wounds. But Footing is also what you spend: on Pressing an attack, on a Heavy Strike or a Prepare, and you lose a point for a graze you deal or an attack that fails. At **0 you're off balance**: harm goes straight to Wounds, your defense is a step worse, and you can't make Heavy Strikes. The only way back mid-fight is to **Recover**: d6 Footing, and a round with nothing heavier than a Light Strike. Recovering at 1 Footing, before you're off balance, usually beats waiting for 0. Spend Footing to end a fight quickly, or keep it to stay on your feet: that's the choice every round.
+**Footing** is your balance and your guard, and the heart of the system. **Harm comes off Footing first**, and only what's left over becomes Wounds. But Footing is also what you spend: on Pressing an attack, on a Heavy Strike or a Prepare, and you lose a point for a graze you deal or an attack that fails. At **0 you're off balance**: harm goes straight to Wounds, your defense is a step worse, and you can't make Heavy Strikes. The only way back mid-fight is to **Recover**: d6 Footing, and a round with nothing heavier than a Light Strike. Recovering at 1 Footing usually beats waiting for 0. Spend Footing to end a fight quickly, or keep it to stay on your feet: that's the choice every round.
 
 Your maximum Footing comes from §1, **+1 for a hero fighting alone**. You start each fight at your maximum, or at 0 if you're surprised, and you're back to it after the fight.
 
-**Wounds** count up: your Wounds score is how many you can take. When you've taken them all, you're **Down**: roll 2d6 + your **CON** modifier on the Down table, from *second wind* (back on your feet) to dead. Some injuries make you **resist death** with the same roll instead: on a success you fight on, *not today*, but lose an action die until you rest. Both are **death rolls**, and the second one since dawn has disadvantage: luck runs out. A monster still standing may finish off a downed PC on its Act 6.
+**Wounds** count up: your Wounds score is how many you can take. When you've taken them all, you're **Down**: roll 2d6 + your **CON** modifier on the Down table, from *second wind* (back on your feet) to dead. Some injuries make you **resist death** with the same roll instead: on a success you fight on, *not today*, but lose an action die until you rest. Both are **death rolls**, and the second one since dawn has disadvantage: luck runs out.
 
 ---
 
@@ -113,7 +113,7 @@ Your maximum Footing comes from §1, **+1 for a hero fighting alone**. You start
 
 *Play aid, page 3: [Injuries](play-aid-shadowdark.md#injuries), [Conditions](play-aid-shadowdark.md#conditions).*
 
-There are no hit points to whittle down, so the danger is in **injuries**. You roll one when a heavy attack or a critical failure gives you a Wound, and a monster rolls one when you score a natural critical against it. Roll a **d3** for light and standard attacks, so most injuries cost Footing or start bleeding; roll a **d6** for Heavy Strikes, larger attackers and critical failures, which reach the lost limbs and the death rolls. The column is the weapon's damage type. On a monster, Footing losses come off its Guard, and "resist death" takes it out.
+There are no hit points to whittle down, so the danger is in **injuries**: you roll one when a heavy attack or a critical failure gives you a Wound, and a monster rolls one when you score a natural critical. A **d3** (light and standard attacks) mostly costs Footing or starts bleeding; a **d6** (Heavy Strikes, larger attackers, critical failures) reaches the lost limbs and the death rolls. The column is the weapon's damage type; on a monster, Footing losses come off its Guard, and "resist death" takes it out.
 
 The **conditions** on the aid say what injuries and tricks leave behind. Most last until someone spends an action on them.
 
@@ -125,7 +125,7 @@ The **conditions** on the aid say what injuries and tricks leave behind. Most la
 
 **Monsters never roll.** Each has an **action block** of six acts: tricks and positioning on Acts 1–2, a light attack on 3, a standard one on 4, a heavy or signature attack on 5, and a finisher or a way out on 6. The GM picks an act for each die (or rolls it, §8), and the PC rolls to defend. Most tricks are on the aid; the [bestiary](bestiary-shadowdark.md) explains how to build a block.
 
-**Squads.** Monsters of one type fight in squads of two or three that share **one die**: all of them take the action, with one pile-on defense roll. Several squads each act on their own die, and each attack is a separate defense roll. Mixed groups are several squads: four skeletons and two archers are three squads.
+**Squads.** Monsters of one type fight in squads of two or three that share **one die**: all of them take the action, with one pile-on defense roll. Several squads each act on their own die, and each attack is a separate defense roll.
 
 **Leaders** have 2 dice, an extra point of Guard and an extra Wound, and **Command**: a die spent to make any squad act again on that number. Take the leader out before then, and the extra action never comes, which makes leaders the first target.
 
@@ -139,15 +139,14 @@ The **conditions** on the aid say what injuries and tricks leave behind. Most la
 
 *Play aid, page 4: [Solo play and after the fight](play-aid-shadowdark.md#solo-play-and-after-the-fight).*
 
-**Solo play** needs no GM. Set your dice first, then roll the enemies' dice: a d6 each for beasts and ordinary troops, 2d6 for smart enemies, who use whichever die fits. An action that makes no sense when its act comes up steps down to the act below. A hero fighting alone gets +1 maximum Footing, you roll the monsters' morale, and your next failure while In Debt forces the flip. For an easier game, roll the enemies' dice before you set yours.
+**Solo play** needs no GM. Set your dice first, then roll the enemies': a d6 each for beasts and troops, 2d6 for smart enemies, who use the die that fits. An action that makes no sense when its act comes up steps down to the act below. For an easier game, roll the enemies' dice before you set yours.
 
 **Spells.** Casting is an action, and a Wound taken earlier in the round loses the spell. The **spellcasting check** is 2d6 + INT (wizards) or WIS (priests), with 1 snag for a tier 2–3 spell and 2 for tier 4–5. A failure loses the spell until you rest; a double 1 is Shadowdark's natural 1 (a mishap or a penance), a double 6 its natural 20. Holding focus is the same roll each round.
 
 ### Abilities
 
 - **Thief, backstab:** against an enemy you're flanking, or one that's unaware of you, deal **double harm**.
-- **Spells:** casting is an action on any act, and a Wound taken earlier in the round loses the spell. The **spellcasting check** is 2d6 + INT (wizards) or WIS (priests), with 1 snag for a tier 2–3 spell and 2 for tier 4–5. A failure loses the spell until you rest; a double 1 is Shadowdark's natural 1 (a mishap or a penance), a double 6 its natural 20. Holding focus is the same roll each round.
-- **Spell damage** per target: d4 or d6 is 1 harm, d8 or d10 is 2, d12 or several dice is 3.
+- **Spells:** casting is an action, and a Wound taken earlier in the round loses the spell. The **spellcasting check** is 2d6 + INT (wizards) or WIS (priests), with 1 snag for a tier 2–3 spell and 2 for tier 4–5. A failure loses the spell until you rest; a double 1 is Shadowdark's natural 1 (a mishap or a penance), a double 6 its natural 20. Holding focus is the same roll each round. Damage per target: d4–d6 is 1 harm, d8–d10 is 2, d12 or several dice 3.
 
 **Surprise.** Each side rolls a d6, and 1–2 is surprised. A surprised PC starts at 0 Footing; surprised monsters give each PC a free action.
 
@@ -163,17 +162,17 @@ The **conditions** on the aid say what injuries and tricks leave behind. Most la
 
 1. **Surprise:** use Shadowdark's rule; surprised creatures are unaware.
 2. **Light:** a torch is a light weapon (1 harm), and a standard one against a swarm. Darkness is a snag on every roll that needs sight.
-3. **Down:** use the Close Quarters Down roll, or Shadowdark's **death timer**: d4 + your CON modifier rounds (at least 1), rolling 2d6 at the start of each; a double 6 brings you back with 1 Wound healed. An ally beside you stabilises you with an INT roll with 2 snags.
+3. **Down:** use the Close Quarters Down roll, or Shadowdark's **death timer**: d4 + CON modifier rounds (at least 1), 2d6 at the start of each, a double 6 brings you back with 1 Wound. An ally beside you stabilises you with an INT roll (2 snags).
 
-Close Quarters runs only the fight. What it leaves behind is on the aid: who counts as **defeated** (fled and surrendered monsters count), the **lasting harm** that carries over, and the **loot**.
+What a fight leaves behind (who's **defeated**, **lasting harm**, **loot**) is on the aid.
 
 ### Experience and treasure
 
-Keep Shadowdark's rules, counting every defeated monster (§9), including those that fled or surrendered.
+Keep Shadowdark's rules, counting every defeated monster (§9).
 
 ### Between fights
 
-Footing refills after every fight; Wounds carry over. Rest restores Wounds as it restores hit points, and healing magic heals 1 Wound per 2 hit points (round up).
+Footing refills after every fight. Wounds heal as hit points do: by resting, and 1 Wound per 2 hit points of healing magic (round up).
 
 ---
 
