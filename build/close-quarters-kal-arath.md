@@ -54,7 +54,7 @@ Every roll in a fight is **2d6 + a bonus**, from attacking to forcing a door wit
 
 **The bonus** is the base bonus for the roll (attack, defense or death, §1), plus your level bonus if your game has one, plus **edges** and minus **snags**. Each edge or snag is worth 1, with no limit. Armour and Threat are edges and snags too: an orc's Armour 2 is 2 snags on your attack, and your own Armour 3 is 3 edges on your defense.
 
-**Steps** change the dice, not the bonus. With **advantage**, roll 3d6 and keep the best two; with **disadvantage**, keep the worst two. Only timing, Aid or Prepare, being off balance and abilities that say so give steps. Each moves you one step along disadvantage → normal → advantage, and you can't go past either end. Everything else is an edge or a snag.
+**Steps** change the dice, not the bonus. With **advantage**, roll 3d6 and keep the best two; with **disadvantage**, keep the worst two. Only timing, Aid or Prepare, being off balance and abilities that say so give steps. Each moves you one step along disadvantage → normal → advantage. A step past advantage becomes 1 edge, so Aid is never wasted, even on a Heavy Strike; nothing goes below disadvantage. Everything else is an edge or a snag.
 
 **Costs** are fixed, so nobody has to invent one mid-fight: a **graze** on an attack or a defense, and 1 Footing or something from the scene on anything else.
 

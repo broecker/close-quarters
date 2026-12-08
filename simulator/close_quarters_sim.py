@@ -231,9 +231,11 @@ class Fight:
     def roll(self, bonus, step):
         """Roll 2d6 + bonus. Double 6 = critical, double 1 = critical failure, 7+ success,
         exactly 6 at a cost (--d6-target and --d6-cost move these). Advantage: 3d6 keep the
-        best two; disadvantage: keep the worst two.
+        best two; disadvantage: keep the worst two. A step past advantage is +1 edge.
         Returns (result, text, margin): a success's margin // 3 = +1 harm per point over 7;
         a failure's (margin - 4) // 3 = +1 harm per 2 points under 5."""
+        if step > 1:                              # past advantage: each extra step is 1 edge
+            bonus += step - 1
         step = clamp(step, -1, 1)
         dice = [self.d(6) for _ in range(2 if step == 0 else 3)]
         keep = sorted(dice)[-2:] if step > 0 else sorted(dice)[:2]
@@ -617,7 +619,7 @@ class Fight:
         if pc.weapon.dtype == "fire":
             g.burned = True
         step = {"light": -1, "standard": 0, "heavy": 1}[kind]
-        if getattr(pc, "prepared", False) and step < 1:      # Prepare moves the strike one step up
+        if getattr(pc, "prepared", False):                   # Prepare: one step up (past advantage, 1 edge)
             pc.prepared, step = False, step + 1
             self.log(f"    {pc.name} is prepared: one step up")
         res, txt, margin = self.roll(bonus, step)

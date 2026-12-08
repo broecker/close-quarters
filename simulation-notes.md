@@ -118,6 +118,7 @@ A critical defense ripostes only if the PC **blocked** (STR) rather than dodged 
 - **At 1 Footing, used every round:** −2.1 for a BX fighter, −1.1 against the bestiary: on average a Heavy Strike with a Reposition is the better play.
 - **At 1 Footing, against big monsters with 3 or more dice** (not bosses), the simulator's smart PC: the BX level spread and the bosses are unchanged; against the bestiary the owlbear gains 4–11 points, the grizzly and scorpion 2–3, and the black bear loses 3–5; a Kal-Arath warrior gains most against the big beasts (owlbear +18, grizzly and scorpion +13 at some levels). 4AD moves by noise. The bestiary study's fights share one random stream, so cells after a changed one move by a point or two as well.
 - **Preparing only below 2 Footing** never happens: the smart PC Recovers there.
+- **A step past advantage is 1 edge** (so Aid or Prepare on a Heavy Strike isn't wasted). It changes none of the studies: the smart PC never stacks steps, and Aid on defense goes where it lifts a roll out of disadvantage. Prepare with a Heavy Strike (advantage + 1 edge, 2 Footing, Act 5) is a poor play: against big monsters it does 2–16 points worse for a BX fighter (owlbear at level 7: −16) and up to 19 worse for a Kal-Arath warrior than Prepare with a Standard Strike on Act 4. Timing beats the extra edge.
 
 ## The bestiary against a BX fighter
 

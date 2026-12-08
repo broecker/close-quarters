@@ -31,7 +31,7 @@ Level bonus and Press go on top.
 
 **Advantage:** roll 3d6, keep the **best two**. **Disadvantage:** 3d6, keep the **worst two**. Doubles count on the kept dice.
 
-Disadvantage → normal → advantage. Each source (timing, Aid or Prepare, off balance, an ability) moves you one step; you can't go past either end. Circumstances are edges and snags, never steps.
+Disadvantage → normal → advantage. Each source (timing, Aid or Prepare, off balance, an ability) moves you one step. A step past advantage is **1 edge** instead; nothing goes below disadvantage. Circumstances are edges and snags, never steps.
 
 ### Costs
 
